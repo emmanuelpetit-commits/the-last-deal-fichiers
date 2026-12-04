@@ -1521,16 +1521,6 @@ window.DONNEES = {
    "etat": "prod"
   },
   {
-   "id": "objet:river-12",
-   "faction": "river",
-   "num": 12,
-   "nom": "Javelots à pointe d'acier",
-   "groupe": "Arme de jet",
-   "daoc": "Arme de jet (pas de ligne à Hibernia)",
-   "classes": [],
-   "etat": "prod"
-  },
-  {
    "id": "objet:river-13",
    "faction": "river",
    "num": 13,
