@@ -260,13 +260,27 @@ window.DONNEES = {
      "id": "corps:R-HUM-M",
      "code": "CORPS-R-HUM-M",
      "sexe": "Homme",
-     "etat": "prod"
+     "etat": "pret",
+     "fichier": "the-river_humain-homme_niv0_1m75_15k.glb",
+     "glb": "assets/glb/the-river_humain-homme_niv0_1m75_15k.glb",
+     "drive": "1ptRwrBksJaRmxKSW8dSBIYdMYhEsnTu9",
+     "taille": "1,9 Mo",
+     "rendu": "assets/img/3d_the-river_humain-homme_niv0_1m75.webp",
+     "hauteur": "1,80 m",
+     "dessin": "assets/img/dessin_the-river_humain-homme.jpg"
     },
     {
      "id": "corps:R-HUM-F",
      "code": "CORPS-R-HUM-F",
      "sexe": "Femme",
-     "etat": "prod"
+     "etat": "pret",
+     "fichier": "the-river_humaine-femme_niv0_1m75_15k.glb",
+     "glb": "assets/glb/the-river_humaine-femme_niv0_1m75_15k.glb",
+     "drive": "1RL8oy7jHjD1HZybXwc7t32fqYjCr3Etq",
+     "taille": "1,9 Mo",
+     "rendu": "assets/img/3d_the-river_humaine-femme_niv0_1m75.webp",
+     "hauteur": "1,75 m",
+     "dessin": "assets/img/dessin_the-river_humaine-femme.jpg"
     }
    ]
   },
