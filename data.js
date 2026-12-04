@@ -1521,21 +1521,6 @@ window.DONNEES = {
    "etat": "prod"
   },
   {
-   "id": "objet:river-11",
-   "faction": "river",
-   "num": 11,
-   "nom": "Poire à poudre et cartouchière",
-   "groupe": "Accessoire",
-   "daoc": "Carquois",
-   "classes": [
-    {
-     "nom": "Trappeur",
-     "daoc": "Ranger"
-    }
-   ],
-   "etat": "prod"
-  },
-  {
    "id": "objet:river-12",
    "faction": "river",
    "num": 12,
