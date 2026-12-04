@@ -502,7 +502,14 @@ window.DONNEES = {
      "id": "corps:B-ESC-F",
      "code": "CORPS-B-ESC-F",
      "sexe": "Femme",
-     "etat": "prod"
+     "etat": "pret",
+     "fichier": "the-burned_escarbille-femme_niv0_1m40_15k.glb",
+     "glb": "assets/glb/the-burned_escarbille-femme_niv0_1m40_15k.glb",
+     "drive": "1rmBr3EIhSjQKBiGb9KDT7gmXM7f2NEs7",
+     "taille": "1,9 Mo",
+     "rendu": "assets/img/3d_the-burned_escarbille-femme_niv0_1m40.webp",
+     "hauteur": "1,77 m",
+     "dessin": "assets/img/dessin_the-burned_escarbille-femme.jpg"
     }
    ]
   }
