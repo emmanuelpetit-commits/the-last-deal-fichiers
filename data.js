@@ -364,7 +364,14 @@ window.DONNEES = {
      "id": "corps:R-ORE-M",
      "code": "CORPS-R-ORE-M",
      "sexe": "Homme",
-     "etat": "prod"
+     "etat": "pret",
+     "fichier": "the-river_oreillard-homme_niv0_1m37_15k.glb",
+     "glb": "assets/glb/the-river_oreillard-homme_niv0_1m37_15k.glb",
+     "drive": "1ZEbYwPwakBzmBV0JdhYgUR32wUIUVtQE",
+     "taille": "1,9 Mo",
+     "rendu": "assets/img/3d_the-river_oreillard-homme_niv0_1m37.webp",
+     "hauteur": "1,74 m",
+     "dessin": "assets/img/dessin_the-river_oreillard-homme.jpg"
     },
     {
      "id": "corps:R-ORE-F",
