@@ -418,14 +418,7 @@ window.DONNEES = {
      "id": "corps:B-VDG-M",
      "code": "CORPS-B-VDG-M",
      "sexe": "Homme",
-     "etat": "pret",
-     "fichier": "the-burned_vert-de-gris-homme_niv0_2m00_15k.glb",
-     "glb": "assets/glb/the-burned_vert-de-gris-homme_niv0_2m00_15k.glb",
-     "drive": "1yXx7b0pp8-oQI0dcvDacisDk1hxcsP2z",
-     "taille": "1,9 Mo",
-     "rendu": "assets/img/3d_the-burned_vert-de-gris-homme_niv0_2m00.webp",
-     "hauteur": "1,81 m",
-     "dessin": "assets/img/dessin_the-burned_vert-de-gris-homme.jpg"
+     "etat": "prod"
     },
     {
      "id": "corps:B-VDG-F",
@@ -434,10 +427,10 @@ window.DONNEES = {
      "etat": "pret",
      "fichier": "the-burned_vert-de-gris-femme_niv0_2m00_15k.glb",
      "glb": "assets/glb/the-burned_vert-de-gris-femme_niv0_2m00_15k.glb",
-     "drive": "1ong7C-9QThcrZdINxlh2qsuGfoOlEjk7",
+     "drive": "1OiVGLdv2HB0aTIomFTI6GbAxogvFXKoU",
      "taille": "1,9 Mo",
      "rendu": "assets/img/3d_the-burned_vert-de-gris-femme_niv0_2m00.webp",
-     "hauteur": "1,74 m",
+     "hauteur": "1,78 m",
      "dessin": "assets/img/dessin_the-burned_vert-de-gris-femme.jpg"
     }
    ]
