@@ -1004,7 +1004,8 @@ window.DONNEES = {
      "daoc": "Minstrel"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_house_01.webp"
   },
   {
    "id": "objet:house-02",
@@ -1039,7 +1040,8 @@ window.DONNEES = {
      "daoc": "Minstrel"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_house_02.webp"
   },
   {
    "id": "objet:house-03",
@@ -1066,7 +1068,8 @@ window.DONNEES = {
      "daoc": "Cleric"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_house_03.webp"
   },
   {
    "id": "objet:house-05",
@@ -1085,7 +1088,8 @@ window.DONNEES = {
      "daoc": "Paladin"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_house_05.webp"
   },
   {
    "id": "objet:house-06",
@@ -1100,7 +1104,8 @@ window.DONNEES = {
      "daoc": "Armsman"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_house_06.webp"
   },
   {
    "id": "objet:house-07",
@@ -1131,7 +1136,8 @@ window.DONNEES = {
      "daoc": "Friar"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_house_07.webp"
   },
   {
    "id": "objet:house-08",
@@ -1158,7 +1164,8 @@ window.DONNEES = {
      "daoc": "Minstrel"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_house_08.webp"
   },
   {
    "id": "objet:house-09",
@@ -1173,7 +1180,8 @@ window.DONNEES = {
      "daoc": "Scout"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_house_09.webp"
   },
   {
    "id": "objet:house-10",
@@ -1208,7 +1216,8 @@ window.DONNEES = {
      "daoc": "Minstrel"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_house_10.webp"
   },
   {
    "id": "objet:house-11",
@@ -1235,7 +1244,8 @@ window.DONNEES = {
      "daoc": "Minstrel"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_house_11.webp"
   },
   {
    "id": "objet:house-12",
@@ -1254,7 +1264,8 @@ window.DONNEES = {
      "daoc": "Paladin"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_house_12.webp"
   },
   {
    "id": "objet:house-13",
@@ -1269,7 +1280,8 @@ window.DONNEES = {
      "daoc": "Minstrel"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_house_13.webp"
   },
   {
    "id": "objet:house-14",
@@ -1284,13 +1296,14 @@ window.DONNEES = {
      "daoc": "Paladin"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_house_14.webp"
   },
   {
    "id": "objet:house-15",
    "faction": "house",
    "num": 15,
-   "nom": "Cape militaire bleue doublée de rouge",
+   "nom": "Cape courte (dos seulement)",
    "groupe": "Cape",
    "daoc": "Cape",
    "classes": [
@@ -1299,7 +1312,8 @@ window.DONNEES = {
      "daoc": ""
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_house_15.webp"
   },
   {
    "id": "objet:river-01",
@@ -1338,7 +1352,8 @@ window.DONNEES = {
      "daoc": "Warden"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_river_01.webp"
   },
   {
    "id": "objet:river-02",
@@ -1369,7 +1384,8 @@ window.DONNEES = {
      "daoc": "Nightshade"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_river_02.webp"
   },
   {
    "id": "objet:river-03",
@@ -1392,7 +1408,8 @@ window.DONNEES = {
      "daoc": "Nightshade"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_river_03.webp"
   },
   {
    "id": "objet:river-04",
@@ -1427,7 +1444,8 @@ window.DONNEES = {
      "daoc": "Warden"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_river_04.webp"
   },
   {
    "id": "objet:river-05",
@@ -1446,7 +1464,8 @@ window.DONNEES = {
      "daoc": "Champion"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_river_05.webp"
   },
   {
    "id": "objet:river-06",
@@ -1465,7 +1484,8 @@ window.DONNEES = {
      "daoc": "Champion"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_river_06.webp"
   },
   {
    "id": "objet:river-08",
@@ -1480,7 +1500,8 @@ window.DONNEES = {
      "daoc": "Hero"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_river_08.webp"
   },
   {
    "id": "objet:river-09",
@@ -1503,7 +1524,8 @@ window.DONNEES = {
      "daoc": "Mentalist"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_river_09.webp"
   },
   {
    "id": "objet:river-10",
@@ -1518,7 +1540,8 @@ window.DONNEES = {
      "daoc": "Ranger"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_river_10.webp"
   },
   {
    "id": "objet:river-13",
@@ -1553,7 +1576,8 @@ window.DONNEES = {
      "daoc": "Warden"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_river_13.webp"
   },
   {
    "id": "objet:river-14",
@@ -1576,7 +1600,8 @@ window.DONNEES = {
      "daoc": "Warden"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_river_14.webp"
   },
   {
    "id": "objet:river-15",
@@ -1591,7 +1616,8 @@ window.DONNEES = {
      "daoc": "Hero"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_river_15.webp"
   },
   {
    "id": "objet:river-16",
@@ -1606,13 +1632,14 @@ window.DONNEES = {
      "daoc": "Bard"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_river_16.webp"
   },
   {
    "id": "objet:river-17",
    "faction": "river",
    "num": 17,
-   "nom": "Cape de ranger en laine verte",
+   "nom": "Cape courte (dos seulement)",
    "groupe": "Cape",
    "daoc": "Cape",
    "classes": [
@@ -1621,7 +1648,8 @@ window.DONNEES = {
      "daoc": ""
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_river_17.webp"
   },
   {
    "id": "objet:burned-01",
@@ -1656,7 +1684,8 @@ window.DONNEES = {
      "daoc": "Shadowblade"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_burned_01.webp"
   },
   {
    "id": "objet:burned-02",
@@ -1687,7 +1716,8 @@ window.DONNEES = {
      "daoc": "Shadowblade"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_burned_02.webp"
   },
   {
    "id": "objet:burned-03",
@@ -1706,7 +1736,8 @@ window.DONNEES = {
      "daoc": "Shadowblade"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_burned_03.webp"
   },
   {
    "id": "objet:burned-04",
@@ -1741,7 +1772,8 @@ window.DONNEES = {
      "daoc": "Shaman"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_burned_04.webp"
   },
   {
    "id": "objet:burned-05",
@@ -1760,7 +1792,8 @@ window.DONNEES = {
      "daoc": "Shaman"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_burned_05.webp"
   },
   {
    "id": "objet:burned-07",
@@ -1791,7 +1824,8 @@ window.DONNEES = {
      "daoc": "Shadowblade"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_burned_07.webp"
   },
   {
    "id": "objet:burned-08",
@@ -1818,7 +1852,8 @@ window.DONNEES = {
      "daoc": "Skald"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_burned_08.webp"
   },
   {
    "id": "objet:burned-09",
@@ -1849,7 +1884,8 @@ window.DONNEES = {
      "daoc": "Hunter"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_burned_09.webp"
   },
   {
    "id": "objet:burned-10",
@@ -1864,7 +1900,8 @@ window.DONNEES = {
      "daoc": "Hunter"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_burned_10.webp"
   },
   {
    "id": "objet:burned-11",
@@ -1883,7 +1920,8 @@ window.DONNEES = {
      "daoc": "Spiritmaster"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_burned_11.webp"
   },
   {
    "id": "objet:burned-12",
@@ -1898,7 +1936,8 @@ window.DONNEES = {
      "daoc": "Hunter"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_burned_12.webp"
   },
   {
    "id": "objet:burned-13",
@@ -1929,7 +1968,8 @@ window.DONNEES = {
      "daoc": "Shaman"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_burned_13.webp"
   },
   {
    "id": "objet:burned-14",
@@ -1960,7 +2000,8 @@ window.DONNEES = {
      "daoc": "Shaman"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_burned_14.webp"
   },
   {
    "id": "objet:burned-15",
@@ -1979,13 +2020,14 @@ window.DONNEES = {
      "daoc": "Thane"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_burned_15.webp"
   },
   {
    "id": "objet:burned-16",
    "faction": "burned",
    "num": 16,
-   "nom": "Cape en toile roussie",
+   "nom": "Cape courte (dos seulement)",
    "groupe": "Cape",
    "daoc": "Cape",
    "classes": [
@@ -1994,7 +2036,8 @@ window.DONNEES = {
      "daoc": ""
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_burned_16.webp"
   },
   {
    "id": "objet:burned-17",
@@ -2009,7 +2052,8 @@ window.DONNEES = {
      "daoc": "Skald"
     }
    ],
-   "etat": "prod"
+   "etat": "prod",
+   "vue": "assets/img/arme_burned_17.webp"
   }
  ],
  "planches": {

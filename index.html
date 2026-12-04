@@ -70,7 +70,8 @@ header.top{background:var(--panel);border-bottom:1px solid var(--line);position:
 .clsl b{color:var(--ink);font-weight:600}
 .planche{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);margin-bottom:12px}
 .planche img{display:block;width:100%;height:auto;cursor:zoom-in;background:#e9e6df}
-.planche p{margin:0;padding:10px 14px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+.planche p{margin:0;padding:10px 14px;font-size:13px;color:var(--mute)}
+.planche summary{cursor:pointer;padding:10px 14px;font-weight:600;font-size:13.5px;border-top:1px solid var(--line)}
 .planche p b{color:var(--ink)}
 .armes{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .arme{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:7px}
@@ -84,6 +85,8 @@ header.top{background:var(--panel);border-bottom:1px solid var(--line);position:
 .qui span{font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
 .qui span i{font-style:normal;color:var(--mute)}
 .qui .vide{border-style:dashed;color:var(--mute)}
+.apercu{position:relative;aspect-ratio:4/3;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.apercu img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:8px 8px 36px}
 .arme.pret .vue{aspect-ratio:4/3;border-radius:10px;border:1px solid var(--line)}
 .arme.pris-ok .vue{filter:grayscale(1);opacity:.55}
 .tcl{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
@@ -366,7 +369,8 @@ function tuileCorps(co, p){
 function carteArme(o){
   const qui = o.classes.length ? o.classes.map(c => `<span>${esc(c.nom)}${c.daoc?` <i>${esc(c.daoc)}</i>`:""}</span>`).join("") : `<span class="vide">Classes à définir</span>`;
   const tete = `<div class="h"><span class="num">${o.num}</span><div><span class="g">${esc(o.groupe)}</span><b>${esc(o.nom)}</b></div></div><span class="tag daoc">DAoC : ${esc(o.daoc)}</span><div class="qui">${qui}</div>`;
-  if (o.etat !== "pret") return `<div class="arme enprod">${tete}<span class="etat">◌ En cours de production</span></div>`;
+  const apercu = o.vue ? `<div class="apercu"><img src="${o.vue}" alt="${esc(o.nom)}, vue de face" loading="lazy"><span class="badge-prod">Dessin validé · 3D en cours</span></div>` : "";
+  if (o.etat !== "pret") return `<div class="arme enprod">${apercu}${tete}<span class="etat">◌ En cours de production</span></div>`;
   const ok = pris[o.id];
   const seg = o.dessin ? `<div class="seg"><button aria-pressed="false" data-v="dessin">Dessin</button><button aria-pressed="true" data-v="rendu">3D</button></div>` : "";
   return `<div class="arme pret ${ok?"pris-ok":""}" data-id="${o.id}"><div class="vue" data-rendu="${o.rendu}" data-dessin="${o.dessin||""}">${seg}<img src="${o.rendu}" alt="${esc(o.nom)}" loading="lazy"></div>${tete}
@@ -410,8 +414,7 @@ function fiche(fac){
 
   // Armes et accessoires
   h += `<section class="bloc" id="armes"><h2>Armes et accessoires de la faction</h2>
-    <div class="planche"><a href="${D.planches[fac.id]}" target="_blank" rel="noopener"><img src="${D.planches[fac.id]}" alt="Planche validée des armes et accessoires de ${esc(fac.nom)}" loading="lazy"></a>
-    <p><b>Un seul modèle par objet pour toute la faction.</b> Les stats changent selon la classe, pas l'apparence. Un seul palier pour l'instant. Les numéros sont ceux de la planche. Les armures viendront plus tard.</p></div>
+    <div class="planche"><p><b>Un seul modèle par objet pour toute la faction.</b> Les stats changent selon la classe, pas l'apparence. Un seul palier pour l'instant. Les numéros sont ceux de la planche validée. Les armures viendront plus tard.</p><details><summary>Voir la planche validée (chaque objet de face, de gauche, de dos et de droite)</summary><a href="${D.planches[fac.id]}" target="_blank" rel="noopener"><img src="${D.planches[fac.id]}" alt="Planche 3D validée des armes et accessoires de ${esc(fac.nom)}" loading="lazy"></a></details></div>
     <div class="armes">${objs.map(carteArme).join("")}</div></section>`;
 
   // Classes
