@@ -421,7 +421,7 @@ window.DONNEES = {
      "etat": "prod"
     },
     {
-     "id": "corps:B-VDG-F",
+     "id": "corps:B-VDG-F:colosse",
      "code": "CORPS-B-VDG-F",
      "sexe": "Femme",
      "etat": "pret",
@@ -499,7 +499,7 @@ window.DONNEES = {
      "dessin": "assets/img/dessin_the-burned_escarbille-homme.jpg"
     },
     {
-     "id": "corps:B-ESC-F",
+     "id": "corps:B-ESC-F:v4",
      "code": "CORPS-B-ESC-F",
      "sexe": "Femme",
      "etat": "pret",
