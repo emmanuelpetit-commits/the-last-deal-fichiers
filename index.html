@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Last Deal · Fichiers</title>
-<meta name="description" content="Tous les fichiers 3D de The Last Deal par faction et par classe, avec aperçu avant téléchargement.">
+<meta name="description" content="Tous les fichiers 3D de The Last Deal par faction : corps, armes et accessoires, avec aperçu avant téléchargement.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rye&display=swap" rel="stylesheet">
@@ -50,6 +50,8 @@ header.top{background:var(--panel);border-bottom:1px solid var(--line);position:
 .tab b{font-size:14px}.tab span{font-size:11px;color:var(--mute)}
 .tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .tab[aria-selected="true"] span{color:rgba(255,255,255,.8)}
+.tab .mini{margin-left:4px;vertical-align:1px}
+.tab[aria-selected="true"] .mini.new{background:rgba(255,255,255,.22);color:#fff}
 
 /* Bandeau d'aide */
 .aide{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 6px}
@@ -61,7 +63,35 @@ header.top{background:var(--panel);border-bottom:1px solid var(--line);position:
 .pt{width:10px;height:10px;border-radius:50%;display:inline-block}
 
 /* Mise en page */
-.grille{display:grid;grid-template-columns:270px 1fr;gap:20px;align-items:start;padding-bottom:60px}
+.grille{padding-bottom:60px}
+.ancres{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.ancres a{cursor:pointer;font-size:13px;font-weight:600;text-decoration:none;padding:6px 12px;border-radius:999px;background:var(--accentbg);color:var(--accent)}
+.clsl{margin:-4px 0 12px;font-size:12.5px;color:var(--mute)}
+.clsl b{color:var(--ink);font-weight:600}
+.planche{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);margin-bottom:12px}
+.planche img{display:block;width:100%;height:auto;cursor:zoom-in;background:#e9e6df}
+.planche p{margin:0;padding:10px 14px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+.planche p b{color:var(--ink)}
+.armes{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.arme{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:7px}
+.arme.enprod{background:repeating-linear-gradient(135deg,var(--panel) 0 14px,var(--panel2) 14px 28px)}
+.arme .h{display:flex;gap:10px;align-items:flex-start}
+.arme .h .num{margin-top:1px}
+.arme .h b{font-size:15px;line-height:1.3;display:block}
+.arme .g{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600}
+.arme .tag.daoc{align-self:flex-start;font-size:12px}
+.qui{display:flex;flex-wrap:wrap;gap:4px}
+.qui span{font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
+.qui span i{font-style:normal;color:var(--mute)}
+.qui .vide{border-style:dashed;color:var(--mute)}
+.arme.pret .vue{aspect-ratio:4/3;border-radius:10px;border:1px solid var(--line)}
+.arme.pris-ok .vue{filter:grayscale(1);opacity:.55}
+.tcl{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.tcl .r{display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(110px,.8fr) 90px minmax(160px,1.6fr);border-top:1px solid var(--line)}
+.tcl .r:first-child{border-top:0}
+.tcl .r>div{padding:9px 12px;font-size:13.5px}
+.tcl .r.th>div{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);background:var(--panel2);font-weight:600}
+.tcl .r>div:nth-child(4){color:var(--mute);font-size:12.5px}
 nav.classes{position:sticky;top:84px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px;max-height:calc(100vh - 100px);overflow:auto}
 .role{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:10px 8px 4px;font-weight:600}
 .role:first-child{margin-top:2px}
@@ -97,7 +127,7 @@ nav.classes{position:sticky;top:84px;background:var(--panel);border:1px solid va
 .btn[disabled]{opacity:.5;cursor:default}
 .btn.sm{padding:6px 10px;font-size:13px;border-radius:8px}
 
-section.bloc{margin-top:22px}
+section.bloc{margin-top:22px;scroll-margin-top:84px}
 .bloc h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:0 0 10px;display:flex;align-items:center;gap:10px}
 .bloc h2:after{content:"";flex:1;height:1px;background:var(--line)}
 
@@ -191,11 +221,6 @@ dialog#v3d::backdrop{background:rgba(10,10,10,.6)}
 .charge{position:absolute;inset:0;display:grid;place-items:center;color:#bbb;font-size:14px}
 
 @media (max-width:900px){
-  .grille{grid-template-columns:1fr}
-  nav.classes{position:static;max-height:none;display:flex;overflow-x:auto;gap:6px;padding:8px}
-  nav.classes .role{display:none}
-  .cl{flex:none;width:auto;border:1px solid var(--line)}
-  .cl .nm span{display:none}
   .aide{grid-template-columns:1fr 1fr}
   .obj.pret{grid-template-columns:1fr}
 }
@@ -204,9 +229,9 @@ dialog#v3d::backdrop{background:rgba(10,10,10,.6)}
   .duo{grid-template-columns:1fr 1fr;gap:8px}
   .aide{grid-template-columns:1fr}
   .tete h1{font-size:26px}
-  .ar{grid-template-columns:1fr 1fr 1fr 1fr}
-  .ar>div{padding:8px 6px;font-size:12px}
-  .chip{font-size:11px;padding:2px 6px}
+  .tcl .r{grid-template-columns:1fr 1fr}
+  .tcl .r>div:nth-child(3),.tcl .r>div:nth-child(4){padding-top:0}
+  .tcl .r.th{display:none}
   .acts .btn{padding:7px 8px;font-size:12.5px}
   .logo{font-size:19px}
   .tabs{margin-left:0;width:100%}
@@ -224,7 +249,7 @@ dialog#v3d::backdrop{background:rgba(10,10,10,.6)}
 
 <main class="wrap">
   <div class="aide">
-    <div><span class="n">1</span><span><b>Choisis la faction</b> en haut, puis la classe.</span></div>
+    <div><span class="n">1</span><span><b>Choisis la faction</b> en haut : corps, puis armes et accessoires.</span></div>
     <div><span class="n">2</span><span><b>Regarde avant</b> : dessin, rendu, ou 3D qui tourne.</span></div>
     <div><span class="n">3</span><span><b>Télécharge</b> : le fichier vient du Google Drive.</span></div>
     <div><span class="n">4</span><span><b>Gris = déjà chez toi.</b> Un fichier pris une fois est gris partout.</span></div>
@@ -246,7 +271,6 @@ dialog#v3d::backdrop{background:rgba(10,10,10,.6)}
     </ul>
   </details>
   <div class="grille">
-    <nav class="classes" id="nav" aria-label="Classes"></nav>
     <div class="fiche" id="fiche"></div>
   </div>
 </main>
@@ -270,7 +294,6 @@ dialog#v3d::backdrop{background:rgba(10,10,10,.6)}
 <script src="data.js"></script>
 <script>
 const D = window.DONNEES;
-const ROLES = ["Tank","Mêlée","Tireur","Assassin","Mage","Soin","Soutien"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -287,54 +310,35 @@ const factionParId = Object.fromEntries(D.factions.map(f => [f.id, f]));
 const lienDrive = id => "https://drive.google.com/uc?export=download&id=" + id;
 const voirDrive = id => "https://drive.google.com/file/d/" + id + "/view";
 
-// Tout ce qu'une classe peut télécharger
-function fichiersClasse(c){
+// Tout ce qu'une faction peut télécharger
+function fichiersFaction(f){
   const out = [];
-  for (const pid of c.peuples) for (const co of peupleParId[pid].corps)
+  for (const p of D.peuples.filter(p => p.faction === f)) for (const co of p.corps)
     out.push(co.etat === "pret" ? {id: co.id, drive: co.drive, pret: true} : {id: co.id, pret: false});
-  for (const a of D.armures) if (a.faction === c.faction && a.niveau <= c.armureMax) out.push({id: a.id, pret: a.etat === "pret"});
-  for (const o of D.objets) if (o.faction === c.faction && o.classes.includes(c.nom)) {
-    if (o.etat === "pret") for (const v of o.versions) out.push({id: v.id, drive: v.drive, pret: true});
-    else out.push({id: o.id, pret: false});
-  }
+  for (const o of D.objets.filter(o => o.faction === f))
+    out.push(o.etat === "pret" ? {id: o.id, drive: o.drive, pret: true} : {id: o.id, pret: false});
   return out;
 }
-function bilan(c){
-  const f = fichiersClasse(c);
-  const prets = f.filter(x => x.pret), deja = prets.filter(x => pris[x.id]);
-  return {total: f.length, prets: prets.length, deja: deja.length, nouveaux: prets.filter(x => !pris[x.id])};
+function bilan(f){
+  const l = fichiersFaction(f);
+  const prets = l.filter(x => x.pret), deja = prets.filter(x => pris[x.id]);
+  return {total: l.length, prets: prets.length, deja: deja.length, nouveaux: prets.filter(x => !pris[x.id])};
 }
 
-let etat = {f: "house", c: null};
+let etat = {f: "house"};
 
 function lireAdresse(){
-  const [f, c] = location.hash.replace("#","").split("/");
+  const f = location.hash.replace("#","").split("/")[0];
   if (factionParId[f]) etat.f = f;
-  const cls = D.classes.filter(x => x.faction === etat.f);
-  etat.c = cls.find(x => slug(x.nom) === c) || cls[0];
 }
-function aller(f, c){ history.replaceState(null, "", "#" + f + "/" + slug(c.nom)); lireAdresse(); tout(); }
+function aller(f){ history.replaceState(null, "", "#" + f); lireAdresse(); tout(); }
 
 function tout(){
   document.documentElement.dataset.f = etat.f;
   const fac = factionParId[etat.f];
-  $("#tabs").innerHTML = D.factions.map(f => `<button class="tab" role="tab" aria-selected="${f.id===etat.f}" data-f="${f.id}"><b>${esc(f.nom)}</b><span>${esc(f.fr)} · DAoC ${esc(f.daoc)}</span></button>`).join("");
-  $("#tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { const f = b.dataset.f; aller(f, D.classes.find(x => x.faction === f)); window.scrollTo({top:0}); });
-  // menu des classes
-  const cls = D.classes.filter(x => x.faction === etat.f);
-  let h = "";
-  for (const r of ROLES) {
-    const l = cls.filter(x => x.role === r); if (!l.length) continue;
-    h += `<div class="role">${r}</div>`;
-    for (const c of l) {
-      const b = bilan(c);
-      const m = b.nouveaux.length ? `<span class="mini new" title="fichiers prêts pas encore téléchargés">${b.nouveaux.length} à prendre</span>` : (b.prets ? `<span class="mini">à jour</span>` : `<span class="mini">en cours</span>`);
-      h += `<button class="cl" data-c="${esc(c.nom)}" aria-current="${c===etat.c}"><span class="num">${c.num}</span><span class="nm"><b>${esc(c.nom)}</b><span>DAoC ${esc(c.daoc)}</span></span>${m}</button>`;
-    }
-  }
-  $("#nav").innerHTML = h;
-  $("#nav").querySelectorAll(".cl").forEach(b => b.onclick = () => { aller(etat.f, D.classes.find(x => x.nom === b.dataset.c)); if (innerWidth < 900) $("#fiche").scrollIntoView({behavior:"smooth"}); });
-  fiche(etat.c, fac);
+  $("#tabs").innerHTML = D.factions.map(f => { const n = bilan(f.id).nouveaux.length; return `<button class="tab" role="tab" aria-selected="${f.id===etat.f}" data-f="${f.id}"><b>${esc(f.nom)}${n?` <span class="mini new">${n} à prendre</span>`:""}</b><span>${esc(f.fr)} · DAoC ${esc(f.daoc)}</span></button>`; }).join("");
+  $("#tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { aller(b.dataset.f); window.scrollTo({top:0}); });
+  fiche(fac);
   $("#maj").textContent = "Mis à jour le " + D.maj + ". Ce qui est gris est mémorisé dans ton navigateur.";
   $("#drive").href = D.driveRacine;
 }
@@ -359,17 +363,31 @@ function tuileCorps(co, p){
     </div></div>`;
 }
 
-function fiche(c, fac){
-  const b = bilan(c);
-  const arm = fac.armures.find(a => a.niveau === c.armureMax);
+function carteArme(o){
+  const qui = o.classes.length ? o.classes.map(c => `<span>${esc(c.nom)}${c.daoc?` <i>${esc(c.daoc)}</i>`:""}</span>`).join("") : `<span class="vide">Classes à définir</span>`;
+  const tete = `<div class="h"><span class="num">${o.num}</span><div><span class="g">${esc(o.groupe)}</span><b>${esc(o.nom)}</b></div></div><span class="tag daoc">DAoC : ${esc(o.daoc)}</span><div class="qui">${qui}</div>`;
+  if (o.etat !== "pret") return `<div class="arme enprod">${tete}<span class="etat">◌ En cours de production</span></div>`;
+  const ok = pris[o.id];
+  const seg = o.dessin ? `<div class="seg"><button aria-pressed="false" data-v="dessin">Dessin</button><button aria-pressed="true" data-v="rendu">3D</button></div>` : "";
+  return `<div class="arme pret ${ok?"pris-ok":""}" data-id="${o.id}"><div class="vue" data-rendu="${o.rendu}" data-dessin="${o.dessin||""}">${seg}<img src="${o.rendu}" alt="${esc(o.nom)}" loading="lazy"></div>${tete}
+    <span class="fn">${esc(o.fichier)} · ${o.taille}</span>
+    <div class="acts"><button class="btn sm" data-3d="${o.glb}" data-t="${esc(o.nom)}" data-objet="1">Voir en 3D</button><a class="btn sm pri" href="${lienDrive(o.drive)}" target="_blank" rel="noopener" data-pris="${o.id}">⬇ Télécharger</a></div>
+    ${ok?`<span class="etat">✓ Téléchargé le ${dateCourte(ok)}</span>`:""}</div>`;
+}
+
+function fiche(fac){
+  const b = bilan(fac.id);
+  const peuples = D.peuples.filter(p => p.faction === fac.id);
+  const cls = D.classes.filter(c => c.faction === fac.id);
+  const objs = D.objets.filter(o => o.faction === fac.id);
   const pc = n => b.total ? (n / b.total * 100) : 0;
   let h = `<div class="tete">
-    <h1>${esc(c.nom)}</h1>
+    <h1>${esc(fac.nom)}</h1>
     <div class="tags">
-      <span class="tag daoc">DAoC : ${esc(c.daoc)}</span>
-      <span class="tag">${esc(c.role)}</span>
-      <span class="tag">Classe ${c.num} · ${esc(fac.nom)}</span>
-      <span class="tag">Armure max : N${arm.niveau} ${esc(arm.nom)} (${esc(arm.daoc)})</span>
+      <span class="tag daoc">DAoC : ${esc(fac.daoc)}</span>
+      <span class="tag">${peuples.length} peuples · ${peuples.length*2} corps</span>
+      <span class="tag">${objs.length} armes et accessoires</span>
+      <span class="tag">${cls.length} classes</span>
     </div>
     <div class="bilan">
       <div class="barre">
@@ -378,36 +396,27 @@ function fiche(c, fac){
       </div>
       <button class="btn pri" id="toutPrendre" ${b.nouveaux.length?"":"disabled"}>⬇ ${b.nouveaux.length ? "Télécharger les " + b.nouveaux.length + " nouveaux" : "Rien de nouveau"}</button>
     </div>
+    <div class="ancres"><a data-go="corps">Corps</a><a data-go="armes">Armes et accessoires</a><a data-go="classes">Classes</a></div>
   </div>`;
 
-  // Peuples
-  h += `<section class="bloc"><h2>Peuples jouables · corps niveau 0</h2><div class="peuples">`;
-  for (const pid of c.peuples) {
-    const p = peupleParId[pid];
+  // Corps
+  h += `<section class="bloc" id="corps"><h2>Corps niveau 0 · un par peuple et par sexe</h2><div class="peuples">`;
+  for (const p of peuples) {
     const alerte = p.particularites.length ? `<div class="alerte"><i class="tri" title="Particularité"></i><div><b>Particularité</b><ul>${p.particularites.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>` : "";
-    h += `<div class="peuple"><div class="ph"><h3>${esc(p.nom)}</h3><span class="tag daoc">DAoC : ${esc(p.daoc)}</span><span class="tag">${esc(p.taille)}</span>${p.particularites.length?'<i class="tri" title="Particularité, lire la note"></i>':""}</div>${alerte}<div class="duo">${p.corps.map(co => tuileCorps(co, p)).join("")}</div></div>`;
+    const qui = cls.filter(c => c.peuples.includes(p.id)).map(c => esc(c.nom)).join(", ");
+    h += `<div class="peuple"><div class="ph"><h3>${esc(p.nom)}</h3><span class="tag daoc">DAoC : ${esc(p.daoc)}</span><span class="tag">${esc(p.taille)}</span>${p.particularites.length?'<i class="tri" title="Particularité, lire la note"></i>':""}</div><p class="clsl"><b>Classes :</b> ${qui}</p>${alerte}<div class="duo">${p.corps.map(co => tuileCorps(co, p)).join("")}</div></div>`;
   }
   h += `</div></section>`;
 
-  // Armures
-  h += `<section class="bloc"><h2>Armures que la classe peut porter</h2><div class="armures"><div class="ar th"><div>Niveau</div><div>Palier 1</div><div>Palier 2</div><div>Épique</div></div>`;
-  for (const a of fac.armures.filter(a => a.niveau <= c.armureMax)) {
-    const cells = ["Palier 1","Palier 2","Épique"].map(pal => { const it = D.armures.find(x => x.faction===c.faction && x.niveau===a.niveau && x.palier===pal); return `<div><span class="chip ${it.etat==="pret"?"ok":""}">${it.etat==="pret"?"Prêt":"En cours"}</span></div>`; }).join("");
-    h += `<div class="ar"><div class="lv"><b>N${a.niveau} ${esc(a.nom)}</b><span>DAoC ${esc(a.daoc)}</span></div>${cells}</div>`;
-  }
-  h += `</div></section>`;
+  // Armes et accessoires
+  h += `<section class="bloc" id="armes"><h2>Armes et accessoires de la faction</h2>
+    <div class="planche"><a href="${D.planches[fac.id]}" target="_blank" rel="noopener"><img src="${D.planches[fac.id]}" alt="Planche validée des armes et accessoires de ${esc(fac.nom)}" loading="lazy"></a>
+    <p><b>Un seul modèle par objet pour toute la faction.</b> Les stats changent selon la classe, pas l'apparence. Un seul palier pour l'instant. Les numéros sont ceux de la planche. Les armures viendront plus tard.</p></div>
+    <div class="armes">${objs.map(carteArme).join("")}</div></section>`;
 
-  // Objets
-  const objs = D.objets.filter(o => o.faction === c.faction && o.classes.includes(c.nom));
-  objs.sort((a,b) => (b.etat==="pret") - (a.etat==="pret"));
-  h += `<section class="bloc"><h2>Armes, boucliers, objets</h2><div class="objets">`;
-  for (const o of objs) {
-    if (o.etat !== "pret") { h += `<div class="obj enprod"><span class="g">${esc(o.groupe)}</span><b>${esc(o.nom)}</b><p>${esc(o.quoi)}</p><span class="etat">◌ En cours de production</span></div>`; continue; }
-    h += `<div class="obj pret"><div class="vue" data-rendu="${o.rendu}" data-dessin="${o.dessin}"><div class="seg"><button aria-pressed="false" data-v="dessin">Dessin</button><button aria-pressed="true" data-v="rendu">3D</button></div><img src="${o.rendu}" alt="${esc(o.nom)} en main" loading="lazy"></div>
-      <div><span class="g">${esc(o.groupe)}</span><br><b>${esc(o.nom)}</b><p>${esc(o.quoi)}</p>
-      <div class="vers">${o.versions.map(v => `<div class="ver ${pris[v.id]?"pris-ok":""}" data-id="${v.id}"><div class="l"><b>${esc(v.label)}</b><span class="fn">${esc(v.fichier)} · ${v.taille}</span></div><button class="btn sm" data-3d="${v.glb}" data-t="${esc(o.nom+" · "+v.label)}" data-objet="1">3D</button><a class="btn sm pri" href="${lienDrive(v.drive)}" target="_blank" rel="noopener" data-pris="${v.id}">⬇</a></div>`).join("")}</div>
-      <ul class="notes">${o.notes.map(n => `<li><i class="tri"></i><span>${esc(n)}</span></li>`).join("")}</ul></div></div>`;
-  }
+  // Classes
+  h += `<section class="bloc" id="classes"><h2>Classes de ${esc(fac.nom)} · DAoC de 2001</h2><div class="tcl"><div class="r th"><div>Classe</div><div>DAoC</div><div>Rôle</div><div>Peuples</div></div>`;
+  for (const c of cls) h += `<div class="r"><div><b>${esc(c.nom)}</b></div><div>${esc(c.daoc)}</div><div>${esc(c.role)}</div><div>${c.peuples.map(id => esc(peupleParId[id].nom)).join(", ")}</div></div>`;
   h += `</div></section>`;
   $("#fiche").innerHTML = h;
   brancher();
@@ -423,9 +432,10 @@ function brancher(){
   });
   document.querySelectorAll("[data-pris]").forEach(a => a.addEventListener("click", () => { marquer(a.dataset.pris); setTimeout(tout, 50); }));
   document.querySelectorAll("[data-3d]").forEach(b => b.onclick = () => ouvrir3D(b.dataset["3d"], b.dataset.t, !!b.dataset.objet));
+  document.querySelectorAll("[data-go]").forEach(a => a.onclick = () => document.getElementById(a.dataset.go).scrollIntoView({behavior:"smooth"}));
   const tp = $("#toutPrendre");
   if (tp) tp.onclick = async () => {
-    const l = bilan(etat.c).nouveaux;
+    const l = bilan(etat.f).nouveaux;
     for (const x of l) {
       const a = document.createElement("a"); a.href = lienDrive(x.drive); a.target = "_blank"; a.rel = "noopener";
       document.body.append(a); a.click(); a.remove(); marquer(x.id);

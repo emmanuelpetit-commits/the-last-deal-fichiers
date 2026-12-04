@@ -970,1338 +970,1078 @@ window.DONNEES = {
    ]
   }
  ],
- "armures": [
-  {
-   "id": "armure:house-N1-Palier 1",
-   "faction": "house",
-   "niveau": 1,
-   "nom": "Tissu",
-   "daoc": "Cloth",
-   "palier": "Palier 1",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:house-N1-Palier 2",
-   "faction": "house",
-   "niveau": 1,
-   "nom": "Tissu",
-   "daoc": "Cloth",
-   "palier": "Palier 2",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:house-N1-Épique",
-   "faction": "house",
-   "niveau": 1,
-   "nom": "Tissu",
-   "daoc": "Cloth",
-   "palier": "Épique",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:house-N2-Palier 1",
-   "faction": "house",
-   "niveau": 2,
-   "nom": "Cuir",
-   "daoc": "Leather",
-   "palier": "Palier 1",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:house-N2-Palier 2",
-   "faction": "house",
-   "niveau": 2,
-   "nom": "Cuir",
-   "daoc": "Leather",
-   "palier": "Palier 2",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:house-N2-Épique",
-   "faction": "house",
-   "niveau": 2,
-   "nom": "Cuir",
-   "daoc": "Leather",
-   "palier": "Épique",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:house-N3-Palier 1",
-   "faction": "house",
-   "niveau": 3,
-   "nom": "Cuir clouté",
-   "daoc": "Studded",
-   "palier": "Palier 1",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:house-N3-Palier 2",
-   "faction": "house",
-   "niveau": 3,
-   "nom": "Cuir clouté",
-   "daoc": "Studded",
-   "palier": "Palier 2",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:house-N3-Épique",
-   "faction": "house",
-   "niveau": 3,
-   "nom": "Cuir clouté",
-   "daoc": "Studded",
-   "palier": "Épique",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:house-N4-Palier 1",
-   "faction": "house",
-   "niveau": 4,
-   "nom": "Plaques rivetées",
-   "daoc": "Chain",
-   "palier": "Palier 1",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:house-N4-Palier 2",
-   "faction": "house",
-   "niveau": 4,
-   "nom": "Plaques rivetées",
-   "daoc": "Chain",
-   "palier": "Palier 2",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:house-N4-Épique",
-   "faction": "house",
-   "niveau": 4,
-   "nom": "Plaques rivetées",
-   "daoc": "Chain",
-   "palier": "Épique",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:house-N5-Palier 1",
-   "faction": "house",
-   "niveau": 5,
-   "nom": "Cuirasse",
-   "daoc": "Plate",
-   "palier": "Palier 1",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:house-N5-Palier 2",
-   "faction": "house",
-   "niveau": 5,
-   "nom": "Cuirasse",
-   "daoc": "Plate",
-   "palier": "Palier 2",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:house-N5-Épique",
-   "faction": "house",
-   "niveau": 5,
-   "nom": "Cuirasse",
-   "daoc": "Plate",
-   "palier": "Épique",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:river-N1-Palier 1",
-   "faction": "river",
-   "niveau": 1,
-   "nom": "Tissu",
-   "daoc": "Cloth",
-   "palier": "Palier 1",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:river-N1-Palier 2",
-   "faction": "river",
-   "niveau": 1,
-   "nom": "Tissu",
-   "daoc": "Cloth",
-   "palier": "Palier 2",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:river-N1-Épique",
-   "faction": "river",
-   "niveau": 1,
-   "nom": "Tissu",
-   "daoc": "Cloth",
-   "palier": "Épique",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:river-N2-Palier 1",
-   "faction": "river",
-   "niveau": 2,
-   "nom": "Cuir",
-   "daoc": "Leather",
-   "palier": "Palier 1",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:river-N2-Palier 2",
-   "faction": "river",
-   "niveau": 2,
-   "nom": "Cuir",
-   "daoc": "Leather",
-   "palier": "Palier 2",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:river-N2-Épique",
-   "faction": "river",
-   "niveau": 2,
-   "nom": "Cuir",
-   "daoc": "Leather",
-   "palier": "Épique",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:river-N3-Palier 1",
-   "faction": "river",
-   "niveau": 3,
-   "nom": "Cuir renforcé",
-   "daoc": "Reinforced",
-   "palier": "Palier 1",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:river-N3-Palier 2",
-   "faction": "river",
-   "niveau": 3,
-   "nom": "Cuir renforcé",
-   "daoc": "Reinforced",
-   "palier": "Palier 2",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:river-N3-Épique",
-   "faction": "river",
-   "niveau": 3,
-   "nom": "Cuir renforcé",
-   "daoc": "Reinforced",
-   "palier": "Épique",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:river-N4-Palier 1",
-   "faction": "river",
-   "niveau": 4,
-   "nom": "Écailles",
-   "daoc": "Scale",
-   "palier": "Palier 1",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:river-N4-Palier 2",
-   "faction": "river",
-   "niveau": 4,
-   "nom": "Écailles",
-   "daoc": "Scale",
-   "palier": "Palier 2",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:river-N4-Épique",
-   "faction": "river",
-   "niveau": 4,
-   "nom": "Écailles",
-   "daoc": "Scale",
-   "palier": "Épique",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:burned-N1-Palier 1",
-   "faction": "burned",
-   "niveau": 1,
-   "nom": "Tissu",
-   "daoc": "Cloth",
-   "palier": "Palier 1",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:burned-N1-Palier 2",
-   "faction": "burned",
-   "niveau": 1,
-   "nom": "Tissu",
-   "daoc": "Cloth",
-   "palier": "Palier 2",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:burned-N1-Épique",
-   "faction": "burned",
-   "niveau": 1,
-   "nom": "Tissu",
-   "daoc": "Cloth",
-   "palier": "Épique",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:burned-N2-Palier 1",
-   "faction": "burned",
-   "niveau": 2,
-   "nom": "Cuir",
-   "daoc": "Leather",
-   "palier": "Palier 1",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:burned-N2-Palier 2",
-   "faction": "burned",
-   "niveau": 2,
-   "nom": "Cuir",
-   "daoc": "Leather",
-   "palier": "Palier 2",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:burned-N2-Épique",
-   "faction": "burned",
-   "niveau": 2,
-   "nom": "Cuir",
-   "daoc": "Leather",
-   "palier": "Épique",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:burned-N3-Palier 1",
-   "faction": "burned",
-   "niveau": 3,
-   "nom": "Cuir clouté",
-   "daoc": "Studded",
-   "palier": "Palier 1",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:burned-N3-Palier 2",
-   "faction": "burned",
-   "niveau": 3,
-   "nom": "Cuir clouté",
-   "daoc": "Studded",
-   "palier": "Palier 2",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:burned-N3-Épique",
-   "faction": "burned",
-   "niveau": 3,
-   "nom": "Cuir clouté",
-   "daoc": "Studded",
-   "palier": "Épique",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:burned-N4-Palier 1",
-   "faction": "burned",
-   "niveau": 4,
-   "nom": "Mailles",
-   "daoc": "Chain",
-   "palier": "Palier 1",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:burned-N4-Palier 2",
-   "faction": "burned",
-   "niveau": 4,
-   "nom": "Mailles",
-   "daoc": "Chain",
-   "palier": "Palier 2",
-   "etat": "prod"
-  },
-  {
-   "id": "armure:burned-N4-Épique",
-   "faction": "burned",
-   "niveau": 4,
-   "nom": "Mailles",
-   "daoc": "Chain",
-   "palier": "Épique",
-   "etat": "prod"
-  }
- ],
  "objets": [
   {
-   "id": "objet:h-chandelier",
+   "id": "objet:house-01",
    "faction": "house",
-   "groupe": "Pour les sorts",
-   "nom": "Chandelier",
-   "quoi": "Grand chandelier de salon tenu comme un bâton. L'esprit qui flotte à l'épaule est un effet à part.",
+   "num": 1,
+   "nom": "Sabre de cavalerie",
+   "groupe": "Arme une main",
+   "daoc": "Épée à une main (Slash)",
    "classes": [
-    "Spirite"
-   ],
-   "etat": "pret",
-   "rendu": "assets/img/3d_chandelier.jpg",
-   "dessin": "assets/img/dessin_chandelier.jpg",
-   "notes": [
-    "Modèle brut (7 150 à 7 700 triangles), pas encore réduit ni attaché à la main.",
-    "L'avant du modèle est +X : tourner de -90° autour de Y.",
-    "Hauteur en jeu = 0,914 × taille de la race (humain 1,75 m : 1,60 m). Main droite (hand_r), poing sous la cage, pointe au sol."
-   ],
-   "versions": [
     {
-     "id": "fichier:the-house_chandelier_niveau1",
-     "label": "Niveau 1",
-     "fichier": "the-house_chandelier_niveau1.glb",
-     "glb": "assets/glb/the-house_chandelier_niveau1.glb",
-     "drive": "12tUxoz4drMgAeq1G8H9Raax5H8z2WXeq",
-     "taille": "2,4 Mo"
+     "nom": "Cuirassier",
+     "daoc": "Armsman"
     },
     {
-     "id": "fichier:the-house_chandelier_palier2",
-     "label": "Palier 2",
-     "fichier": "the-house_chandelier_palier2.glb",
-     "glb": "assets/glb/the-house_chandelier_palier2.glb",
-     "drive": "1gQsrkniH8paaseuPBttSXB88kyZPh_Yg",
-     "taille": "2,8 Mo"
+     "nom": "Porte-Étendard",
+     "daoc": "Paladin"
     },
     {
-     "id": "fichier:the-house_chandelier_epique",
-     "label": "Épique",
-     "fichier": "the-house_chandelier_epique.glb",
-     "glb": "assets/glb/the-house_chandelier_epique.glb",
-     "drive": "1_OJqfr9f5Qq8HVcNPNPi-rn2YBHtd80I",
-     "taille": "3,1 Mo"
+     "nom": "Sabreur",
+     "daoc": "Mercenary"
+    },
+    {
+     "nom": "Espion",
+     "daoc": "Infiltrator"
+    },
+    {
+     "nom": "Tireur d'élite",
+     "daoc": "Scout"
+    },
+    {
+     "nom": "Clairon",
+     "daoc": "Minstrel"
     }
-   ]
+   ],
+   "etat": "prod"
   },
   {
-   "id": "objet:h-cle-molette",
+   "id": "objet:house-02",
    "faction": "house",
-   "groupe": "Pour les sorts",
-   "nom": "Grande clé à molette",
-   "quoi": "Clé de mécanicien longue comme un bâton.",
+   "num": 2,
+   "nom": "Épée d'estoc (rapière d'officier)",
+   "groupe": "Arme une main",
+   "daoc": "Rapière (Thrust)",
    "classes": [
-    "Ingénieur"
-   ],
-   "etat": "pret",
-   "rendu": "assets/img/3d_cle-a-molette.jpg",
-   "dessin": "assets/img/dessin_cle-a-molette.jpg",
-   "notes": [
-    "Modèle brut (environ 7 450 triangles), pas encore réduit ni attaché à la main.",
-    "L'avant du modèle est +X : tourner de -90° autour de Y.",
-    "Hauteur en jeu = 0,89 × taille de la race (épique 0,91), largeur et épaisseur × 0,85. Main droite (hand_r), poing sous la tête, bout au sol."
-   ],
-   "versions": [
     {
-     "id": "fichier:the-house_cle-a-molette_niveau1",
-     "label": "Niveau 1",
-     "fichier": "the-house_cle-a-molette_niveau1.glb",
-     "glb": "assets/glb/the-house_cle-a-molette_niveau1.glb",
-     "drive": "1TQKTDegrRCOKDeGPgnekg4ikl2qY5SMX",
-     "taille": "2,5 Mo"
+     "nom": "Cuirassier",
+     "daoc": "Armsman"
     },
     {
-     "id": "fichier:the-house_cle-a-molette_palier2",
-     "label": "Palier 2",
-     "fichier": "the-house_cle-a-molette_palier2.glb",
-     "glb": "assets/glb/the-house_cle-a-molette_palier2.glb",
-     "drive": "1iUKSciVqD1K0CdhYsNniYthre3csqlQW",
-     "taille": "3,3 Mo"
+     "nom": "Porte-Étendard",
+     "daoc": "Paladin"
     },
     {
-     "id": "fichier:the-house_cle-a-molette_epique",
-     "label": "Épique",
-     "fichier": "the-house_cle-a-molette_epique.glb",
-     "glb": "assets/glb/the-house_cle-a-molette_epique.glb",
-     "drive": "1QwPcOn0qUYIddOWV5F_Ub97Nl8gCjIoB",
-     "taille": "3,3 Mo"
+     "nom": "Sabreur",
+     "daoc": "Mercenary"
+    },
+    {
+     "nom": "Espion",
+     "daoc": "Infiltrator"
+    },
+    {
+     "nom": "Tireur d'élite",
+     "daoc": "Scout"
+    },
+    {
+     "nom": "Clairon",
+     "daoc": "Minstrel"
     }
-   ]
-  },
-  {
-   "id": "objet:h-hampe",
-   "faction": "house",
-   "groupe": "Pour les sorts",
-   "nom": "Hampe de brancard",
-   "quoi": "Barre de bois du brancard, maniée comme un bâton de combat. Une main pour les sorts, deux mains seulement en garde.",
-   "classes": [
-    "Brancardier"
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:h-lance-pulverisation",
+   "id": "objet:house-03",
    "faction": "house",
-   "groupe": "Pour les sorts",
-   "nom": "Lance de pulvérisation et bonbonnes",
-   "quoi": "Deux pièces : la lance dans la main, les bonbonnes dans le dos, reliées par un tuyau.",
+   "num": 3,
+   "nom": "Matraque (casse-tête cerclé de laiton)",
+   "groupe": "Arme une main",
+   "daoc": "Masse (Crush)",
    "classes": [
-    "Chimiste"
+    {
+     "nom": "Cuirassier",
+     "daoc": "Armsman"
+    },
+    {
+     "nom": "Porte-Étendard",
+     "daoc": "Paladin"
+    },
+    {
+     "nom": "Sabreur",
+     "daoc": "Mercenary"
+    },
+    {
+     "nom": "Chirurgien",
+     "daoc": "Cleric"
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:h-mortier",
+   "id": "objet:house-05",
    "faction": "house",
-   "groupe": "Pour les sorts",
-   "nom": "Mortier portatif",
-   "quoi": "Mortier de cuivre porté sur l'épaule. Tous les sorts sortent du mortier.",
+   "num": 5,
+   "nom": "Masse de sapeur à deux mains",
+   "groupe": "Arme deux mains",
+   "daoc": "Arme à deux mains (Two Handed)",
    "classes": [
-    "Artilleur"
+    {
+     "nom": "Cuirassier",
+     "daoc": "Armsman"
+    },
+    {
+     "nom": "Porte-Étendard",
+     "daoc": "Paladin"
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:h-trousse",
+   "id": "objet:house-06",
    "faction": "house",
-   "groupe": "Pour les sorts",
-   "nom": "Trousse de cuir",
-   "quoi": "Trousse de chirurgien tenue à la main.",
+   "num": 6,
+   "nom": "Lance de cavalerie avec fanion",
+   "groupe": "Arme deux mains",
+   "daoc": "Arme d'hast (Polearm)",
    "classes": [
-    "Chirurgien"
+    {
+     "nom": "Cuirassier",
+     "daoc": "Armsman"
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:h-clairon",
+   "id": "objet:house-07",
    "faction": "house",
-   "groupe": "Pour les sorts",
-   "nom": "Clairon de cavalerie",
-   "quoi": "Instrument des Sonneries, porté à la bouche.",
+   "num": 7,
+   "nom": "Bâton de mage (aigle et cristal)",
+   "groupe": "Bâton",
+   "daoc": "Bâton (Staff)",
    "classes": [
-    "Clairon"
+    {
+     "nom": "Artilleur",
+     "daoc": "Wizard"
+    },
+    {
+     "nom": "Ingénieur",
+     "daoc": "Theurgist"
+    },
+    {
+     "nom": "Chimiste",
+     "daoc": "Sorcerer"
+    },
+    {
+     "nom": "Spirite",
+     "daoc": "Cabalist"
+    },
+    {
+     "nom": "Brancardier",
+     "daoc": "Friar"
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:h-sabre",
+   "id": "objet:house-08",
    "faction": "house",
-   "groupe": "Armes",
-   "nom": "Sabre",
-   "quoi": "Sabre de cavalerie. Le même sabre sert aux « deux sabres » (un dans chaque main).",
+   "num": 8,
+   "nom": "Couteau de lancer (dague)",
+   "groupe": "Arme une main",
+   "daoc": "Dague (Thrust) et arme de jet",
    "classes": [
-    "Cuirassier",
-    "Porte-Étendard",
-    "Sabreur",
-    "Tireur d'élite",
-    "Espion",
-    "Clairon"
+    {
+     "nom": "Espion",
+     "daoc": "Infiltrator"
+    },
+    {
+     "nom": "Sabreur",
+     "daoc": "Mercenary"
+    },
+    {
+     "nom": "Tireur d'élite",
+     "daoc": "Scout"
+    },
+    {
+     "nom": "Clairon",
+     "daoc": "Minstrel"
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:h-estoc",
+   "id": "objet:house-09",
    "faction": "house",
-   "groupe": "Armes",
-   "nom": "Estoc",
-   "quoi": "Épée d'officier, arme de pointe à une main.",
-   "classes": [
-    "Cuirassier",
-    "Porte-Étendard",
-    "Sabreur",
-    "Tireur d'élite",
-    "Espion",
-    "Clairon"
-   ],
-   "etat": "prod"
-  },
-  {
-   "id": "objet:h-matraque",
-   "faction": "house",
-   "groupe": "Armes",
-   "nom": "Matraque",
-   "quoi": "Arme contondante à une main. Sert aussi de maillet au Chirurgien.",
-   "classes": [
-    "Cuirassier",
-    "Porte-Étendard",
-    "Sabreur",
-    "Chirurgien",
-    "Brancardier"
-   ],
-   "etat": "prod"
-  },
-  {
-   "id": "objet:h-baton",
-   "faction": "house",
-   "groupe": "Armes",
-   "nom": "Bâton",
-   "quoi": "Bâton simple, maniable par presque toutes les classes.",
-   "classes": [
-    "Cuirassier",
-    "Porte-Étendard",
-    "Sabreur",
-    "Tireur d'élite",
-    "Espion",
-    "Chirurgien",
-    "Clairon"
-   ],
-   "etat": "prod"
-  },
-  {
-   "id": "objet:h-deux-mains",
-   "faction": "house",
-   "groupe": "Armes",
-   "nom": "Arme à deux mains",
-   "quoi": "Grand sabre, masse de sapeur ou hache de pionnier : une seule à choisir d'abord.",
-   "classes": [
-    "Cuirassier",
-    "Porte-Étendard"
-   ],
-   "etat": "prod"
-  },
-  {
-   "id": "objet:h-lance",
-   "faction": "house",
-   "groupe": "Armes",
-   "nom": "Lance de cavalerie",
-   "quoi": "Arme d'hast à deux mains. Jamais rangée dans le dos.",
-   "classes": [
-    "Cuirassier"
-   ],
-   "etat": "prod"
-  },
-  {
-   "id": "objet:h-couteaux",
-   "faction": "house",
-   "groupe": "Armes",
-   "nom": "Couteaux de lancer",
-   "quoi": "Couteaux de jet, à la ceinture et en main. Supposé être aussi « l'arme de jet légère » du Sabreur.",
-   "classes": [
-    "Cuirassier",
-    "Espion",
-    "Sabreur"
-   ],
-   "etat": "prod"
-  },
-  {
-   "id": "objet:h-fusil",
-   "faction": "house",
-   "groupe": "Armes",
+   "num": 9,
    "nom": "Fusil long à lunette",
-   "quoi": "Arme des tireurs, réservée au Tireur d'élite.",
+   "groupe": "Arme à distance",
+   "daoc": "Arc long (Longbow)",
    "classes": [
-    "Tireur d'élite"
+    {
+     "nom": "Tireur d'élite",
+     "daoc": "Scout"
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:h-bouclier-petit",
+   "id": "objet:house-10",
    "faction": "house",
-   "groupe": "Boucliers",
-   "nom": "Petit bouclier",
-   "quoi": "",
+   "num": 10,
+   "nom": "Petit bouclier rond",
+   "groupe": "Bouclier",
+   "daoc": "Petit bouclier (Small)",
    "classes": [
-    "Tireur d'élite",
-    "Espion",
-    "Brancardier",
-    "Clairon"
+    {
+     "nom": "Cuirassier",
+     "daoc": "Armsman"
+    },
+    {
+     "nom": "Porte-Étendard",
+     "daoc": "Paladin"
+    },
+    {
+     "nom": "Sabreur",
+     "daoc": "Mercenary"
+    },
+    {
+     "nom": "Chirurgien",
+     "daoc": "Cleric"
+    },
+    {
+     "nom": "Tireur d'élite",
+     "daoc": "Scout"
+    },
+    {
+     "nom": "Clairon",
+     "daoc": "Minstrel"
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:h-bouclier-moyen",
+   "id": "objet:house-11",
    "faction": "house",
-   "groupe": "Boucliers",
+   "num": 11,
    "nom": "Bouclier moyen",
-   "quoi": "",
+   "groupe": "Bouclier",
+   "daoc": "Bouclier moyen (Medium)",
    "classes": [
-    "Sabreur",
-    "Chirurgien"
+    {
+     "nom": "Cuirassier",
+     "daoc": "Armsman"
+    },
+    {
+     "nom": "Porte-Étendard",
+     "daoc": "Paladin"
+    },
+    {
+     "nom": "Chirurgien",
+     "daoc": "Cleric"
+    },
+    {
+     "nom": "Clairon",
+     "daoc": "Minstrel"
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:h-bouclier-grand",
+   "id": "objet:house-12",
    "faction": "house",
-   "groupe": "Boucliers",
-   "nom": "Grand bouclier",
-   "quoi": "",
+   "num": 12,
+   "nom": "Grand bouclier pavois",
+   "groupe": "Bouclier",
+   "daoc": "Grand bouclier (Large)",
    "classes": [
-    "Cuirassier",
-    "Porte-Étendard"
+    {
+     "nom": "Cuirassier",
+     "daoc": "Armsman"
+    },
+    {
+     "nom": "Porte-Étendard",
+     "daoc": "Paladin"
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:h-etendard",
+   "id": "objet:house-13",
    "faction": "house",
-   "groupe": "Dans le dos",
+   "num": 13,
+   "nom": "Clairon de cavalerie",
+   "groupe": "Instrument",
+   "daoc": "Instrument du Minstrel (luth, flûte, tambour)",
+   "classes": [
+    {
+     "nom": "Clairon",
+     "daoc": "Minstrel"
+    }
+   ],
+   "etat": "prod"
+  },
+  {
+   "id": "objet:house-14",
+   "faction": "house",
+   "num": 14,
    "nom": "Étendard dorsal",
-   "quoi": "Support visuel des Ordres, visible de loin.",
-   "classes": [
-    "Porte-Étendard"
-   ],
-   "etat": "prod"
-  },
-  {
-   "id": "objet:h-brancard",
-   "faction": "house",
    "groupe": "Dans le dos",
-   "nom": "Brancard roulé",
-   "quoi": "Brancard roulé dans le dos.",
+   "daoc": "Bannière",
    "classes": [
-    "Brancardier"
+    {
+     "nom": "Porte-Étendard",
+     "daoc": "Paladin"
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:h-cape-p1",
+   "id": "objet:house-15",
    "faction": "house",
-   "groupe": "Capes",
-   "nom": "Cape palier 1",
-   "quoi": "Proposition : une cape par palier (niveaux 1 à 20).",
+   "num": 15,
+   "nom": "Cape militaire bleue doublée de rouge",
+   "groupe": "Cape",
+   "daoc": "Cape",
    "classes": [
-    "Cuirassier",
-    "Porte-Étendard",
-    "Sabreur",
-    "Tireur d'élite",
-    "Espion",
-    "Artilleur",
-    "Ingénieur",
-    "Chimiste",
-    "Spirite",
-    "Chirurgien",
-    "Brancardier",
-    "Clairon"
+    {
+     "nom": "Toutes les classes",
+     "daoc": ""
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:h-cape-p2",
-   "faction": "house",
-   "groupe": "Capes",
-   "nom": "Cape palier 2",
-   "quoi": "Proposition (niveaux 20 à 45).",
-   "classes": [
-    "Cuirassier",
-    "Porte-Étendard",
-    "Sabreur",
-    "Tireur d'élite",
-    "Espion",
-    "Artilleur",
-    "Ingénieur",
-    "Chimiste",
-    "Spirite",
-    "Chirurgien",
-    "Brancardier",
-    "Clairon"
-   ],
-   "etat": "prod"
-  },
-  {
-   "id": "objet:h-cape-epq",
-   "faction": "house",
-   "groupe": "Capes",
-   "nom": "Cape épique",
-   "quoi": "Proposition (niveau 45 et plus).",
-   "classes": [
-    "Cuirassier",
-    "Porte-Étendard",
-    "Sabreur",
-    "Tireur d'élite",
-    "Espion",
-    "Artilleur",
-    "Ingénieur",
-    "Chimiste",
-    "Spirite",
-    "Chirurgien",
-    "Brancardier",
-    "Clairon"
-   ],
-   "etat": "prod"
-  },
-  {
-   "id": "objet:r-cartes",
+   "id": "objet:river-01",
    "faction": "river",
-   "groupe": "Pour les sorts",
-   "nom": "Jeu de cartes",
-   "quoi": "Les sorts sont des cartes lancées.",
+   "num": 1,
+   "nom": "Coutelas forgé",
+   "groupe": "Arme une main",
+   "daoc": "Lame (Blades)",
    "classes": [
-    "Cartomancien"
+    {
+     "nom": "Gardien du Gué",
+     "daoc": "Hero"
+    },
+    {
+     "nom": "Bûcheron",
+     "daoc": "Champion"
+    },
+    {
+     "nom": "Coureur des Bois",
+     "daoc": "Blademaster"
+    },
+    {
+     "nom": "Trappeur",
+     "daoc": "Ranger"
+    },
+    {
+     "nom": "Ombre",
+     "daoc": "Nightshade"
+    },
+    {
+     "nom": "Conteur",
+     "daoc": "Bard"
+    },
+    {
+     "nom": "Veilleur",
+     "daoc": "Warden"
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:r-lanterne-perche",
+   "id": "objet:river-02",
    "faction": "river",
-   "groupe": "Pour les sorts",
-   "nom": "Lanterne sur perche",
-   "quoi": "Tenue comme un bâton. Le feu follet est un effet à part.",
-   "classes": [
-    "Lanternier"
-   ],
-   "etat": "prod"
-  },
-  {
-   "id": "objet:r-baton-marche",
-   "faction": "river",
-   "groupe": "Pour les sorts",
-   "nom": "Bâton de marche et besace",
-   "quoi": "Les sorts sont des poignées d'herbes, de pollen ou de fumée.",
-   "classes": [
-    "Herboriste"
-   ],
-   "etat": "prod"
-  },
-  {
-   "id": "objet:r-baton-feuillu",
-   "faction": "river",
-   "groupe": "Pour les sorts",
-   "nom": "Bâton feuillu",
-   "quoi": "Le renard compagnon n'est pas un objet.",
-   "classes": [
-    "Guérisseur"
-   ],
-   "etat": "prod"
-  },
-  {
-   "id": "objet:r-violon",
-   "faction": "river",
-   "groupe": "Pour les sorts",
-   "nom": "Violon et archet",
-   "quoi": "Instrument des chants.",
-   "classes": [
-    "Conteur"
-   ],
-   "etat": "prod"
-  },
-  {
-   "id": "objet:r-coutelas",
-   "faction": "river",
-   "groupe": "Armes",
-   "nom": "Coutelas",
-   "quoi": "Lame à une main (sabre de traite).",
-   "classes": [
-    "Gardien du Gué",
-    "Bûcheron",
-    "Coureur des Bois",
-    "Trappeur",
-    "Ombre",
-    "Guérisseur",
-    "Conteur",
-    "Veilleur"
-   ],
-   "etat": "prod"
-  },
-  {
-   "id": "objet:r-hachette",
-   "faction": "river",
-   "groupe": "Armes",
-   "nom": "Hachette",
-   "quoi": "Lame à une main. Le Coureur des Bois en tient une dans chaque main.",
-   "classes": [
-    "Coureur des Bois",
-    "Gardien du Gué",
-    "Bûcheron",
-    "Trappeur",
-    "Ombre",
-    "Guérisseur",
-    "Conteur",
-    "Veilleur"
-   ],
-   "etat": "prod"
-  },
-  {
-   "id": "objet:r-massue",
-   "faction": "river",
-   "groupe": "Armes",
-   "nom": "Massue",
-   "quoi": "Casse-tête, gourdin.",
-   "classes": [
-    "Gardien du Gué",
-    "Bûcheron",
-    "Coureur des Bois",
-    "Guérisseur",
-    "Conteur",
-    "Veilleur"
-   ],
-   "etat": "prod"
-  },
-  {
-   "id": "objet:r-couteau",
-   "faction": "river",
-   "groupe": "Armes",
+   "num": 2,
    "nom": "Couteau de chasse",
-   "quoi": "Arme de pointe à une main.",
+   "groupe": "Arme une main",
+   "daoc": "Arme perçante (Piercing)",
    "classes": [
-    "Gardien du Gué",
-    "Bûcheron",
-    "Coureur des Bois",
-    "Trappeur",
-    "Ombre"
+    {
+     "nom": "Gardien du Gué",
+     "daoc": "Hero"
+    },
+    {
+     "nom": "Bûcheron",
+     "daoc": "Champion"
+    },
+    {
+     "nom": "Coureur des Bois",
+     "daoc": "Blademaster"
+    },
+    {
+     "nom": "Trappeur",
+     "daoc": "Ranger"
+    },
+    {
+     "nom": "Ombre",
+     "daoc": "Nightshade"
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:r-epieu",
+   "id": "objet:river-03",
    "faction": "river",
-   "groupe": "Armes",
-   "nom": "Épieu de chasse",
-   "quoi": "Arme d'hast à deux mains.",
+   "num": 3,
+   "nom": "Hachette de fer",
+   "groupe": "Main gauche",
+   "daoc": "Arme main gauche (Celtic Dual)",
    "classes": [
-    "Gardien du Gué"
+    {
+     "nom": "Coureur des Bois",
+     "daoc": "Blademaster"
+    },
+    {
+     "nom": "Trappeur",
+     "daoc": "Ranger"
+    },
+    {
+     "nom": "Ombre",
+     "daoc": "Nightshade"
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:r-cognee",
+   "id": "objet:river-04",
    "faction": "river",
-   "groupe": "Armes",
-   "nom": "Cognée",
-   "quoi": "Grande hache de bûcheron à deux mains.",
+   "num": 4,
+   "nom": "Massue cerclée de fer",
+   "groupe": "Arme une main",
+   "daoc": "Contondant (Blunt)",
    "classes": [
-    "Gardien du Gué",
-    "Bûcheron"
+    {
+     "nom": "Gardien du Gué",
+     "daoc": "Hero"
+    },
+    {
+     "nom": "Bûcheron",
+     "daoc": "Champion"
+    },
+    {
+     "nom": "Coureur des Bois",
+     "daoc": "Blademaster"
+    },
+    {
+     "nom": "Conteur",
+     "daoc": "Bard"
+    },
+    {
+     "nom": "Guérisseur",
+     "daoc": "Druid"
+    },
+    {
+     "nom": "Veilleur",
+     "daoc": "Warden"
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:r-arc",
+   "id": "objet:river-05",
    "faction": "river",
-   "groupe": "Armes",
-   "nom": "Arc",
-   "quoi": "Arme du Trappeur.",
+   "num": 5,
+   "nom": "Cognée à deux mains",
+   "groupe": "Arme deux mains",
+   "daoc": "Grande arme (Large Weapons)",
    "classes": [
-    "Trappeur"
+    {
+     "nom": "Gardien du Gué",
+     "daoc": "Hero"
+    },
+    {
+     "nom": "Bûcheron",
+     "daoc": "Champion"
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:r-jet",
+   "id": "objet:river-06",
    "faction": "river",
-   "groupe": "Armes",
-   "nom": "Arme de jet légère",
-   "quoi": "Famille à préciser.",
+   "num": 6,
+   "nom": "Grande épée à deux mains",
+   "groupe": "Arme deux mains",
+   "daoc": "Grande arme (Large Weapons)",
    "classes": [
-    "Gardien du Gué",
-    "Coureur des Bois",
-    "Veilleur"
+    {
+     "nom": "Gardien du Gué",
+     "daoc": "Hero"
+    },
+    {
+     "nom": "Bûcheron",
+     "daoc": "Champion"
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:r-baton",
+   "id": "objet:river-08",
    "faction": "river",
-   "groupe": "Armes",
-   "nom": "Bâton",
-   "quoi": "Bâton simple.",
+   "num": 8,
+   "nom": "Épieu de chasse à lame d'acier",
+   "groupe": "Arme deux mains",
+   "daoc": "Lance celtique (Celtic Spear)",
    "classes": [
-    "Gardien du Gué",
-    "Bûcheron",
-    "Coureur des Bois",
-    "Trappeur",
-    "Ombre",
-    "Cartomancien",
-    "Lanternier",
-    "Herboriste",
-    "Guérisseur",
-    "Conteur",
-    "Veilleur"
+    {
+     "nom": "Gardien du Gué",
+     "daoc": "Hero"
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:r-bouclier-petit",
+   "id": "objet:river-09",
    "faction": "river",
-   "groupe": "Boucliers",
+   "num": 9,
+   "nom": "Bâton vivant feuillu",
+   "groupe": "Bâton",
+   "daoc": "Bâton (Staff)",
+   "classes": [
+    {
+     "nom": "Cartomancien",
+     "daoc": "Eldritch"
+    },
+    {
+     "nom": "Lanternier",
+     "daoc": "Enchanter"
+    },
+    {
+     "nom": "Herboriste",
+     "daoc": "Mentalist"
+    }
+   ],
+   "etat": "prod"
+  },
+  {
+   "id": "objet:river-10",
+   "faction": "river",
+   "num": 10,
+   "nom": "Carabine de trappeur gravée de feuilles",
+   "groupe": "Arme à distance",
+   "daoc": "Arc recourbé (Recurve Bow)",
+   "classes": [
+    {
+     "nom": "Trappeur",
+     "daoc": "Ranger"
+    }
+   ],
+   "etat": "prod"
+  },
+  {
+   "id": "objet:river-11",
+   "faction": "river",
+   "num": 11,
+   "nom": "Poire à poudre et cartouchière",
+   "groupe": "Accessoire",
+   "daoc": "Carquois",
+   "classes": [
+    {
+     "nom": "Trappeur",
+     "daoc": "Ranger"
+    }
+   ],
+   "etat": "prod"
+  },
+  {
+   "id": "objet:river-12",
+   "faction": "river",
+   "num": 12,
+   "nom": "Javelots à pointe d'acier",
+   "groupe": "Arme de jet",
+   "daoc": "Arme de jet (pas de ligne à Hibernia)",
+   "classes": [],
+   "etat": "prod"
+  },
+  {
+   "id": "objet:river-13",
+   "faction": "river",
+   "num": 13,
    "nom": "Petit bouclier",
-   "quoi": "",
+   "groupe": "Bouclier",
+   "daoc": "Petit bouclier (Small)",
    "classes": [
-    "Trappeur",
-    "Ombre",
-    "Guérisseur",
-    "Conteur"
+    {
+     "nom": "Gardien du Gué",
+     "daoc": "Hero"
+    },
+    {
+     "nom": "Bûcheron",
+     "daoc": "Champion"
+    },
+    {
+     "nom": "Coureur des Bois",
+     "daoc": "Blademaster"
+    },
+    {
+     "nom": "Conteur",
+     "daoc": "Bard"
+    },
+    {
+     "nom": "Guérisseur",
+     "daoc": "Druid"
+    },
+    {
+     "nom": "Veilleur",
+     "daoc": "Warden"
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:r-bouclier-moyen",
+   "id": "objet:river-14",
    "faction": "river",
-   "groupe": "Boucliers",
-   "nom": "Bouclier rond (moyen)",
-   "quoi": "",
+   "num": 14,
+   "nom": "Bouclier rond cerclé de fer",
+   "groupe": "Bouclier",
+   "daoc": "Bouclier moyen (Medium)",
    "classes": [
-    "Bûcheron",
-    "Coureur des Bois",
-    "Veilleur"
+    {
+     "nom": "Gardien du Gué",
+     "daoc": "Hero"
+    },
+    {
+     "nom": "Bûcheron",
+     "daoc": "Champion"
+    },
+    {
+     "nom": "Veilleur",
+     "daoc": "Warden"
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:r-bouclier-grand",
+   "id": "objet:river-15",
    "faction": "river",
-   "groupe": "Boucliers",
+   "num": 15,
    "nom": "Grand bouclier",
-   "quoi": "",
+   "groupe": "Bouclier",
+   "daoc": "Grand bouclier (Large)",
    "classes": [
-    "Gardien du Gué"
+    {
+     "nom": "Gardien du Gué",
+     "daoc": "Hero"
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:r-carquois",
+   "id": "objet:river-16",
    "faction": "river",
-   "groupe": "Dans le dos",
-   "nom": "Carquois",
-   "quoi": "Proposition : les flèches de l'arc.",
+   "num": 16,
+   "nom": "Banjo",
+   "groupe": "Instrument",
+   "daoc": "Harpe du Bard (Instruments)",
    "classes": [
-    "Trappeur"
+    {
+     "nom": "Conteur",
+     "daoc": "Bard"
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:r-cape-p1",
+   "id": "objet:river-17",
    "faction": "river",
-   "groupe": "Capes",
-   "nom": "Cape palier 1",
-   "quoi": "Proposition.",
+   "num": 17,
+   "nom": "Cape de ranger en laine verte",
+   "groupe": "Cape",
+   "daoc": "Cape",
    "classes": [
-    "Gardien du Gué",
-    "Bûcheron",
-    "Coureur des Bois",
-    "Trappeur",
-    "Ombre",
-    "Cartomancien",
-    "Lanternier",
-    "Herboriste",
-    "Guérisseur",
-    "Conteur",
-    "Veilleur"
+    {
+     "nom": "Toutes les classes",
+     "daoc": ""
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:r-cape-p2",
-   "faction": "river",
-   "groupe": "Capes",
-   "nom": "Cape palier 2",
-   "quoi": "Proposition.",
-   "classes": [
-    "Gardien du Gué",
-    "Bûcheron",
-    "Coureur des Bois",
-    "Trappeur",
-    "Ombre",
-    "Cartomancien",
-    "Lanternier",
-    "Herboriste",
-    "Guérisseur",
-    "Conteur",
-    "Veilleur"
-   ],
-   "etat": "prod"
-  },
-  {
-   "id": "objet:r-cape-epq",
-   "faction": "river",
-   "groupe": "Capes",
-   "nom": "Cape épique",
-   "quoi": "Proposition.",
-   "classes": [
-    "Gardien du Gué",
-    "Bûcheron",
-    "Coureur des Bois",
-    "Trappeur",
-    "Ombre",
-    "Cartomancien",
-    "Lanternier",
-    "Herboriste",
-    "Guérisseur",
-    "Conteur",
-    "Veilleur"
-   ],
-   "etat": "prod"
-  },
-  {
-   "id": "objet:b-barre-mine",
+   "id": "objet:burned-01",
    "faction": "burned",
-   "groupe": "Pour les sorts",
-   "nom": "Barre à mine",
-   "quoi": "Les sorts sont des bâtons de dynamite, des fioles et des charges.",
-   "classes": [
-    "Dynamiteur"
-   ],
-   "etat": "prod"
-  },
-  {
-   "id": "objet:b-pelle",
-   "faction": "burned",
-   "groupe": "Pour les sorts",
-   "nom": "Pelle et lanterne",
-   "quoi": "Pelle tenue comme un bâton, lanterne à la ceinture. Le revenant est un effet à part.",
-   "classes": [
-    "Fossoyeur"
-   ],
-   "etat": "prod"
-  },
-  {
-   "id": "objet:b-valise",
-   "faction": "burned",
-   "groupe": "Pour les sorts",
-   "nom": "Valise de flacons",
-   "quoi": "",
-   "classes": [
-    "Charlatan"
-   ],
-   "etat": "prod"
-  },
-  {
-   "id": "objet:b-cruche",
-   "faction": "burned",
-   "groupe": "Pour les sorts",
-   "nom": "Cruche et alambic dorsal",
-   "quoi": "Deux pièces : la cruche en main, l'alambic dans le dos.",
-   "classes": [
-    "Distillateur"
-   ],
-   "etat": "prod"
-  },
-  {
-   "id": "objet:b-masse",
-   "faction": "burned",
-   "groupe": "Pour les sorts",
-   "nom": "Masse (marteau à une main)",
-   "quoi": "Sert aussi aux sorts du Briseur de Rails.",
-   "classes": [
-    "Cogneur",
-    "Briseur de Rails",
-    "Enragé",
-    "Distillateur",
-    "Meneur"
-   ],
-   "etat": "prod"
-  },
-  {
-   "id": "objet:b-hache",
-   "faction": "burned",
-   "groupe": "Armes",
-   "nom": "Hache à une main",
-   "quoi": "",
-   "classes": [
-    "Cogneur",
-    "Briseur de Rails",
-    "Enragé",
-    "Coupe-Gorge",
-    "Meneur"
-   ],
-   "etat": "prod"
-  },
-  {
-   "id": "objet:b-hache-2m",
-   "faction": "burned",
-   "groupe": "Armes",
-   "nom": "Hache à deux mains",
-   "quoi": "",
-   "classes": [
-    "Cogneur",
-    "Briseur de Rails",
-    "Enragé",
-    "Meneur"
-   ],
-   "etat": "prod"
-  },
-  {
-   "id": "objet:b-marteau-2m",
-   "faction": "burned",
-   "groupe": "Armes",
-   "nom": "Marteau de guerre",
-   "quoi": "Marteau à deux mains.",
-   "classes": [
-    "Cogneur",
-    "Briseur de Rails",
-    "Enragé",
-    "Meneur"
-   ],
-   "etat": "prod"
-  },
-  {
-   "id": "objet:b-lame",
-   "faction": "burned",
-   "groupe": "Armes",
+   "num": 1,
    "nom": "Machette",
-   "quoi": "Lame à une main.",
+   "groupe": "Arme une main",
+   "daoc": "Épée (Sword)",
    "classes": [
-    "Cogneur",
-    "Briseur de Rails",
-    "Enragé",
-    "Chasseur de primes",
-    "Coupe-Gorge",
-    "Meneur"
+    {
+     "nom": "Cogneur",
+     "daoc": "Warrior"
+    },
+    {
+     "nom": "Enragé",
+     "daoc": "Berserker"
+    },
+    {
+     "nom": "Briseur de Rails",
+     "daoc": "Thane"
+    },
+    {
+     "nom": "Meneur",
+     "daoc": "Skald"
+    },
+    {
+     "nom": "Chasseur de primes",
+     "daoc": "Hunter"
+    },
+    {
+     "nom": "Coupe-Gorge",
+     "daoc": "Shadowblade"
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:b-lame-2m",
+   "id": "objet:burned-02",
    "faction": "burned",
-   "groupe": "Armes",
-   "nom": "Grande lame",
-   "quoi": "Lame à deux mains.",
+   "num": 2,
+   "nom": "Hache",
+   "groupe": "Arme une main",
+   "daoc": "Hache (Axe)",
    "classes": [
-    "Cogneur",
-    "Briseur de Rails",
-    "Enragé",
-    "Meneur"
+    {
+     "nom": "Cogneur",
+     "daoc": "Warrior"
+    },
+    {
+     "nom": "Enragé",
+     "daoc": "Berserker"
+    },
+    {
+     "nom": "Briseur de Rails",
+     "daoc": "Thane"
+    },
+    {
+     "nom": "Meneur",
+     "daoc": "Skald"
+    },
+    {
+     "nom": "Coupe-Gorge",
+     "daoc": "Shadowblade"
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:b-hachette",
+   "id": "objet:burned-03",
    "faction": "burned",
-   "groupe": "Armes",
+   "num": 3,
    "nom": "Hachette",
-   "quoi": "En main gauche (Enragé, Coupe-Gorge) et en arme de jet.",
+   "groupe": "Main gauche",
+   "daoc": "Hache main gauche (Left Axe)",
    "classes": [
-    "Cogneur",
-    "Enragé",
-    "Coupe-Gorge"
+    {
+     "nom": "Enragé",
+     "daoc": "Berserker"
+    },
+    {
+     "nom": "Coupe-Gorge",
+     "daoc": "Shadowblade"
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:b-canne",
+   "id": "objet:burned-04",
    "faction": "burned",
-   "groupe": "Armes",
-   "nom": "Canne plombée",
-   "quoi": "Marteau léger du Charlatan.",
+   "num": 4,
+   "nom": "Masse",
+   "groupe": "Arme une main",
+   "daoc": "Marteau (Hammer)",
    "classes": [
-    "Charlatan"
+    {
+     "nom": "Cogneur",
+     "daoc": "Warrior"
+    },
+    {
+     "nom": "Enragé",
+     "daoc": "Berserker"
+    },
+    {
+     "nom": "Briseur de Rails",
+     "daoc": "Thane"
+    },
+    {
+     "nom": "Meneur",
+     "daoc": "Skald"
+    },
+    {
+     "nom": "Charlatan",
+     "daoc": "Healer"
+    },
+    {
+     "nom": "Distillateur",
+     "daoc": "Shaman"
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:b-pique",
+   "id": "objet:burned-05",
    "faction": "burned",
-   "groupe": "Armes",
+   "num": 5,
+   "nom": "Marteau à boule",
+   "groupe": "Arme une main",
+   "daoc": "Marteau léger des soigneurs",
+   "classes": [
+    {
+     "nom": "Charlatan",
+     "daoc": "Healer"
+    },
+    {
+     "nom": "Distillateur",
+     "daoc": "Shaman"
+    }
+   ],
+   "etat": "prod"
+  },
+  {
+   "id": "objet:burned-07",
+   "faction": "burned",
+   "num": 7,
+   "nom": "Grande hache",
+   "groupe": "Arme deux mains",
+   "daoc": "Hache à deux mains",
+   "classes": [
+    {
+     "nom": "Cogneur",
+     "daoc": "Warrior"
+    },
+    {
+     "nom": "Enragé",
+     "daoc": "Berserker"
+    },
+    {
+     "nom": "Briseur de Rails",
+     "daoc": "Thane"
+    },
+    {
+     "nom": "Meneur",
+     "daoc": "Skald"
+    },
+    {
+     "nom": "Coupe-Gorge",
+     "daoc": "Shadowblade"
+    }
+   ],
+   "etat": "prod"
+  },
+  {
+   "id": "objet:burned-08",
+   "faction": "burned",
+   "num": 8,
+   "nom": "Grand marteau",
+   "groupe": "Arme deux mains",
+   "daoc": "Marteau à deux mains",
+   "classes": [
+    {
+     "nom": "Cogneur",
+     "daoc": "Warrior"
+    },
+    {
+     "nom": "Enragé",
+     "daoc": "Berserker"
+    },
+    {
+     "nom": "Briseur de Rails",
+     "daoc": "Thane"
+    },
+    {
+     "nom": "Meneur",
+     "daoc": "Skald"
+    }
+   ],
+   "etat": "prod"
+  },
+  {
+   "id": "objet:burned-09",
+   "faction": "burned",
+   "num": 9,
+   "nom": "Grande lame en rail",
+   "groupe": "Arme deux mains",
+   "daoc": "Épée à deux mains",
+   "classes": [
+    {
+     "nom": "Cogneur",
+     "daoc": "Warrior"
+    },
+    {
+     "nom": "Enragé",
+     "daoc": "Berserker"
+    },
+    {
+     "nom": "Briseur de Rails",
+     "daoc": "Thane"
+    },
+    {
+     "nom": "Meneur",
+     "daoc": "Skald"
+    },
+    {
+     "nom": "Chasseur de primes",
+     "daoc": "Hunter"
+    }
+   ],
+   "etat": "prod"
+  },
+  {
+   "id": "objet:burned-10",
+   "faction": "burned",
+   "num": 10,
    "nom": "Pique",
-   "quoi": "Arme d'hast à deux mains.",
+   "groupe": "Arme deux mains",
+   "daoc": "Lance (Spear)",
    "classes": [
-    "Chasseur de primes"
+    {
+     "nom": "Chasseur de primes",
+     "daoc": "Hunter"
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:b-fusil",
+   "id": "objet:burned-11",
    "faction": "burned",
-   "groupe": "Armes",
-   "nom": "Fusil",
-   "quoi": "Arme du Chasseur de primes.",
+   "num": 11,
+   "nom": "Bâton à lanterne",
+   "groupe": "Bâton",
+   "daoc": "Bâton (Staff)",
    "classes": [
-    "Chasseur de primes"
+    {
+     "nom": "Dynamiteur",
+     "daoc": "Runemaster"
+    },
+    {
+     "nom": "Fossoyeur",
+     "daoc": "Spiritmaster"
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:b-baton",
+   "id": "objet:burned-12",
    "faction": "burned",
-   "groupe": "Armes",
-   "nom": "Bâton",
-   "quoi": "Bâton simple.",
+   "num": 12,
+   "nom": "Carabine",
+   "groupe": "Arme à distance",
+   "daoc": "Arc composite (Composite Bow)",
    "classes": [
-    "Cogneur",
-    "Briseur de Rails",
-    "Enragé",
-    "Chasseur de primes",
-    "Coupe-Gorge",
-    "Dynamiteur",
-    "Fossoyeur",
-    "Charlatan",
-    "Distillateur",
-    "Meneur"
+    {
+     "nom": "Chasseur de primes",
+     "daoc": "Hunter"
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:b-bouclier-petit",
+   "id": "objet:burned-13",
    "faction": "burned",
-   "groupe": "Boucliers",
+   "num": 13,
    "nom": "Petit bouclier",
-   "quoi": "",
+   "groupe": "Bouclier",
+   "daoc": "Petit bouclier (Small)",
    "classes": [
-    "Enragé",
-    "Coupe-Gorge",
-    "Charlatan",
-    "Distillateur",
-    "Meneur"
+    {
+     "nom": "Cogneur",
+     "daoc": "Warrior"
+    },
+    {
+     "nom": "Briseur de Rails",
+     "daoc": "Thane"
+    },
+    {
+     "nom": "Meneur",
+     "daoc": "Skald"
+    },
+    {
+     "nom": "Charlatan",
+     "daoc": "Healer"
+    },
+    {
+     "nom": "Distillateur",
+     "daoc": "Shaman"
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:b-roue",
+   "id": "objet:burned-14",
    "faction": "burned",
-   "groupe": "Boucliers",
-   "nom": "Roue de locomotive (moyen)",
-   "quoi": "",
+   "num": 14,
+   "nom": "Bouclier roue de locomotive",
+   "groupe": "Bouclier",
+   "daoc": "Bouclier moyen (Medium)",
    "classes": [
-    "Briseur de Rails"
+    {
+     "nom": "Cogneur",
+     "daoc": "Warrior"
+    },
+    {
+     "nom": "Briseur de Rails",
+     "daoc": "Thane"
+    },
+    {
+     "nom": "Meneur",
+     "daoc": "Skald"
+    },
+    {
+     "nom": "Charlatan",
+     "daoc": "Healer"
+    },
+    {
+     "nom": "Distillateur",
+     "daoc": "Shaman"
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:b-porte-coffre",
+   "id": "objet:burned-15",
    "faction": "burned",
-   "groupe": "Boucliers",
-   "nom": "Porte de coffre-fort (grand)",
-   "quoi": "",
+   "num": 15,
+   "nom": "Grand bouclier porte de coffre-fort",
+   "groupe": "Bouclier",
+   "daoc": "Grand bouclier (Large)",
    "classes": [
-    "Cogneur"
+    {
+     "nom": "Cogneur",
+     "daoc": "Warrior"
+    },
+    {
+     "nom": "Briseur de Rails",
+     "daoc": "Thane"
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:b-cape-p1",
+   "id": "objet:burned-16",
    "faction": "burned",
-   "groupe": "Capes",
-   "nom": "Cape palier 1",
-   "quoi": "Proposition.",
+   "num": 16,
+   "nom": "Cape en toile roussie",
+   "groupe": "Cape",
+   "daoc": "Cape",
    "classes": [
-    "Cogneur",
-    "Briseur de Rails",
-    "Enragé",
-    "Chasseur de primes",
-    "Coupe-Gorge",
-    "Dynamiteur",
-    "Fossoyeur",
-    "Charlatan",
-    "Distillateur",
-    "Meneur"
+    {
+     "nom": "Toutes les classes",
+     "daoc": ""
+    }
    ],
    "etat": "prod"
   },
   {
-   "id": "objet:b-cape-p2",
+   "id": "objet:burned-17",
    "faction": "burned",
-   "groupe": "Capes",
-   "nom": "Cape palier 2",
-   "quoi": "Proposition.",
+   "num": 17,
+   "nom": "Accordéon (concertina)",
+   "groupe": "Instrument",
+   "daoc": "Instrument (Midgard n'en a pas, le Skald chante)",
    "classes": [
-    "Cogneur",
-    "Briseur de Rails",
-    "Enragé",
-    "Chasseur de primes",
-    "Coupe-Gorge",
-    "Dynamiteur",
-    "Fossoyeur",
-    "Charlatan",
-    "Distillateur",
-    "Meneur"
-   ],
-   "etat": "prod"
-  },
-  {
-   "id": "objet:b-cape-epq",
-   "faction": "burned",
-   "groupe": "Capes",
-   "nom": "Cape épique",
-   "quoi": "Proposition.",
-   "classes": [
-    "Cogneur",
-    "Briseur de Rails",
-    "Enragé",
-    "Chasseur de primes",
-    "Coupe-Gorge",
-    "Dynamiteur",
-    "Fossoyeur",
-    "Charlatan",
-    "Distillateur",
-    "Meneur"
+    {
+     "nom": "Meneur",
+     "daoc": "Skald"
+    }
    ],
    "etat": "prod"
   }
  ],
+ "planches": {
+  "house": "assets/img/planche_house.jpg",
+  "river": "assets/img/planche_river.jpg",
+  "burned": "assets/img/planche_burned.jpg"
+ },
  "noteCorps": [
   "Les doigts ne sont pas encore reliés à leurs os : la main ne se ferme pas.",
   "Si tu changes de matériau dans three.js, recopie normalMap ET normalScale."
