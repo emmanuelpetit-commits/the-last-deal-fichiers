@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Deal · Fichiers</title>
+<meta name="description" content="Tous les fichiers 3D de The Last Deal par faction et par classe, avec aperçu avant téléchargement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rye&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+:root{
+  --bg:#f4f1ea; --panel:#fffdf8; --panel2:#f8f5ee; --ink:#1e1c19; --mute:#6c665c; --line:#e3ddd0; --line2:#d3cbbb;
+  --ok:#1f7a4d; --okbg:#e5f4ec; --warn:#c62828; --warnbg:#fdecea; --prod:#8a8273; --done:#9a9488;
+  --accent:#1f3a5f; --accent2:#b3262b; --accentbg:#e8eef6;
+  --shadow:0 1px 2px rgba(30,28,25,.06),0 4px 16px rgba(30,28,25,.06);
+  --r:14px;
+}
+:root[data-f="river"]{ --accent:#2f5d43; --accent2:#a8322b; --accentbg:#e6f0ea; }
+:root[data-f="burned"]{ --accent:#7a3b1d; --accent2:#c0281f; --accentbg:#f6ebe3; }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141311; --panel:#1d1b18; --panel2:#24221e; --ink:#f0ece4; --mute:#a39c90; --line:#34302a; --line2:#45403a;
+    --ok:#5fcf93; --okbg:#173326; --warn:#ff6b6b; --warnbg:#3a1a1a; --prod:#8f887c; --done:#7c766c;
+    --accentbg:#22303f; --shadow:none;
+  }
+  :root:not([data-theme="light"])[data-f="house"]{ --accent:#8fb3e0; }
+  :root:not([data-theme="light"])[data-f="river"]{ --accent:#7fc29b; --accentbg:#1d2e25; }
+  :root:not([data-theme="light"])[data-f="burned"]{ --accent:#e09a6c; --accentbg:#33241b; }
+}
+:root[data-theme="dark"]{
+  --bg:#141311; --panel:#1d1b18; --panel2:#24221e; --ink:#f0ece4; --mute:#a39c90; --line:#34302a; --line2:#45403a;
+  --ok:#5fcf93; --okbg:#173326; --warn:#ff6b6b; --warnbg:#3a1a1a; --prod:#8f887c; --done:#7c766c; --accentbg:#22303f; --shadow:none;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+
+/* En-tête */
+header.top{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.logo{font-family:Rye,serif;font-size:22px;letter-spacing:.5px;white-space:nowrap}
+.logo small{font-family:Inter,sans-serif;font-size:12px;color:var(--mute);letter-spacing:0;margin-left:6px}
+.tabs{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:7px 14px;display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
+.tab b{font-size:14px}.tab span{font-size:11px;color:var(--mute)}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tab[aria-selected="true"] span{color:rgba(255,255,255,.8)}
+
+/* Bandeau d'aide */
+.aide{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 6px}
+.aide div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mute);display:flex;gap:10px;align-items:center}
+.aide b{color:var(--ink)}
+.aide .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accentbg);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+.legende{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin:8px 0 18px}
+.legende span{display:inline-flex;align-items:center;gap:6px}
+.pt{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+/* Mise en page */
+.grille{display:grid;grid-template-columns:270px 1fr;gap:20px;align-items:start;padding-bottom:60px}
+nav.classes{position:sticky;top:84px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px;max-height:calc(100vh - 100px);overflow:auto}
+.role{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:10px 8px 4px;font-weight:600}
+.role:first-child{margin-top:2px}
+.cl{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:8px}
+.cl:hover{background:var(--panel2)}
+.cl[aria-current="true"]{background:var(--accentbg)}
+.cl .nm{flex:1;min-width:0}
+.cl .nm b{display:block;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl .nm span{font-size:11.5px;color:var(--mute)}
+.num{flex:none;width:26px;height:26px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--mute)}
+.cl[aria-current="true"] .num{background:var(--accent);color:#fff;border-color:var(--accent)}
+.mini{flex:none;font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;background:var(--panel2);color:var(--mute);border:1px solid var(--line)}
+.mini.new{background:var(--okbg);color:var(--ok);border-color:transparent}
+
+/* Fiche classe */
+.fiche{min-width:0}
+.tete{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.tete:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--accent),var(--accent2))}
+.tete h1{font-family:Rye,serif;font-weight:400;font-size:32px;margin:0;line-height:1.1}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.tag{font-size:12.5px;padding:4px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
+.tag.daoc{background:var(--accentbg);border-color:transparent;color:var(--accent);font-weight:600}
+.bilan{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px}
+.barre{flex:1;min-width:200px}
+.barre .t{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-bottom:6px}
+.barre .t b{color:var(--ink)}
+.track{height:8px;background:var(--panel2);border:1px solid var(--line);border-radius:99px;overflow:hidden;display:flex}
+.track i{display:block;height:100%}
+.btn{border:1px solid var(--line2);background:var(--panel);border-radius:10px;padding:9px 14px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn[disabled]{opacity:.5;cursor:default}
+.btn.sm{padding:6px 10px;font-size:13px;border-radius:8px}
+
+section.bloc{margin-top:22px}
+.bloc h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.bloc h2:after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* Peuples */
+.peuples{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(400px,1fr))}
+.peuple{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow)}
+.ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ph h3{margin:0;font-size:18px}
+.ph .tag{font-size:12px}
+.alerte{display:flex;gap:10px;align-items:flex-start;background:var(--warnbg);border-radius:10px;padding:9px 12px;font-size:13px;margin:-2px 0 12px}
+.alerte ul{margin:0;padding-left:16px}
+.tri{flex:none;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:15px solid var(--warn);position:relative;margin-top:1px}
+.tri:after{content:"!";position:absolute;left:-2px;top:3px;font-size:10px;font-weight:800;color:#fff;line-height:1}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.tuile{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel2);display:flex;flex-direction:column;position:relative;transition:opacity .2s}
+.vue{position:relative;aspect-ratio:4/5;background:radial-gradient(ellipse at 50% 85%,rgba(0,0,0,.08),transparent 60%),linear-gradient(180deg,var(--panel2),var(--panel));display:grid;place-items:center;overflow:hidden}
+.vue img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;padding:40px 6px 6px}
+.vue img.dessin{padding:0}
+.vue img.dessin{object-fit:cover;background:#fff}
+.seg{position:absolute;top:8px;left:8px;display:flex;background:rgba(255,255,255,.88);border-radius:8px;padding:2px;gap:2px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.seg button{border:0;background:none;font-size:12px;font-weight:600;padding:4px 9px;border-radius:6px;color:#4a453d}
+.seg button[aria-pressed="true"]{background:#1e1c19;color:#fff}
+.sexe{position:absolute;bottom:8px;right:8px;font-size:12px;font-weight:600;background:rgba(255,255,255,.88);color:#1e1c19;border-radius:8px;padding:4px 9px}
+.pied{padding:10px 12px;display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);background:var(--panel)}
+.fn{font:11px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mute);word-break:break-all}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts .btn{flex:1;justify-content:center}
+.pris{display:none;font-size:12.5px;color:var(--done);align-items:center;gap:6px}
+.tuile.pris-ok .vue{filter:grayscale(1);opacity:.55}
+.tuile.pris-ok .pris{display:flex}
+.tuile.pris-ok .btn.pri{background:var(--panel);color:var(--mute);border-color:var(--line2)}
+.coche{position:absolute;inset:auto auto 10px 10px;background:var(--done);color:#fff;font-size:12px;font-weight:600;border-radius:8px;padding:4px 9px;display:none}
+.tuile.pris-ok .coche{display:block}
+
+.enprod .vue{background:repeating-linear-gradient(135deg,var(--panel2) 0 12px,var(--panel) 12px 24px)}
+.enprod .sexe{top:8px;bottom:auto}
+.enprod .vue .ph-txt{text-align:center;color:var(--prod);font-size:13px;padding:16px}
+.enprod .vue .ph-txt b{display:block;font-size:15px;color:var(--mute);margin-bottom:4px}
+.enprod .vue img{opacity:.85}
+.badge-prod{position:absolute;left:8px;bottom:8px;background:rgba(30,28,25,.82);color:#fff;font-size:12px;font-weight:600;padding:4px 9px;border-radius:8px}
+.etat{font-size:12.5px;color:var(--prod);display:flex;align-items:center;gap:6px}
+
+/* Armures */
+.armures{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.ar{display:grid;grid-template-columns:minmax(160px,1.2fr) repeat(3,1fr);border-top:1px solid var(--line)}
+.ar:first-child{border-top:0}
+.ar>div{padding:10px 12px;font-size:13.5px;display:flex;align-items:center;gap:8px}
+.ar.th>div{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);background:var(--panel2);font-weight:600}
+.ar .lv b{display:block}.ar .lv span{font-size:12px;color:var(--mute)}
+.ar .lv{display:block}
+.chip{font-size:12px;padding:3px 9px;border-radius:999px;border:1px dashed var(--line2);color:var(--prod)}
+.chip.ok{border-style:solid;background:var(--okbg);color:var(--ok);border-color:transparent}
+
+/* Objets */
+.objets{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.obj{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.obj .g{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600}
+.obj b{font-size:14.5px}
+.obj p{margin:0;font-size:12.5px;color:var(--mute)}
+.obj.enprod{background:repeating-linear-gradient(135deg,var(--panel) 0 14px,var(--panel2) 14px 28px)}
+.obj.pret{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;padding:14px}
+.obj.pret .vue{aspect-ratio:16/10;border-radius:10px;border:1px solid var(--line)}
+.vers{display:grid;gap:8px;margin-top:6px}
+.ver{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--panel2)}
+.ver .l{flex:1;min-width:0}
+.ver .l b{font-size:13.5px;display:block}
+.ver.pris-ok{opacity:.55}
+.ver.pris-ok .l b:after{content:" · déjà téléchargé";font-weight:500;color:var(--done)}
+.notes{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.notes li{display:flex;gap:8px;font-size:12.5px;background:var(--warnbg);border-radius:8px;padding:7px 9px}
+.notes .tri{transform:scale(.8);margin-top:0}
+
+details.format{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin:0 0 18px;padding:0 16px}
+details.format summary{cursor:pointer;padding:12px 0;font-weight:600;font-size:14px}
+details.format ul{margin:0 0 14px;padding-left:18px;font-size:13.5px;color:var(--mute)}
+details.format li b{color:var(--ink)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:12.5px;padding:18px 0 40px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.lien{background:none;border:0;padding:0;text-decoration:underline;color:var(--mute);font-size:12.5px}
+
+/* Visionneuse 3D */
+dialog#v3d{border:0;padding:0;border-radius:16px;width:min(920px,calc(100vw - 24px));height:min(760px,calc(100vh - 24px));background:#202225;color:#eee;overflow:hidden}
+dialog#v3d::backdrop{background:rgba(10,10,10,.6)}
+.vh{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#2a2c30;flex-wrap:wrap}
+.vh b{flex:1;font-size:14px;min-width:120px}
+.vh select,.vh button{background:#3a3d42;border:1px solid #4a4d52;color:#eee;border-radius:8px;padding:6px 10px;font-size:13px}
+#scene{width:100%;height:calc(100% - 52px);display:block;position:relative}
+#scene canvas{display:block;width:100%;height:100%}
+.vinfo{position:absolute;left:12px;bottom:10px;font-size:12px;color:#bbb;pointer-events:none}
+.charge{position:absolute;inset:0;display:grid;place-items:center;color:#bbb;font-size:14px}
+
+@media (max-width:900px){
+  .grille{grid-template-columns:1fr}
+  nav.classes{position:static;max-height:none;display:flex;overflow-x:auto;gap:6px;padding:8px}
+  nav.classes .role{display:none}
+  .cl{flex:none;width:auto;border:1px solid var(--line)}
+  .cl .nm span{display:none}
+  .aide{grid-template-columns:1fr 1fr}
+  .obj.pret{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .peuples{grid-template-columns:1fr}
+  .duo{grid-template-columns:1fr 1fr;gap:8px}
+  .aide{grid-template-columns:1fr}
+  .tete h1{font-size:26px}
+  .ar{grid-template-columns:1fr 1fr 1fr 1fr}
+  .ar>div{padding:8px 6px;font-size:12px}
+  .chip{font-size:11px;padding:2px 6px}
+  .acts .btn{padding:7px 8px;font-size:12.5px}
+  .logo{font-size:19px}
+  .tabs{margin-left:0;width:100%}
+  .tab{flex:1}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="logo">The Last Deal <small>fichiers 3D pour le jeu</small></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="aide">
+    <div><span class="n">1</span><span><b>Choisis la faction</b> en haut, puis la classe.</span></div>
+    <div><span class="n">2</span><span><b>Regarde avant</b> : dessin, rendu, ou 3D qui tourne.</span></div>
+    <div><span class="n">3</span><span><b>Télécharge</b> : le fichier vient du Google Drive.</span></div>
+    <div><span class="n">4</span><span><b>Gris = déjà chez toi.</b> Un fichier pris une fois est gris partout.</span></div>
+  </div>
+  <div class="legende">
+    <span><i class="pt" style="background:var(--ok)"></i>Prêt à télécharger</span>
+    <span><i class="pt" style="background:var(--done)"></i>Déjà téléchargé</span>
+    <span><i class="pt" style="background:var(--line2)"></i>En cours de production</span>
+    <span><i class="tri" style="transform:scale(.7)"></i>Particularité à lire avant de coder</span>
+  </div>
+  <details class="format">
+    <summary>Format de chaque personnage (règle du 3 décembre)</summary>
+    <ul>
+      <li><b>Un seul fichier .glb</b> par peuple et par sexe, moins de 2 Mo.</li>
+      <li><b>~15 000 triangles</b>, 9 000 sommets au plus, 1 mesh, 1 matériau.</li>
+      <li><b>Texture couleur 2048 JPEG</b> avec ombre légère cuite, <b>normal map 2048</b> tangente OpenGL (Y+).</li>
+      <li><b>65 os</b> (73 pour les Écaillés), 4 influences par sommet, <b>17 clips</b> dans le fichier.</li>
+      <li>Un fichier validé sert à <b>toutes les classes</b> qui l'utilisent : il n'existe qu'une fois.</li>
+    </ul>
+  </details>
+  <div class="grille">
+    <nav class="classes" id="nav" aria-label="Classes"></nav>
+    <div class="fiche" id="fiche"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span id="maj"></span>
+    <span><a id="drive" target="_blank" rel="noopener">Ouvrir le dossier Google Drive</a> · <button class="lien" id="raz">Remettre tous les fichiers en couleur</button></span>
+  </div>
+</footer>
+
+<dialog id="v3d">
+  <div class="vh">
+    <b id="vtitre"></b>
+    <select id="vclip" aria-label="Animation"></select>
+    <button id="vfermer">Fermer</button>
+  </div>
+  <div id="scene"><div class="charge" id="vcharge">Chargement…</div><div class="vinfo" id="vinfo"></div></div>
+</dialog>
+
+<script src="data.js"></script>
+<script>
+const D = window.DONNEES;
+const ROLES = ["Tank","Mêlée","Tireur","Assassin","Mage","Soin","Soutien"];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+
+// Mémoire des fichiers déjà pris (dans ce navigateur seulement)
+const CLE = "tld-fichiers-pris-v1";
+let pris = {};
+try { pris = JSON.parse(localStorage.getItem(CLE) || "{}") || {}; } catch(e) { pris = {}; }
+const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(pris)); } catch(e) {} };
+const dateCourte = iso => new Date(iso).toLocaleDateString("fr-FR", {day:"numeric", month:"short"});
+
+const peupleParId = Object.fromEntries(D.peuples.map(p => [p.id, p]));
+const factionParId = Object.fromEntries(D.factions.map(f => [f.id, f]));
+const lienDrive = id => "https://drive.google.com/uc?export=download&id=" + id;
+const voirDrive = id => "https://drive.google.com/file/d/" + id + "/view";
+
+// Tout ce qu'une classe peut télécharger
+function fichiersClasse(c){
+  const out = [];
+  for (const pid of c.peuples) for (const co of peupleParId[pid].corps)
+    out.push(co.etat === "pret" ? {id: co.id, drive: co.drive, pret: true} : {id: co.id, pret: false});
+  for (const a of D.armures) if (a.faction === c.faction && a.niveau <= c.armureMax) out.push({id: a.id, pret: a.etat === "pret"});
+  for (const o of D.objets) if (o.faction === c.faction && o.classes.includes(c.nom)) {
+    if (o.etat === "pret") for (const v of o.versions) out.push({id: v.id, drive: v.drive, pret: true});
+    else out.push({id: o.id, pret: false});
+  }
+  return out;
+}
+function bilan(c){
+  const f = fichiersClasse(c);
+  const prets = f.filter(x => x.pret), deja = prets.filter(x => pris[x.id]);
+  return {total: f.length, prets: prets.length, deja: deja.length, nouveaux: prets.filter(x => !pris[x.id])};
+}
+
+let etat = {f: "house", c: null};
+
+function lireAdresse(){
+  const [f, c] = location.hash.replace("#","").split("/");
+  if (factionParId[f]) etat.f = f;
+  const cls = D.classes.filter(x => x.faction === etat.f);
+  etat.c = cls.find(x => slug(x.nom) === c) || cls[0];
+}
+function aller(f, c){ history.replaceState(null, "", "#" + f + "/" + slug(c.nom)); lireAdresse(); tout(); }
+
+function tout(){
+  document.documentElement.dataset.f = etat.f;
+  const fac = factionParId[etat.f];
+  $("#tabs").innerHTML = D.factions.map(f => `<button class="tab" role="tab" aria-selected="${f.id===etat.f}" data-f="${f.id}"><b>${esc(f.nom)}</b><span>${esc(f.fr)} · DAoC ${esc(f.daoc)}</span></button>`).join("");
+  $("#tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { const f = b.dataset.f; aller(f, D.classes.find(x => x.faction === f)); window.scrollTo({top:0}); });
+  // menu des classes
+  const cls = D.classes.filter(x => x.faction === etat.f);
+  let h = "";
+  for (const r of ROLES) {
+    const l = cls.filter(x => x.role === r); if (!l.length) continue;
+    h += `<div class="role">${r}</div>`;
+    for (const c of l) {
+      const b = bilan(c);
+      const m = b.nouveaux.length ? `<span class="mini new" title="fichiers prêts pas encore téléchargés">${b.nouveaux.length} à prendre</span>` : (b.prets ? `<span class="mini">à jour</span>` : `<span class="mini">en cours</span>`);
+      h += `<button class="cl" data-c="${esc(c.nom)}" aria-current="${c===etat.c}"><span class="num">${c.num}</span><span class="nm"><b>${esc(c.nom)}</b><span>DAoC ${esc(c.daoc)}</span></span>${m}</button>`;
+    }
+  }
+  $("#nav").innerHTML = h;
+  $("#nav").querySelectorAll(".cl").forEach(b => b.onclick = () => { aller(etat.f, D.classes.find(x => x.nom === b.dataset.c)); if (innerWidth < 900) $("#fiche").scrollIntoView({behavior:"smooth"}); });
+  fiche(etat.c, fac);
+  $("#maj").textContent = "Mis à jour le " + D.maj + ". Ce qui est gris est mémorisé dans ton navigateur.";
+  $("#drive").href = D.driveRacine;
+}
+
+function tuileCorps(co, p){
+  const nomSexe = co.sexe;
+  if (co.etat !== "pret") {
+    const img = co.dessin ? `<img class="dessin" src="${co.dessin}" alt="Dessin ${esc(p.nom)} ${nomSexe}" loading="lazy"><span class="badge-prod">${esc(co.etape||"En cours de production")}</span>` : `<div class="ph-txt"><b>En cours de production</b>Le fichier arrive ici dès qu'il est validé.</div>`;
+    return `<div class="tuile enprod"><div class="vue">${img}<span class="sexe">${nomSexe}</span></div><div class="pied"><span class="fn">${co.code}</span><span class="etat">◌ En cours de production</span></div></div>`;
+  }
+  const ok = pris[co.id];
+  const seg = co.dessin ? `<div class="seg"><button aria-pressed="false" data-v="dessin">Dessin</button><button aria-pressed="true" data-v="rendu">3D</button></div>` : "";
+  return `<div class="tuile ${ok?"pris-ok":""}" data-id="${co.id}">
+    <div class="vue" data-rendu="${co.rendu}" data-dessin="${co.dessin||""}">${seg}<img src="${co.rendu}" alt="Rendu 3D ${esc(p.nom)} ${nomSexe}" loading="lazy"><span class="sexe">${nomSexe}</span><span class="coche">✓ Déjà chez toi</span></div>
+    <div class="pied">
+      <span class="fn" title="${esc(co.fichier)}">${esc(co.fichier)} · ${co.taille} · ${co.hauteur} dans le fichier</span>
+      <div class="acts">
+        <button class="btn sm" data-3d="${co.glb}" data-t="${esc(p.nom+" · "+nomSexe)}">Voir en 3D</button>
+        <a class="btn sm pri" href="${lienDrive(co.drive)}" target="_blank" rel="noopener" data-pris="${co.id}">⬇ Télécharger</a>
+      </div>
+      <span class="pris">✓ Téléchargé le ${ok?dateCourte(ok):""} · <a href="${voirDrive(co.drive)}" target="_blank" rel="noopener">voir dans le Drive</a></span>
+    </div></div>`;
+}
+
+function fiche(c, fac){
+  const b = bilan(c);
+  const arm = fac.armures.find(a => a.niveau === c.armureMax);
+  const pc = n => b.total ? (n / b.total * 100) : 0;
+  let h = `<div class="tete">
+    <h1>${esc(c.nom)}</h1>
+    <div class="tags">
+      <span class="tag daoc">DAoC : ${esc(c.daoc)}</span>
+      <span class="tag">${esc(c.role)}</span>
+      <span class="tag">Classe ${c.num} · ${esc(fac.nom)}</span>
+      <span class="tag">Armure max : N${arm.niveau} ${esc(arm.nom)} (${esc(arm.daoc)})</span>
+    </div>
+    <div class="bilan">
+      <div class="barre">
+        <div class="t"><span><b>${b.prets}</b> prêts sur ${b.total} fichiers · <b>${b.deja}</b> déjà chez toi</span><span>${b.total-b.prets} en production</span></div>
+        <div class="track"><i style="width:${pc(b.deja)}%;background:var(--done)"></i><i style="width:${pc(b.prets-b.deja)}%;background:var(--ok)"></i></div>
+      </div>
+      <button class="btn pri" id="toutPrendre" ${b.nouveaux.length?"":"disabled"}>⬇ ${b.nouveaux.length ? "Télécharger les " + b.nouveaux.length + " nouveaux" : "Rien de nouveau"}</button>
+    </div>
+  </div>`;
+
+  // Peuples
+  h += `<section class="bloc"><h2>Peuples jouables · corps niveau 0</h2><div class="peuples">`;
+  for (const pid of c.peuples) {
+    const p = peupleParId[pid];
+    const alerte = p.particularites.length ? `<div class="alerte"><i class="tri" title="Particularité"></i><div><b>Particularité</b><ul>${p.particularites.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>` : "";
+    h += `<div class="peuple"><div class="ph"><h3>${esc(p.nom)}</h3><span class="tag daoc">DAoC : ${esc(p.daoc)}</span><span class="tag">${esc(p.taille)}</span>${p.particularites.length?'<i class="tri" title="Particularité, lire la note"></i>':""}</div>${alerte}<div class="duo">${p.corps.map(co => tuileCorps(co, p)).join("")}</div></div>`;
+  }
+  h += `</div></section>`;
+
+  // Armures
+  h += `<section class="bloc"><h2>Armures que la classe peut porter</h2><div class="armures"><div class="ar th"><div>Niveau</div><div>Palier 1</div><div>Palier 2</div><div>Épique</div></div>`;
+  for (const a of fac.armures.filter(a => a.niveau <= c.armureMax)) {
+    const cells = ["Palier 1","Palier 2","Épique"].map(pal => { const it = D.armures.find(x => x.faction===c.faction && x.niveau===a.niveau && x.palier===pal); return `<div><span class="chip ${it.etat==="pret"?"ok":""}">${it.etat==="pret"?"Prêt":"En cours"}</span></div>`; }).join("");
+    h += `<div class="ar"><div class="lv"><b>N${a.niveau} ${esc(a.nom)}</b><span>DAoC ${esc(a.daoc)}</span></div>${cells}</div>`;
+  }
+  h += `</div></section>`;
+
+  // Objets
+  const objs = D.objets.filter(o => o.faction === c.faction && o.classes.includes(c.nom));
+  objs.sort((a,b) => (b.etat==="pret") - (a.etat==="pret"));
+  h += `<section class="bloc"><h2>Armes, boucliers, objets</h2><div class="objets">`;
+  for (const o of objs) {
+    if (o.etat !== "pret") { h += `<div class="obj enprod"><span class="g">${esc(o.groupe)}</span><b>${esc(o.nom)}</b><p>${esc(o.quoi)}</p><span class="etat">◌ En cours de production</span></div>`; continue; }
+    h += `<div class="obj pret"><div class="vue" data-rendu="${o.rendu}" data-dessin="${o.dessin}"><div class="seg"><button aria-pressed="false" data-v="dessin">Dessin</button><button aria-pressed="true" data-v="rendu">3D</button></div><img src="${o.rendu}" alt="${esc(o.nom)} en main" loading="lazy"></div>
+      <div><span class="g">${esc(o.groupe)}</span><br><b>${esc(o.nom)}</b><p>${esc(o.quoi)}</p>
+      <div class="vers">${o.versions.map(v => `<div class="ver ${pris[v.id]?"pris-ok":""}" data-id="${v.id}"><div class="l"><b>${esc(v.label)}</b><span class="fn">${esc(v.fichier)} · ${v.taille}</span></div><button class="btn sm" data-3d="${v.glb}" data-t="${esc(o.nom+" · "+v.label)}" data-objet="1">3D</button><a class="btn sm pri" href="${lienDrive(v.drive)}" target="_blank" rel="noopener" data-pris="${v.id}">⬇</a></div>`).join("")}</div>
+      <ul class="notes">${o.notes.map(n => `<li><i class="tri"></i><span>${esc(n)}</span></li>`).join("")}</ul></div></div>`;
+  }
+  h += `</div></section>`;
+  $("#fiche").innerHTML = h;
+  brancher();
+}
+
+function marquer(id){ if (!pris[id]) { pris[id] = new Date().toISOString(); sauver(); } }
+
+function brancher(){
+  document.querySelectorAll(".seg button").forEach(b => b.onclick = e => {
+    const vue = b.closest(".vue"), img = vue.querySelector("img");
+    vue.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x===b));
+    img.src = vue.dataset[b.dataset.v]; img.classList.toggle("dessin", b.dataset.v === "dessin");
+  });
+  document.querySelectorAll("[data-pris]").forEach(a => a.addEventListener("click", () => { marquer(a.dataset.pris); setTimeout(tout, 50); }));
+  document.querySelectorAll("[data-3d]").forEach(b => b.onclick = () => ouvrir3D(b.dataset["3d"], b.dataset.t, !!b.dataset.objet));
+  const tp = $("#toutPrendre");
+  if (tp) tp.onclick = async () => {
+    const l = bilan(etat.c).nouveaux;
+    for (const x of l) {
+      const a = document.createElement("a"); a.href = lienDrive(x.drive); a.target = "_blank"; a.rel = "noopener";
+      document.body.append(a); a.click(); a.remove(); marquer(x.id);
+      await new Promise(r => setTimeout(r, 700));
+    }
+    tout();
+  };
+}
+
+$("#raz").onclick = () => { if (confirm("Remettre tous les fichiers en couleur, comme si rien n'était téléchargé ?")) { pris = {}; sauver(); tout(); } };
+window.addEventListener("hashchange", () => { lireAdresse(); tout(); });
+
+// Visionneuse 3D (three.js chargé seulement à l'ouverture)
+let V = null;
+async function ouvrir3D(url, titre, objet){
+  const dlg = $("#v3d"); $("#vtitre").textContent = titre; $("#vcharge").style.display = "grid"; $("#vcharge").textContent = "Chargement…"; $("#vinfo").textContent = "";
+  dlg.showModal();
+  try {
+    if (!V) V = await initVue();
+    await V.charger(url, objet);
+  } catch(e) { $("#vcharge").textContent = "Impossible d'afficher la 3D ici. Le téléchargement marche quand même."; console.error(e); }
+}
+$("#vfermer").onclick = () => $("#v3d").close();
+$("#v3d").addEventListener("close", () => V && V.stop());
+
+async function initVue(){
+  const THREE = await import("three");
+  const {GLTFLoader} = await import("three/addons/loaders/GLTFLoader.js");
+  const {OrbitControls} = await import("three/addons/controls/OrbitControls.js");
+  const box = $("#scene");
+  const r = new THREE.WebGLRenderer({antialias:true}); r.setPixelRatio(Math.min(devicePixelRatio,2)); r.outputColorSpace = THREE.SRGBColorSpace;
+  box.prepend(r.domElement);
+  const sc = new THREE.Scene(); sc.background = new THREE.Color(0x202225);
+  sc.add(new THREE.HemisphereLight(0xffffff, 0x445544, 1.6));
+  const d = new THREE.DirectionalLight(0xffffff, 2.3); d.position.set(2,4,3); sc.add(d);
+  const d2 = new THREE.DirectionalLight(0xbcd0ff, .9); d2.position.set(-3,2,-2); sc.add(d2);
+  const grid = new THREE.GridHelper(4, 16, 0x555555, 0x333333); sc.add(grid);
+  const cam = new THREE.PerspectiveCamera(30, 1, .01, 100);
+  const ctl = new OrbitControls(cam, r.domElement); ctl.enableDamping = true;
+  const clock = new THREE.Clock(); let mixer = null, modele = null, run = false, clips = [];
+  const taille = () => { const w = box.clientWidth, h = box.clientHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  new ResizeObserver(taille).observe(box);
+  function boucle(){ if (!run) return; requestAnimationFrame(boucle); const dt = clock.getDelta(); if (mixer) mixer.update(dt); ctl.update(); r.render(sc, cam); }
+  const sel = $("#vclip");
+  sel.onchange = () => { if (!mixer) return; mixer.stopAllAction(); const c = clips.find(x => x.name === sel.value); if (c) mixer.clipAction(c).play(); };
+  return {
+    stop(){ run = false; },
+    async charger(url, objet){
+      if (modele) { sc.remove(modele); modele = null; mixer = null; }
+      const g = await new GLTFLoader().loadAsync(url);
+      modele = g.scene; if (objet) modele.rotation.y = -Math.PI/2;
+      sc.add(modele); clips = g.animations;
+      let tris = 0; modele.traverse(m => { if (m.isMesh) { const ge = m.geometry; tris += (ge.index ? ge.index.count : ge.attributes.position.count) / 3; } });
+      const b = new THREE.Box3().setFromObject(modele), s = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
+      modele.position.y -= b.min.y; c.y -= b.min.y;
+      grid.scale.setScalar(Math.max(s.x, s.y, s.z) / 2);
+      const R = Math.max(s.x, s.y, s.z); cam.position.set(c.x + R*.9, c.y + R*.25, c.z + R*1.9); ctl.target.copy(c); ctl.update();
+      sel.innerHTML = clips.length ? clips.map(x => `<option>${x.name}</option>`).join("") : "<option>Pas d'animation</option>";
+      sel.disabled = !clips.length;
+      if (clips.length) { mixer = new THREE.AnimationMixer(modele); const idle = clips.find(x => x.name === "Idle_Loop") || clips[0]; sel.value = idle.name; mixer.clipAction(idle).play(); }
+      $("#vinfo").textContent = `${Math.round(tris).toLocaleString("fr-FR")} triangles · ${s.y.toFixed(2).replace(".",",")} m de haut dans le fichier · ${clips.length} clips · glisser pour tourner`;
+      $("#vcharge").style.display = "none";
+      taille(); run = true; clock.getDelta(); boucle();
+    }
+  };
+}
+
+lireAdresse(); tout();
+</script>
+</body>
+</html>
