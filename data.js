@@ -414,7 +414,14 @@ window.DONNEES = {
      "id": "corps:B-HUM-M",
      "code": "CORPS-B-HUM-M",
      "sexe": "Homme",
-     "etat": "prod"
+     "etat": "pret",
+     "fichier": "the-burned_humain-homme_niv0_1m75_15k.glb",
+     "glb": "assets/glb/the-burned_humain-homme_niv0_1m75_15k.glb",
+     "drive": "1aaZUE-tOd-_y-vWBBXMwSW-OXpbAGwF2",
+     "taille": "1,8 Mo",
+     "rendu": "assets/img/3d_the-burned_humain-homme_niv0_1m75.webp",
+     "hauteur": "1,77 m",
+     "dessin": "assets/img/dessin_the-burned_humain-homme.jpg"
     },
     {
      "id": "corps:B-HUM-F",
