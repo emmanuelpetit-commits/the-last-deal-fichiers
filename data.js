@@ -1004,8 +1004,14 @@ window.DONNEES = {
      "daoc": "Minstrel"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_house_01.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_house_01.webp",
+   "fichier": "the-house_01-sabre.glb",
+   "glb": "assets/glb/the-house_01-sabre.glb",
+   "drive": "16CdrNNtm79mwD1R5tl1v6lRUzRQ7-0B3",
+   "taille": "2,3 Mo",
+   "rendu": "assets/img/3d_arme_house_01.webp",
+   "dessin": "assets/img/arme_house_01.webp"
   },
   {
    "id": "objet:house-02",
@@ -1040,8 +1046,14 @@ window.DONNEES = {
      "daoc": "Minstrel"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_house_02.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_house_02.webp",
+   "fichier": "the-house_02-estoc.glb",
+   "glb": "assets/glb/the-house_02-estoc.glb",
+   "drive": "1pWLNk3rqKkum8JBYHUFF5q_dzLVb7rXI",
+   "taille": "2,3 Mo",
+   "rendu": "assets/img/3d_arme_house_02.webp",
+   "dessin": "assets/img/arme_house_02.webp"
   },
   {
    "id": "objet:house-03",
@@ -1068,8 +1080,14 @@ window.DONNEES = {
      "daoc": "Cleric"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_house_03.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_house_03.webp",
+   "fichier": "the-house_03-matraque.glb",
+   "glb": "assets/glb/the-house_03-matraque.glb",
+   "drive": "1KSLEcRGz5GCscDj-2xh1J-d3gsc-6gBv",
+   "taille": "2,0 Mo",
+   "rendu": "assets/img/3d_arme_house_03.webp",
+   "dessin": "assets/img/arme_house_03.webp"
   },
   {
    "id": "objet:house-05",
@@ -1088,8 +1106,14 @@ window.DONNEES = {
      "daoc": "Paladin"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_house_05.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_house_05.webp",
+   "fichier": "the-house_05-masse-sapeur.glb",
+   "glb": "assets/glb/the-house_05-masse-sapeur.glb",
+   "drive": "1mFpjp-Z5w6TLXfxy8WBLUbbTgJRUwKnj",
+   "taille": "2,2 Mo",
+   "rendu": "assets/img/3d_arme_house_05.webp",
+   "dessin": "assets/img/arme_house_05.webp"
   },
   {
    "id": "objet:house-06",
@@ -1104,8 +1128,14 @@ window.DONNEES = {
      "daoc": "Armsman"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_house_06.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_house_06.webp",
+   "fichier": "the-house_06-lance-cavalerie.glb",
+   "glb": "assets/glb/the-house_06-lance-cavalerie.glb",
+   "drive": "1Kd_oi6zTSqKD6-hdlDcE3JtzUoNKgsF1",
+   "taille": "2,6 Mo",
+   "rendu": "assets/img/3d_arme_house_06.webp",
+   "dessin": "assets/img/arme_house_06.webp"
   },
   {
    "id": "objet:house-07",
@@ -1136,8 +1166,14 @@ window.DONNEES = {
      "daoc": "Friar"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_house_07.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_house_07.webp",
+   "fichier": "the-house_07-baton-mage.glb",
+   "glb": "assets/glb/the-house_07-baton-mage.glb",
+   "drive": "1owKyA_u2MTgPMlMNZCG-3rU9oy-IHY_r",
+   "taille": "3,1 Mo",
+   "rendu": "assets/img/3d_arme_house_07.webp",
+   "dessin": "assets/img/arme_house_07.webp"
   },
   {
    "id": "objet:house-08",
@@ -1164,8 +1200,14 @@ window.DONNEES = {
      "daoc": "Minstrel"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_house_08.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_house_08.webp",
+   "fichier": "the-house_08-couteau-lancer.glb",
+   "glb": "assets/glb/the-house_08-couteau-lancer.glb",
+   "drive": "1tJiRMX8mDPC3LdBUHpvU1krXCIU6UOAi",
+   "taille": "1,8 Mo",
+   "rendu": "assets/img/3d_arme_house_08.webp",
+   "dessin": "assets/img/arme_house_08.webp"
   },
   {
    "id": "objet:house-09",
@@ -1180,8 +1222,14 @@ window.DONNEES = {
      "daoc": "Scout"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_house_09.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_house_09.webp",
+   "fichier": "the-house_09-fusil.glb",
+   "glb": "assets/glb/the-house_09-fusil.glb",
+   "drive": "145jg3YrVFRtEudOj0w94UsHkqaUKoH5W",
+   "taille": "2,5 Mo",
+   "rendu": "assets/img/3d_arme_house_09.webp",
+   "dessin": "assets/img/arme_house_09.webp"
   },
   {
    "id": "objet:house-10",
