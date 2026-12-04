@@ -1264,8 +1264,14 @@ window.DONNEES = {
      "daoc": "Minstrel"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_house_10.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_house_10.webp",
+   "fichier": "the-house_10-petit-bouclier.glb",
+   "glb": "assets/glb/the-house_10-petit-bouclier.glb",
+   "drive": "1q7OCpGTh8OOMHPo3MniXZhe7H6zrzU1L",
+   "taille": "2,5 Mo",
+   "rendu": "assets/img/3d_arme_house_10.webp",
+   "dessin": "assets/img/arme_house_10.webp"
   },
   {
    "id": "objet:house-11",
@@ -1292,8 +1298,14 @@ window.DONNEES = {
      "daoc": "Minstrel"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_house_11.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_house_11.webp",
+   "fichier": "the-house_11-bouclier-moyen.glb",
+   "glb": "assets/glb/the-house_11-bouclier-moyen.glb",
+   "drive": "1whKkimzY3kLck1Si1QFTppXTB3Lnzxpx",
+   "taille": "2,3 Mo",
+   "rendu": "assets/img/3d_arme_house_11.webp",
+   "dessin": "assets/img/arme_house_11.webp"
   },
   {
    "id": "objet:house-12",
@@ -1312,8 +1324,14 @@ window.DONNEES = {
      "daoc": "Paladin"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_house_12.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_house_12.webp",
+   "fichier": "the-house_12-grand-bouclier.glb",
+   "glb": "assets/glb/the-house_12-grand-bouclier.glb",
+   "drive": "1UUmvAwo-uXL-gZZZhaEt9MewNClyAgwZ",
+   "taille": "2,7 Mo",
+   "rendu": "assets/img/3d_arme_house_12.webp",
+   "dessin": "assets/img/arme_house_12.webp"
   },
   {
    "id": "objet:house-13",
@@ -1328,8 +1346,14 @@ window.DONNEES = {
      "daoc": "Minstrel"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_house_13.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_house_13.webp",
+   "fichier": "the-house_13-clairon.glb",
+   "glb": "assets/glb/the-house_13-clairon.glb",
+   "drive": "1mheQiY_H0s4Lzt_l28uyvv8T4OWTIXxv",
+   "taille": "1,5 Mo",
+   "rendu": "assets/img/3d_arme_house_13.webp",
+   "dessin": "assets/img/arme_house_13.webp"
   },
   {
    "id": "objet:house-14",
@@ -1344,8 +1368,14 @@ window.DONNEES = {
      "daoc": "Paladin"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_house_14.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_house_14.webp",
+   "fichier": "the-house_14-etendard-dorsal.glb",
+   "glb": "assets/glb/the-house_14-etendard-dorsal.glb",
+   "drive": "1uVBPFb9yTAtNugvNWe_ergHY4d45w6g0",
+   "taille": "3,2 Mo",
+   "rendu": "assets/img/3d_arme_house_14.webp",
+   "dessin": "assets/img/arme_house_14.webp"
   },
   {
    "id": "objet:house-15",
@@ -1360,8 +1390,14 @@ window.DONNEES = {
      "daoc": ""
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_house_15.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_house_15.webp",
+   "fichier": "the-house_15-cape.glb",
+   "glb": "assets/glb/the-house_15-cape.glb",
+   "drive": "1pyb1l7AKQD6SdVM7TdK242sGpQuIh9y7",
+   "taille": "2,5 Mo",
+   "rendu": "assets/img/3d_arme_house_15.webp",
+   "dessin": "assets/img/arme_house_15.webp"
   },
   {
    "id": "objet:river-01",
@@ -1400,8 +1436,14 @@ window.DONNEES = {
      "daoc": "Warden"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_river_01.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_river_01.webp",
+   "fichier": "the-river_01-coutelas.glb",
+   "glb": "assets/glb/the-river_01-coutelas.glb",
+   "drive": "1y42T-c9tmja_vhVfFG17ScqR0fE8efds",
+   "taille": "2,8 Mo",
+   "rendu": "assets/img/3d_arme_river_01.webp",
+   "dessin": "assets/img/arme_river_01.webp"
   },
   {
    "id": "objet:river-02",
@@ -1432,8 +1474,14 @@ window.DONNEES = {
      "daoc": "Nightshade"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_river_02.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_river_02.webp",
+   "fichier": "the-river_02-couteau-chasse.glb",
+   "glb": "assets/glb/the-river_02-couteau-chasse.glb",
+   "drive": "1C--9Id0FHYK1eRAtUQ2lfeD9muU0ds4w",
+   "taille": "3,0 Mo",
+   "rendu": "assets/img/3d_arme_river_02.webp",
+   "dessin": "assets/img/arme_river_02.webp"
   },
   {
    "id": "objet:river-03",
@@ -1456,8 +1504,14 @@ window.DONNEES = {
      "daoc": "Nightshade"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_river_03.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_river_03.webp",
+   "fichier": "the-river_03-hachette.glb",
+   "glb": "assets/glb/the-river_03-hachette.glb",
+   "drive": "1Laexo25M84X3FY4TKVl7ZebTwpscPzAd",
+   "taille": "2,8 Mo",
+   "rendu": "assets/img/3d_arme_river_03.webp",
+   "dessin": "assets/img/arme_river_03.webp"
   },
   {
    "id": "objet:river-04",
@@ -1492,8 +1546,14 @@ window.DONNEES = {
      "daoc": "Warden"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_river_04.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_river_04.webp",
+   "fichier": "the-river_04-massue.glb",
+   "glb": "assets/glb/the-river_04-massue.glb",
+   "drive": "1oipFWpfEw1F7fXdKLwWE4g__nHiRvMEh",
+   "taille": "2,2 Mo",
+   "rendu": "assets/img/3d_arme_river_04.webp",
+   "dessin": "assets/img/arme_river_04.webp"
   },
   {
    "id": "objet:river-05",
@@ -1512,8 +1572,14 @@ window.DONNEES = {
      "daoc": "Champion"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_river_05.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_river_05.webp",
+   "fichier": "the-river_05-cognee.glb",
+   "glb": "assets/glb/the-river_05-cognee.glb",
+   "drive": "1lSvwh_lHoAElAXQrykPQqU7TaDQRCSc4",
+   "taille": "2,8 Mo",
+   "rendu": "assets/img/3d_arme_river_05.webp",
+   "dessin": "assets/img/arme_river_05.webp"
   },
   {
    "id": "objet:river-06",
@@ -1532,8 +1598,14 @@ window.DONNEES = {
      "daoc": "Champion"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_river_06.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_river_06.webp",
+   "fichier": "the-river_06-grande-epee.glb",
+   "glb": "assets/glb/the-river_06-grande-epee.glb",
+   "drive": "1bOE8zgVfIzXh6-G12zLECsEui_eB7WUo",
+   "taille": "3,1 Mo",
+   "rendu": "assets/img/3d_arme_river_06.webp",
+   "dessin": "assets/img/arme_river_06.webp"
   },
   {
    "id": "objet:river-08",
@@ -1548,8 +1620,14 @@ window.DONNEES = {
      "daoc": "Hero"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_river_08.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_river_08.webp",
+   "fichier": "the-river_08-epieu.glb",
+   "glb": "assets/glb/the-river_08-epieu.glb",
+   "drive": "1F3DhARyu9TgxRrlT2qwcqAI8fZoCxCyt",
+   "taille": "2,7 Mo",
+   "rendu": "assets/img/3d_arme_river_08.webp",
+   "dessin": "assets/img/arme_river_08.webp"
   },
   {
    "id": "objet:river-09",
@@ -1572,8 +1650,14 @@ window.DONNEES = {
      "daoc": "Mentalist"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_river_09.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_river_09.webp",
+   "fichier": "the-river_09-baton-feuillu.glb",
+   "glb": "assets/glb/the-river_09-baton-feuillu.glb",
+   "drive": "17cSJn5Z1lmfM3EBcQz1fCGKZArPLrOZl",
+   "taille": "2,5 Mo",
+   "rendu": "assets/img/3d_arme_river_09.webp",
+   "dessin": "assets/img/arme_river_09.webp"
   },
   {
    "id": "objet:river-10",
@@ -1588,8 +1672,14 @@ window.DONNEES = {
      "daoc": "Ranger"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_river_10.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_river_10.webp",
+   "fichier": "the-river_10-carabine.glb",
+   "glb": "assets/glb/the-river_10-carabine.glb",
+   "drive": "13Lc-N_9kvuCcyQJGh8L4E6ODqnPntiHx",
+   "taille": "2,3 Mo",
+   "rendu": "assets/img/3d_arme_river_10.webp",
+   "dessin": "assets/img/arme_river_10.webp"
   },
   {
    "id": "objet:river-13",
@@ -1624,8 +1714,14 @@ window.DONNEES = {
      "daoc": "Warden"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_river_13.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_river_13.webp",
+   "fichier": "the-river_13-petit-bouclier.glb",
+   "glb": "assets/glb/the-river_13-petit-bouclier.glb",
+   "drive": "130TrplS8w7Mtg9CqPIy6J6AiDE6GcNsz",
+   "taille": "2,2 Mo",
+   "rendu": "assets/img/3d_arme_river_13.webp",
+   "dessin": "assets/img/arme_river_13.webp"
   },
   {
    "id": "objet:river-14",
@@ -1648,8 +1744,14 @@ window.DONNEES = {
      "daoc": "Warden"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_river_14.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_river_14.webp",
+   "fichier": "the-river_14-bouclier-rond.glb",
+   "glb": "assets/glb/the-river_14-bouclier-rond.glb",
+   "drive": "1YxrUCIRezkCWZNySiiIiI4iNQC9EwPEG",
+   "taille": "2,5 Mo",
+   "rendu": "assets/img/3d_arme_river_14.webp",
+   "dessin": "assets/img/arme_river_14.webp"
   },
   {
    "id": "objet:river-15",
@@ -1664,8 +1766,14 @@ window.DONNEES = {
      "daoc": "Hero"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_river_15.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_river_15.webp",
+   "fichier": "the-river_15-grand-bouclier.glb",
+   "glb": "assets/glb/the-river_15-grand-bouclier.glb",
+   "drive": "1Q9YSpryXBIMhyM8w2XYpnpUsyzb1MkYZ",
+   "taille": "2,3 Mo",
+   "rendu": "assets/img/3d_arme_river_15.webp",
+   "dessin": "assets/img/arme_river_15.webp"
   },
   {
    "id": "objet:river-16",
@@ -1680,8 +1788,14 @@ window.DONNEES = {
      "daoc": "Bard"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_river_16.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_river_16.webp",
+   "fichier": "the-river_16-banjo.glb",
+   "glb": "assets/glb/the-river_16-banjo.glb",
+   "drive": "1-m1kDaMNDm-xeSJLymFOfJkIlANfRqJv",
+   "taille": "2,8 Mo",
+   "rendu": "assets/img/3d_arme_river_16.webp",
+   "dessin": "assets/img/arme_river_16.webp"
   },
   {
    "id": "objet:river-17",
@@ -1696,8 +1810,14 @@ window.DONNEES = {
      "daoc": ""
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_river_17.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_river_17.webp",
+   "fichier": "the-river_17-cape.glb",
+   "glb": "assets/glb/the-river_17-cape.glb",
+   "drive": "1ksGCUQLIMmSbXhvv-c0twNLXHQFGSkNc",
+   "taille": "2,6 Mo",
+   "rendu": "assets/img/3d_arme_river_17.webp",
+   "dessin": "assets/img/arme_river_17.webp"
   },
   {
    "id": "objet:burned-01",
@@ -1732,8 +1852,14 @@ window.DONNEES = {
      "daoc": "Shadowblade"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_burned_01.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_burned_01.webp",
+   "fichier": "the-burned_01-machette.glb",
+   "glb": "assets/glb/the-burned_01-machette.glb",
+   "drive": "1N7qfRCyOdpDSVgJxOxRJtSgK_yGk3qfk",
+   "taille": "2,1 Mo",
+   "rendu": "assets/img/3d_arme_burned_01.webp",
+   "dessin": "assets/img/arme_burned_01.webp"
   },
   {
    "id": "objet:burned-02",
@@ -1764,8 +1890,14 @@ window.DONNEES = {
      "daoc": "Shadowblade"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_burned_02.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_burned_02.webp",
+   "fichier": "the-burned_02-hache.glb",
+   "glb": "assets/glb/the-burned_02-hache.glb",
+   "drive": "1O5GzJN7dI7aOIYHW4GjSp6LCY6GIrPSx",
+   "taille": "2,3 Mo",
+   "rendu": "assets/img/3d_arme_burned_02.webp",
+   "dessin": "assets/img/arme_burned_02.webp"
   },
   {
    "id": "objet:burned-03",
@@ -1784,8 +1916,14 @@ window.DONNEES = {
      "daoc": "Shadowblade"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_burned_03.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_burned_03.webp",
+   "fichier": "the-burned_03-hachette.glb",
+   "glb": "assets/glb/the-burned_03-hachette.glb",
+   "drive": "1eJcnApCLLBKhKLvbtQqgkDtUs-j1yDQn",
+   "taille": "2,2 Mo",
+   "rendu": "assets/img/3d_arme_burned_03.webp",
+   "dessin": "assets/img/arme_burned_03.webp"
   },
   {
    "id": "objet:burned-04",
@@ -1820,8 +1958,14 @@ window.DONNEES = {
      "daoc": "Shaman"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_burned_04.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_burned_04.webp",
+   "fichier": "the-burned_04-masse.glb",
+   "glb": "assets/glb/the-burned_04-masse.glb",
+   "drive": "1m0Je_AfPIpQJtbejOUj-SWFiZkYM8H2q",
+   "taille": "2,5 Mo",
+   "rendu": "assets/img/3d_arme_burned_04.webp",
+   "dessin": "assets/img/arme_burned_04.webp"
   },
   {
    "id": "objet:burned-05",
@@ -1840,8 +1984,14 @@ window.DONNEES = {
      "daoc": "Shaman"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_burned_05.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_burned_05.webp",
+   "fichier": "the-burned_05-marteau-boule.glb",
+   "glb": "assets/glb/the-burned_05-marteau-boule.glb",
+   "drive": "1Asb4y0kT1XoHNhjQWpkQmawaMuP8QElm",
+   "taille": "2,0 Mo",
+   "rendu": "assets/img/3d_arme_burned_05.webp",
+   "dessin": "assets/img/arme_burned_05.webp"
   },
   {
    "id": "objet:burned-07",
@@ -1872,8 +2022,14 @@ window.DONNEES = {
      "daoc": "Shadowblade"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_burned_07.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_burned_07.webp",
+   "fichier": "the-burned_07-grande-hache.glb",
+   "glb": "assets/glb/the-burned_07-grande-hache.glb",
+   "drive": "1AILqHZE0rs30AOSQF-b8JFAubjJ2BYVU",
+   "taille": "2,6 Mo",
+   "rendu": "assets/img/3d_arme_burned_07.webp",
+   "dessin": "assets/img/arme_burned_07.webp"
   },
   {
    "id": "objet:burned-08",
@@ -1900,8 +2056,14 @@ window.DONNEES = {
      "daoc": "Skald"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_burned_08.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_burned_08.webp",
+   "fichier": "the-burned_08-grand-marteau.glb",
+   "glb": "assets/glb/the-burned_08-grand-marteau.glb",
+   "drive": "1QCPynQc9r93DqBOx5s9mAS_N9qQqSK4j",
+   "taille": "2,5 Mo",
+   "rendu": "assets/img/3d_arme_burned_08.webp",
+   "dessin": "assets/img/arme_burned_08.webp"
   },
   {
    "id": "objet:burned-09",
@@ -1932,8 +2094,14 @@ window.DONNEES = {
      "daoc": "Hunter"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_burned_09.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_burned_09.webp",
+   "fichier": "the-burned_09-grande-lame-rail.glb",
+   "glb": "assets/glb/the-burned_09-grande-lame-rail.glb",
+   "drive": "1PMgndDYd9vU1-JdCjJc_jpfhMPzM8BLm",
+   "taille": "2,4 Mo",
+   "rendu": "assets/img/3d_arme_burned_09.webp",
+   "dessin": "assets/img/arme_burned_09.webp"
   },
   {
    "id": "objet:burned-10",
@@ -1948,8 +2116,14 @@ window.DONNEES = {
      "daoc": "Hunter"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_burned_10.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_burned_10.webp",
+   "fichier": "the-burned_10-pique.glb",
+   "glb": "assets/glb/the-burned_10-pique.glb",
+   "drive": "1BGz0n8bZMXZcgLOThVDFkudGnhNy5gN_",
+   "taille": "2,4 Mo",
+   "rendu": "assets/img/3d_arme_burned_10.webp",
+   "dessin": "assets/img/arme_burned_10.webp"
   },
   {
    "id": "objet:burned-11",
@@ -1968,8 +2142,14 @@ window.DONNEES = {
      "daoc": "Spiritmaster"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_burned_11.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_burned_11.webp",
+   "fichier": "the-burned_11-baton-lanterne.glb",
+   "glb": "assets/glb/the-burned_11-baton-lanterne.glb",
+   "drive": "1eAtuzqjMSnawhUUunsto-zcTmiFWqdMr",
+   "taille": "2,3 Mo",
+   "rendu": "assets/img/3d_arme_burned_11.webp",
+   "dessin": "assets/img/arme_burned_11.webp"
   },
   {
    "id": "objet:burned-12",
@@ -1984,8 +2164,14 @@ window.DONNEES = {
      "daoc": "Hunter"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_burned_12.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_burned_12.webp",
+   "fichier": "the-burned_12-carabine.glb",
+   "glb": "assets/glb/the-burned_12-carabine.glb",
+   "drive": "1TtdJVObQYrLFkAMO2fIpVeCH0ycPoqRT",
+   "taille": "2,3 Mo",
+   "rendu": "assets/img/3d_arme_burned_12.webp",
+   "dessin": "assets/img/arme_burned_12.webp"
   },
   {
    "id": "objet:burned-13",
@@ -2016,8 +2202,14 @@ window.DONNEES = {
      "daoc": "Shaman"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_burned_13.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_burned_13.webp",
+   "fichier": "the-burned_13-petit-bouclier.glb",
+   "glb": "assets/glb/the-burned_13-petit-bouclier.glb",
+   "drive": "1c7gD_skZ1OPP3dVUBlxf09KNwhlmDNSd",
+   "taille": "2,7 Mo",
+   "rendu": "assets/img/3d_arme_burned_13.webp",
+   "dessin": "assets/img/arme_burned_13.webp"
   },
   {
    "id": "objet:burned-14",
@@ -2048,8 +2240,14 @@ window.DONNEES = {
      "daoc": "Shaman"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_burned_14.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_burned_14.webp",
+   "fichier": "the-burned_14-bouclier-roue.glb",
+   "glb": "assets/glb/the-burned_14-bouclier-roue.glb",
+   "drive": "164ak6nn1dKZUGHC1s6wNyYOIaQ1TfHMI",
+   "taille": "2,4 Mo",
+   "rendu": "assets/img/3d_arme_burned_14.webp",
+   "dessin": "assets/img/arme_burned_14.webp"
   },
   {
    "id": "objet:burned-15",
@@ -2068,8 +2266,14 @@ window.DONNEES = {
      "daoc": "Thane"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_burned_15.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_burned_15.webp",
+   "fichier": "the-burned_15-grand-bouclier-coffre.glb",
+   "glb": "assets/glb/the-burned_15-grand-bouclier-coffre.glb",
+   "drive": "15uYPL6uID0yIv9XGHV0iIS_Z97GEwqyb",
+   "taille": "2,6 Mo",
+   "rendu": "assets/img/3d_arme_burned_15.webp",
+   "dessin": "assets/img/arme_burned_15.webp"
   },
   {
    "id": "objet:burned-16",
@@ -2084,8 +2288,14 @@ window.DONNEES = {
      "daoc": ""
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_burned_16.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_burned_16.webp",
+   "fichier": "the-burned_16-cape.glb",
+   "glb": "assets/glb/the-burned_16-cape.glb",
+   "drive": "1k6oHwS8dPffHsuaUwCdYnmm9qAIyKmN9",
+   "taille": "2,2 Mo",
+   "rendu": "assets/img/3d_arme_burned_16.webp",
+   "dessin": "assets/img/arme_burned_16.webp"
   },
   {
    "id": "objet:burned-17",
@@ -2100,8 +2310,14 @@ window.DONNEES = {
      "daoc": "Skald"
     }
    ],
-   "etat": "prod",
-   "vue": "assets/img/arme_burned_17.webp"
+   "etat": "pret",
+   "vue": "assets/img/arme_burned_17.webp",
+   "fichier": "the-burned_17-accordeon.glb",
+   "glb": "assets/glb/the-burned_17-accordeon.glb",
+   "drive": "11d94YKlyqKc6ELR_6qtsAadEU3VNRtvK",
+   "taille": "3,2 Mo",
+   "rendu": "assets/img/3d_arme_burned_17.webp",
+   "dessin": "assets/img/arme_burned_17.webp"
   }
  ],
  "planches": {
