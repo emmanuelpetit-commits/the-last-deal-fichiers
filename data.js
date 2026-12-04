@@ -391,7 +391,14 @@ window.DONNEES = {
      "id": "corps:R-ORE-F",
      "code": "CORPS-R-ORE-F",
      "sexe": "Femme",
-     "etat": "prod"
+     "etat": "pret",
+     "fichier": "the-river_oreillarde-femme_niv0_1m37_15k.glb",
+     "glb": "assets/glb/the-river_oreillarde-femme_niv0_1m37_15k.glb",
+     "drive": "1HiveR_8bv_9LA-pxCBSpMJAZYj6a7428",
+     "taille": "1,9 Mo",
+     "rendu": "assets/img/3d_the-river_oreillarde-femme_niv0_1m37.webp",
+     "hauteur": "1,74 m",
+     "dessin": "assets/img/dessin_the-river_oreillarde-femme.jpg"
     }
    ]
   },
@@ -413,7 +420,14 @@ window.DONNEES = {
      "id": "corps:B-HUM-F",
      "code": "CORPS-B-HUM-F",
      "sexe": "Femme",
-     "etat": "prod"
+     "etat": "pret",
+     "fichier": "the-burned_humaine-femme_niv0_1m75_15k.glb",
+     "glb": "assets/glb/the-burned_humaine-femme_niv0_1m75_15k.glb",
+     "drive": "1pd1VTK-u6HRovH--9NZZ-Mp87er-oqUO",
+     "taille": "1,9 Mo",
+     "rendu": "assets/img/3d_the-burned_humaine-femme_niv0_1m75.webp",
+     "hauteur": "1,80 m",
+     "dessin": "assets/img/dessin_the-burned_humaine-femme.jpg"
     }
    ]
   },
