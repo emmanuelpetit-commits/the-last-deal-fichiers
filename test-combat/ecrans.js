@@ -1,5 +1,5 @@
 // Écrans entre les missions : accueil, fiche joueur, briefing, questions, fin.
-import { PROFIL, SUS, FINAL, BLOQUE, questionsMission } from './questions.js?v=8';
+import { PROFIL, SUS, FINAL, BLOQUE, questionsMission } from './questions.js?v=10';
 
 const ecran = () => document.getElementById('ecran');
 export function montrerEcran(html) { const e = ecran(); e.innerHTML = `<div class="boite">${html}</div>`; e.classList.remove('cache'); e.scrollTop = 0; return e; }
@@ -52,7 +52,7 @@ export function formulaire(questions, texteBouton, rappel, entete = '') {
   };
 }
 
-export function ecranAccueil({ ancien, demarrer, envoyerAncien }) {
+export function ecranAccueil({ ancien, demarrer, envoyerAncien, equipe }) {
   const e = montrerEcran(`
     <h1>⚔️ The Last Deal · Test du combat</h1>
     <p>Merci de tester ! Tu vas jouer environ <b>20 minutes</b> : un petit tutoriel, puis 10 courtes missions.</p>
@@ -61,11 +61,11 @@ export function ecranAccueil({ ancien, demarrer, envoyerAncien }) {
     <p class="petit">Ce qui est enregistré : tes réponses, ton prénom et ton âge, où et quand tu touches l'écran, et ce que tu fais dans le jeu. Tout reste sur ton téléphone. À la fin, un mail tout prêt s'ouvre : c'est toi qui appuies sur Envoyer.</p>
     <p class="petit">Conseil : téléphone à l'horizontale, son coupé, deux pouces.</p>
     <button class="gros" id="go" data-zone="ecran-go">Commencer</button>
-    <button class="gros gris" id="analyse" data-zone="ecran-analyse" style="margin-top:28px">📊 Analyse des résultats (code)</button>
+    <button class="gros gris" id="analyse" data-zone="ecran-analyse" style="margin-top:28px">🔧 Espace équipe (code)</button>
     ${ancien ? `<button class="gros gris" id="ancien" data-zone="ecran-ancien">Envoyer le test interrompu de ${ancien}</button>` : ''}
   `);
   e.querySelector('#go').onclick = demarrer;
-  e.querySelector('#analyse').onclick = () => { location.href = 'analyse.html'; };
+  e.querySelector('#analyse').onclick = equipe;
   if (ancien) e.querySelector('#ancien').onclick = envoyerAncien;
 }
 
@@ -120,4 +120,60 @@ export function ecranFin({ prenom, reussies, total, envoye, mail, partager, tele
 export function ecranBloque(m, rappel) {
   formulaire(BLOQUE, 'Passer à la suite', rappel, `<div class="resultat">⚠️</div><h2 style="text-align:center">${m.titre} : pas de souci, on passe</h2>
     <p class="petit" style="text-align:center">Être bloqué, c'est exactement ce qu'on cherche à repérer. Dis-nous ce qui s'est passé.</p>`);
+}
+
+// ====================================================================== espace équipe (code) et version d'essai
+export function ecranCode(ok, retour) {
+  const e = montrerEcran(`<h2>🔧 Espace équipe</h2><p>Tape le code.</p>
+    <input id="code-equipe" type="password" inputmode="numeric" autocomplete="off" style="font-size:22px;letter-spacing:.3em;width:200px">
+    <p class="manque cache" id="faux">Code faux.</p>
+    <div class="ligne-boutons"><button class="gros" id="ok">Entrer</button><button class="gros gris" id="ret">Retour</button></div>`);
+  const i = e.querySelector('#code-equipe');
+  const essayer = () => { if (i.value.trim() === '654321') ok(); else { e.querySelector('#faux').classList.remove('cache'); i.value = ''; } };
+  e.querySelector('#ok').onclick = essayer;
+  i.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') essayer(); });
+  e.querySelector('#ret').onclick = retour;
+}
+
+export function ecranEquipe({ essai, analyse, retour }) {
+  const e = montrerEcran(`<h2>🔧 Espace équipe</h2>
+    <button class="gros" id="es">🎮 Version d'essai</button>
+    <p class="petit">Va à la mission que tu veux. Pas de questions, rien n'est enregistré ni envoyé.</p>
+    <button class="gros gris" id="an" style="margin-top:18px">📊 Analyse des résultats</button>
+    <button class="gros gris" id="ret" style="margin-top:18px">Retour à l'accueil</button>`);
+  e.querySelector('#es').onclick = essai;
+  e.querySelector('#an').onclick = analyse;
+  e.querySelector('#ret').onclick = retour;
+}
+
+const listeChangements = (l) => l && l.length ? `<ul class="nouveau-liste">${l.map((t) => `<li>${t}</li>`).join('')}</ul>` : '';
+
+export function ecranEssaiMenu(missions, CH, choisir, quitter) {
+  const lignes = missions.map((m, i) => {
+    const ch = CH[m.cle];
+    const nom = m.cle === 'tuto' ? 'Tutoriel' : m.cle === 'final_fort' ? `⭐ ${m.titre}` : `Mission ${i} · ${m.titre}`;
+    return `<div class="essai-ligne${ch ? ' change' : ''}"><button class="gros${ch ? '' : ' gris'}" data-i="${i}">${nom}${ch ? ' <span class="pastille-nouveau">CHANGÉ</span>' : ''}</button>${listeChangements(ch)}</div>`;
+  }).join('');
+  const e = montrerEcran(`<h2>🎮 Version d'essai</h2>
+    <p class="petit">Rien n'est enregistré. Les missions en jaune ont changé dans la dernière version (${CH.version}).</p>
+    <div class="essai-tout"><b>Changé partout :</b>${listeChangements(CH.tout)}</div>
+    ${lignes}
+    <button class="gros gris" id="q" style="margin-top:18px">Quitter la version d'essai</button>`);
+  e.querySelectorAll('[data-i]').forEach((b) => { b.onclick = () => choisir(+b.dataset.i); });
+  e.querySelector('#q').onclick = quitter;
+}
+
+export function ecranEssaiBriefing(m, ch, go, menu) {
+  const e = montrerEcran(`<h2>${m.titre}</h2>${ch ? `<div class="essai-tout"><b>Ce qui a changé :</b>${listeChangements(ch)}</div>` : ''}${m.briefing}
+    <div class="ligne-boutons"><button class="gros" id="go">Jouer</button><button class="gros gris" id="me">⬅ Menu</button></div>`);
+  e.querySelector('#go').onclick = go;
+  e.querySelector('#me').onclick = menu;
+}
+
+export function ecranEssaiResultat(ok, texte, rejouer, suivante, menu) {
+  const e = montrerEcran(`<div class="resultat">${ok ? '✅' : '❌'}</div><h2 style="text-align:center">${texte}</h2>
+    <div class="ligne-boutons"><button class="gros" id="re">Rejouer</button>${suivante ? '<button class="gros" id="su">Mission suivante</button>' : ''}<button class="gros gris" id="me">⬅ Menu</button></div>`);
+  e.querySelector('#re').onclick = rejouer;
+  if (suivante) e.querySelector('#su').onclick = suivante;
+  e.querySelector('#me').onclick = menu;
 }

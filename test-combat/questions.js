@@ -25,8 +25,7 @@ const SPECIFIQUES = {
     { id: 'cibler', type: 'choix', q: 'Pour le cibler, tu as préféré', options: ['Toucher son nom dans la liste', 'Toucher son corps dans le monde', 'Les deux'] },
   ],
   poison: [
-    { id: 'methode', type: 'choix', q: 'Pour enlever le poison, tu as utilisé', options: ['L\'icône 🧪 à côté de son nom', 'La roue Soigner', 'Je ne sais plus'] },
-    { id: 'icone', type: 'echelle', q: 'L\'icône 🧪 qui clignote à côté du nom était', min: 1, max: 5, bornes: ['Invisible', 'Très visible'] },
+    { id: 'reperer', type: 'echelle', q: 'Repérer QUI était empoisonné (☠️ à droite de sa barre) était', min: 1, max: 5, bornes: ['Très dur', 'Très facile'] },
   ],
   mez: [
     { id: 'zone', type: 'echelle', q: 'Le cercle au sol avant de lancer t\'a aidé à viser ?', min: 1, max: 5, bornes: ['Pas du tout', 'Beaucoup'] },

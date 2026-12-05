@@ -87,7 +87,7 @@ export const MISSIONS = [
       this.v = g[Math.floor(Math.random() * 3)];
       this.v.vie = 55;
       G.etat(this.v, 'poison', { dps: 2.5, duree: 999 });
-      G.objectif(`<b>${this.v.nom}</b> est empoisonné. Touche la fiole 🧪 à côté de son nom (ou Contrepoison dans Soigner).`);
+      G.objectif('Un allié est <b>empoisonné</b>. Trouve-le et <b>enlève le poison</b> avant qu\'il ne meure.');
     },
     ev(G, type, d) {
       if (type === 'sort' && d.id === 'contrepoison' && d.cible === this.v.nom) { G.detail('methode', d.via); G.reussir(); }
@@ -292,8 +292,8 @@ export const MISSIONS = [
     },
     maj(G) {
       const dt = G.t - this.t0;
-      if (!this.poison && dt > 10 && !this.cid.mort) { this.poison = true; G.etat(this.cid, 'poison', { dps: 3, duree: 999 }); G.msg('Cid est empoisonné !', 'erreur'); }
-      if (!this.mez && dt > 22 && !this.bob.mort) { this.mez = true; G.etat(this.bob, 'hebete', { duree: 30 }); G.msg('Bob est hébété !', 'erreur'); }
+      if (!this.poison && dt > 10 && !this.cid.mort) { this.poison = true; G.etat(this.cid, 'poison', { dps: 3, duree: 999 }); }
+      if (!this.mez && dt > 22 && !this.bob.mort) { this.mez = true; G.etat(this.bob, 'hebete', { duree: 30 }); }
       const allies = G.unites.filter((u) => u.camp === 'allie');
       if (allies.filter((u) => u.mort).length >= 2) G.echouer('Deux alliés sont morts.');
       if (G.joueur.mort) G.echouer('Tu es mort.');
@@ -301,3 +301,62 @@ export const MISSIONS = [
     },
   },
 ];
+
+// ====================================================================== version d'essai (espace équipe) : jamais dans le test des joueurs
+export const FINAL_FORT = {
+  cle: 'final_fort', titre: 'Combat final renforcé',
+  briefing: `<p>Version plus dure du combat final, pour l'équipe. Une brute, trois gobelins, <b>deux mages</b>, des <b>zones rouges</b> sous tes pieds, du poison et de l'hébétement en série.</p>
+    <p><b>Garde ton groupe en vie</b> et tue tous les ennemis.</p>`,
+  installer(G) {
+    const [ana, bob, cid] = groupe(G);
+    ana.pos.set(-1.5, 0, -4); ana.ia = 'allie'; ana.portee = 2.2; ana.dps = 5; ana.vitesse = 3;
+    bob.ia = 'allie'; bob.portee = 18; bob.dps = 3.5; cid.ia = 'allie'; cid.portee = 18; cid.dps = 3.5;
+    const brute = G.ajouter({ nom: 'Brute', camp: 'ennemi', coul: '#7a2a2a', x: -1, z: -10, vie: 320, taille: 1.3, ia: 'melee', cibleIA: ana, degats: 9, cadence: 1.5, vitesse: 2.6 });
+    for (const [x, c] of [[-6, bob], [6, cid], [0, ana]]) G.ajouter({ nom: 'Gobelin', camp: 'ennemi', coul: '#4f7a2a', taille: 0.75, x, z: -13, vie: 50, ia: 'melee', cibleIA: c, degats: 4, cadence: 1, vitesse: 3.4 });
+    const choisir = (G2) => { const a = G2.unites.filter((u) => u.camp === 'allie' && !u.mort); return a[Math.floor(Math.random() * a.length)]; };
+    G.ajouter({ nom: 'Mage', camp: 'ennemi', coul: '#d04a1a', x: 4, z: -18, vie: 90, ia: 'mage', periode: 4.5, duree: 3, degats: 30, choisir });
+    this.sorcier = G.ajouter({ nom: 'Sorcier', camp: 'ennemi', coul: '#5a1a7a', x: -5, z: -19, vie: 90, ia: 'mage', periode: 6, duree: 3.2, degats: 24, choisir });
+    this.t0 = G.t; this.evts = [[8, 'poison', cid], [16, 'hebete', bob], [27, 'poison', ana], [38, 'hebete', cid]]; this.zone = null; this.prochaineZone = G.t + 6;
+    G.cibler(brute);
+    G.objectif('<b>Garde ton groupe en vie</b> et tue tous les ennemis. Attention aux zones rouges.');
+  },
+  maj(G) {
+    const dt = G.t - this.t0;
+    while (this.evts.length && dt > this.evts[0][0]) {
+      const [, etat, u] = this.evts.shift();
+      if (u.mort) continue;
+      if (etat === 'poison') G.etat(u, 'poison', { dps: 3.5, duree: 999 });
+      else G.etat(u, 'hebete', { duree: 30 });
+    }
+    if (!this.zone && G.t > this.prochaineZone && !this.sorcier.mort) {
+      this.zone = G.zoneEnnemie({ forme: 'cercle', source: this.sorcier, rayon: 4, duree: 2, longueur: 30, largeur: 3,
+        fin: () => { this.zone = null; this.prochaineZone = G.t + 6; } });
+    }
+    const allies = G.unites.filter((u) => u.camp === 'allie');
+    if (allies.filter((u) => u.mort).length >= 2) G.echouer('Deux alliés sont morts.');
+    if (G.joueur.mort) G.echouer('Tu es mort.');
+    if (G.unites.filter((u) => u.camp === 'ennemi' && !u.mort).length === 0) G.reussir();
+  },
+};
+
+// Ce qui a changé à chaque version, par mission : affiché dans la version d'essai.
+export const CHANGEMENTS = {
+  version: 'v9 · 5 déc. soir',
+  tout: [
+    'Le cadre de la cible est en bas de l\'écran : il ne cache plus les ennemis.',
+    'Les boutons gris (familles que la classe n\'a pas) ont disparu.',
+    'Chaque sort de la roue affiche son nom.',
+    'Ciblage automatique : un sort d\'attaque vise l\'ennemi le plus proche s\'il n\'y a pas de cible.',
+    'Depuis Facebook / Messenger : le jeu se tourne tout seul à l\'horizontale.',
+    'Barres du groupe : effets positifs en icônes à gauche de la barre (🛡️ 👟), négatifs à droite (☠️ 💤 💫). Rien à toucher dessus.',
+  ],
+  tuto: ['Le texte d\'intro ne parle plus des boutons gris.'],
+  poison: ['Plus de raccourci fiole à toucher à côté du nom : il faut cibler l\'allié et lancer Contrepoison (roue Soigner).', 'La consigne ne dit plus qui est empoisonné : à toi de le repérer (☠️ à droite de sa barre).'],
+  final: ['Plus de raccourcis 🧪 / 💤 à toucher, plus de message « X est empoisonné ! » : guette les icônes à droite des barres.'],
+  mez: ['Plus besoin de cibler un garde avant le sommeil : le sort vise le plus proche.'],
+  interrompre: ['Étourdir vise le mage tout seul s\'il n\'y a pas de cible.'],
+  riposte: ['Protéger se lance sur toi sans changer de cible.', 'RIPOSTE reste 2,5 s (avant 1,5 s), ENCHAÎNER a une fenêtre plus large.', '« TOUCHÉ ! » s\'affiche sur la brute.', 'Bug corrigé : la mission pouvait rester bloquée à 2 / 2.'],
+  dos: ['DANS LE DOS / DE FLANC restent 4,5 s (avant 3 s), COUP DANS LE DOS 3 s (avant 2 s).'],
+  familier: ['Bug corrigé : le loup pouvait rester planté sans mordre.', 'Le mannequin n\'est plus caché par le cadre de cible.'],
+  final_fort: ['Nouveau : combat final plus dur, seulement dans la version d\'essai.', 'Poison et hébétement tombent sans prévenir : guette les icônes à droite des barres.'],
+};

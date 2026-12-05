@@ -32,27 +32,28 @@
 </style>
 </head>
 <body>
+<script>if (localStorage.getItem('tld-equipe') !== 'ok') { const c = prompt('Code de l\'espace équipe'); if (c && c.trim() === '654321') localStorage.setItem('tld-equipe', 'ok'); else location.href = './'; }</script>
 <header>
   <h1>⚔️ Analyse des tests de combat</h1>
-  <div class="petit">Tape le code pour voir tous les tests reçus. Sinon, colle des mails ou glisse des fichiers ci-dessous.</div>
+  <div class="petit">Colle des mails de résultats ou glisse des fichiers ci-dessous.</div>
 </header>
 <main>
   <label class="depot" id="depot">📂 Glisse les fichiers ici, ou touche pour les choisir<input type="file" id="fichiers" multiple accept=".json,.txt,.eml,application/json,text/plain" style="display:none"></label>
-  <div id="code-bloc" style="margin:12px 0">
+  <div id="code-bloc" style="margin:12px 0;display:none">
     <b>🔑 Code d'accès</b> <input id="code" type="password" style="background:#0d0f13;color:#eee;border:1px solid #444;border-radius:6px;padding:7px;font-size:15px;width:180px">
     <button class="btn" id="charger">Voir tous les résultats</button> <span id="code-info" class="petit"></span>
   </div>
   <details id="coller-bloc"><summary style="cursor:pointer;color:#ffcc33;font-weight:700">📧 Coller un ou plusieurs mails de résultats</summary>
-    <div class="petit" style="margin:6px 0">Dans le mail reçu sur thelastdealgame@gmail.com : tout sélectionner, copier, puis coller ici. Tu peux coller plusieurs mails d'un coup.</div>
+    <div class="petit" style="margin:6px 0">Dans le mail de résultats reçu : tout sélectionner, copier, puis coller ici. Tu peux coller plusieurs mails d'un coup.</div>
     <textarea id="coller" style="width:100%;min-height:90px;background:#0d0f13;color:#eee;border:1px solid #444;border-radius:6px;font-size:13px" placeholder="Colle le mail ici"></textarea>
     <button class="btn" id="lire-coller">Ajouter</button> <span id="coller-info" class="petit"></span>
   </details>
   <div id="vue"></div>
 </main>
 <script type="module">
-import { MISSIONS } from './missions.js?v=8';
-import { SUS } from './questions.js?v=8';
-import { URL_ENVOI } from './config.js?v=8';
+import { MISSIONS } from './missions.js?v=10';
+import { SUS } from './questions.js?v=10';
+import { URL_ENVOI } from './config.js?v=10';
 
 const SESSIONS = [];
 const NOMS = Object.fromEntries(MISSIONS.map((m, i) => [m.cle, i === 0 ? 'Tutoriel' : `${i}. ${m.titre}`]));

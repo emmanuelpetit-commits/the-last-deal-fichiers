@@ -1,9 +1,9 @@
 // Cœur du test : personnages, sorts, roues, joystick, caméra, opportunités, déroulé des missions.
-import { initMonde, majCamera, creerCorps, ZoneSol, LigneSol, RectSol, projeter, viser, rendre, redimensionner, M } from './monde.js?v=8';
-import { BOUTONS, SORT, sortsDe } from './sorts.js?v=8';
-import { T } from './telemetrie.js?v=8';
-import { MISSIONS } from './missions.js?v=8';
-import * as E from './ecrans.js?v=8';
+import { initMonde, majCamera, creerCorps, ZoneSol, LigneSol, RectSol, projeter, viser, rendre, redimensionner, M } from './monde.js?v=10';
+import { BOUTONS, SORT, sortsDe } from './sorts.js?v=10';
+import { T } from './telemetrie.js?v=10';
+import { MISSIONS, FINAL_FORT, CHANGEMENTS } from './missions.js?v=10';
+import * as E from './ecrans.js?v=10';
 
 const $ = (s) => document.querySelector(s);
 const PARAMS = new URLSearchParams(location.search);
@@ -737,10 +737,10 @@ function construireGroupe() {
   membres.forEach((u) => {
     const el = document.createElement('div');
     el.className = 'portrait'; el.dataset.zone = 'portrait:' + u.nom;
-    el.innerHTML = `<div class="pastille" style="background:${u.coul}"></div><div class="infos"><div class="nom"><span>${u.nom}</span><span class="pc"></span></div><div class="barre"><i></i></div></div><div class="badges"></div>`;
+    el.innerHTML = `<div class="pastille" style="background:${u.coul}"></div><div class="infos"><div class="nom"><span>${u.nom}</span><span class="pc"></span></div><div class="ligne-barre"><span class="bons"></span><div class="barre"><i></i></div><span class="mauvais"></span></div></div>`;
     el.addEventListener('pointerdown', (e) => { e.preventDefault(); if (!G.pause) G.cibler(u, 'portrait'); });
     box.appendChild(el);
-    u.portrait = { el, barre: el.querySelector('.barre i'), pc: el.querySelector('.pc'), badges: el.querySelector('.badges'), cle: '' };
+    u.portrait = { el, barre: el.querySelector('.barre i'), pc: el.querySelector('.pc'), bons: el.querySelector('.bons'), mauvais: el.querySelector('.mauvais'), cle: '' };
   });
 }
 
@@ -753,21 +753,14 @@ function majGroupe() {
     p.pc.textContent = Math.round(pc) + ' %';
     p.el.classList.toggle('cible', G.cible === u);
     p.el.classList.toggle('mort', u.mort);
-    const cle = (u.etats.poison ? 'p' : '') + (u.etats.hebete || u.etats.etourdi ? 'h' : '');
-    if (cle !== p.cle) {
-      p.cle = cle; p.badges.innerHTML = '';
-      const badge = (classe, ic, sort) => {
-        const b = document.createElement('div'); b.className = 'badge ' + classe; b.textContent = ic; b.dataset.zone = 'badge:' + classe + ':' + u.nom;
-        b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); G.emit('badge_touche', { etat: classe, nom: u.nom }); lancer(SORT[sort], 'badge', u); });
-        p.badges.appendChild(b);
-      };
-      if (u.etats.poison) badge('poison', '🧪', 'contrepoison');
-      if (u.etats.hebete || u.etats.etourdi) badge('hebete', '💤', 'reveil');
-    }
+    // effets : positifs à gauche de la barre, négatifs à droite. Juste des icônes, rien à toucher.
+    const bons = (u.etats.bulle ? '🛡️' : '') + (u.etats.vitesse ? '👟' : '') + (u.etats.renforce ? '🍖' : '');
+    const mauvais = (u.etats.poison ? '☠️' : '') + (u.etats.hebete ? '💤' : '') + (u.etats.etourdi ? '💫' : '');
+    if (bons + '|' + mauvais !== p.cle) { p.cle = bons + '|' + mauvais; p.bons.textContent = bons; p.mauvais.textContent = mauvais; }
   });
 }
 
-const icEtats = (u) => (u.etats.poison ? '🧪' : '') + (u.etats.hebete ? '💤' : '') + (u.etats.etourdi ? '💫' : '') + (u.etats.bulle ? '🛡️' : '') + (u.etats.vitesse ? '👟' : '') + (u.etats.renforce ? '🍖' : '');
+const icEtats = (u) => (u.etats.poison ? '☠️' : '') + (u.etats.hebete ? '💤' : '') + (u.etats.etourdi ? '💫' : '') + (u.etats.bulle ? '🛡️' : '') + (u.etats.vitesse ? '👟' : '') + (u.etats.renforce ? '🍖' : '');
 
 function majCadreCible() {
   const el = $('#cible'), c = G.cible;
@@ -924,6 +917,7 @@ function lancerMission(i, nouvelEssai = false) {
     G.debutEssai = G.t; G.actif = true; G.pause = false;
     G.emit('mission_debut', { essai: G.rec.essais });
   };
+  if (G.essai) { if (nouvelEssai) go(); else E.ecranEssaiBriefing(MISSIONS[i], CHANGEMENTS[MISSIONS[i].cle], go, menuEssai); return; }
   if (G.rec.essais > 1 || PARAMS.has('direct')) go();
   else E.ecranBriefing(MISSIONS[i], i, MISSIONS.length - 1, go);
 }
@@ -943,6 +937,7 @@ G.reussir = () => {
   G.emit('mission_reussie', { duree_s: +duree.toFixed(1) });
   finEssai();
   G.rec.resultat = 'reussie'; G.rec.duree_essai_s = +duree.toFixed(1);
+  if (G.essai) return setTimeout(() => resultatEssai(true, `${MISSIONS[G.iMission].titre} : réussi en ${Math.round(duree)} s`), 700);
   setTimeout(() => questions('reussie', duree), 700);
 };
 
@@ -951,6 +946,7 @@ G.echouer = (raison) => {
   G.emit('mission_ratee', { raison });
   finEssai();
   G.rec.echecs.push(raison);
+  if (G.essai) return setTimeout(() => resultatEssai(false, raison), 600);
   setTimeout(() => E.ecranEchec(raison, true, () => lancerMission(G.iMission, true), () => passer('apres_echec')), 600);
 };
 
@@ -999,6 +995,37 @@ function ecranFin(envoye) {
   });
 }
 
+// ====================================================================== version d'essai (espace équipe) : rien n'est enregistré
+function demarrerEssai() {
+  G.essai = true;
+  T.sauver = () => {}; T.sauverBientot = () => {}; T.oublier = () => {}; // ne touche jamais au test d'un vrai joueur
+  T.demarrer(); T.s.profil = { prenom: 'essai' };
+  if (!MISSIONS.includes(FINAL_FORT)) MISSIONS.push(FINAL_FORT);
+  $('#b-bloque').innerHTML = '⬅<span>Menu</span>';
+  menuEssai();
+}
+function menuEssai() {
+  G.actif = false; G.pause = true;
+  $('#hud').classList.add('cache');
+  viderMonde();
+  E.ecranEssaiMenu(MISSIONS, CHANGEMENTS, (i) => lancerMission(i), () => { location.href = location.pathname; });
+}
+function resultatEssai(ok, texte) {
+  const i = G.iMission;
+  $('#hud').classList.add('cache');
+  E.ecranEssaiResultat(ok, texte, () => lancerMission(i, true), i + 1 < MISSIONS.length ? () => lancerMission(i + 1) : null, menuEssai);
+}
+const equipeOuverte = () => localStorage.getItem('tld-equipe') === 'ok';
+function espaceEquipe() {
+  const ouvrir = () => E.ecranEquipe({
+    essai: () => { location.href = location.pathname + '?essai=1'; },
+    analyse: () => { location.href = 'analyse.html'; },
+    retour: () => { location.href = location.pathname; },
+  });
+  if (equipeOuverte()) return ouvrir();
+  E.ecranCode(() => { localStorage.setItem('tld-equipe', 'ok'); ouvrir(); }, () => { location.href = location.pathname; });
+}
+
 // ====================================================================== démarrage
 function orientation() {
   const portrait = innerHeight > innerWidth && (('ontouchstart' in window) || navigator.maxTouchPoints > 0);
@@ -1020,6 +1047,7 @@ $('#b-revoir').addEventListener('click', () => {
   E.ecranRevoir(G.mission, () => { E.cacherEcran(); G.pause = false; });
 });
 $('#b-bloque').addEventListener('click', () => {
+  if (G.essai) { if (G.actif) finEssai(); return menuEssai(); }
   if (!G.actif) return;
   const m = MISSIONS[G.iMission];
   G.emit('bloque_bouton', { objectif: $('#mission .texte').textContent, etape: m.etape ?? null });
@@ -1038,13 +1066,17 @@ viderMonde();
 requestAnimationFrame(boucle);
 
 const ancien = T.reprendre();
-if (PARAMS.has('m')) {
+if (PARAMS.has('essai')) {
+  if (equipeOuverte()) demarrerEssai();
+  else E.ecranCode(() => { localStorage.setItem('tld-equipe', 'ok'); demarrerEssai(); }, () => { location.href = location.pathname; });
+} else if (PARAMS.has('m')) {
   T.demarrer(); T.s.profil = { prenom: 'essai' };
   lancerMission(+PARAMS.get('m'));
 } else {
   E.ecranAccueil({
     ancien: ancien && !ancien.fin && ancien.profil && ancien.profil.prenom ? ancien.profil.prenom : (ancien && ancien.fin ? ancien.profil.prenom + ' (fini)' : null),
     envoyerAncien: () => { T.s = ancien; T.mail(); },
+    equipe: espaceEquipe,
     demarrer: () => {
       const d = document.documentElement;
       if (d.requestFullscreen) d.requestFullscreen().then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(() => {})).catch(() => {});

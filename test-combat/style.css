@@ -174,3 +174,16 @@ html.paysage-force .ecran { touch-action: none; }
 .item .nom-sort { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 6px; font-size: 10px; font-weight: 700;
   white-space: nowrap; color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000, 0 0 3px #000; pointer-events: none; }
 .item.survol .nom-sort { font-size: 9px; }
+
+/* Version d'essai */
+.essai-ligne { margin: 8px 0; }
+.essai-ligne.change > button { background: #ffcc33; color: #1b1f27; }
+.pastille-nouveau { background: #c63a2f; color: #fff; font-size: 11px; padding: 1px 6px; border-radius: 6px; margin-left: 6px; vertical-align: middle; }
+.nouveau-liste { margin: 4px 0 0 18px; padding: 0; font-size: 13px; color: #ffe08a; }
+.essai-tout { background: rgba(255,204,51,.1); border-left: 4px solid #ffcc33; padding: 6px 10px; border-radius: 6px; margin: 8px 0; font-size: 13px; }
+
+/* Effets sur les barres du groupe : bons à gauche, mauvais à droite */
+.portrait .ligne-barre { display: flex; align-items: center; gap: 3px; }
+.portrait .ligne-barre .barre { flex: 1; }
+.portrait .bons, .portrait .mauvais { font-size: 12px; line-height: 12px; white-space: nowrap; }
+.portrait .bons:empty, .portrait .mauvais:empty { display: none; }
