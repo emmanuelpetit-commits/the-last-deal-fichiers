@@ -2428,6 +2428,24 @@ window.DONNEES = {
    "rendu": "assets/img/3d_armure_river_2.webp",
    "dessin": "assets/img/armure_river_2.webp",
    "planche": "assets/img/planche_armure_river_2.webp"
+  },
+  {
+   "id": "armure:river-3",
+   "faction": "river",
+   "niveau": 3,
+   "nom": "Cuir renforcé",
+   "palier": 1,
+   "triangles": "26 504",
+   "pieces": "Toque, veste à plaques et col de fourrure, épaulières, ceinture, gants longs d'une pièce avec brassard, jambières, bottes",
+   "corps": "Humain homme",
+   "glb": "assets/armures/the-river_P1_N3-cuir-renforce_tout-equipe.glb",
+   "zip": "assets/armures/the-river_P1_N3-cuir-renforce.zip",
+   "fichier": "the-river_P1_N3-cuir-renforce.zip",
+   "taille": "18,7 Mo",
+   "tailleGlb": "6,3 Mo",
+   "rendu": "assets/img/3d_armure_river_3.webp",
+   "dessin": "assets/img/armure_river_3.webp",
+   "planche": "assets/img/planche_armure_river_3.webp"
   }
  ],
  "planches": {
