@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1b1f27">
+<title>The Last Deal · Test du combat</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene" data-zone="monde"></canvas>
+
+<!-- Interface de jeu -->
+<div id="hud" class="cache">
+  <div id="groupe" data-zone="groupe"></div>
+  <div id="cible" class="cache" data-zone="cadre-cible">
+    <div class="nom"></div>
+    <div class="barre"><i></i><span></span></div>
+    <div class="incant cache"><i></i><span></span></div>
+    <div class="etats"></div>
+  </div>
+  <div id="mission" data-zone="mission">
+    <div class="titre"></div>
+    <div class="texte"></div>
+    <div class="actions">
+      <button id="b-revoir" data-zone="mission-revoir">Revoir</button>
+      <button id="b-passer" class="cache" data-zone="mission-passer">Passer</button>
+    </div>
+  </div>
+  <div id="zoom" data-zone="zoom">
+    <button id="b-zoom-plus" data-zone="zoom-plus">+</button>
+    <button id="b-zoom-moins" data-zone="zoom-moins">−</button>
+  </div>
+  <div id="incant-joueur" class="cache"><i></i><span></span></div>
+  <div id="joystick" data-zone="joystick"><div class="pouce"></div></div>
+  <div id="anneau-joystick"></div>
+  <div id="boutons"></div>
+  <div id="roue" class="cache"></div>
+  <div id="carte-sort" class="cache"></div>
+  <div id="opportunites"></div>
+  <div id="messages"></div>
+  <div id="etiquettes"></div>
+</div>
+
+<!-- Écrans -->
+<div id="ecran" class="ecran"></div>
+<div id="tourne" class="cache"><div>📱↻<br>Tourne ton téléphone<br>à l'horizontale</div></div>
+
+<script type="module" src="jeu.js"></script>
+</body>
+</html>

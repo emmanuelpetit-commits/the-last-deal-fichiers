@@ -1,0 +1,116 @@
+// Écrans entre les missions : accueil, fiche joueur, briefing, questions, fin.
+import { PROFIL, SUS, FINAL, questionsMission } from './questions.js';
+
+const ecran = () => document.getElementById('ecran');
+export function montrerEcran(html) { const e = ecran(); e.innerHTML = `<div class="boite">${html}</div>`; e.classList.remove('cache'); e.scrollTop = 0; return e; }
+export function cacherEcran() { ecran().classList.add('cache'); ecran().innerHTML = ''; }
+
+// Formulaire générique. Renvoie un objet {id: réponse} au clic sur le bouton.
+export function formulaire(questions, texteBouton, rappel, entete = '') {
+  const e = montrerEcran(`${entete}<div id="qs"></div><div class="manque cache" id="manque">Il manque une réponse (en rouge).</div>
+    <button class="gros" id="valider" data-zone="ecran-valider">${texteBouton}</button>`);
+  const rep = {};
+  const qs = e.querySelector('#qs');
+  questions.forEach((q) => {
+    const bloc = document.createElement('div');
+    bloc.dataset.q = q.id;
+    bloc.innerHTML = `<label class="q">${q.q}</label>`;
+    if (q.type === 'echelle') {
+      const l = document.createElement('div'); l.className = 'echelle';
+      for (let v = q.min; v <= q.max; v++) {
+        const b = document.createElement('button'); b.textContent = v; b.dataset.zone = 'reponse';
+        b.onclick = () => { rep[q.id] = v; l.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); bloc.querySelector('label').style.color = ''; };
+        l.appendChild(b);
+      }
+      bloc.appendChild(l);
+      bloc.insertAdjacentHTML('beforeend', `<div class="bornes"><span>${q.bornes[0]}</span><span>${q.bornes[1]}</span></div>`);
+    } else if (q.type === 'choix') {
+      const l = document.createElement('div'); l.className = 'choix';
+      q.options.forEach((o) => {
+        const b = document.createElement('button'); b.textContent = o; b.dataset.zone = 'reponse';
+        b.onclick = () => { rep[q.id] = o; l.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); bloc.querySelector('label').style.color = ''; };
+        l.appendChild(b);
+      });
+      bloc.appendChild(l);
+    } else if (q.type === 'nombre') {
+      const i = document.createElement('input'); i.type = 'number'; i.inputMode = 'numeric'; i.min = 5; i.max = 99;
+      i.oninput = () => { rep[q.id] = i.value ? +i.value : undefined; };
+      bloc.appendChild(i);
+    } else {
+      const i = document.createElement(q.id === 'prenom' ? 'input' : 'textarea'); if (q.id === 'prenom') i.type = 'text';
+      i.oninput = () => { rep[q.id] = i.value.trim(); };
+      bloc.appendChild(i);
+    }
+    qs.appendChild(bloc);
+  });
+  e.querySelector('#valider').onclick = () => {
+    const manque = questions.filter((q) => (q.type === 'echelle' || q.type === 'choix' || q.obligatoire) && (rep[q.id] === undefined || rep[q.id] === ''));
+    manque.forEach((q) => { qs.querySelector(`[data-q="${q.id}"] label`).style.color = '#ff7070'; });
+    e.querySelector('#manque').classList.toggle('cache', manque.length === 0);
+    if (manque.length) { qs.querySelector(`[data-q="${manque[0].id}"]`).scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    rappel(rep);
+  };
+}
+
+export function ecranAccueil({ ancien, demarrer, envoyerAncien }) {
+  const e = montrerEcran(`
+    <h1>⚔️ The Last Deal · Test du combat</h1>
+    <p>Merci de tester ! Tu vas jouer environ <b>20 minutes</b> : un petit tutoriel, puis 10 courtes missions.</p>
+    <p>On teste <b>la logique des boutons</b> sur téléphone, pas les graphismes. Le monde est en blocs, <b>c'est moche exprès</b>.</p>
+    <p>Après chaque mission, quelques questions rapides. Réponds franchement : si c'est nul, dis-le, c'est ça qui nous aide.</p>
+    <p class="petit">Ce qui est enregistré : tes réponses, ton prénom et ton âge, où et quand tu touches l'écran, et ce que tu fais dans le jeu. Tout reste sur ton téléphone. À la fin, c'est toi qui envoies le fichier à Emmanuel.</p>
+    <p class="petit">Conseil : téléphone à l'horizontale, son coupé, deux pouces.</p>
+    <button class="gros" id="go" data-zone="ecran-go">Commencer</button>
+    ${ancien ? `<button class="gros gris" id="ancien" data-zone="ecran-ancien">Envoyer le test interrompu de ${ancien}</button>` : ''}
+  `);
+  e.querySelector('#go').onclick = demarrer;
+  if (ancien) e.querySelector('#ancien').onclick = envoyerAncien;
+}
+
+export function ecranProfil(rappel) {
+  formulaire(PROFIL, 'C\'est parti', rappel, '<h2>Qui es-tu ?</h2><p class="petit">Pour comparer les résultats selon les profils.</p>');
+}
+
+export function ecranBriefing(m, num, total, rappel) {
+  const e = montrerEcran(`<h2>${num === 0 ? 'Tutoriel' : `Mission ${num} / ${total}`} · ${m.titre}</h2>${m.briefing}
+    <button class="gros" id="go" data-zone="ecran-go">${num === 0 ? 'Commencer le tutoriel' : 'C\'est parti'}</button>`);
+  e.querySelector('#go').onclick = rappel;
+}
+
+export function ecranRevoir(m, rappel) {
+  const e = montrerEcran(`<h2>${m.titre}</h2>${m.briefing}<button class="gros" id="go" data-zone="ecran-go">Reprendre</button>`);
+  e.querySelector('#go').onclick = rappel;
+}
+
+export function ecranEchec(raison, peutPasser, reessayer, passer) {
+  const e = montrerEcran(`<div class="resultat">❌</div><h2 style="text-align:center">Raté</h2><p style="text-align:center">${raison}</p>
+    <div class="ligne-boutons"><button class="gros" id="re" data-zone="ecran-reessayer">Réessayer</button>
+    ${peutPasser ? '<button class="gros gris" id="pa" data-zone="ecran-passer">Passer cette mission</button>' : ''}</div>`);
+  e.querySelector('#re').onclick = reessayer;
+  if (peutPasser) e.querySelector('#pa').onclick = passer;
+}
+
+export function ecranQuestions(m, resultat, duree, rappel) {
+  const tete = resultat === 'reussie'
+    ? `<div class="resultat">✅</div><h2 style="text-align:center">${m.titre} : réussi en ${Math.round(duree)} s</h2>`
+    : `<div class="resultat">⏭️</div><h2 style="text-align:center">${m.titre} : passée</h2>`;
+  formulaire(questionsMission(m.cle), 'Mission suivante', rappel, tete + '<p class="petit" style="text-align:center">Quelques questions rapides sur cette mission.</p>');
+}
+
+export function ecranFinal(rappel) {
+  const sus = SUS.map((q, i) => ({ id: 'sus' + (i + 1), type: 'echelle', q: `${i + 1}. ${q}`, min: 1, max: 5, bornes: ['Pas du tout d\'accord', 'Tout à fait d\'accord'] }));
+  formulaire([...sus, ...FINAL], 'Terminer', rappel, '<h2>Dernières questions sur tout le système</h2><p class="petit">Réponds à l\'instinct, sans trop réfléchir.</p>');
+}
+
+export function ecranFin({ prenom, reussies, total, partager, telecharger, recommencer }) {
+  const e = montrerEcran(`<div class="resultat">🎉</div><h2 style="text-align:center">Merci ${prenom} !</h2>
+    <p style="text-align:center">${reussies} missions réussies sur ${total}.</p>
+    <p><b>Dernière étape, la plus importante :</b> envoie ton fichier de résultats à Emmanuel (WhatsApp, mail, Messages...).</p>
+    <button class="gros" id="pa" data-zone="ecran-partager">📤 Envoyer mes résultats</button>
+    <button class="gros gris" id="te" data-zone="ecran-telecharger">💾 Télécharger le fichier</button>
+    <p class="petit">Si « Envoyer » ne marche pas : télécharge le fichier, puis envoie-le depuis tes téléchargements.</p>
+    <button class="gros gris" id="re" data-zone="ecran-recommencer" style="margin-top:30px">Nouveau testeur sur ce téléphone</button>`);
+  e.querySelector('#pa').onclick = partager;
+  e.querySelector('#te').onclick = telecharger;
+  e.querySelector('#re').onclick = recommencer;
+}

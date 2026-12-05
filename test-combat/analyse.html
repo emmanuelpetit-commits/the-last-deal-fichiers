@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyse des tests de combat</title>
+<style>
+  body { margin: 0; font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; background: #14171d; color: #eee; font-size: 14px; }
+  header { padding: 14px 18px; background: #1d222b; border-bottom: 1px solid #333; }
+  h1 { margin: 0 0 4px; font-size: 20px; } h2 { font-size: 17px; color: #ffcc33; margin: 22px 0 8px; } h3 { font-size: 15px; margin: 16px 0 6px; }
+  main { padding: 10px 18px 60px; max-width: 1200px; }
+  .depot { border: 2px dashed #555; border-radius: 10px; padding: 18px; text-align: center; margin: 12px 0; color: #aaa; }
+  .depot.survol { border-color: #ffcc33; color: #fff; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: 13px; }
+  th, td { border-bottom: 1px solid #2c323d; padding: 5px 6px; text-align: left; vertical-align: top; }
+  th { color: #aaa; font-weight: 600; position: sticky; top: 0; background: #14171d; }
+  tr.clic { cursor: pointer; } tr.clic:hover { background: #222834; }
+  .ok { color: #6ee08a; } .ko { color: #ff7070; } .moy { color: #e8c547; } .gris { color: #888; }
+  .onglets button { background: #2a3040; color: #eee; border: 0; border-radius: 6px; padding: 7px 12px; margin: 0 4px 6px 0; cursor: pointer; font-size: 13px; }
+  .onglets button.on { background: #ffcc33; color: #000; font-weight: 700; }
+  .cartes { display: flex; flex-wrap: wrap; gap: 8px; }
+  .carte { background: #1d222b; border-radius: 8px; padding: 8px 12px; min-width: 120px; }
+  .carte b { display: block; font-size: 20px; } .carte span { color: #999; font-size: 12px; }
+  .constat { background: #2a2212; border-left: 4px solid #ffcc33; padding: 6px 10px; margin: 4px 0; border-radius: 4px; }
+  .constat.rouge { background: #2a1616; border-color: #ff6b6b; }
+  canvas { background: #0d0f13; border-radius: 6px; max-width: 100%; }
+  .legende span { display: inline-block; margin-right: 12px; font-size: 12px; }
+  .legende i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+  select, .btn { background: #2a3040; color: #eee; border: 1px solid #444; border-radius: 6px; padding: 5px 8px; font-size: 13px; }
+  .citation { color: #ddd; font-style: italic; }
+  .petit { color: #999; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>⚔️ Analyse des tests de combat</h1>
+  <div class="petit">Glisse ici les fichiers <b>test-combat_*.json</b> envoyés par les testeurs. Rien n'est envoyé sur Internet : tout est lu dans ce navigateur.</div>
+</header>
+<main>
+  <label class="depot" id="depot">📂 Glisse les fichiers ici, ou touche pour les choisir<input type="file" id="fichiers" multiple accept=".json,application/json" style="display:none"></label>
+  <div id="vue"></div>
+</main>
+<script type="module">
+import { MISSIONS } from './missions.js';
+import { SUS } from './questions.js';
+
+const SESSIONS = [];
+const NOMS = Object.fromEntries(MISSIONS.map((m, i) => [m.cle, i === 0 ? 'Tutoriel' : `${i}. ${m.titre}`]));
+const CODES = { pas_cible: 'pas de cible', mauvaise_cible: 'mauvaise cible', trop_loin: 'trop loin', recharge: 'pas prêt', deja: 'déjà en incantation', bouge: 'en marchant', pas_familier: 'pas de loup', coupe: 'coupé en bougeant' };
+const $ = (s) => document.querySelector(s);
+const moy = (a) => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+const med = (a) => { if (!a.length) return null; const b = [...a].sort((x, y) => x - y); return b[Math.floor(b.length / 2)]; };
+const f1 = (v, s = '') => v === null || v === undefined || Number.isNaN(v) ? '·' : (Math.round(v * 10) / 10) + s;
+const esc = (t) => String(t ?? '').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+// ---------- chargement
+const depot = $('#depot');
+['dragover', 'dragenter'].forEach((e) => depot.addEventListener(e, (ev) => { ev.preventDefault(); depot.classList.add('survol'); }));
+['dragleave', 'drop'].forEach((e) => depot.addEventListener(e, () => depot.classList.remove('survol')));
+depot.addEventListener('drop', (ev) => { ev.preventDefault(); lire(ev.dataTransfer.files); });
+$('#fichiers').addEventListener('change', (ev) => lire(ev.target.files));
+async function lire(fs) {
+  for (const f of fs) {
+    try {
+      const s = JSON.parse(await f.text());
+      if (!s.evenements) continue;
+      if (!SESSIONS.find((x) => x.id === s.id)) SESSIONS.push(calculer(s));
+    } catch (e) { alert('Fichier illisible : ' + f.name); }
+  }
+  vueGlobale();
+}
+
+// ---------- indicateurs par personne
+function calculer(s) {
+  const ev = s.evenements.map(([t, m, type, d]) => ({ t, m, type, d }));
+  const n = (type, m) => ev.filter((e) => e.type === type && (!m || e.m === m)).length;
+  const k = {};
+  k.reussies = s.missions.filter((m) => m.resultat === 'reussie').length;
+  k.passees = s.missions.filter((m) => m.resultat === 'passee').length;
+  k.essais = s.missions.reduce((a, m) => a + m.essais, 0);
+  k.duree = s.missions.reduce((a, m) => a + (m.duree_totale_s || 0), 0);
+  k.erreurs = {}; s.missions.forEach((m) => Object.entries(m.erreurs || {}).forEach(([c, v]) => { k.erreurs[c] = (k.erreurs[c] || 0) + v; }));
+  k.nbErreurs = Object.values(k.erreurs).reduce((a, b) => a + b, 0);
+  k.sorts = ev.filter((e) => e.type === 'sort');
+  k.viaRoue = k.sorts.filter((e) => e.d.via === 'roue').length;
+  k.viaFavori = k.sorts.filter((e) => e.d.via === 'favori').length;
+  k.viaBadge = k.sorts.filter((e) => e.d.via === 'badge').length;
+  k.roues = n('roue_ouverte'); k.annulees = n('roue_annulee');
+  k.favRegles = ev.filter((e) => e.type === 'favori_regle');
+  k.favSansLancer = n('roue_fermee_apres_favori');
+  k.oppoVues = n('oppo_vue'); k.oppoPrises = n('oppo_prise'); k.oppoRatees = n('oppo_ratee'); k.oppoTot = n('oppo_trop_tot');
+  k.reactions = ev.filter((e) => e.type === 'oppo_prise' && e.d.id === 'riposte').map((e) => e.d.reaction_ms);
+  k.timing = ev.filter((e) => e.type === 'oppo_prise' && e.d.timing_ms !== null).map((e) => e.d.timing_ms);
+  k.tapGris = n('tap_gris'); k.tapVide = n('tap_vide');
+  k.cibleMonde = ev.filter((e) => e.type === 'cible' && e.d.par === 'monde').length;
+  k.ciblePortrait = ev.filter((e) => e.type === 'cible' && e.d.par === 'portrait').length;
+  k.zoom = n('zoom'); k.camera = Math.max(0, ...ev.filter((e) => e.type === 'camera').map((e) => e.d.rotation_totale), 0);
+  k.zonesTouchees = n('zone_touche'); k.zonesEvitees = ev.filter((e) => e.type === 'zone_evitee').map((e) => e.d.sortie_s).filter((v) => v !== null);
+  k.coupees = n('incant_coupee');
+  k.revoir = n('revoir');
+  k.touches = s.touches.filter((t) => t[2] === 'd').length;
+  k.sus = s.score_sus ?? null; k.nps = s.final?.nps ?? null;
+  k.seq = moy(Object.values(s.reponses).map((r) => r.facilite).filter((v) => v));
+  return { ...s, ev, k };
+}
+
+function constats(s) {
+  const k = s.k, c = [];
+  const add = (txt, rouge) => c.push(`<div class="constat ${rouge ? 'rouge' : ''}">${txt}</div>`);
+  s.missions.forEach((m) => {
+    if (m.resultat === 'passee') add(`${NOMS[m.cle]} : <b>passée</b> (${m.echecs.length} échec(s) : ${esc(m.echecs.join(' ; ')) || 'aucun'}).`, true);
+    else if (m.essais >= 3) add(`${NOMS[m.cle]} : réussie mais en <b>${m.essais} essais</b>.`, true);
+    const e = Object.values(m.erreurs || {}).reduce((a, b) => a + b, 0);
+    if (e >= 4) add(`${NOMS[m.cle]} : <b>${e} actions refusées</b> (${Object.entries(m.erreurs).map(([c2, v]) => `${CODES[c2] || c2} ×${v}`).join(', ')}).`, e >= 6);
+    const r = s.reponses[m.cle];
+    if (r && r.facilite && r.facilite <= 3) add(`${NOMS[m.cle]} : jugée <b>difficile</b> (${r.facilite}/7).`);
+    if (r && r.compris === 'Non') add(`${NOMS[m.cle]} : objectif <b>pas compris</b>.`, true);
+  });
+  if (k.erreurs.pas_cible >= 3) add(`Lance souvent un sort <b>sans cible</b> (${k.erreurs.pas_cible} fois) : le ciblage n'est pas naturel.`, true);
+  if (k.erreurs.mauvaise_cible >= 2) add(`Se trompe de type de cible (soin sur ennemi ou l'inverse) ${k.erreurs.mauvaise_cible} fois.`);
+  if ((k.erreurs.bouge || 0) + (k.erreurs.coupe || 0) >= 3) add(`Incante en marchant ou bouge pendant l'incantation (${(k.erreurs.bouge || 0) + (k.erreurs.coupe || 0)} fois).`);
+  if (k.roues && k.annulees / k.roues > 0.25) add(`<b>${Math.round(k.annulees / k.roues * 100)} %</b> des roues ouvertes sont fermées sans rien lancer (hésitation ou mauvais bouton).`);
+  if (k.favSansLancer >= 2) add(`A réglé un favori <b>sans le vouloir</b> probablement ${k.favSansLancer} fois (doigt resté 1,5 s sur un sort).`);
+  if (k.sorts.length && k.viaFavori / k.sorts.length > 0.3) add(`Utilise beaucoup l'appui court (favori) : ${Math.round(k.viaFavori / k.sorts.length * 100)} % des sorts.`);
+  if (k.sorts.length > 10 && k.viaFavori === 0) add('N\'utilise <b>jamais</b> le favori (appui court).');
+  if (k.oppoVues && k.oppoRatees / k.oppoVues > 0.3) add(`Rate ${Math.round(k.oppoRatees / k.oppoVues * 100)} % des actions qui apparaissent (riposte, dos...).`, true);
+  if (k.oppoTot >= 2) add(`Touche ENCHAÎNER trop tôt (${k.oppoTot} fois) : le principe de l'anneau n'est pas clair ou trop dur.`);
+  if (k.tapGris >= 3) add(`Touche les <b>boutons gris</b> ${k.tapGris} fois.`);
+  if (k.tapVide >= 8) add(`${k.tapVide} touches dans le vide sur le monde (cherche à cibler ?).`);
+  if (k.zoom === 0) add('N\'a jamais zoomé.');
+  if (k.zonesTouchees >= 2) add(`Touché par ${k.zonesTouchees} zones rouges.`, true);
+  if (k.revoir >= 2) add(`A relu la consigne ${k.revoir} fois.`);
+  return c.join('') || '<div class="petit">Rien de saillant.</div>';
+}
+
+// ---------- vue d'ensemble
+function vueGlobale() {
+  if (!SESSIONS.length) return;
+  const rows = SESSIONS.map((s, i) => {
+    const p = s.profil, k = s.k;
+    return `<tr class="clic" data-i="${i}"><td><b>${esc(p.prenom)}</b></td><td>${p.age ?? ''}</td><td>${esc(p.sexe)}</td><td>${esc(p.joueur)}</td><td>${esc(p.plateforme)}</td><td>${esc(p.mmorpg)}</td>
+      <td class="${k.reussies >= 9 ? 'ok' : k.reussies >= 6 ? 'moy' : 'ko'}">${k.reussies}/${MISSIONS.length}</td><td>${Math.round(k.duree / 60)} min</td><td>${k.nbErreurs}</td>
+      <td>${f1(k.seq)}</td><td class="${k.sus >= 68 ? 'ok' : k.sus >= 50 ? 'moy' : 'ko'}">${f1(k.sus)}</td><td>${k.nps ?? '·'}</td><td>${s.fin ? '' : '<span class="ko">pas fini</span>'}</td></tr>`;
+  }).join('');
+  // par mission
+  const lignes = MISSIONS.map((m) => {
+    const ms = SESSIONS.map((s) => s.missions.find((x) => x.cle === m.cle)).filter(Boolean);
+    const rep = SESSIONS.map((s) => s.reponses[m.cle]).filter(Boolean);
+    const err = {}; ms.forEach((x) => Object.entries(x.erreurs || {}).forEach(([c, v]) => { err[c] = (err[c] || 0) + v; }));
+    const top = Object.entries(err).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([c, v]) => `${CODES[c] || c} ×${v}`).join(', ');
+    const pct = ms.length ? ms.filter((x) => x.resultat === 'reussie').length / ms.length * 100 : null;
+    const comp = rep.length ? rep.filter((r) => r.compris === 'Oui').length / rep.length * 100 : null;
+    return `<tr><td>${NOMS[m.cle]}</td><td class="${pct >= 80 ? 'ok' : pct >= 50 ? 'moy' : 'ko'}">${f1(pct, ' %')}</td><td>${f1(moy(ms.map((x) => x.essais)))}</td>
+      <td>${f1(med(ms.filter((x) => x.resultat === 'reussie').map((x) => x.duree_essai_s)), ' s')}</td><td>${f1(moy(rep.map((r) => r.facilite)))}</td><td>${f1(comp, ' %')}</td><td>${top}</td></tr>`;
+  }).join('');
+  $('#vue').innerHTML = `
+    <h2>Testeurs (${SESSIONS.length})</h2><div class="petit">Touche une ligne pour voir le détail de la personne.</div>
+    <table><tr><th>Prénom</th><th>Âge</th><th>Sexe</th><th>Joueur</th><th>Plateforme</th><th>MMORPG</th><th>Réussies</th><th>Temps</th><th>Refus</th><th>Facilité moy. /7</th><th>SUS /100</th><th>Conseil /10</th><th></th></tr>${rows}</table>
+    <p class="petit">SUS : score d'utilisabilité standard. Au-dessus de 68 = correct, au-dessus de 80 = très bon, sous 50 = problème sérieux.</p>
+    <h2>Par mission</h2>
+    <table><tr><th>Mission</th><th>Réussite</th><th>Essais moy.</th><th>Durée médiane</th><th>Facilité /7</th><th>A compris tout de suite</th><th>Refus les plus fréquents</th></tr>${lignes}</table>
+    <h2>Carte des touches (tout le monde)</h2>${blocCarte('tous')}
+    <h2>Réponses libres</h2>${reponsesLibres()}
+    <p><button class="btn" id="csv">Télécharger le tableau (CSV)</button></p>`;
+  document.querySelectorAll('tr.clic').forEach((tr) => tr.onclick = () => vuePersonne(+tr.dataset.i));
+  brancherCarte('tous', SESSIONS);
+  $('#csv').onclick = csv;
+}
+
+function reponsesLibres() {
+  const out = [];
+  MISSIONS.forEach((m) => {
+    const t = SESSIONS.map((s) => [s.profil.prenom, s.reponses[m.cle]]).filter(([, r]) => r && (r.libre || r.manque));
+    if (t.length) out.push(`<h3>${NOMS[m.cle]}</h3>` + t.map(([p, r]) => `<div>${esc(p)} : <span class="citation">« ${esc(r.libre || '')}${r.manque ? ' ' + esc(r.manque) : ''} »</span></div>`).join(''));
+  });
+  ['mieux', 'changer'].forEach((q) => {
+    const t = SESSIONS.filter((s) => s.final && s.final[q]);
+    if (t.length) out.push(`<h3>${q === 'mieux' ? 'Ce qu\'ils ont préféré' : 'Ce qu\'ils changeraient en premier'}</h3>` + t.map((s) => `<div>${esc(s.profil.prenom)} : <span class="citation">« ${esc(s.final[q])} »</span></div>`).join(''));
+  });
+  return out.join('') || '<div class="petit">Aucune.</div>';
+}
+
+// ---------- vue d'une personne
+function vuePersonne(i) {
+  const s = SESSIONS[i], k = s.k, p = s.profil;
+  const lignes = s.missions.map((m) => {
+    const r = s.reponses[m.cle] || {};
+    const autres = Object.entries(r).filter(([q]) => !['facilite', 'compris', 'libre'].includes(q)).map(([q, v]) => `${q} : <b>${esc(v)}</b>`).join('<br>');
+    return `<tr><td>${NOMS[m.cle]}</td><td class="${m.resultat === 'reussie' ? 'ok' : 'ko'}">${m.resultat === 'reussie' ? '✓' : 'passée'}</td><td>${m.essais}</td><td>${f1(m.duree_totale_s, ' s')}</td>
+      <td>${Object.entries(m.erreurs || {}).map(([c, v]) => `${CODES[c] || c} ×${v}`).join('<br>')}</td><td class="gris">${esc(JSON.stringify(m.details)).slice(0, 120)}</td>
+      <td>${r.facilite ?? '·'}/7</td><td>${esc(r.compris)}</td><td>${autres}</td><td class="citation">${esc(r.libre)}</td></tr>`;
+  }).join('');
+  const susRep = SUS.map((q, j) => `<tr><td>${j + 1}. ${esc(q)}</td><td>${s.final['sus' + (j + 1)] ?? '·'}</td></tr>`).join('');
+  $('#vue').innerHTML = `<p><button class="btn" id="retour">← Tous les testeurs</button></p>
+    <h2>${esc(p.prenom)}, ${p.age ?? '?'} ans · ${esc(p.sexe)} · ${esc(p.joueur)} · ${esc(p.plateforme)} · MMORPG : ${esc(p.mmorpg)}</h2>
+    <div class="petit">${esc(p.tenue)} · écran ${s.appareil.largeur}×${s.appareil.hauteur} · ${s.debut.slice(0, 16).replace('T', ' ')} · ${s.fin ? 'terminé' : 'pas terminé'}</div>
+    <div class="cartes" style="margin-top:10px">
+      <div class="carte"><b>${k.reussies}/${MISSIONS.length}</b><span>missions réussies</span></div>
+      <div class="carte"><b>${Math.round(k.duree / 60)} min</b><span>de jeu</span></div>
+      <div class="carte"><b>${f1(k.sus)}</b><span>SUS /100</span></div>
+      <div class="carte"><b>${k.nps ?? '·'}</b><span>conseillerait /10</span></div>
+      <div class="carte"><b>${k.sorts.length}</b><span>sorts lancés (roue ${k.viaRoue}, favori ${k.viaFavori}, icône groupe ${k.viaBadge})</span></div>
+      <div class="carte"><b>${k.nbErreurs}</b><span>actions refusées</span></div>
+      <div class="carte"><b>${k.oppoPrises}/${k.oppoVues}</b><span>actions apparues prises</span></div>
+      <div class="carte"><b>${f1(med(k.reactions), ' ms')}</b><span>temps de réaction riposte</span></div>
+      <div class="carte"><b>${k.ciblePortrait} / ${k.cibleMonde}</b><span>cibles par la liste / dans le monde</span></div>
+      <div class="carte"><b>${k.touches}</b><span>touches d'écran</span></div>
+    </div>
+    <h2>Ce qui ressort</h2>${constats(s)}
+    <h2>Missions</h2>
+    <table><tr><th>Mission</th><th>Résultat</th><th>Essais</th><th>Temps</th><th>Refus</th><th>Détails</th><th>Facilité</th><th>Compris</th><th>Réponses</th><th>Commentaire</th></tr>${lignes}</table>
+    <h2>Carte des touches</h2>${blocCarte('p')}
+    <h2>Questionnaire final</h2>
+    <table>${susRep}${['sept', 'nombre', 'gris', 'icones', 'mieux', 'changer', 'nps'].map((q) => `<tr><td>${q}</td><td><b>${esc(s.final[q])}</b></td></tr>`).join('')}</table>
+    <h2>Chronologie</h2><div class="petit">Tous les événements enregistrés.</div>${chrono(s)}`;
+  $('#retour').onclick = vueGlobale;
+  brancherCarte('p', [s]);
+  scrollTo(0, 0);
+}
+
+function chrono(s) {
+  return `<details><summary>${s.ev.length} événements</summary><table>${s.ev.map((e) => `<tr><td class="gris">${(e.t / 1000).toFixed(1)} s</td><td>${NOMS[e.m] || e.m || ''}</td><td>${e.type}</td><td class="gris">${esc(JSON.stringify(e.d))}</td></tr>`).join('')}</table></details>`;
+}
+
+// ---------- carte des touches
+const COUL = (z) => z.startsWith('btn:') ? '#ff5a5a' : z === 'joystick' ? '#5ab0ff' : z.startsWith('portrait') || z.startsWith('badge') ? '#5aff8a' : z.startsWith('oppo') ? '#ffcc33' : z.startsWith('joy:') ? '#9a7aff' : z === 'monde' ? '#ffffff' : '#888';
+function blocCarte(id) {
+  return `<div style="margin:6px 0"><select id="carte-m-${id}"><option value="">Toutes les missions</option>${MISSIONS.map((m) => `<option value="${m.cle}">${NOMS[m.cle]}</option>`).join('')}</select>
+    <select id="carte-t-${id}"><option value="d">Où le doigt se pose</option><option value="u">Où le doigt se lève (fin des glissés)</option></select></div>
+    <canvas id="carte-${id}" width="1000" height="460"></canvas>
+    <div class="legende"><span><i style="background:#ff5a5a"></i>boutons de sorts</span><span><i style="background:#5ab0ff"></i>joystick</span><span><i style="background:#9a7aff"></i>boutons du joystick</span><span><i style="background:#5aff8a"></i>liste du groupe</span><span><i style="background:#ffcc33"></i>actions apparues</span><span><i style="background:#fff"></i>monde 3D (caméra, cibler)</span><span><i style="background:#888"></i>autre</span></div>`;
+}
+function brancherCarte(id, ss) {
+  const dessine = () => carte(id, ss, $(`#carte-m-${id}`).value, $(`#carte-t-${id}`).value);
+  $(`#carte-m-${id}`).onchange = dessine; $(`#carte-t-${id}`).onchange = dessine; dessine();
+}
+function carte(id, ss, m, phase) {
+  const c = $('#carte-' + id), g = c.getContext('2d'), W = c.width, H = c.height;
+  g.clearRect(0, 0, W, H);
+  // disposition : celle de la première session (mission choisie, sinon combat final)
+  const disp = ss[0].dispositions[m || 'final'] || Object.values(ss[0].dispositions)[0] || {};
+  g.strokeStyle = 'rgba(255,255,255,.25)'; g.fillStyle = 'rgba(255,255,255,.5)'; g.font = '11px sans-serif'; g.lineWidth = 1;
+  Object.entries(disp).forEach(([z, r]) => {
+    if (z.startsWith('_')) return;
+    const [x, y, w, h] = r.map((v) => v / 1000);
+    g.strokeRect(x * W, y * H, w * W, h * H);
+    if (z.startsWith('btn:') || z === 'joystick' || z.startsWith('portrait')) g.fillText(z.replace('btn:', '').replace('portrait:', ''), x * W + 2, y * H + 11);
+  });
+  let n = 0;
+  ss.forEach((s) => s.touches.forEach((t) => {
+    if (t[2] !== phase || (m && t[1] !== m) || t[6].startsWith('ecran') || t[6] === 'reponse' || t[6] === 'autre' && !t[1]) return;
+    n++;
+    g.fillStyle = COUL(t[6]); g.globalAlpha = 0.45;
+    g.beginPath(); g.arc(t[3] / 1000 * W, t[4] / 1000 * H, 5, 0, 7); g.fill();
+  }));
+  g.globalAlpha = 1; g.fillStyle = '#aaa'; g.fillText(n + ' touches', 8, H - 8);
+}
+
+function csv() {
+  const t = [['prenom', 'age', 'sexe', 'joueur', 'plateforme', 'mmorpg', 'tenue', 'reussies', 'minutes', 'refus', 'facilite_moy', 'sus', 'nps', 'sorts', 'via_favori', 'oppo_prises', 'oppo_vues', 'riposte_ms',
+    ...MISSIONS.flatMap((m) => [m.cle + '_resultat', m.cle + '_essais', m.cle + '_s', m.cle + '_facilite'])]];
+  SESSIONS.forEach((s) => {
+    const p = s.profil, k = s.k;
+    t.push([p.prenom, p.age, p.sexe, p.joueur, p.plateforme, p.mmorpg, p.tenue, k.reussies, Math.round(k.duree / 60), k.nbErreurs, f1(k.seq), k.sus, k.nps, k.sorts.length, k.viaFavori, k.oppoPrises, k.oppoVues, med(k.reactions),
+      ...MISSIONS.flatMap((m) => { const x = s.missions.find((y) => y.cle === m.cle) || {}; return [x.resultat, x.essais, x.duree_totale_s, (s.reponses[m.cle] || {}).facilite]; })]);
+  });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + t.map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';')).join('\n')], { type: 'text/csv' }));
+  a.download = 'tests-combat.csv'; a.click();
+}
+</script>
+</body>
+</html>
