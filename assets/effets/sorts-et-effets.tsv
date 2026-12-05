@@ -1,0 +1,483 @@
+Royaume	Classes	Ligne	Famille de sorts	Forme de l'effet	Élément	Cible	Clip	Effet visuel	Couleur
+La Maison	Ingénieur	Fortifications	Automate de remblai		Naturel	Ennemi		plus tard (pas encore lançable)	
+La Maison	Ingénieur	Fortifications	Plaque de tôle	Bouclier	Naturel	Soi	Cast_Raise	8 Bulle	blanc doré
+La Maison	Ingénieur	Fortifications	Sable dans les rouages	Entrave	Esprit	Ennemi	Cast_Aim	5 Nuage d'entrave	violet
+La Maison	Ingénieur	Fortifications	Tôle de fortune	Bouclier	Naturel	Allié	Cast_Raise	8 Bulle	blanc doré
+La Maison	Ingénieur	Fortifications	Pare-éclats	Bouclier	Naturel	Groupe	Cast_Raise	8 Bulle	blanc doré
+La Maison	Ingénieur	Fortifications	Casemate	Bouclier	Naturel	Groupe	Cast_Raise	8 Bulle	blanc doré
+La Maison	Chimiste, Spirite	Saignée	Saignée	Drain	Corps	Ennemi	Cast_Aim	1 Projectile (à l'envers : de la cible vers le lanceur)	rouge sombre
+La Maison	Chimiste, Spirite	Saignée	Anémie	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+La Maison	Chimiste, Spirite	Saignée	Crampe	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+La Maison	Artilleur	Boulets rouges	Blindage brûlant	Bouclier	Matière	Allié	Cast_Raise	8 Bulle	vert acide
+La Maison	Artilleur	Boulets rouges	Boulet rouge	Projectile	Matière	Ennemi	Cast_Aim	1 Projectile	vert acide
+La Maison	Artilleur	Boulets rouges	Fonte en fusion	Pulsation	Matière	Ennemi	Cast_Aim	4 Onde (en boucle)	vert acide
+La Maison	Artilleur	Boulets rouges	Coulée de scories	Explosion à distance	Matière	Ennemi	Cast_Slam	3 Explosion au sol	vert acide
+La Maison	Artilleur	Boulets rouges	Tir de sape	Explosion à distance	Matière	Ennemi	Cast_Slam	3 Explosion au sol	vert acide
+La Maison	Artilleur	Boulets rouges	Tir de mortier	Explosion à distance	Matière	Zone au sol	Cast_Slam	3 Explosion au sol	vert acide
+La Maison	Porte-Étendard	Ordres du drapeau	Port du drapeau	Renfort	Physique	Soi	Cast_Raise	7 Renfort	gris acier
+La Maison	Porte-Étendard	Ordres du drapeau	Tenez bon		Naturel	Groupe		plus tard (pas encore lançable)	
+La Maison	Porte-Étendard	Ordres du drapeau	Du nerf	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Maison	Porte-Étendard	Ordres du drapeau	Chargez	Bouclier	Corps	Groupe	Cast_Raise	8 Bulle	rouge sombre
+La Maison	Porte-Étendard	Ordres du drapeau	Serrez les rangs	Renfort	Physique	Groupe	Cast_Raise	7 Renfort	gris acier
+La Maison	Porte-Étendard	Ordres du drapeau	Défi du porte-drapeau		Corps	Ennemi		plus tard (pas encore lançable)	
+La Maison	Porte-Étendard	Ordres du drapeau	Garde-à-vous de fer	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Maison	Porte-Étendard	Ordres du drapeau	Garde-à-vous du régiment	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Maison	Porte-Étendard	Ordres du drapeau	Garde-à-vous des braves	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Maison	Porte-Étendard	Ordres du drapeau	Garde-à-vous sous l'orage	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Maison	Porte-Étendard	Ordres du drapeau	Garde-à-vous des quatre saisons	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Maison	Porte-Étendard	Ordres du drapeau	Garde-à-vous au brasier	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Maison	Porte-Étendard	Ordres du drapeau	Garde-à-vous sous la neige	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Maison	Porte-Étendard	Ordres du drapeau	Debout, soldat !		Naturel	Mort		plus tard (pas encore lançable)	
+La Maison	Porte-Étendard	Ordres du drapeau	Garde-à-vous dans la poussière	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Maison	Chimiste	Éther	Bouffée d'éther	Projectile	Corps	Ennemi	Cast_Aim	1 Projectile	rouge sombre
+La Maison	Chimiste	Éther	Vertige	Explosion à distance	Corps	Ennemi	Cast_Slam	3 Explosion au sol	rouge sombre
+La Maison	Chimiste	Éther	Tétanie	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+La Maison	Chimiste	Éther	Solvant inflammable	Entrave	Chaleur	Ennemi	Cast_Aim	5 Nuage d'entrave	orange feu
+La Maison	Chimiste	Éther	Solvant glacial	Entrave	Froid	Ennemi	Cast_Aim	5 Nuage d'entrave	bleu glace
+La Maison	Chimiste	Éther	Solvant caustique	Entrave	Matière	Ennemi	Cast_Aim	5 Nuage d'entrave	vert acide
+La Maison	Chimiste	Opiacés	Suggestion		Énergie	Ennemi		plus tard (pas encore lançable)	
+La Maison	Chimiste	Opiacés	Nuage soporifique	Explosion à distance	Énergie	Ennemi	Cast_Slam	3 Explosion au sol	jaune éclair
+La Maison	Chimiste	Opiacés	Nappe de chloroforme	Explosion à distance	Énergie	Ennemi	Cast_Slam	3 Explosion au sol	jaune éclair
+La Maison	Chimiste	Opiacés	Teinture de coca	Renfort	Naturel	Allié	Cast_Raise	7 Renfort	blanc doré
+La Maison	Chimiste	Opiacés	Tête froide	Renfort	Énergie	Soi	Cast_Raise	7 Renfort	jaune éclair
+La Maison	Chimiste	Opiacés	Têtes froides	Renfort	Énergie	Groupe	Cast_Raise	7 Renfort	jaune éclair
+La Maison	Chirurgien, Brancardier	Pharmacie de campagne	Bandes de cuir	Renfort	Naturel	Allié	Cast_Raise	7 Renfort	blanc doré
+La Maison	Chirurgien, Brancardier	Pharmacie de campagne	Fortifiant de l'intendance	Renfort	Naturel	Allié	Cast_Raise	7 Renfort	blanc doré
+La Maison	Chirurgien, Brancardier	Pharmacie de campagne	Huile de foie de morue	Renfort	Naturel	Allié	Cast_Raise	7 Renfort	blanc doré
+La Maison	Chirurgien, Brancardier	Pharmacie de campagne	Café noir	Renfort	Naturel	Allié	Cast_Raise	7 Renfort	blanc doré
+La Maison	Spirite	Transfusion	Transfusion forcée	Drain	Corps	Ennemi	Cast_Aim	1 Projectile (à l'envers : de la cible vers le lanceur)	rouge sombre
+La Maison	Spirite	Transfusion	Langueur	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+La Maison	Spirite	Transfusion	Sang vicié	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+La Maison	Spirite	Transfusion	Don du sang		Naturel	Allié		plus tard (pas encore lançable)	
+La Maison	Brancardier	Endurance du porteur	Brassard blanc	Renfort	Naturel	Soi	Cast_Raise	7 Renfort	blanc doré
+La Maison	Brancardier	Endurance du porteur	Second souffle	Renfort	Naturel	Soi	Cast_Raise	7 Renfort	blanc doré
+La Maison	Brancardier	Endurance du porteur	Pas de course	Renfort	Naturel	Soi	Cast_Raise	7 Renfort	blanc doré
+La Maison	Brancardier	Endurance du porteur	Par ici		Corps	Ennemi		plus tard (pas encore lançable)	
+La Maison	Brancardier	Endurance du porteur	Pied sûr	Renfort	Naturel	Soi	Cast_Raise	7 Renfort	blanc doré
+La Maison	Brancardier	Endurance du porteur	Souffle long	Renfort	Naturel	Soi	Cast_Raise	7 Renfort	blanc doré
+La Maison	Brancardier	Endurance du porteur	Linge mouillé	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Maison	Brancardier	Endurance du porteur	Couverture de laine	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Maison	Brancardier	Endurance du porteur	Dos large	Renfort	Naturel	Soi	Cast_Raise	7 Renfort	blanc doré
+La Maison	Brancardier	Endurance du porteur	Foulard sur le nez	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Maison	Chirurgien	Ordonnances	Ration renforcée	Renfort	Naturel	Allié	Cast_Raise	7 Renfort	blanc doré
+La Maison	Chirurgien	Ordonnances	Bandage serré	Renfort	Physique	Allié	Cast_Raise	7 Renfort	gris acier
+La Maison	Chirurgien	Ordonnances	Piqûre d'éveil	Renfort	Naturel	Allié	Cast_Raise	7 Renfort	blanc doré
+La Maison	Chirurgien	Ordonnances	Convalescence	Renfort	Naturel	Allié	Cast_Raise	7 Renfort	blanc doré
+La Maison	Chirurgien	Ordonnances	Flacon de sels	Renfort	Naturel	Allié	Cast_Raise	7 Renfort	blanc doré
+La Maison	Chirurgien	Ordonnances	Main sûre	Renfort	Corps	Soi	Cast_Raise	7 Renfort	rouge sombre
+La Maison	Chirurgien	Ordonnances	Quinine	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Maison	Chirurgien	Ordonnances	Bromure	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Maison	Chirurgien	Ordonnances	Gants de caoutchouc	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Maison	Chirurgien	Ordonnances	Pansement compressif	Bouclier	Naturel	Groupe	Cast_Raise	8 Bulle	blanc doré
+La Maison	Clairon	Sonneries réglementaires	Sonnerie de la soupe	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Maison	Clairon	Sonneries réglementaires	Fausse note	Projectile	Corps	Ennemi	Cast_Aim	1 Projectile	rouge sombre
+La Maison	Clairon	Sonneries réglementaires	Sonnerie de la charge	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Maison	Clairon	Sonneries réglementaires	Couac strident	Projectile	Corps	Ennemi	Cast_Aim	1 Projectile	rouge sombre
+La Maison	Clairon	Sonneries réglementaires	Appel du clairon		Naturel	Ennemi		plus tard (pas encore lançable)	
+La Maison	Clairon	Sonneries réglementaires	Coup de trompe	Immobilisation	Corps	Ennemi	Cast_Aim	6 Prise au sol	rouge sombre
+La Maison	Clairon	Sonneries réglementaires	Contre-ordre		Esprit	Ennemi		plus tard (pas encore lançable)	
+La Maison	Clairon	Sonneries réglementaires	Sonnerie aux morts	Immobilisation	Corps	Ennemi	Cast_Aim	6 Prise au sol	rouge sombre
+La Maison	Clairon	Sonneries réglementaires	Sonnerie du repos	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Maison	Clairon	Sonneries réglementaires	Extinction des feux	Explosion à distance	Corps	Ennemi	Cast_Slam	3 Explosion au sol	rouge sombre
+La Maison	Clairon	Sonneries réglementaires	Réveil	Guérison	Naturel	Allié	Cast_Raise	9 Soin	vert soin
+La Maison	Clairon	Sonneries réglementaires	Mur de cuivre	Bouclier	Corps	Groupe	Cast_Raise	8 Bulle	rouge sombre
+La Maison	Clairon	Sonneries réglementaires	Sonnerie brouillée		Corps	Ennemi		plus tard (pas encore lançable)	
+La Maison	Artilleur	Mitraille givrée	Mitraille givrée	Frappe directe	Froid	Ennemi	Cast_Aim	2 Frappe directe	bleu glace
+La Maison	Artilleur	Mitraille givrée	Obus à salpêtre	Frappe directe	Froid	Ennemi	Cast_Aim	2 Frappe directe	bleu glace
+La Maison	Artilleur	Mitraille givrée	Salve de grêle	Onde autour du lanceur	Froid	Ennemi	Cast_Slam	4 Onde	bleu glace
+La Maison	Chimiste, Spirite	Vapeurs corrosives	Tablier de plomb	Renfort	Naturel	Soi	Cast_Raise	7 Renfort	blanc doré
+La Maison	Chimiste, Spirite	Vapeurs corrosives	Brume corrosive	Pulsation	Matière	Ennemi	Cast_Aim	4 Onde (en boucle)	vert acide
+La Maison	Chimiste, Spirite	Vapeurs corrosives	Fumée grasse	Entrave	Matière	Ennemi	Cast_Aim	5 Nuage d'entrave	vert acide
+La Maison	Chimiste, Spirite	Vapeurs corrosives	Rideau de fumée	Bouclier	Naturel	Soi	Cast_Raise	8 Bulle	blanc doré
+La Maison	Chimiste, Spirite	Vapeurs corrosives	Masque et gants	Renfort	Naturel	Soi	Cast_Raise	7 Renfort	blanc doré
+La Maison	Spirite	Ectoplasme	Ectoplasme mordant	Bouclier	Matière	Familier	Cast_Raise	8 Bulle	vert acide
+La Maison	Spirite	Ectoplasme	Pourriture lente	Pulsation	Matière	Ennemi	Cast_Aim	4 Onde (en boucle)	vert acide
+La Maison	Spirite	Ectoplasme	Taie sur les yeux		Matière	Ennemi		plus tard (pas encore lançable)	
+La Maison	Chimiste	Chloroforme	Chloroforme	Immobilisation	Énergie	Ennemi	Cast_Aim	6 Prise au sol	jaune éclair
+La Maison	Chimiste	Chloroforme	Gaz hilarant		Énergie	Ennemi		plus tard (pas encore lançable)	
+La Maison	Chimiste	Chloroforme	Sels stimulants	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Maison	Chimiste	Chloroforme	Trou de mémoire		Naturel	Ennemi		plus tard (pas encore lançable)	
+La Maison	Chimiste	Chloroforme	Sels d'ammoniac	Guérison	Naturel	Allié	Cast_Raise	9 Soin	vert soin
+La Maison	Espion	Venins	Venin de crotale	Pulsation	Corps	Ennemi	Cast_Aim	4 Onde (en boucle)	rouge sombre
+La Maison	Espion	Venins	Ciguë	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+La Maison	Espion	Venins	Venin de scorpion	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+La Maison	Espion	Venins	Lame souillée	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+La Maison	Espion	Venins	Lame enduite	Bouclier	Naturel	Soi	Cast_Raise	8 Bulle	blanc doré
+La Maison	Espion	Venins	Belladone	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+La Maison	Espion	Venins	Curare	Entrave	Esprit	Ennemi	Cast_Aim	5 Nuage d'entrave	violet
+La Maison	Espion	Venins	Essence de fatigue	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+La Maison	Espion	Venins	Essence de torpeur	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+La Maison	Espion	Venins	Lame corrompue	Bouclier	Énergie	Soi	Cast_Raise	8 Bulle	jaune éclair
+La Maison	Espion	Venins	Poudre de datura	Explosion à distance	Matière	Ennemi	Cast_Slam	3 Explosion au sol	vert acide
+La Maison	Ingénieur	Chaudière	Surpression	Renfort	Naturel	Allié	Cast_Raise	7 Renfort	blanc doré
+La Maison	Ingénieur	Chaudière	Pleine vapeur	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Maison	Ingénieur, Artilleur	Terrassement	Sacs de sable	Renfort	Naturel	Soi	Cast_Raise	7 Renfort	blanc doré
+La Maison	Ingénieur, Artilleur	Terrassement	Lest de plomb	Bouclier	Matière	Allié	Cast_Raise	8 Bulle	vert acide
+La Maison	Ingénieur, Artilleur	Terrassement	Gabion	Renfort	Naturel	Soi	Cast_Raise	7 Renfort	blanc doré
+La Maison	Artilleur	Poudre noire	Boulet	Projectile	Chaleur	Ennemi	Cast_Aim	1 Projectile	orange feu
+La Maison	Artilleur	Poudre noire	Gerbe de poudre	Projectile	Chaleur	Ennemi	Cast_Aim	1 Projectile	orange feu
+La Maison	Artilleur	Poudre noire	Écran de fumée	Bouclier	Naturel	Soi	Cast_Raise	8 Bulle	blanc doré
+La Maison	Ingénieur, Artilleur	Glacière	Jet de saumure	Projectile	Froid	Ennemi	Cast_Aim	1 Projectile	bleu glace
+La Maison	Ingénieur, Artilleur	Glacière	Prise de glace	Entrave	Froid	Ennemi	Cast_Aim	5 Nuage d'entrave	bleu glace
+La Maison	Artilleur	Grosse batterie	Coup de canon	Projectile	Chaleur	Ennemi	Cast_Aim	1 Projectile	orange feu
+La Maison	Artilleur	Grosse batterie	Fusée de siège	Projectile	Chaleur	Ennemi	Cast_Aim	1 Projectile	orange feu
+La Maison	Brancardier	Ambulance	Garrot	Soin	Naturel	Allié	Cast_Raise	9 Soin	vert soin
+La Maison	Brancardier	Ambulance	Ipéca	Guérison	Naturel	Allié	Cast_Raise	9 Soin	vert soin
+La Maison	Brancardier	Ambulance	Quarantaine levée	Guérison	Naturel	Allié	Cast_Raise	9 Soin	vert soin
+La Maison	Brancardier	Ambulance	Relève du blessé		Naturel	Mort		plus tard (pas encore lançable)	
+La Maison	Brancardier	Ambulance	Tisane de l'ambulance	Pulsation	Naturel	Groupe	Cast_Raise	4 Onde (en boucle)	blanc doré
+La Maison	Brancardier	Ambulance	Bouillon de l'ambulance	Pulsation	Naturel	Groupe	Cast_Raise	4 Onde (en boucle)	blanc doré
+La Maison	Chirurgien	Bloc opératoire	Chirurgie de campagne	Soin	Naturel	Allié	Cast_Raise	9 Soin	vert soin
+La Maison	Chirurgien	Bloc opératoire	Grande opération	Soin	Naturel	Allié	Cast_Raise	9 Soin	vert soin
+La Maison	Chirurgien	Bloc opératoire	Poste de secours	Soin	Naturel	Groupe	Cast_Raise	9 Soin	vert soin
+La Maison	Chirurgien	Bloc opératoire	Hôpital de campagne	Soin	Naturel	Groupe	Cast_Raise	9 Soin	vert soin
+La Maison	Chirurgien	Bloc opératoire	Massage du cœur		Naturel	Mort		plus tard (pas encore lançable)	
+La Maison	Chirurgien	Bloc opératoire	Triage		Naturel	Soi		plus tard (pas encore lançable)	
+La Maison	Chirurgien	Bloc opératoire	Triage d'urgence		Naturel	Soi		plus tard (pas encore lançable)	
+La Maison	Chirurgien	Bloc opératoire	Miracle du major		Naturel	Mort		plus tard (pas encore lançable)	
+La Maison	Chirurgien	Bloc opératoire	Grand triage		Naturel	Soi		plus tard (pas encore lançable)	
+La Maison	Ingénieur	Machines à glace	Automate à glace		Naturel	Ennemi		plus tard (pas encore lançable)	
+La Maison	Ingénieur	Machines à glace	Purge frigorifique	Frappe directe	Froid	Ennemi	Cast_Aim	2 Frappe directe	bleu glace
+La Maison	Ingénieur	Machines à glace	Nappe de givre	Explosion à distance	Froid	Ennemi	Cast_Slam	3 Explosion au sol	bleu glace
+La Maison	Chirurgien, Brancardier	Premiers soins	Pansement	Soin	Naturel	Allié	Cast_Raise	9 Soin	vert soin
+La Maison	Chirurgien, Brancardier	Premiers soins	Points de suture	Soin	Naturel	Allié	Cast_Raise	9 Soin	vert soin
+La Maison	Chirurgien, Brancardier	Premiers soins	Réanimation		Naturel	Mort		plus tard (pas encore lançable)	
+La Maison	Chirurgien, Brancardier	Premiers soins	Tournée de pansements	Soin	Naturel	Groupe	Cast_Raise	9 Soin	vert soin
+La Maison	Chirurgien	Incision	Incision	Projectile	Esprit	Ennemi	Cast_Aim	1 Projectile	violet
+La Maison	Chirurgien	Incision	Coup au plexus	Immobilisation	Esprit	Ennemi	Cast_Aim	6 Prise au sol	violet
+La Maison	Spirite	Table tournante	Apparition		Naturel	Soi		plus tard (pas encore lançable)	
+La Maison	Spirite	Table tournante	Nourrir l'apparition	Renfort	Naturel	Familier	Cast_Raise	7 Renfort	blanc doré
+La Maison	Spirite	Table tournante	Délier l'apparition	Renfort	Naturel	Familier	Cast_Raise	7 Renfort	blanc doré
+La Maison	Spirite	Table tournante	Recoudre l'ectoplasme	Soin	Naturel	Familier	Cast_Raise	9 Soin	vert soin
+La Maison	Chimiste	Acides	Vitriol	Pulsation	Matière	Ennemi	Cast_Aim	4 Onde (en boucle)	vert acide
+La Maison	Chimiste	Acides	Fumée poisseuse	Entrave	Matière	Ennemi	Cast_Aim	5 Nuage d'entrave	vert acide
+La Maison	Chimiste	Acides	Jet d'acide	Frappe directe	Matière	Ennemi	Cast_Aim	2 Frappe directe	vert acide
+La Maison	Chirurgien	Amputation	Lame stérilisée	Bouclier	Esprit	Soi	Cast_Raise	8 Bulle	violet
+La Maison	Chirurgien	Amputation	Vapeurs d'éther	Onde autour du lanceur	Esprit	Ennemi	Cast_Slam	4 Onde	violet
+La Maison	Chirurgien	Amputation	Coup de scalpel	Projectile	Esprit	Ennemi	Cast_Aim	1 Projectile	violet
+La Maison	Chirurgien	Amputation	Cautérisation	Onde autour du lanceur	Esprit	Ennemi	Cast_Slam	4 Onde	violet
+La Maison	Chirurgien	Amputation	Trait de scie	Explosion à distance	Esprit	Ennemi	Cast_Slam	3 Explosion au sol	violet
+La Maison	Ingénieur	Haute pression	Automate à vapeur		Naturel	Ennemi		plus tard (pas encore lançable)	
+La Maison	Ingénieur	Haute pression	Jet de vapeur	Projectile	Esprit	Ennemi	Cast_Aim	1 Projectile	violet
+La Maison	Ingénieur	Haute pression	Coup de sifflet	Explosion à distance	Esprit	Ennemi	Cast_Slam	3 Explosion au sol	violet
+La Maison	Spirite	Séance	Montrer la faille	Bouclier	Esprit	Familier	Cast_Raise	8 Bulle	violet
+La Maison	Spirite	Séance	Exciter l'esprit	Renfort	Naturel	Familier	Cast_Raise	7 Renfort	blanc doré
+La Maison	Spirite	Séance	Rappeler l'esprit		Esprit	Familier		plus tard (pas encore lançable)	
+La Maison	Spirite	Séance	Raffermir l'apparition	Renfort	Naturel	Familier	Cast_Raise	7 Renfort	blanc doré
+La Maison	Spirite	Séance	Presser l'apparition	Renfort	Naturel	Familier	Cast_Raise	7 Renfort	blanc doré
+La Maison	Spirite	Séance	Hantise du corps	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+La Maison	Spirite	Séance	Main froide	Entrave	Esprit	Ennemi	Cast_Aim	5 Nuage d'entrave	violet
+La Maison	Spirite	Séance	Hantise de l'âme	Entrave	Esprit	Ennemi	Cast_Aim	5 Nuage d'entrave	violet
+La Maison	Spirite	Séance	Hâter l'apparition	Renfort	Naturel	Familier	Cast_Raise	7 Renfort	blanc doré
+La Maison	Spirite	Séance	Hantise des nerfs	Entrave	Énergie	Ennemi	Cast_Aim	5 Nuage d'entrave	jaune éclair
+La Rivière	Conteur	Crin-crin	Berceuse du violoneux	Immobilisation	Corps	Ennemi	Cast_Aim	6 Prise au sol	rouge sombre
+La Rivière	Conteur	Crin-crin	Air d'oubli		Naturel	Ennemi		plus tard (pas encore lançable)	
+La Rivière	Conteur	Crin-crin	Ronde d'oubli		Naturel	Ennemi		plus tard (pas encore lançable)	
+La Rivière	Conteur	Crin-crin	Note claire	Guérison	Naturel	Allié	Cast_Raise	9 Soin	vert soin
+La Rivière	Conteur	Veillée	Coup d'archet	Projectile	Corps	Ennemi	Cast_Aim	1 Projectile	rouge sombre
+La Rivière	Conteur	Veillée	Histoire sans queue ni tête		Corps	Ennemi		plus tard (pas encore lançable)	
+La Rivière	Conteur	Veillée	Conte à dormir debout	Explosion à distance	Corps	Ennemi	Cast_Slam	3 Explosion au sol	rouge sombre
+La Rivière	Conteur	Veillée	Conte du chêne	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Conteur	Veillée	Conte du sage	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Conteur	Veillée	Conte de l'orage	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Conteur	Veillée	Conte de l'été	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Conteur	Veillée	Conte de l'hiver	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Conteur	Veillée	Air envoûtant	Immobilisation	Corps	Ennemi	Cast_Aim	6 Prise au sol	rouge sombre
+La Rivière	Conteur	Veillée	Conte de la montagne	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Conteur	Veillée	Ronde envoûtante	Explosion à distance	Corps	Ennemi	Cast_Slam	3 Explosion au sol	rouge sombre
+La Rivière	Conteur	Veillée	Légende du chêne	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Conteur	Veillée	Légende du sage	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Conteur	Veillée	Légende de l'orage	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Conteur	Veillée	Légende de l'été	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Conteur	Veillée	Légende de l'hiver	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Conteur	Veillée	Légende de la montagne	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Conteur	Airs de marche	Air du portage	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Conteur	Airs de marche	Air de marche	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Conteur	Airs de marche	Air de la veillée	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Lanternier	Éblouissement	Éclat de lanterne	Projectile	Chaleur	Ennemi	Cast_Aim	1 Projectile	orange feu
+La Rivière	Lanternier	Éblouissement	Papillotement	Entrave	Chaleur	Ennemi	Cast_Aim	5 Nuage d'entrave	orange feu
+La Rivière	Lanternier	Éblouissement	Plein les yeux	Entrave	Chaleur	Ennemi	Cast_Aim	5 Nuage d'entrave	orange feu
+La Rivière	Lanternier	Éblouissement	Champ de lucioles	Explosion à distance	Chaleur	Ennemi	Cast_Slam	3 Explosion au sol	orange feu
+La Rivière	Guérisseur	Ronces	Griffes de ronce	Bouclier	Matière	Soi	Cast_Raise	8 Bulle	vert acide
+La Rivière	Guérisseur	Ronces	Lianes	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+La Rivière	Guérisseur	Sous-bois	Esprit du sous-bois		Naturel	Soi		plus tard (pas encore lançable)	
+La Rivière	Guérisseur	Sous-bois	Peau d'épines	Bouclier	Matière	Allié	Cast_Raise	8 Bulle	vert acide
+La Rivière	Guérisseur	Sous-bois	Tapis de lierre	Explosion à distance	Matière	Ennemi	Cast_Slam	3 Explosion au sol	vert acide
+La Rivière	Guérisseur	Sous-bois	Sève amère	Pulsation	Corps	Ennemi	Cast_Aim	4 Onde (en boucle)	rouge sombre
+La Rivière	Guérisseur	Sous-bois	Pousse soudaine	Entrave	Matière	Ennemi	Cast_Aim	5 Nuage d'entrave	vert acide
+La Rivière	Guérisseur	Sous-bois	Fourré soudain	Explosion à distance	Matière	Ennemi	Cast_Slam	3 Explosion au sol	vert acide
+La Rivière	Guérisseur	Sève haute	Élan du chasseur	Renfort	Naturel	Allié	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Guérisseur	Sève haute	Force du tronc	Renfort	Naturel	Allié	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Guérisseur	Sève haute	Danse du vent	Renfort	Naturel	Allié	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Guérisseur	Sève haute	Œil du hibou	Renfort	Naturel	Allié	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Guérisseur	Sève haute	Ombre du feuillage	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Guérisseur	Sève haute	Fourrure du blaireau	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Guérisseur	Sève haute	Racines profondes	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Lanternier	Halo	Halo mordant	Bouclier	Énergie	Familier	Cast_Raise	8 Bulle	jaune éclair
+La Rivière	Lanternier	Halo	Éteignoir	Onde autour du lanceur	Énergie	Ennemi	Cast_Slam	4 Onde	jaune éclair
+La Rivière	Lanternier	Halo	Jour cru sur la pierre	Entrave	Matière	Ennemi	Cast_Aim	5 Nuage d'entrave	vert acide
+La Rivière	Lanternier	Halo	Jour cru sur le givre	Entrave	Froid	Ennemi	Cast_Aim	5 Nuage d'entrave	bleu glace
+La Rivière	Lanternier	Halo	Jour cru sur la braise	Entrave	Chaleur	Ennemi	Cast_Aim	5 Nuage d'entrave	orange feu
+La Rivière	Lanternier	Feux follets	Feu follet		Naturel	Soi		plus tard (pas encore lançable)	
+La Rivière	Lanternier	Feux follets	Lueur du sentier	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Lanternier	Feux follets	Raviver la flamme	Soin	Naturel	Familier	Cast_Raise	9 Soin	vert soin
+La Rivière	Lanternier	Flamme apprivoisée	Flamme vive	Renfort	Naturel	Familier	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Lanternier	Flamme apprivoisée	Flamme haute	Renfort	Naturel	Familier	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Lanternier	Flamme apprivoisée	Armes luisantes	Bouclier	Corps	Allié	Cast_Raise	8 Bulle	rouge sombre
+La Rivière	Lanternier	Flamme apprivoisée	Lanterne sourde	Bouclier	Corps	Familier	Cast_Raise	8 Bulle	rouge sombre
+La Rivière	Lanternier	Flamme apprivoisée	Mèche perçante		Énergie	Familier		plus tard (pas encore lançable)	
+La Rivière	Herboriste	Tisanes	Tisane d'oubli	Pulsation	Énergie	Ennemi	Cast_Aim	4 Onde (en boucle)	jaune éclair
+La Rivière	Herboriste	Tisanes	Infusion de sauge	Renfort	Naturel	Allié	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Herboriste	Tisanes	Bain de simples	Pulsation	Naturel	Allié	Cast_Raise	4 Onde (en boucle)	blanc doré
+La Rivière	Herboriste	Tisanes	Fumigation folle	Explosion à distance	Énergie	Ennemi	Cast_Slam	3 Explosion au sol	jaune éclair
+La Rivière	Herboriste	Mirages	Mirage brûlant	Projectile	Chaleur	Ennemi	Cast_Aim	1 Projectile	orange feu
+La Rivière	Herboriste	Mirages	Pluie de mirages	Explosion à distance	Chaleur	Ennemi	Cast_Slam	3 Explosion au sol	orange feu
+La Rivière	Herboriste	Mirages	Ami imaginaire		Chaleur	Ennemi		plus tard (pas encore lançable)	
+La Rivière	Herboriste	Cueillette	Ortie	Pulsation	Énergie	Ennemi	Cast_Aim	4 Onde (en boucle)	jaune éclair
+La Rivière	Herboriste	Cueillette	Emplâtre d'arnica	Soin	Naturel	Allié	Cast_Raise	9 Soin	vert soin
+La Rivière	Herboriste	Décoctions	Pavot	Immobilisation	Énergie	Ennemi	Cast_Aim	6 Prise au sol	jaune éclair
+La Rivière	Herboriste	Décoctions	Cataplasme de consoude	Soin	Naturel	Allié	Cast_Raise	9 Soin	vert soin
+La Rivière	Herboriste	Décoctions	Herbe du diable		Énergie	Ennemi		plus tard (pas encore lançable)	
+La Rivière	Herboriste	Décoctions	Feuille de menthe	Guérison	Naturel	Allié	Cast_Raise	9 Soin	vert soin
+La Rivière	Ombre	Venins	Venin de crotale	Pulsation	Corps	Ennemi	Cast_Aim	4 Onde (en boucle)	rouge sombre
+La Rivière	Ombre	Venins	Ciguë	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+La Rivière	Ombre	Venins	Venin de scorpion	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+La Rivière	Ombre	Venins	Lame souillée	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+La Rivière	Ombre	Venins	Lame enduite	Bouclier	Naturel	Soi	Cast_Raise	8 Bulle	blanc doré
+La Rivière	Ombre	Venins	Belladone	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+La Rivière	Ombre	Venins	Curare	Entrave	Esprit	Ennemi	Cast_Aim	5 Nuage d'entrave	violet
+La Rivière	Ombre	Venins	Essence de fatigue	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+La Rivière	Ombre	Venins	Essence de torpeur	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+La Rivière	Ombre	Venins	Lame corrompue	Bouclier	Énergie	Soi	Cast_Raise	8 Bulle	jaune éclair
+La Rivière	Ombre	Venins	Poudre de datura	Explosion à distance	Matière	Ennemi	Cast_Slam	3 Explosion au sol	vert acide
+La Rivière	Ombre	Traits d'ombre	Trait d'ombre	Frappe directe	Froid	Ennemi	Cast_Aim	2 Frappe directe	bleu glace
+La Rivière	Ombre	Traits d'ombre	Dard de nuit	Frappe directe	Froid	Ennemi	Cast_Aim	2 Frappe directe	bleu glace
+La Rivière	Veilleur, Guérisseur, Conteur	Sève	Peau d'écorce	Renfort	Naturel	Allié	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Veilleur, Guérisseur, Conteur	Sève	Force du chêne	Renfort	Naturel	Allié	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Veilleur, Guérisseur, Conteur	Sève	Souche du chêne	Renfort	Naturel	Allié	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Veilleur, Guérisseur, Conteur	Sève	Souplesse de la loutre	Renfort	Naturel	Allié	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Veilleur	Garde de nuit	Écorce du veilleur	Bouclier	Naturel	Soi	Cast_Raise	8 Bulle	blanc doré
+La Rivière	Veilleur	Garde de nuit	Fureur du veilleur	Renfort	Naturel	Soi	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Veilleur	Garde de nuit	Pas du veilleur	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Veilleur	Garde de nuit	Revanche de la forêt	Bouclier	Corps	Groupe	Cast_Raise	8 Bulle	rouge sombre
+La Rivière	Veilleur	Garde de nuit	Écorce prêtée	Bouclier	Naturel	Allié	Cast_Raise	8 Bulle	blanc doré
+La Rivière	Veilleur	Garde de nuit	Écorce commune	Bouclier	Naturel	Groupe	Cast_Raise	8 Bulle	blanc doré
+La Rivière	Veilleur	Garde de nuit	Sang épais	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Veilleur	Garde de nuit	Cœur tranquille	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Veilleur	Garde de nuit	Palissade vivante	Bouclier	Naturel	Groupe	Cast_Raise	8 Bulle	blanc doré
+La Rivière	Veilleur	Garde de nuit	Arbre sous l'orage	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Trappeur	Pistage	Peau de bison	Renfort	Naturel	Soi	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Trappeur	Pistage	Bras de portageur	Renfort	Naturel	Soi	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Trappeur	Pistage	Pointe barbelée	Bouclier	Énergie	Soi	Cast_Raise	8 Bulle	jaune éclair
+La Rivière	Trappeur	Pistage	Sens du pisteur	Renfort	Naturel	Soi	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Trappeur	Pistage	Foulée du pisteur	Renfort	Naturel	Soi	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Veilleur, Guérisseur, Conteur	Cataplasmes	Cataplasme	Soin	Naturel	Allié	Cast_Raise	9 Soin	vert soin
+La Rivière	Veilleur, Guérisseur, Conteur	Cataplasmes	Emplâtre de mousse	Soin	Naturel	Allié	Cast_Raise	9 Soin	vert soin
+La Rivière	Veilleur, Guérisseur, Conteur	Cataplasmes	Retour à la rive		Naturel	Mort		plus tard (pas encore lançable)	
+La Rivière	Veilleur, Guérisseur, Conteur	Cataplasmes	Cataplasmes pour tous	Soin	Naturel	Groupe	Cast_Raise	9 Soin	vert soin
+La Rivière	Conteur	Berceuses	Couplet réparateur	Soin	Naturel	Allié	Cast_Raise	9 Soin	vert soin
+La Rivière	Conteur	Berceuses	Refrain qui guérit	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Conteur	Berceuses	Chasse-fièvre	Guérison	Naturel	Allié	Cast_Raise	9 Soin	vert soin
+La Rivière	Conteur	Berceuses	Rappel du conteur		Naturel	Mort		plus tard (pas encore lançable)	
+La Rivière	Conteur	Berceuses	Chœur réparateur	Soin	Naturel	Groupe	Cast_Raise	9 Soin	vert soin
+La Rivière	Guérisseur	Mains chaudes	Suce-venin	Guérison	Naturel	Allié	Cast_Raise	9 Soin	vert soin
+La Rivière	Guérisseur	Mains chaudes	Mains chaudes	Soin	Naturel	Allié	Cast_Raise	9 Soin	vert soin
+La Rivière	Guérisseur	Mains chaudes	Don de la Rivière	Soin	Naturel	Allié	Cast_Raise	9 Soin	vert soin
+La Rivière	Guérisseur	Mains chaudes	Confluence	Soin	Naturel	Groupe	Cast_Raise	9 Soin	vert soin
+La Rivière	Guérisseur	Mains chaudes	Retour au courant		Naturel	Mort		plus tard (pas encore lançable)	
+La Rivière	Guérisseur	Mains chaudes	Grande confluence	Soin	Naturel	Groupe	Cast_Raise	9 Soin	vert soin
+La Rivière	Guérisseur	Mains chaudes	Eau partagée		Naturel	Soi		plus tard (pas encore lançable)	
+La Rivière	Veilleur	Tour de veille	Veille sans fin	Renfort	Naturel	Soi	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Veilleur	Tour de veille	Bain de soleil	Renfort	Naturel	Soi	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Veilleur	Tour de veille	Veille tranquille	Renfort	Naturel	Soi	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Cartomancien	Contre-jour	Sept de pique	Projectile	Froid	Ennemi	Cast_Aim	1 Projectile	bleu glace
+La Rivière	Cartomancien	Contre-jour	Carte biseautée	Entrave	Froid	Ennemi	Cast_Aim	5 Nuage d'entrave	bleu glace
+La Rivière	Cartomancien	Contre-jour	La Dame voilée	Explosion à distance	Froid	Ennemi	Cast_Slam	3 Explosion au sol	bleu glace
+La Rivière	Cartomancien	Contre-jour	Carte retournée		Froid	Ennemi		plus tard (pas encore lançable)	
+La Rivière	Cartomancien	Coupe du jeu	Valet de trèfle	Frappe directe	Énergie	Ennemi	Cast_Aim	2 Frappe directe	jaune éclair
+La Rivière	Cartomancien	Coupe du jeu	Éventail de cartes	Onde autour du lanceur	Énergie	Ennemi	Cast_Slam	4 Onde	jaune éclair
+La Rivière	Cartomancien	Coupe du jeu	Mauvaise main	Entrave	Énergie	Ennemi	Cast_Aim	5 Nuage d'entrave	jaune éclair
+La Rivière	Cartomancien	Coupe du jeu	Carte de la Peste	Entrave	Énergie	Ennemi	Cast_Aim	5 Nuage d'entrave	jaune éclair
+La Rivière	Cartomancien	Coupe du jeu	Brelan perdant	Explosion à distance	Énergie	Ennemi	Cast_Slam	3 Explosion au sol	jaune éclair
+La Rivière	Cartomancien	Coupe du jeu	Donne empoisonnée	Explosion à distance	Énergie	Ennemi	Cast_Slam	3 Explosion au sol	jaune éclair
+La Rivière	Bûcheron	Cris de coupe	Cri de coupe	Projectile	Corps	Ennemi	Cast_Aim	1 Projectile	rouge sombre
+La Rivière	Bûcheron	Cris de coupe	Entaille	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+La Rivière	Bûcheron	Cris de coupe	Coup de semonce	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+La Rivière	Bûcheron	Cris de coupe	Cri d'intimidation	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+La Rivière	Bûcheron	Cris de coupe	Bras de bûcheron	Renfort	Naturel	Soi	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Bûcheron	Cris de coupe	Halte-là	Entrave	Esprit	Ennemi	Cast_Aim	5 Nuage d'entrave	violet
+La Rivière	Cartomancien	Arcanes noirs	As de pique	Projectile	Froid	Ennemi	Cast_Aim	1 Projectile	bleu glace
+La Rivière	Cartomancien	Arcanes noirs	Volée de trèfles	Explosion à distance	Froid	Ennemi	Cast_Slam	3 Explosion au sol	bleu glace
+La Rivière	Cartomancien	Arcanes noirs	La Maison-Dieu	Explosion à distance	Énergie	Zone au sol	Cast_Slam	3 Explosion au sol	jaune éclair
+La Rivière	Cartomancien	Arcanes noirs	Le Pendu	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+La Rivière	Cartomancien	Arcanes noirs	Le Diable	Entrave	Esprit	Ennemi	Cast_Aim	5 Nuage d'entrave	violet
+La Rivière	Cartomancien	Arcanes noirs	La Roue	Entrave	Énergie	Ennemi	Cast_Aim	5 Nuage d'entrave	jaune éclair
+La Rivière	Cartomancien	Piques et trèfles	Carte lancée	Projectile	Froid	Ennemi	Cast_Aim	1 Projectile	bleu glace
+La Rivière	Cartomancien	Piques et trèfles	Dix de pique	Projectile	Froid	Ennemi	Cast_Aim	1 Projectile	bleu glace
+La Rivière	Cartomancien	Piques et trèfles	Deux de trèfle	Entrave	Froid	Ennemi	Cast_Aim	5 Nuage d'entrave	bleu glace
+La Rivière	Cartomancien	Piques et trèfles	Carte cornée	Entrave	Froid	Ennemi	Cast_Aim	5 Nuage d'entrave	bleu glace
+La Rivière	Cartomancien, Lanternier, Herboriste	Clair de lune	Manteau de lune	Renfort	Naturel	Soi	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Cartomancien, Lanternier, Herboriste	Clair de lune	Couronne de lune	Bouclier	Énergie	Allié	Cast_Raise	8 Bulle	jaune éclair
+La Rivière	Cartomancien, Lanternier, Herboriste	Clair de lune	Voile de brume	Bouclier	Naturel	Soi	Cast_Raise	8 Bulle	blanc doré
+La Rivière	Cartomancien, Lanternier, Herboriste	Clair de lune	Nuit épaisse	Renfort	Naturel	Soi	Cast_Raise	7 Renfort	blanc doré
+La Rivière	Cartomancien, Lanternier, Herboriste	Plein jour	Rayon de midi	Projectile	Chaleur	Ennemi	Cast_Aim	1 Projectile	orange feu
+La Rivière	Cartomancien, Lanternier, Herboriste	Plein jour	Reflet aveuglant	Immobilisation	Chaleur	Ennemi	Cast_Aim	6 Prise au sol	orange feu
+Les Brûlés	Charlatan, Distillateur	Remontants	Cuir tanné	Renfort	Naturel	Allié	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Charlatan, Distillateur	Remontants	Remontant	Renfort	Naturel	Allié	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Charlatan, Distillateur	Remontants	Cordial	Renfort	Naturel	Allié	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Charlatan, Distillateur	Remontants	Dégourdissant	Renfort	Naturel	Allié	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Meneur	Coups de gueule	Refrain du bivouac	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Meneur	Coups de gueule	Coup de gueule	Projectile	Corps	Ennemi	Cast_Aim	1 Projectile	rouge sombre
+Les Brûlés	Meneur	Coups de gueule	Chant de cavale	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Meneur	Coups de gueule	Hurlement de meute	Projectile	Corps	Ennemi	Cast_Aim	1 Projectile	rouge sombre
+Les Brûlés	Meneur	Coups de gueule	Chant de bagarre	Bouclier	Corps	Groupe	Cast_Raise	8 Bulle	rouge sombre
+Les Brûlés	Meneur	Coups de gueule	Beuglante	Immobilisation	Corps	Ennemi	Cast_Aim	6 Prise au sol	rouge sombre
+Les Brûlés	Meneur	Coups de gueule	Sommation	Entrave	Esprit	Ennemi	Cast_Aim	5 Nuage d'entrave	violet
+Les Brûlés	Meneur	Coups de gueule	Rengaine du dur à cuire	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Meneur	Coups de gueule	Rengaine du sans-peur	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Meneur	Coups de gueule	Rengaine de l'orage	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Meneur	Coups de gueule	Rengaine du brasier	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Meneur	Coups de gueule	Rengaine du blizzard	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Meneur	Coups de gueule	Rengaine de la poussière	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Meneur	Coups de gueule	Complainte du dur à cuire	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Meneur	Coups de gueule	Complainte du sans-peur	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Meneur	Coups de gueule	Complainte de l'orage	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Meneur	Coups de gueule	Complainte du brasier	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Meneur	Coups de gueule	Complainte du blizzard	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Meneur	Coups de gueule	Complainte de la poussière	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Chasseur de primes	Meute	Mise au pas		Esprit	Ennemi		plus tard (pas encore lançable)	
+Les Brûlés	Chasseur de primes	Meute	Chien de traque		Naturel	Soi		plus tard (pas encore lançable)	
+Les Brûlés	Chasseur de primes	Meute	Cuir de coyote	Renfort	Naturel	Soi	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Chasseur de primes	Meute	Dressage de vermine		Esprit	Ennemi		plus tard (pas encore lançable)	
+Les Brûlés	Chasseur de primes	Meute	Réflexes de coyote	Renfort	Naturel	Soi	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Chasseur de primes	Meute	Course du chasseur	Renfort	Naturel	Soi	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Chasseur de primes	Meute	Rage du molosse	Renfort	Naturel	Familier	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Fossoyeur, Dynamiteur	Fumée noire	Jet de suie	Projectile	Froid	Ennemi	Cast_Aim	1 Projectile	bleu glace
+Les Brûlés	Fossoyeur, Dynamiteur	Fumée noire	Voile de suie	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+Les Brûlés	Charlatan	Toniques du docteur	Tonique de bagarre	Bouclier	Esprit	Soi	Cast_Raise	8 Bulle	violet
+Les Brûlés	Charlatan	Toniques du docteur	Sirop nerveux	Renfort	Naturel	Allié	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Charlatan	Toniques du docteur	Élixir du coureur	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Charlatan	Toniques du docteur	Fortifiant maison	Renfort	Naturel	Soi	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Charlatan	Toniques du docteur	Liniment cuisant	Bouclier	Esprit	Soi	Cast_Raise	8 Bulle	violet
+Les Brûlés	Charlatan	Toniques du docteur	Tournée nerveuse	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Charlatan	Toniques du docteur	Vaccin de foire	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Charlatan	Toniques du docteur	Gouttes contre le mauvais œil	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Charlatan	Toniques du docteur	Pastilles paratonnerre	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Charlatan	Élixir miracle	Élixir miracle	Soin	Naturel	Allié	Cast_Raise	9 Soin	vert soin
+Les Brûlés	Charlatan	Élixir miracle	Purge	Guérison	Naturel	Allié	Cast_Raise	9 Soin	vert soin
+Les Brûlés	Charlatan	Élixir miracle	Contrepoison	Guérison	Naturel	Allié	Cast_Raise	9 Soin	vert soin
+Les Brûlés	Charlatan	Élixir miracle	Baume du docteur	Soin	Naturel	Allié	Cast_Raise	9 Soin	vert soin
+Les Brûlés	Charlatan	Élixir miracle	Panacée	Soin	Naturel	Allié	Cast_Raise	9 Soin	vert soin
+Les Brûlés	Charlatan	Élixir miracle	Sels du bonimenteur		Naturel	Mort		plus tard (pas encore lançable)	
+Les Brûlés	Charlatan	Élixir miracle	Distribution d'élixir	Soin	Naturel	Groupe	Cast_Raise	9 Soin	vert soin
+Les Brûlés	Charlatan	Élixir miracle	Collyre	Guérison	Naturel	Allié	Cast_Raise	9 Soin	vert soin
+Les Brûlés	Charlatan	Élixir miracle	Panacée pour tous	Soin	Naturel	Groupe	Cast_Raise	9 Soin	vert soin
+Les Brûlés	Charlatan	Élixir miracle	Résurrection garantie		Naturel	Mort		plus tard (pas encore lançable)	
+Les Brûlés	Charlatan	Élixir miracle	Remède de famille		Naturel	Soi		plus tard (pas encore lançable)	
+Les Brûlés	Charlatan	Élixir miracle	Remède de grand-mère		Naturel	Soi		plus tard (pas encore lançable)	
+Les Brûlés	Charlatan	Élixir miracle	Satisfait ou ressuscité		Naturel	Mort		plus tard (pas encore lançable)	
+Les Brûlés	Charlatan	Élixir miracle	Remède des anciens		Naturel	Soi		plus tard (pas encore lançable)	
+Les Brûlés	Charlatan, Distillateur	Rafistolage	Rafistolage	Soin	Naturel	Allié	Cast_Raise	9 Soin	vert soin
+Les Brûlés	Charlatan, Distillateur	Rafistolage	Recousu main	Soin	Naturel	Allié	Cast_Raise	9 Soin	vert soin
+Les Brûlés	Charlatan, Distillateur	Rafistolage	Remis sur pied		Naturel	Mort		plus tard (pas encore lançable)	
+Les Brûlés	Charlatan, Distillateur	Rafistolage	Tournée de rafistolage	Soin	Naturel	Groupe	Cast_Raise	9 Soin	vert soin
+Les Brûlés	Coupe-Gorge	Venins	Venin de crotale	Pulsation	Corps	Ennemi	Cast_Aim	4 Onde (en boucle)	rouge sombre
+Les Brûlés	Coupe-Gorge	Venins	Ciguë	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+Les Brûlés	Coupe-Gorge	Venins	Venin de scorpion	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+Les Brûlés	Coupe-Gorge	Venins	Lame souillée	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+Les Brûlés	Coupe-Gorge	Venins	Lame enduite	Bouclier	Naturel	Soi	Cast_Raise	8 Bulle	blanc doré
+Les Brûlés	Coupe-Gorge	Venins	Belladone	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+Les Brûlés	Coupe-Gorge	Venins	Curare	Entrave	Esprit	Ennemi	Cast_Aim	5 Nuage d'entrave	violet
+Les Brûlés	Coupe-Gorge	Venins	Essence de fatigue	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+Les Brûlés	Coupe-Gorge	Venins	Essence de torpeur	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+Les Brûlés	Coupe-Gorge	Venins	Lame corrompue	Bouclier	Énergie	Soi	Cast_Raise	8 Bulle	jaune éclair
+Les Brûlés	Coupe-Gorge	Venins	Poudre de datura	Explosion à distance	Matière	Ennemi	Cast_Slam	3 Explosion au sol	vert acide
+Les Brûlés	Charlatan	Gouttes de laudanum	Laudanum	Immobilisation	Corps	Ennemi	Cast_Aim	6 Prise au sol	rouge sombre
+Les Brûlés	Charlatan	Gouttes de laudanum	Dose de cheval	Immobilisation	Corps	Ennemi	Cast_Aim	6 Prise au sol	rouge sombre
+Les Brûlés	Charlatan	Gouttes de laudanum	Pardon, vous disiez ?		Naturel	Ennemi		plus tard (pas encore lançable)	
+Les Brûlés	Charlatan	Gouttes de laudanum	Oubli général		Naturel	Ennemi		plus tard (pas encore lançable)	
+Les Brûlés	Charlatan	Gouttes de laudanum	Sels de réveil	Guérison	Naturel	Allié	Cast_Raise	9 Soin	vert soin
+Les Brûlés	Charlatan	Dose forte	Fumigation étourdissante	Explosion à distance	Corps	Ennemi	Cast_Slam	3 Explosion au sol	rouge sombre
+Les Brûlés	Charlatan	Dose forte	Gouttes lourdes	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+Les Brûlés	Charlatan	Dose forte	Jambes de coton	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+Les Brûlés	Charlatan	Dose forte	Gouttes de clarté	Renfort	Naturel	Allié	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Charlatan	Dose forte	Tournée de laudanum	Explosion à distance	Corps	Ennemi	Cast_Slam	3 Explosion au sol	rouge sombre
+Les Brûlés	Charlatan	Dose forte	Regard du bonimenteur	Immobilisation	Corps	Ennemi	Cast_Aim	6 Prise au sol	rouge sombre
+Les Brûlés	Charlatan	Dose forte	Boniment	Immobilisation	Corps	Ennemi	Cast_Aim	6 Prise au sol	rouge sombre
+Les Brûlés	Charlatan	Dose forte	Grand boniment	Explosion à distance	Corps	Ennemi	Cast_Slam	3 Explosion au sol	rouge sombre
+Les Brûlés	Charlatan	Dose forte	Coup de bluff	Explosion à distance	Corps	Ennemi	Cast_Slam	3 Explosion au sol	rouge sombre
+Les Brûlés	Dynamiteur	Mèche courte	Bâton lancé	Projectile	Énergie	Ennemi	Cast_Aim	1 Projectile	jaune éclair
+Les Brûlés	Dynamiteur	Mèche courte	Courez	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Dynamiteur	Mèche courte	Pétard	Projectile	Énergie	Ennemi	Cast_Aim	1 Projectile	jaune éclair
+Les Brûlés	Dynamiteur	Grisou	Coup de grisou	Projectile	Froid	Ennemi	Cast_Aim	1 Projectile	bleu glace
+Les Brûlés	Dynamiteur	Grisou	Poche de gaz	Frappe directe	Froid	Ennemi	Cast_Aim	2 Frappe directe	bleu glace
+Les Brûlés	Dynamiteur	Grisou	Poudre sur les lames	Bouclier	Corps	Allié	Cast_Raise	8 Bulle	rouge sombre
+Les Brûlés	Dynamiteur	Nitroglycérine	Bâton de dynamite	Projectile	Énergie	Ennemi	Cast_Aim	1 Projectile	jaune éclair
+Les Brûlés	Dynamiteur	Nitroglycérine	Chapelet de bâtons	Explosion à distance	Énergie	Ennemi	Cast_Slam	3 Explosion au sol	jaune éclair
+Les Brûlés	Dynamiteur	Nitroglycérine	Charge enterrée	Explosion à distance	Énergie	Zone au sol	Cast_Slam	3 Explosion au sol	jaune éclair
+Les Brûlés	Dynamiteur	Nitroglycérine	Traînée de poudre	Entrave	Chaleur	Ennemi	Cast_Aim	5 Nuage d'entrave	orange feu
+Les Brûlés	Dynamiteur	Nitroglycérine	Roche fissurée	Entrave	Matière	Ennemi	Cast_Aim	5 Nuage d'entrave	vert acide
+Les Brûlés	Dynamiteur	Nitroglycérine	Courant d'air de galerie	Entrave	Froid	Ennemi	Cast_Aim	5 Nuage d'entrave	bleu glace
+Les Brûlés	Dynamiteur	Nitroglycérine	Baril percé	Entrave	Chaleur	Ennemi	Cast_Aim	5 Nuage d'entrave	orange feu
+Les Brûlés	Dynamiteur	Éboulis	Souffle d'explosion	Frappe directe	Énergie	Ennemi	Cast_Aim	2 Frappe directe	jaune éclair
+Les Brûlés	Dynamiteur	Éboulis	Étai	Bouclier	Naturel	Soi	Cast_Raise	8 Bulle	blanc doré
+Les Brûlés	Dynamiteur	Éboulis	Oreilles qui sifflent		Énergie	Ennemi		plus tard (pas encore lançable)	
+Les Brûlés	Dynamiteur	Éboulis	Étai prêté	Bouclier	Naturel	Allié	Cast_Raise	8 Bulle	blanc doré
+Les Brûlés	Dynamiteur	Éboulis	Nuage de poussière		Énergie	Ennemi		plus tard (pas encore lançable)	
+Les Brûlés	Dynamiteur	Éboulis	Boisage	Bouclier	Naturel	Groupe	Cast_Raise	8 Bulle	blanc doré
+Les Brûlés	Dynamiteur	Éboulis	Galerie étayée	Bouclier	Naturel	Groupe	Cast_Raise	8 Bulle	blanc doré
+Les Brûlés	Distillateur	Gnôle de mine	Gnôle qui cogne	Bouclier	Matière	Allié	Cast_Raise	8 Bulle	vert acide
+Les Brûlés	Distillateur	Gnôle de mine	Coup de raide	Renfort	Naturel	Allié	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Distillateur	Gnôle de mine	Petite goutte	Renfort	Naturel	Allié	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Distillateur	Gnôle de mine	Eau-de-vie claire	Renfort	Naturel	Allié	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Distillateur	Gnôle de mine	Esprit-de-vin	Renfort	Naturel	Allié	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Distillateur	Gnôle de mine	Cuvée du chauffeur	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Distillateur	Gnôle de mine	Chauffe-cœur	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Distillateur	Gnôle de mine	Cuvée du mineur	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Distillateur	Alambic	Rasade	Soin	Naturel	Allié	Cast_Raise	9 Soin	vert soin
+Les Brûlés	Distillateur	Alambic	Grog	Renfort	Naturel	Allié	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Distillateur	Alambic	Réveille-mort		Naturel	Mort		plus tard (pas encore lançable)	
+Les Brûlés	Distillateur	Alambic	Tournée de grog	Renfort	Naturel	Groupe	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Fossoyeur	Froid de la tombe	Baiser de la fosse	Drain	Froid	Ennemi	Cast_Aim	1 Projectile (à l'envers : de la cible vers le lanceur)	bleu glace
+Les Brûlés	Fossoyeur	Froid de la tombe	Glas	Onde autour du lanceur	Froid	Ennemi	Cast_Slam	4 Onde	bleu glace
+Les Brûlés	Fossoyeur	Froid de la tombe	Terre dans les yeux	Explosion à distance	Froid	Ennemi	Cast_Slam	3 Explosion au sol	bleu glace
+Les Brûlés	Fossoyeur	Froid de la tombe	Chair promise	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+Les Brûlés	Fossoyeur	Froid de la tombe	Âme promise	Entrave	Esprit	Ennemi	Cast_Aim	5 Nuage d'entrave	violet
+Les Brûlés	Fossoyeur	Froid de la tombe	Nerfs promis	Entrave	Énergie	Ennemi	Cast_Aim	5 Nuage d'entrave	jaune éclair
+Les Brûlés	Fossoyeur	Veillée des morts	Délier les os	Renfort	Naturel	Familier	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Fossoyeur	Veillée des morts	Rancune du mort	Bouclier	Esprit	Familier	Cast_Raise	8 Bulle	violet
+Les Brûlés	Fossoyeur	Veillée des morts	Raidir le mort	Renfort	Naturel	Familier	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Fossoyeur	Veillée des morts	Froid du caveau	Bouclier	Froid	Allié	Cast_Raise	8 Bulle	bleu glace
+Les Brûlés	Fossoyeur	Veillée des morts	Presser le mort	Renfort	Naturel	Familier	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Fossoyeur	Veillée des morts	Déterrer un camarade		Naturel	Mort		plus tard (pas encore lançable)	
+Les Brûlés	Fossoyeur	Veillée des morts	Poigne du mort	Bouclier	Naturel	Familier	Cast_Raise	8 Bulle	blanc doré
+Les Brûlés	Fossoyeur	Veillée des morts	Sommeil léger du mort	Renfort	Énergie	Familier	Cast_Raise	7 Renfort	jaune éclair
+Les Brûlés	Fossoyeur	Linceul	Mise en bière	Immobilisation	Esprit	Ennemi	Cast_Aim	6 Prise au sol	violet
+Les Brûlés	Fossoyeur	Linceul	Pelletées de terre	Explosion à distance	Esprit	Ennemi	Cast_Slam	3 Explosion au sol	violet
+Les Brûlés	Fossoyeur	Linceul	Poids du linceul	Entrave	Esprit	Ennemi	Cast_Aim	5 Nuage d'entrave	violet
+Les Brûlés	Fossoyeur	Linceul	Souffle de la fosse	Onde autour du lanceur	Esprit	Ennemi	Cast_Slam	4 Onde	violet
+Les Brûlés	Fossoyeur	Linceul	Part du fossoyeur		Naturel	Allié		plus tard (pas encore lançable)	
+Les Brûlés	Fossoyeur	Linceul	Sortir de terre	Guérison	Naturel	Allié	Cast_Raise	9 Soin	vert soin
+Les Brûlés	Briseur de Rails	Foudre du rail	Étincelle de rail	Projectile	Énergie	Ennemi	Cast_Aim	1 Projectile	jaune éclair
+Les Brûlés	Briseur de Rails	Foudre du rail	Bras de forgeron	Renfort	Naturel	Soi	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Briseur de Rails	Foudre du rail	Masse chargée	Bouclier	Énergie	Soi	Cast_Raise	8 Bulle	jaune éclair
+Les Brûlés	Briseur de Rails	Foudre du rail	Coup de tonnerre	Onde autour du lanceur	Énergie	Ennemi	Cast_Slam	4 Onde	jaune éclair
+Les Brûlés	Briseur de Rails	Foudre du rail	Éclair de traverse	Projectile	Énergie	Ennemi	Cast_Aim	1 Projectile	jaune éclair
+Les Brûlés	Briseur de Rails	Foudre du rail	Foudre sur la voie	Explosion à distance	Énergie	Ennemi	Cast_Slam	3 Explosion au sol	jaune éclair
+Les Brûlés	Distillateur	Fond de cuve	Tord-boyaux	Pulsation	Corps	Ennemi	Cast_Aim	4 Onde (en boucle)	rouge sombre
+Les Brûlés	Distillateur	Fond de cuve	Mélasse	Entrave	Matière	Ennemi	Cast_Aim	5 Nuage d'entrave	vert acide
+Les Brûlés	Distillateur	Fond de cuve	Mauvaise goutte	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+Les Brûlés	Distillateur	Fond de cuve	Tournée frelatée	Explosion à distance	Corps	Ennemi	Cast_Slam	3 Explosion au sol	rouge sombre
+Les Brûlés	Distillateur	Tord-boyaux pur	Bouteille lancée	Projectile	Matière	Ennemi	Cast_Aim	1 Projectile	vert acide
+Les Brûlés	Distillateur	Tord-boyaux pur	Jet de moût	Projectile	Matière	Ennemi	Cast_Aim	1 Projectile	vert acide
+Les Brûlés	Distillateur	Tord-boyaux pur	Croûte de levure	Bouclier	Matière	Allié	Cast_Raise	8 Bulle	vert acide
+Les Brûlés	Distillateur	Tord-boyaux pur	Vapeurs d'alambic	Explosion à distance	Matière	Ennemi	Cast_Slam	3 Explosion au sol	vert acide
+Les Brûlés	Distillateur	Tord-boyaux pur	Mare de mélasse	Explosion à distance	Matière	Ennemi	Cast_Slam	3 Explosion au sol	vert acide
+Les Brûlés	Distillateur	Tord-boyaux pur	Cuvée frelatée	Onde autour du lanceur	Matière	Ennemi	Cast_Slam	4 Onde	vert acide
+Les Brûlés	Fossoyeur	Fosse commune	Déterré		Naturel	Soi		plus tard (pas encore lançable)	
+Les Brûlés	Fossoyeur	Fosse commune	Rapiécer le déterré	Soin	Naturel	Familier	Cast_Raise	9 Soin	vert soin
+Les Brûlés	Fossoyeur	Fosse commune	Couvercle de cercueil	Bouclier	Naturel	Soi	Cast_Raise	8 Bulle	blanc doré
+Les Brûlés	Fossoyeur, Dynamiteur	Fers	Boulet au pied	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+Les Brûlés	Fossoyeur, Dynamiteur	Fers	Gilet de chaînes	Renfort	Naturel	Soi	Cast_Raise	7 Renfort	blanc doré
+Les Brûlés	Fossoyeur, Dynamiteur	Fers	Fers aux chevilles	Entrave	Corps	Ennemi	Cast_Aim	5 Nuage d'entrave	rouge sombre
+Les Brûlés	Fossoyeur, Dynamiteur	Fers	Cuir de forçat	Renfort	Naturel	Soi	Cast_Raise	7 Renfort	blanc doré

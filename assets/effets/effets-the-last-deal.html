@@ -1,0 +1,177 @@
+<!DOCTYPE html><html><head><style>body{margin:0;background:#20242e}</style>
+<script type="importmap">{"imports":{"three":"/nm/three/build/three.module.js","three/addons/":"/nm/three/examples/jsm/","quarks.core":"/nm/quarks.core/dist/quarks.core.esm.js","three.quarks":"/nm/three.quarks/dist/three.quarks.esm.js"}}</script></head>
+<body><canvas id="c"></canvas><script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {FBXLoader} from 'three/addons/loaders/FBXLoader.js';
+import {BatchedRenderer,ParticleSystem,RenderMode} from 'three.quarks';
+import {ConstantValue,IntervalValue,ConstantColor,Vector4,Vector3 as QV3,SphereEmitter,ConeEmitter,CircleEmitter,PointEmitter,SizeOverLife,ColorOverLife,Gradient,PiecewiseBezier,Bezier,ApplyForce,RotationOverLife,Rotation3DOverLife,AxisAngleGenerator,RandomQuatGenerator,OrbitOverLife,Noise,SpeedOverLife} from 'quarks.core';
+const Q=new URLSearchParams(location.search), W=+Q.get('w'), H=+Q.get('h'), EFFET=Q.get('e');
+const r=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true}); r.setSize(W,H); r.setClearColor(0x20242e); r.outputColorSpace=THREE.SRGBColorSpace;
+const sc=new THREE.Scene(); const cam=new THREE.PerspectiveCamera(35,W/H,0.1,200);
+sc.add(new THREE.HemisphereLight(0xdde6ff,0x3a3020,1.6)); const dl=new THREE.DirectionalLight(0xffffff,2.2); dl.position.set(3,6,4); sc.add(dl);
+sc.add(new THREE.GridHelper(30,30,0x445066,0x333a48));
+const GL=new GLTFLoader(), FL=new FBXLoader(), TL=new THREE.TextureLoader();
+const [A,B,ST]=await Promise.all(['/a.glb','/b.glb','/baton.glb'].map(u=>GL.loadAsync(u)));
+const lanceur=A.scene, cible=B.scene; sc.add(lanceur); sc.add(cible);
+lanceur.position.set(-2.2,0,0); cible.position.set(2.2,0,0); lanceur.rotation.y=Math.PI/2; cible.rotation.y=-Math.PI/2;
+for(const o of [lanceur,cible]) o.traverse(m=>{if(m.isMesh)m.frustumCulled=false;});
+const mA=new THREE.AnimationMixer(lanceur), mB=new THREE.AnimationMixer(cible);
+const clip=(g,n)=>g.animations.find(a=>a.name===n);
+const bI=mB.clipAction(clip(B,'Idle_Loop')); bI.play();
+// bâton dans la main droite (règle de prise : axe des jointures, prise aux 6/10)
+const os_=(o,n)=>{let r=null;o.traverse(b=>{if(b.name===n)r=b;});return r;};
+const aI=mA.clipAction(clip(A,'Idle_Loop')); aI.play(); aI.time=0; mA.update(0); lanceur.updateMatrixWorld(true);
+const main=os_(lanceur,'hand_r'); let sm=null; lanceur.traverse(b=>{if(b.isSkinnedMesh)sm=b;});
+const bi=sm.skeleton.bones.indexOf(main), si=sm.geometry.attributes.skinIndex, sw=sm.geometry.attributes.skinWeight;
+const c=new THREE.Vector3(), v=new THREE.Vector3(); let n=0;
+for(let i=0;i<si.count;i++) for(let k=0;k<4;k++) if(si.getComponent(i,k)===bi&&sw.getComponent(i,k)>0.6){sm.getVertexPosition(i,v);sm.localToWorld(v);c.add(v);n++;break;}
+c.multiplyScalar(1/n);
+const arme=ST.scene; const bb=new THREE.Box3().setFromObject(arme); const Hh=bb.max.y-bb.min.y;
+const ax=os_(lanceur,'index_01_r').getWorldPosition(new THREE.Vector3()).sub(os_(lanceur,'pinky_01_r').getWorldPosition(new THREE.Vector3())).normalize();
+arme.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),ax); arme.position.copy(c).sub(ax.clone().multiplyScalar(0.6*Hh));
+const bout=new THREE.Object3D(); bout.position.set(0,bb.max.y-0.12,0); arme.add(bout);
+sc.add(arme); arme.updateMatrixWorld(true); main.attach(arme);
+const ptBout=()=>bout.getWorldPosition(new THREE.Vector3());
+// --- séquence du lanceur : attente 10, Start 9, Loop, Release 18, attente
+const FAM={projectile:'Aim',frappe:'Aim',explosion:'Slam',onde:'Slam',entrave:'Aim',prise:'Aim',renfort:'Raise',bulle:'Raise',soin:'Raise'}[EFFET];
+const cS=clip(A,`Cast_${FAM}_Start`), cL=clip(A,`Cast_${FAM}_Loop`), cR=clip(A,`Cast_${FAM}_Release`);
+const nL=Math.round(cL.duration*30)+1;
+const T0=10, TL0=T0+9, TR=TL0+nL, HIT=TR+6, FIN=TR+18;
+window.NB=FIN+60;
+const acts={}; for(const cl of [cS,cL,cR,clip(A,'Idle_Loop')]) acts[cl.name]=mA.clipAction(cl);
+function poseA(f){ let nm,t; if(f<T0){nm='Idle_Loop';t=f}else if(f<TL0){nm=cS.name;t=f-T0}else if(f<TR){nm=cL.name;t=f-TL0}else if(f<FIN){nm=cR.name;t=f-TR}else{nm='Idle_Loop';t=f-FIN}
+  for(const k in acts) acts[k].stop(); acts[nm].play(); acts[nm].time=t/30; mA.update(0); }
+// --- outils particules
+const batch=new BatchedRenderer(); sc.add(batch);
+const tex=nm=>{const t=TL.load('/tex/PolygonParticles_'+nm+'.png'); t.colorSpace=THREE.SRGBColorSpace; return t;};
+const T={rond:tex('Circle_01'),fumee:tex('Smoke_01'),bulle:tex('Bubble_01'),eclair:tex('Lightning_01'),rituel:tex('RitualCircle_01'),anneau:tex('Ring_01'),hexa:tex('Hexagon_01'),etoile:tex('Sparkle_01'),fumes:tex('Fumes_02'),feuille:(()=>{const t=TL.load('/tex/PolygonParticleFX_Leave_01.png');t.colorSpace=THREE.SRGBColorSpace;return t;})(),sol:tex('GroundBreak_01')};
+const COUL={chaleur:[1,0.42,0.05],froid:[0.45,0.82,1],energie:[1,0.88,0.2],matiere:[0.45,0.95,0.15],esprit:[0.72,0.38,1],corps:[0.8,0.1,0.12],naturel:[1,0.85,0.45],physique:[0.78,0.8,0.84]};
+const ico=new THREE.IcosahedronGeometry(0.5,0);
+const v4=(a,b=1)=>new Vector4(a[0],a[1],a[2],b);
+function sys(o){
+  const add=o.add!==false;
+  const mat=o.geo? new THREE.MeshStandardMaterial({flatShading:true,transparent:true,depthWrite:false,color:0xffffff,emissive:new THREE.Color(...(o.em||[0,0,0])),emissiveIntensity:o.emI??0.35,roughness:0.8})
+                 : new THREE.MeshBasicMaterial({map:o.tex,transparent:true,depthWrite:false,blending:add?THREE.AdditiveBlending:THREE.NormalBlending,side:THREE.DoubleSide});
+  const s=new ParticleSystem({duration:1,looping:true,worldSpace:o.world!==false,startLife:new IntervalValue(...o.life),startSpeed:new IntervalValue(...(o.speed||[0,0])),
+    startSize:new IntervalValue(...o.size),startColor:new ConstantColor(new Vector4(1,1,1,1)),emissionOverTime:new ConstantValue(0),shape:o.shape||new PointEmitter(),material:mat,
+    renderMode:o.geo?RenderMode.Mesh:(o.mode??RenderMode.BillBoard),instancingGeometry:o.geo,startRotation:o.geo?new RandomQuatGenerator():new IntervalValue(0,6.28),
+    speedFactor:o.stretch||0, startLength:o.len?new ConstantValue(o.len):undefined});
+  const c0=o.c0, c1=o.c1||o.c0;
+  s.addBehavior(new ColorOverLife(new Gradient([[new QV3(...c0),0],[new QV3(...c1),1]],o.alpha||[[0,0],[1,0.1],[1,0.6],[0,1]])));
+  s.addBehavior(new SizeOverLife(new PiecewiseBezier([[new Bezier(...(o.sz||[1,1,1,0.3])),0]])));
+  if(o.force) s.addBehavior(new ApplyForce(new QV3(...o.force[0]),new ConstantValue(o.force[1])));
+  if(o.orbit) s.addBehavior(new OrbitOverLife(new ConstantValue(o.orbit),new QV3(0,1,0)));
+  if(o.rot) s.addBehavior(o.geo? new Rotation3DOverLife(new AxisAngleGenerator(new QV3(0.3,1,0.2).normalize(),new IntervalValue(-o.rot,o.rot))) : new RotationOverLife(new IntervalValue(-o.rot,o.rot)));
+  if(o.noise) s.addBehavior(new Noise(new ConstantValue(0.6),new ConstantValue(o.noise)));
+  if(o.slow) s.addBehavior(new SpeedOverLife(new PiecewiseBezier([[new Bezier(1,0.4,0.15,0.05),0]])));
+  batch.addSystem(s); sc.add(s.emitter); s.emitter.position.set(...(o.pos||[0,0,0])); return s; }
+const em=(s,rate)=>{ s.emissionOverTime=new ConstantValue(rate); };
+const burst=(s,count)=>{ s.emissionOverTime=new ConstantValue(count*30); };
+const planeSol=(t,col,size,pos,add=true)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.MeshBasicMaterial({map:t,color:new THREE.Color(...col),transparent:true,opacity:0,depthWrite:false,blending:add?THREE.AdditiveBlending:THREE.NormalBlending}));
+  m.rotation.x=-Math.PI/2; m.position.set(pos[0],0.03,pos[2]); sc.add(m); return m;};
+const fbx=async n=>{const o=await FL.loadAsync('/fbx/'+n+'.fbx'); let g=null; o.traverse(m=>{if(m.isMesh&&!g)g=m.geometry.clone();}); g.computeBoundingBox(); const b=g.boundingBox, s=1/Math.max(b.max.x-b.min.x,b.max.y-b.min.y,b.max.z-b.min.z); const cc=b.getCenter(new THREE.Vector3()); g.translate(-cc.x,-cc.y,-cc.z); g.scale(s,s,s); const dx=b.max.x-b.min.x,dy=b.max.y-b.min.y,dz=b.max.z-b.min.z; if(dz>dy&&dz>=dx) g.rotateX(-Math.PI/2); else if(dx>dy&&dx>dz) g.rotateZ(Math.PI/2); g.computeBoundingBox(); g.translate(0,-g.boundingBox.min.y,0); g.computeVertexNormals(); return g;};
+const sm01=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);};
+const CIB=new THREE.Vector3(2.2,1.0,0), PIEDS=new THREE.Vector3(2.2,0,0), LAN=new THREE.Vector3(-2.2,0,0);
+// ================= les 9 effets =================
+const E={};
+E.projectile=async()=>{ const C=COUL.chaleur;
+  const coeur=new THREE.Mesh(ico,new THREE.MeshStandardMaterial({flatShading:true,color:0xffe0a0,emissive:new THREE.Color(...C),emissiveIntensity:1.4})); coeur.scale.setScalar(0.32); coeur.visible=false; sc.add(coeur);
+  const traine=sys({tex:T.rond,add:false,life:[0.25,0.45],size:[0.25,0.45],c0:[1,0.55,0.1],c1:[0.8,0.1,0],alpha:[[1,0],[0.8,0.4],[0,1]],sz:[1,0.8,0.5,0]});
+  const charge=sys({tex:T.rond,life:[0.3,0.5],speed:[0,0.2],size:[0.08,0.16],c0:[1,0.9,0.5],c1:C,shape:new SphereEmitter({radius:0.25,thickness:1})});
+  const boule=sys({geo:ico,em:C,life:[0.5,1.0],speed:[2,5],size:[0.3,0.7],c0:[1,0.45,0.05],c1:[0.35,0.03,0],alpha:[[1,0],[0.9,0.5],[0,1]],sz:[0.6,1,0.8,0],shape:new SphereEmitter({radius:0.1,thickness:1}),slow:1,rot:2,pos:CIB.toArray()});
+  const braises=sys({tex:T.rond,life:[0.6,1.2],speed:[2,5],size:[0.05,0.1],c0:[1,0.8,0.3],c1:C,force:[[0,-1,0],4],shape:new SphereEmitter({radius:0.2,thickness:1}),pos:CIB.toArray()});
+  const marque=planeSol(T.sol,C,2.2,PIEDS.toArray(),false);
+  let dep=new THREE.Vector3();
+  return f=>{ const b=ptBout(); charge.emitter.position.copy(b); em(charge,f>=TL0&&f<TR?25:0);
+    if(f===TR+4) dep.copy(b);
+    const t=(f-(TR+4))/(HIT+4-(TR+4)); const vol=f>=TR+4&&f<HIT+4;
+    coeur.visible=vol; if(vol){ coeur.position.lerpVectors(dep,CIB,t); coeur.position.y+=Math.sin(t*Math.PI)*0.25; coeur.rotation.set(f*0.5,f*0.4,0); traine.emitter.position.copy(coeur.position);} em(traine,vol?120:0);
+    if(f===HIT+4){burst(boule,26);burst(braises,30);} else if(f>HIT+4){em(boule,0);em(braises,0);}
+    marque.material.opacity=f<HIT+4?0:0.7*(1-sm01(HIT+30,HIT+70,f)); };
+};
+E.frappe=async()=>{ const C=COUL.energie;
+  const eclair=new THREE.Mesh(new THREE.PlaneGeometry(6,9),new THREE.MeshBasicMaterial({map:T.eclair,color:new THREE.Color(...C),transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));
+  eclair.position.set(2.2,4.5,0); sc.add(eclair); const eclair2=eclair.clone(); eclair2.material=eclair.material.clone(); eclair2.rotation.y=Math.PI/2; sc.add(eclair2); const eclair3=eclair.clone(); eclair3.material=eclair.material; eclair3.position.x+=0.03; sc.add(eclair3); const eclair4=eclair.clone(); eclair4.material=eclair.material; sc.add(eclair4); const eclair5=eclair2.clone(); eclair5.material=eclair2.material; sc.add(eclair5);
+  const flash=sys({tex:T.rond,life:[0.12,0.2],size:[1.2,1.6],c0:[1,0.95,0.6],c1:C,alpha:[[0.5,0],[0,1]],pos:[2.2,1.0,0]});
+  const etincelles=sys({tex:T.etoile,life:[0.3,0.7],speed:[3,7],size:[0.35,0.8],c0:[1,1,0.8],c1:C,shape:new SphereEmitter({radius:0.2,thickness:1}),pos:[2.2,0.3,0],slow:1});
+  const anneau=planeSol(T.anneau,C,1,PIEDS.toArray()); const charge=sys({tex:T.etoile,life:[0.2,0.35],speed:[0.5,1.5],size:[0.12,0.3],c0:[1,1,0.8],c1:C,shape:new SphereEmitter({radius:0.3,thickness:1})});
+  return f=>{ charge.emitter.position.copy(ptBout()); em(charge,f>=TL0&&f<TR+6?30:0);
+    const k=f-HIT; const o=k>=0&&k<10?(k%2===0?1:0.6)*(1-k/11):0; eclair.material.opacity=o; eclair2.material.opacity=o; eclair.rotation.y=k*0.7; eclair3.rotation.y=k*0.7+0.4; eclair4.rotation.y=k*0.7+1.0; eclair5.rotation.y=k*0.7+2.2;
+    if(k===0)burst(etincelles,50); else em(etincelles,0); if(k===0||k===2||k===4)burst(flash,1); else em(flash,0);
+    anneau.material.opacity=k>=0?0.9*(1-sm01(0,18,k)):0; anneau.scale.setScalar(k>=0?0.5+3.5*sm01(0,14,k):0.01); };
+};
+E.explosion=async()=>{ const C=COUL.froid; const cristal=await fbx('FX_CrystalShard_01');
+  const rituel=planeSol(T.rituel,C,3.2,PIEDS.toArray());
+  const eclats=sys({geo:cristal,em:C,emI:0.6,life:[1.0,1.4],speed:[3,6],size:[0.35,0.8],c0:[0.85,0.95,1],c1:[0.6,0.85,1],alpha:[[1,0],[1,0.8],[0,1]],sz:[1,1,1,0.2],shape:new ConeEmitter({radius:1.0,angle:0.35,thickness:1}),force:[[0,-1,0],9],rot:3,pos:[2.2,0.05,0]});
+  eclats.emitter.rotation.x=-Math.PI/2;
+  const souffle=sys({tex:T.fumee,add:false,life:[0.5,0.9],speed:[2,4],size:[0.6,1.2],c0:[0.9,0.97,1],c1:C,alpha:[[0.9,0],[0.5,0.5],[0,1]],sz:[0.5,1,1.2,1.3],shape:new CircleEmitter({radius:0.6,thickness:1}),slow:1,pos:[2.2,0.2,0]});
+  souffle.emitter.rotation.x=-Math.PI/2;
+  return f=>{ const a=f<T0?0:f<HIT?sm01(T0,T0+12,f)*(0.55+0.25*Math.sin(f*0.35)):f<HIT+3?1:Math.max(0,1-(f-HIT)/12);
+    rituel.material.opacity=a; rituel.rotation.z=f*0.02; rituel.scale.setScalar(f<HIT?1:1+(f-HIT)*0.03);
+    if(f===HIT){burst(eclats,22);burst(souffle,24);} else {em(eclats,0);em(souffle,0);} };
+};
+E.onde=async()=>{ const C=COUL.esprit; const anneaux=[0,1,2].map(()=>planeSol(T.anneau,C,1,LAN.toArray())); const hexa=planeSol(T.hexa,C,1.6,LAN.toArray());
+  const poussiere=sys({tex:T.fumee,add:false,life:[0.5,0.9],speed:[3,5],size:[0.3,0.6],c0:[0.85,0.7,1],c1:C,alpha:[[0.8,0],[0.4,0.5],[0,1]],shape:new CircleEmitter({radius:0.4,thickness:0}),slow:1,pos:[-2.2,0.15,0]});
+  poussiere.emitter.rotation.x=-Math.PI/2;
+  return f=>{ hexa.material.opacity=f>=TL0&&f<HIT+4?0.5+0.2*Math.sin(f*0.4):0; hexa.rotation.z=f*0.03;
+    anneaux.forEach((m,i)=>{const k=f-HIT-i*5; m.material.opacity=k>=0?0.95*(1-sm01(0,22,k)):0; m.scale.setScalar(k>=0?1+11*sm01(0,22,k):0.01);});
+    if(f===HIT)burst(poussiere,40); else em(poussiere,0); };
+};
+E.entrave=async()=>{ const C=COUL.matiere; const K=1.6;
+  const coeur=new THREE.Mesh(ico,new THREE.MeshStandardMaterial({flatShading:true,color:0xc8ff90,emissive:new THREE.Color(...C),emissiveIntensity:1})); coeur.scale.setScalar(0.25); coeur.visible=false; sc.add(coeur);
+  const traine=sys({tex:T.bulle,life:[0.25,0.4],size:[0.15,0.3],c0:C,alpha:[[1,0],[0,1]],add:false});
+  const bulles=sys({tex:T.bulle,add:false,life:[2,3],size:[0.1*K,0.4*K],c0:[0.28,1,0],alpha:[[0,0],[1,0.05],[0.98,0.67],[0,1]],sz:[0,0.33,0.66,1],force:[[0,1,0],0.3],noise:0.05,shape:new SphereEmitter({radius:0.85,thickness:1}),pos:CIB.toArray()});
+  const fumee=sys({tex:T.fumee,add:false,life:[2,3],size:[0.1*K,0.7*K],c0:[0.31,0.44,0],c1:[0.32,0.71,0],alpha:[[0,0],[1,0.47],[0,1]],sz:[0,0.33,0.66,1],force:[[0,1,0],0.3],rot:1.7,noise:0.05,shape:new SphereEmitter({radius:0.55,thickness:1}),pos:CIB.toArray()});
+  const anneau=planeSol(T.anneau,C,2,PIEDS.toArray(),false); let dep=new THREE.Vector3();
+  return f=>{ if(f===TR+4)dep.copy(ptBout()); const vol=f>=TR+4&&f<HIT+4, t=(f-(TR+4))/6; coeur.visible=vol; if(vol){coeur.position.lerpVectors(dep,CIB,t);traine.emitter.position.copy(coeur.position);} em(traine,vol?80:0);
+    const on=f>=HIT+4&&f<HIT+4+75, b=f>=HIT+4&&f<HIT+8; em(bulles,on?(b?40:10):0); em(fumee,on?(b?60:22):0);
+    anneau.material.opacity=f<HIT+4?0:0.6*Math.min(1,(f-HIT-4)/6)*(1-sm01(HIT+79,HIT+99,f)); };
+};
+E.prise=async()=>{ const C=COUL.naturel, V=[0.35,0.75,0.2]; const lianes=await Promise.all(['FX_Vine_01','FX_Vine_02'].map(fbx));
+  const grp=new THREE.Group(); grp.position.copy(PIEDS); sc.add(grp); const mats=[];
+  for(let i=0;i<6;i++){ const m=new THREE.Mesh(lianes[i%2],new THREE.MeshStandardMaterial({flatShading:true,color:new THREE.Color(...V),emissive:new THREE.Color(0.1,0.3,0.05),emissiveIntensity:0.6}));
+    const a=i/6*Math.PI*2; m.position.set(Math.cos(a)*0.35,0,Math.sin(a)*0.35); m.rotation.set(0,-a,0.25); m.userData.a=a; grp.add(m); mats.push(m); }
+  const feuilles=sys({tex:T.feuille,add:false,life:[0.8,1.4],speed:[1,2.5],size:[0.1,0.2],c0:[0.5,0.85,0.3],c1:[0.35,0.7,0.2],alpha:[[1,0],[1,0.7],[0,1]],shape:new CircleEmitter({radius:0.5,thickness:0.5}),force:[[0,-1,0],3],rot:3,pos:[2.2,0.1,0]});
+  feuilles.emitter.rotation.x=-Math.PI/2;
+  const lueur=planeSol(T.rituel,C,2,PIEDS.toArray()); const charge=sys({tex:T.feuille,add:false,life:[0.3,0.5],speed:[0.3,1],size:[0.07,0.13],c0:[0.5,0.85,0.3],shape:new SphereEmitter({radius:0.25,thickness:1})});
+  return f=>{ charge.emitter.position.copy(ptBout()); em(charge,f>=TL0&&f<TR+6?20:0);
+    const k=f-HIT; const h=k<0?0:sm01(0,8,k)*(1-sm01(70,85,k));
+    mats.forEach((m,i)=>{ m.visible=h>0.02; m.scale.set(0.6,1.4*h,0.6); m.rotation.y=-m.userData.a+k*0.01; });
+    if(k===0)burst(feuilles,30); else em(feuilles,k>0&&k<60?3:0);
+    lueur.material.opacity=k<0?0:0.5*h; };
+};
+E.renfort=async()=>{ const C=COUL.naturel;
+  const spirale=sys({tex:T.etoile,world:false,life:[1.0,1.3],speed:[0,0],size:[0.45,0.8],c0:[1,1,0.9],c1:C,alpha:[[0,0],[1,0.15],[1,0.75],[0,1]],shape:new CircleEmitter({radius:0.55,thickness:0}),force:[[0,0,1],2.6],orbit:6,pos:[2.2,0.1,0]});
+  spirale.emitter.rotation.x=-Math.PI/2;
+  const couronne=sys({tex:T.etoile,life:[0.5,0.8],speed:[1,2.5],size:[0.35,0.7],c0:[1,1,0.9],c1:C,shape:new SphereEmitter({radius:0.2,thickness:1}),force:[[0,1,0],1],pos:[2.2,2.35,0],slow:1});
+  const charge=sys({tex:T.etoile,life:[0.3,0.6],speed:[0.5,1.2],size:[0.1,0.25],c0:[1,1,0.9],c1:C,shape:new SphereEmitter({radius:0.3,thickness:1})});
+  return f=>{ charge.emitter.position.copy(ptBout()); em(charge,f>=TL0&&f<TR+6?25:0);
+    const k=f-HIT; em(spirale,k>=0&&k<30?80:0); if(k===24)burst(couronne,30); else em(couronne,0); };
+};
+E.bulle=async()=>{ const C=COUL.naturel;
+  const coque=new THREE.Mesh(new THREE.IcosahedronGeometry(1,1),new THREE.MeshStandardMaterial({flatShading:true,color:new THREE.Color(...C),emissive:new THREE.Color(...C),emissiveIntensity:0.5,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));
+  const fil=new THREE.LineSegments(new THREE.EdgesGeometry(coque.geometry),new THREE.LineBasicMaterial({color:new THREE.Color(1,0.95,0.7),transparent:true,opacity:0}));
+  const g=new THREE.Group(); g.add(coque); g.add(fil); g.position.set(2.2,1.0,0); g.scale.set(0.75,1.15,0.75); sc.add(g);
+  const eclat=sys({tex:T.hexa,life:[0.4,0.6],speed:[0,0],size:[0.3,0.5],c0:[1,1,0.85],c1:C,shape:new SphereEmitter({radius:0.9,thickness:0}),pos:[2.2,1.0,0]});
+  const charge=sys({tex:T.etoile,life:[0.3,0.6],speed:[0.5,1.2],size:[0.1,0.25],c0:[1,1,0.9],c1:C,shape:new SphereEmitter({radius:0.3,thickness:1})});
+  return f=>{ charge.emitter.position.copy(ptBout()); em(charge,f>=TL0&&f<TR+6?25:0);
+    const k=f-HIT; const flash=k<0?0:Math.max(0,1-k/10), reste=k<0?0:sm01(0,6,k)*(1-sm01(70,90,k));
+    coque.material.opacity=0.12*reste+0.35*flash; fil.material.opacity=0.35*reste+0.6*flash; const s=k<0?0.01:0.75+0.25*sm01(0,6,k)+0.02*Math.sin(k*0.3); g.scale.set(0.75*s,1.15*s,0.75*s); g.rotation.y=k*0.01;
+    if(k===0)burst(eclat,30); else em(eclat,0); };
+};
+E.soin=async()=>{ const C=[0.35,1,0.3];
+  const colonne=sys({tex:T.fumes,life:[0.9,1.1],size:[2.0,2.3],c0:[0.6,1,0.5],c1:C,alpha:[[0,0],[0.7,0.3],[0,1]],sz:[1,1,1,1],pos:[2.2,1,0]});
+  const gouttes=sys({tex:T.etoile,life:[1,1.6],speed:[0.6,1.4],size:[0.3,0.6],c0:[1,1,0.9],c1:C,shape:new CircleEmitter({radius:0.55,thickness:1}),pos:[2.2,0.1,0],alpha:[[0,0],[1,0.2],[0,1]]});
+  gouttes.emitter.rotation.x=-Math.PI/2;
+  const lueur=planeSol(T.anneau,C,1.8,PIEDS.toArray()); const halo=planeSol(T.rond,C,1.4,PIEDS.toArray());
+  const charge=sys({tex:T.etoile,life:[0.3,0.6],speed:[0.5,1.2],size:[0.1,0.25],c0:[1,1,0.9],c1:C,shape:new SphereEmitter({radius:0.3,thickness:1})});
+  return f=>{ charge.emitter.position.copy(ptBout()); em(charge,f>=TL0&&f<TR+6?25:0);
+    const k=f-HIT; em(colonne,k>=0&&k<25?8:0); em(gouttes,k>=0&&k<40?(k<3?120:30):0);
+    const a=k<0?0:sm01(0,5,k)*(1-sm01(35,60,k)); lueur.material.opacity=0.85*a; halo.material.opacity=0.45*a; };
+};
+const tick=await E[EFFET]();
+window.vue=(az,el,dist,ty)=>{cam.position.set(Math.sin(az)*Math.cos(el)*dist,ty+Math.sin(el)*dist,Math.cos(az)*Math.cos(el)*dist);cam.lookAt(0,ty,0);};
+window.frame=f=>{ poseA(f); mB.setTime(f/30); lanceur.updateMatrixWorld(true); tick(f); batch.update(1/30); r.render(sc,cam); };
+window.pret=true;
+</script></body></html>

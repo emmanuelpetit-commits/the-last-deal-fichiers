@@ -2460,5 +2460,84 @@ window.DONNEES = {
     "clips": "React_Hit, React_Parry, React_Evade, React_Stunned_Loop, React_Mesmerized_Loop"
    }
   ]
+ },
+ "effets": {
+  "grille": "assets/effets/0_les-9-a-17-metres.mp4",
+  "table": "assets/effets/sorts-et-effets.tsv",
+  "code": "assets/effets/effets-the-last-deal.html",
+  "liste": [
+   {
+    "video": "assets/effets/1_projectile.mp4",
+    "nom": "Projectile",
+    "posture": "Visé",
+    "formes": "Projectile, Drain à l'envers",
+    "nb": 35,
+    "voir": "Boule à facettes avec traînée, éclate sur la cible."
+   },
+   {
+    "video": "assets/effets/2_frappe.mp4",
+    "nom": "Frappe directe",
+    "posture": "Visé",
+    "formes": "Frappe directe",
+    "nb": 9,
+    "voir": "Éclair qui tombe du ciel sur la cible."
+   },
+   {
+    "video": "assets/effets/3_explosion.mp4",
+    "nom": "Explosion au sol",
+    "posture": "Frappé au sol",
+    "formes": "Explosion à distance",
+    "nb": 37,
+    "voir": "Cercle d'avertissement au sol pendant l'incantation, puis l'explosion : on a le temps de fuir."
+   },
+   {
+    "video": "assets/effets/4_onde.mp4",
+    "nom": "Onde",
+    "posture": "Frappé au sol",
+    "formes": "Onde autour du lanceur, Pulsation",
+    "nb": 23,
+    "voir": "Anneaux qui partent du lanceur au ras du sol."
+   },
+   {
+    "video": "assets/effets/5_entrave.mp4",
+    "nom": "Nuage d'entrave",
+    "posture": "Visé",
+    "formes": "Entrave",
+    "nb": 72,
+    "voir": "Nuage qui colle à la cible, zone marquée au sol."
+   },
+   {
+    "video": "assets/effets/6_prise.mp4",
+    "nom": "Prise au sol",
+    "posture": "Visé",
+    "formes": "Immobilisation",
+    "nb": 14,
+    "voir": "Lianes qui sortent du sol et tiennent les pieds."
+   },
+   {
+    "video": "assets/effets/7_renfort.mp4",
+    "nom": "Renfort",
+    "posture": "Levé",
+    "formes": "Renfort",
+    "nb": 145,
+    "voir": "Étincelles dorées qui tournent et montent au-dessus de la tête."
+   },
+   {
+    "video": "assets/effets/8_bulle.mp4",
+    "nom": "Bulle",
+    "posture": "Levé",
+    "formes": "Bouclier",
+    "nb": 48,
+    "voir": "Coque à facettes autour du corps."
+   },
+   {
+    "video": "assets/effets/9_soin.mp4",
+    "nom": "Soin",
+    "posture": "Levé",
+    "formes": "Soin, Guérison",
+    "nb": 44,
+    "voir": "Colonne verte et anneau vert : un soin est toujours vert."
+   }
+  ]
  }
 };

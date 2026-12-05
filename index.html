@@ -464,6 +464,19 @@ function ficheAnims(){
     <div class="clips">${A.clips.map(c => `<div class="clip"><video src="${c.video}" muted loop playsinline autoplay preload="metadata"></video>
       <div class="ct"><b>${esc(c.nom)}</b><div class="ctags"><span class="tag">${esc(c.famille)}</span><span class="tag">${c.images} images</span>${c.cle!=null?`<span class="tag daoc">lâcher image ${c.cle}</span>`:""}${c.boucle?'<span class="tag">boucle</span>':""}</div>
       <span>${esc(c.voir)}</span><a href="${c.video12}" target="_blank" rel="noopener">Voir sur les 12 corps</a></div></div>`).join("")}</div></section>`;
+  const F = D.effets;
+  if (F) h += `<section class="bloc" id="effets"><h2>Effets visuels des sorts · 9 effets de base</h2>
+    <ul class="regles"><li><b>9 effets seulement.</b> La « Forme de l'effet » de ta feuille donne l'effet, l'« Élément » donne la couleur (Chaleur orange, Froid bleu, Énergie jaune, Matière vert acide, Esprit violet, Corps rouge sombre, Naturel blanc doré, Physique gris). Un soin est toujours vert.</li>
+    <li><b>Ce qui monte aide, ce qui tombe fait mal.</b> Chaque forme veut toujours dire la même chose, pour que même l'ennemi comprenne.</li>
+    <li>Faits en three.js avec <b>three.quarks</b> (MIT), à partir des textures et maillages du pack <b>Synty POLYGON Particle FX</b> (licence achetée). Le pack n'est pas sur cette page publique : il est dans le Drive, dossier « Packs achetés ».</li>
+    <li>Le départ de l'effet se cale sur le lâcher (image 6 du Release). Pendant la boucle, des étincelles se chargent au bout de l'arme.</li></ul>
+    <div class="anim-dl"><span class="fn"><b>sorts-et-effets.tsv</b> · tes 482 sorts avec leur effet et leur couleur</span>
+      <div class="acts"><a class="btn sm" href="${F.code}" download>⬇ Code des 9 effets (three.quarks)</a><a class="btn sm pri" href="${F.table}" download>⬇ Tableau</a></div></div>
+    <h3 class="demo-t">Les 9 à 17 m (distance de jeu), impacts au même moment</h3>
+    <div class="clips demos"><div class="clip large"><video src="${F.grille}" muted loop playsinline autoplay preload="metadata"></video></div></div>
+    <h3 class="demo-t">Chaque effet de près</h3>
+    <div class="clips demos">${F.liste.map(e => `<div class="clip large"><video src="${e.video}" muted loop playsinline autoplay preload="metadata"></video>
+      <div class="ct"><b>${esc(e.nom)}</b><div class="ctags"><span class="tag">${esc(e.posture)}</span><span class="tag">${e.nb} sorts</span><span class="tag daoc">${esc(e.formes)}</span></div><span>${esc(e.voir)}</span></div></div>`).join("")}</div></section>`;
   h += `<section class="bloc" id="avenir"><h2>En production</h2><ul class="avenir">${A.avenir.map(a => `<li><b>${esc(a.famille)}</b> : ${esc(a.clips)}</li>`).join("")}</ul>
     <p>Le fichier sera remplacé au même endroit à chaque nouveau lot, avec tous les clips déjà faits.</p></section>`;
   $("#fiche").innerHTML = h;
