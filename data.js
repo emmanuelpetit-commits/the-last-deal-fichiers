@@ -2392,6 +2392,42 @@ window.DONNEES = {
    "rendu": "assets/img/3d_armure_burned_4.webp",
    "dessin": "assets/img/armure_burned_4.webp",
    "planche": "assets/img/planche_armure_burned_4.webp"
+  },
+  {
+   "id": "armure:river-1",
+   "faction": "river",
+   "niveau": 1,
+   "nom": "Tissu",
+   "palier": 1,
+   "triangles": "21 221",
+   "pieces": "Toque, manteau (col en V), ceinture, gants longs, pantalon, bottes",
+   "corps": "Humain homme",
+   "glb": "assets/armures/the-river_P1_N1-tissu_tout-equipe.glb",
+   "zip": "assets/armures/the-river_P1_N1-tissu.zip",
+   "fichier": "the-river_P1_N1-tissu.zip",
+   "taille": "15,4 Mo",
+   "tailleGlb": "4,6 Mo",
+   "rendu": "assets/img/3d_armure_river_1.webp",
+   "dessin": "assets/img/armure_river_1.webp",
+   "planche": "assets/img/planche_armure_river_1.webp"
+  },
+  {
+   "id": "armure:river-2",
+   "faction": "river",
+   "niveau": 2,
+   "nom": "Cuir",
+   "palier": 1,
+   "triangles": "26 181",
+   "pieces": "Toque à queue, veste à franges et col de fourrure, épaulettes de fourrure, ceinture, bracelets, gants, jambières, bottes",
+   "corps": "Humain homme",
+   "glb": "assets/armures/the-river_P1_N2-cuir_tout-equipe.glb",
+   "zip": "assets/armures/the-river_P1_N2-cuir.zip",
+   "fichier": "the-river_P1_N2-cuir.zip",
+   "taille": "21,2 Mo",
+   "tailleGlb": "6,4 Mo",
+   "rendu": "assets/img/3d_armure_river_2.webp",
+   "dessin": "assets/img/armure_river_2.webp",
+   "planche": "assets/img/planche_armure_river_2.webp"
   }
  ],
  "planches": {
