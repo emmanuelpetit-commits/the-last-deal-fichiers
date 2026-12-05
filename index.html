@@ -352,16 +352,16 @@ let etat = {f: "house"};
 
 function lireAdresse(){
   const f = location.hash.replace("#","").split("/")[0];
-  if (factionParId[f] || f === "animations") etat.f = f;
+  if (factionParId[f] || f === "animations" || f === "armures") etat.f = f;
 }
 function aller(f){ history.replaceState(null, "", "#" + f); lireAdresse(); tout(); }
 
 function tout(){
   document.documentElement.dataset.f = etat.f;
   const fac = factionParId[etat.f];
-  $("#tabs").innerHTML = D.factions.map(f => { const n = bilan(f.id).nouveaux.length; return `<button class="tab" role="tab" aria-selected="${f.id===etat.f}" data-f="${f.id}"><b>${esc(f.nom)}${n?` <span class="mini new">${n} à prendre</span>`:""}</b><span>${esc(f.fr)} · DAoC ${esc(f.daoc)}</span></button>`; }).join("") + `<button class="tab" role="tab" aria-selected="${etat.f==="animations"}" data-f="animations"><b>Animations${pris[D.anims.id]?"":' <span class="mini new">nouveau</span>'}</b><span>Combat · pour toutes les factions</span></button>`;
+  $("#tabs").innerHTML = D.factions.map(f => { const n = bilan(f.id).nouveaux.length; return `<button class="tab" role="tab" aria-selected="${f.id===etat.f}" data-f="${f.id}"><b>${esc(f.nom)}${n?` <span class="mini new">${n} à prendre</span>`:""}</b><span>${esc(f.fr)} · DAoC ${esc(f.daoc)}</span></button>`; }).join("") + `<button class="tab" role="tab" aria-selected="${etat.f==="animations"}" data-f="animations"><b>Animations${pris[D.anims.id]?"":' <span class="mini new">nouveau</span>'}</b><span>Combat · pour toutes les factions</span></button>` + (() => { const n = D.armuresPretes.filter(a => !pris[a.id]).length; return `<button class="tab" role="tab" aria-selected="${etat.f==="armures"}" data-f="armures"><b>Armures${n?` <span class="mini new">${n} à prendre</span>`:""}</b><span>${D.armuresPretes.length} armures validées · 3 factions</span></button>`; })();
   $("#tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { aller(b.dataset.f); window.scrollTo({top:0}); });
-  if (etat.f === "animations") ficheAnims(); else fiche(fac);
+  if (etat.f === "animations") ficheAnims(); else if (etat.f === "armures") ficheArmures(); else fiche(fac);
   $("#maj").textContent = "Mis à jour le " + D.maj + ". Ce qui est gris est mémorisé dans ton navigateur.";
   $("#drive").href = D.driveRacine;
 }
@@ -450,7 +450,7 @@ function fiche(fac){
   if (arms.length) {
     const manque = fac.armures.filter(x => !arms.some(a => a.niveau === x.niveau));
     h += `<section class="bloc" id="armures"><h2>Armures · palier 1</h2>
-    <div class="planche"><p><b>Une pièce par emplacement</b> (tête, torse, bras, mains, jambes, pieds, et épaulières à part en N3 et N4), skinnées sur le squelette du corps. La peau cachée sous chaque pièce est effacée. Tout équipé, on reste sous 17 000 triangles. Faites sur l'humain homme ; les autres corps viendront ensuite.${manque.length?" Encore en production : "+manque.map(x => "N"+x.niveau+" "+esc(x.nom)).join(", ")+".":""}</p></div>
+    <div class="planche"><p><b>Une pièce par emplacement</b> (tête, torse, bras, mains, jambes, pieds, et épaulières à part en N3 et N4), skinnées sur le squelette du corps. La peau cachée sous chaque pièce est effacée. Les triangles tout équipé sont indiqués sur chaque carte. Faites sur l'humain homme ; les autres corps viendront ensuite.${manque.length?" Encore en production : "+manque.map(x => "N"+x.niveau+" "+esc(x.nom)).join(", ")+".":""}</p></div>
     <div class="armures2">${arms.map(a => carteArmure(a, fac)).join("")}</div></section>`;
   }
 
@@ -463,6 +463,25 @@ function fiche(fac){
   h += `<section class="bloc" id="classes"><h2>Classes de ${esc(fac.nom)} · DAoC de 2001</h2><div class="tcl"><div class="r th"><div>Classe</div><div>DAoC</div><div>Rôle</div><div>Peuples</div></div>`;
   for (const c of cls) h += `<div class="r"><div><b>${esc(c.nom)}</b></div><div>${esc(c.daoc)}</div><div>${esc(c.role)}</div><div>${c.peuples.map(id => esc(peupleParId[id].nom)).join(", ")}</div></div>`;
   h += `</div></section>`;
+  $("#fiche").innerHTML = h;
+  brancher();
+}
+
+function ficheArmures(){
+  const tot = D.armuresPretes.length, nv = D.armuresPretes.filter(a => !pris[a.id]);
+  let h = `<div class="tete"><h1>Armures</h1>
+    <div class="tags"><span class="tag">${tot} armures validées par Emmanuel</span><span class="tag">Palier 1 · humain homme</span></div>
+    <div class="planche"><p><b>Toutes les armures validées, faction par faction.</b> Chaque zip contient l'armure tout équipée, chaque pièce seule (skinnée sur le squelette du corps, 65 os) et le corps sous chaque pièce avec la peau cachée effacée. Les clips d'animation sont ceux du corps. Une armure apparaît ici dès qu'Emmanuel la valide.</p></div>
+    <div class="ancres">${D.factions.filter(f => D.armuresPretes.some(a => a.faction === f.id)).map(f => `<a data-go="arm-${f.id}">${esc(f.nom)}</a>`).join("")}</div>
+  </div>`;
+  for (const fac of D.factions) {
+    const arms = D.armuresPretes.filter(a => a.faction === fac.id).sort((x, y) => x.niveau - y.niveau).map(a => ({...a, daoc: (fac.armures.find(x => x.niveau === a.niveau) || {}).daoc || ""}));
+    const manque = fac.armures.filter(x => !arms.some(a => a.niveau === x.niveau));
+    h += `<section class="bloc" id="arm-${fac.id}"><h2>${esc(fac.nom)} · armures palier 1</h2>`;
+    h += arms.length ? `<div class="armures2">${arms.map(a => carteArmure(a, fac)).join("")}</div>` : "";
+    if (manque.length) h += `<p class="fn">Encore en production : ${manque.map(x => "N" + x.niveau + " " + esc(x.nom)).join(", ")}.</p>`;
+    h += `</section>`;
+  }
   $("#fiche").innerHTML = h;
   brancher();
 }
