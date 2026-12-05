@@ -2330,11 +2330,11 @@ window.DONNEES = {
   "Si tu changes de matériau dans three.js, recopie normalMap ET normalScale."
  ],
  "anims": {
-  "id": "anims:v2",
+  "id": "anims:v3",
   "fichier": "the-last-deal_animations_sorts.glb",
   "glb": "assets/anims/the-last-deal_animations_sorts.glb",
-  "contenu": "9 sorts + Idle_Loop",
-  "taille": "2,0 Mo",
+  "contenu": "45 clips + Idle_Loop",
+  "taille": "2,3 Mo",
   "total": 45,
   "clips": [
    {
@@ -2426,6 +2426,366 @@ window.DONNEES = {
     "voir": "Le bras s'abat vers le sol, contact image 6. Jambes droites : c'est le buste qui se penche.",
     "video": "assets/anims/Cast_Slam_Release_34.mp4",
     "video12": "assets/anims/Cast_Slam_Release_12.mp4"
+   },
+   {
+    "nom": "OneHand_Swing_A",
+    "famille": "Une main",
+    "images": 27,
+    "cle": 9,
+    "boucle": false,
+    "voir": "Taille de haut en bas.",
+    "video": "assets/anims/OneHand_Swing_A_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "OneHand_Swing_B",
+    "famille": "Une main",
+    "images": 27,
+    "cle": 9,
+    "boucle": false,
+    "voir": "Revers.",
+    "video": "assets/anims/OneHand_Swing_B_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "OneHand_Short",
+    "famille": "Une main",
+    "images": 27,
+    "cle": 9,
+    "boucle": false,
+    "voir": "Coup court et rapide.",
+    "video": "assets/anims/OneHand_Short_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "OneHand_Thrust",
+    "famille": "Une main",
+    "images": 27,
+    "cle": 9,
+    "boucle": false,
+    "voir": "Estoc bras tendu.",
+    "video": "assets/anims/OneHand_Thrust_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "Shield_Bash",
+    "famille": "Bouclier",
+    "images": 27,
+    "cle": 9,
+    "boucle": false,
+    "voir": "Coup de bouclier vers l'avant.",
+    "video": "assets/anims/Shield_Bash_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "Shield_Block",
+    "famille": "Bouclier",
+    "images": 15,
+    "cle": 5,
+    "boucle": false,
+    "voir": "Bouclier levé, petit recul au choc (image 5).",
+    "video": "assets/anims/Shield_Block_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "Thrust_Swing_A",
+    "famille": "Estoc",
+    "images": 27,
+    "cle": 9,
+    "boucle": false,
+    "voir": "Taille en diagonale.",
+    "video": "assets/anims/Thrust_Swing_A_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "Thrust_Swing_B",
+    "famille": "Estoc",
+    "images": 27,
+    "cle": 9,
+    "boucle": false,
+    "voir": "Taille horizontale.",
+    "video": "assets/anims/Thrust_Swing_B_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "Thrust_Short",
+    "famille": "Estoc",
+    "images": 27,
+    "cle": 9,
+    "boucle": false,
+    "voir": "Estoc court.",
+    "video": "assets/anims/Thrust_Short_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "Thrust_Thrust",
+    "famille": "Estoc",
+    "images": 27,
+    "cle": 9,
+    "boucle": false,
+    "voir": "Estoc.",
+    "video": "assets/anims/Thrust_Thrust_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "TwoHand_Swing_A",
+    "famille": "Deux mains",
+    "images": 27,
+    "cle": 9,
+    "boucle": false,
+    "voir": "Taille à deux mains.",
+    "video": "assets/anims/TwoHand_Swing_A_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "TwoHand_Swing_B",
+    "famille": "Deux mains",
+    "images": 27,
+    "cle": 9,
+    "boucle": false,
+    "voir": "Coup de haut en bas.",
+    "video": "assets/anims/TwoHand_Swing_B_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "TwoHand_Short",
+    "famille": "Deux mains",
+    "images": 27,
+    "cle": 9,
+    "boucle": false,
+    "voir": "Coup court.",
+    "video": "assets/anims/TwoHand_Short_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "TwoHand_Thrust",
+    "famille": "Deux mains",
+    "images": 27,
+    "cle": 9,
+    "boucle": false,
+    "voir": "Estoc à deux mains.",
+    "video": "assets/anims/TwoHand_Thrust_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "Polearm_Swing_A",
+    "famille": "Hast",
+    "images": 27,
+    "cle": 9,
+    "boucle": false,
+    "voir": "Balayage de droite à gauche.",
+    "video": "assets/anims/Polearm_Swing_A_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "Polearm_Swing_B",
+    "famille": "Hast",
+    "images": 27,
+    "cle": 9,
+    "boucle": false,
+    "voir": "Hampe levée puis abattue.",
+    "video": "assets/anims/Polearm_Swing_B_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "Polearm_Short",
+    "famille": "Hast",
+    "images": 27,
+    "cle": 9,
+    "boucle": false,
+    "voir": "Coup court à hauteur d'épaule.",
+    "video": "assets/anims/Polearm_Short_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "Polearm_Thrust",
+    "famille": "Hast",
+    "images": 27,
+    "cle": 9,
+    "boucle": false,
+    "voir": "Estoc qui part de la hanche, la hampe glisse dans la main gauche.",
+    "video": "assets/anims/Polearm_Thrust_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "Dual_Swing_A",
+    "famille": "Deux armes",
+    "images": 27,
+    "cle": 9,
+    "boucle": false,
+    "voir": "Taille des deux bras vers l'extérieur.",
+    "video": "assets/anims/Dual_Swing_A_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "Dual_Swing_B",
+    "famille": "Deux armes",
+    "images": 27,
+    "cle": 9,
+    "boucle": false,
+    "voir": "Revers droit (image 9), puis coup de la gauche (image 14).",
+    "video": "assets/anims/Dual_Swing_B_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "Dual_Short",
+    "famille": "Deux armes",
+    "images": 27,
+    "cle": 9,
+    "boucle": false,
+    "voir": "Taille courte de la droite.",
+    "video": "assets/anims/Dual_Short_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "Dual_Thrust",
+    "famille": "Deux armes",
+    "images": 27,
+    "cle": 9,
+    "boucle": false,
+    "voir": "Double estoc.",
+    "video": "assets/anims/Dual_Thrust_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "Shoot_Rifle_Start",
+    "famille": "Tir fusil",
+    "images": 9,
+    "cle": null,
+    "boucle": false,
+    "voir": "Épaulé : crosse à l'épaule, main gauche sous le canon.",
+    "video": "assets/anims/Shoot_Rifle_Start_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "Shoot_Rifle_Loop",
+    "famille": "Tir fusil",
+    "images": 90,
+    "cle": null,
+    "boucle": true,
+    "voir": "Visée tenue, respiration.",
+    "video": "assets/anims/Shoot_Rifle_Loop_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "Shoot_Rifle_Release",
+    "famille": "Tir fusil",
+    "images": 11,
+    "cle": 3,
+    "boucle": false,
+    "voir": "Coup parti image 3, recul, retour.",
+    "video": "assets/anims/Shoot_Rifle_Release_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "Shoot_Bow_Start",
+    "famille": "Tir arc",
+    "images": 9,
+    "cle": null,
+    "boucle": false,
+    "voir": "Encoche et tire la corde.",
+    "video": "assets/anims/Shoot_Bow_Start_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "Shoot_Bow_Loop",
+    "famille": "Tir arc",
+    "images": 76,
+    "cle": null,
+    "boucle": true,
+    "voir": "Corde tirée.",
+    "video": "assets/anims/Shoot_Bow_Loop_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "Shoot_Bow_Release",
+    "famille": "Tir arc",
+    "images": 11,
+    "cle": 3,
+    "boucle": false,
+    "voir": "Flèche lâchée image 3.",
+    "video": "assets/anims/Shoot_Bow_Release_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "Shoot_Throw_Start",
+    "famille": "Lancer",
+    "images": 9,
+    "cle": null,
+    "boucle": false,
+    "voir": "Couteau armé au-dessus de l'épaule.",
+    "video": "assets/anims/Shoot_Throw_Start_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "Shoot_Throw_Loop",
+    "famille": "Lancer",
+    "images": 75,
+    "cle": null,
+    "boucle": true,
+    "voir": "Couteau armé, on vise.",
+    "video": "assets/anims/Shoot_Throw_Loop_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "Shoot_Throw_Release",
+    "famille": "Lancer",
+    "images": 11,
+    "cle": 3,
+    "boucle": false,
+    "voir": "Le couteau part image 3.",
+    "video": "assets/anims/Shoot_Throw_Release_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "React_Hit",
+    "famille": "Réaction",
+    "images": 10,
+    "cle": 2,
+    "boucle": false,
+    "voir": "Coup encaissé (image 2).",
+    "video": "assets/anims/React_Hit_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "React_Parry",
+    "famille": "Réaction",
+    "images": 15,
+    "cle": 4,
+    "boucle": false,
+    "voir": "Parade, garde en place image 4.",
+    "video": "assets/anims/React_Parry_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "React_Evade",
+    "famille": "Réaction",
+    "images": 14,
+    "cle": null,
+    "boucle": false,
+    "voir": "Esquive, buste sur le côté, pieds plantés (tout le corps).",
+    "video": "assets/anims/React_Evade_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "React_Stunned_Loop",
+    "famille": "Réaction",
+    "images": 140,
+    "cle": null,
+    "boucle": true,
+    "voir": "Étourdi, titube (tout le corps).",
+    "video": "assets/anims/React_Stunned_Loop_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "React_Mesmerized_Loop",
+    "famille": "Réaction",
+    "images": 120,
+    "cle": null,
+    "boucle": true,
+    "voir": "Hébété, figé, la tête oscille (tout le corps).",
+    "video": "assets/anims/React_Mesmerized_Loop_armes.mp4",
+    "video12": ""
    }
   ],
   "demos": [
@@ -2442,24 +2802,7 @@ window.DONNEES = {
     "video": "assets/anims/Demo_Frappe_avec_batons.mp4"
    }
   ],
-  "avenir": [
-   {
-    "famille": "Une main et bouclier",
-    "clips": "OneHand_Swing_A, OneHand_Swing_B, OneHand_Short, OneHand_Thrust, Shield_Bash, Shield_Block"
-   },
-   {
-    "famille": "Estoc, deux mains, hast, deux armes",
-    "clips": "Thrust_*, TwoHand_*, Polearm_*, Dual_* (16 clips)"
-   },
-   {
-    "famille": "Tirs",
-    "clips": "Shoot_Rifle, Shoot_Bow, Shoot_Throw × Start/Loop/Release (9 clips)"
-   },
-   {
-    "famille": "Réactions",
-    "clips": "React_Hit, React_Parry, React_Evade, React_Stunned_Loop, React_Mesmerized_Loop"
-   }
-  ]
+  "avenir": []
  },
  "effets": {
   "grille": "assets/effets/0_les-9-a-17-metres.mp4",

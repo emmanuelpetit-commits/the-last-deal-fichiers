@@ -448,11 +448,11 @@ function ficheAnims(){
     <ul class="regles">
       <li><b>Un seul .glb</b>, squelette de l'humain homme de la Maison (65 os), noms de clips exacts, 30 images/s. L'humain est dans le fichier pour pouvoir regarder ; seules les animations comptent.</li>
       <li><b>Haut du corps seulement</b> : bassin et jambes restent ceux de l'attente, tu peux les jouer en marchant.</li>
-      <li><b>Mains vides</b>, placées comme si elles tenaient l'arme. Les durées suivent la bible : Start 9 images, Release 18 avec le lâcher à l'image 6, boucles de 2 s.</li>
-      <li>Contrôlé sur nos 12 premiers corps (Maison, Ramures, Fouisseurs) : aucun défaut.</li>
+      <li><b>Mains vides</b> dans le fichier, placées comme si elles tenaient l'arme. Les vidéos des coups, tirs et réactions montrent nos vraies armes en main (accrochées à hand_r / hand_l, axe des jointures). Pour les armes à deux mains, la main gauche tombe juste sur l'humain mais peut être à 5-25 cm du manche sur les autres corps : il faudra la reposer sur l'arme dans le moteur (IK). Les durées suivent la bible : sorts Start 9 images et Release 18 avec le lâcher à l'image 6 ; coups 27 images avec l'impact à l'image 9 ; tirs Release 11 images, départ image 3 ; boucles de 2 à 5 s.</li>
+      <li>Contrôlé sur nos 12 premiers corps (Maison, Ramures, Fouisseurs) : aucun défaut sur les 45 clips.</li>
     </ul>
   </div>`;
-  h += `<section class="bloc" id="sorts"><h2>Sorts · Visé, Levé, Frappé au sol</h2>
+  h += `<section class="bloc" id="sorts"><h2>Les 45 clips de ta bible</h2>
     <div class="anim-dl ${ok?"pris-ok":""}"><span class="fn"><b>${esc(A.fichier)}</b> · ${esc(A.contenu)} · ${A.taille}</span>
       <div class="acts"><button class="btn sm" data-3d="${A.glb}" data-t="Animations de sorts">Voir en 3D</button>
       <a class="btn sm pri" href="${A.glb}" download="${esc(A.fichier)}" data-pris="${A.id}">⬇ Télécharger</a></div>
@@ -462,8 +462,8 @@ function ficheAnims(){
     <div class="clips demos">${(A.demos||[]).map(d => `<div class="clip large"><video src="${d.video}" muted loop playsinline autoplay preload="metadata"></video><div class="ct"><b>${esc(d.famille)}</b></div></div>`).join("")}</div>
     <h3 class="demo-t">Clip par clip</h3>
     <div class="clips">${A.clips.map(c => `<div class="clip"><video src="${c.video}" muted loop playsinline autoplay preload="metadata"></video>
-      <div class="ct"><b>${esc(c.nom)}</b><div class="ctags"><span class="tag">${esc(c.famille)}</span><span class="tag">${c.images} images</span>${c.cle!=null?`<span class="tag daoc">lâcher image ${c.cle}</span>`:""}${c.boucle?'<span class="tag">boucle</span>':""}</div>
-      <span>${esc(c.voir)}</span><a href="${c.video12}" target="_blank" rel="noopener">Voir sur les 12 corps</a></div></div>`).join("")}</div></section>`;
+      <div class="ct"><b>${esc(c.nom)}</b><div class="ctags"><span class="tag">${esc(c.famille)}</span><span class="tag">${c.images} images</span>${c.cle!=null?`<span class="tag daoc">image clé ${c.cle}</span>`:""}${c.boucle?'<span class="tag">boucle</span>':""}</div>
+      <span>${esc(c.voir)}</span>${c.video12?`<a href="${c.video12}" target="_blank" rel="noopener">Voir sur les 12 corps</a>`:""}</div></div>`).join("")}</div></section>`;
   const F = D.effets;
   if (F) h += `<section class="bloc" id="effets"><h2>Effets visuels des sorts · 9 effets de base</h2>
     <ul class="regles"><li><b>9 effets seulement.</b> La « Forme de l'effet » de ta feuille donne l'effet, l'« Élément » donne la couleur (Chaleur orange, Froid bleu, Énergie jaune, Matière vert acide, Esprit violet, Corps rouge sombre, Naturel blanc doré, Physique gris). Un soin est toujours vert.</li>
@@ -477,7 +477,7 @@ function ficheAnims(){
     <h3 class="demo-t">Chaque effet de près</h3>
     <div class="clips demos">${F.liste.map(e => `<div class="clip large"><video src="${e.video}" muted loop playsinline autoplay preload="metadata"></video>
       <div class="ct"><b>${esc(e.nom)}</b><div class="ctags"><span class="tag">${esc(e.posture)}</span><span class="tag">${e.nb} sorts</span><span class="tag daoc">${esc(e.formes)}</span></div><span>${esc(e.voir)}</span></div></div>`).join("")}</div></section>`;
-  h += `<section class="bloc" id="avenir"><h2>En production</h2><ul class="avenir">${A.avenir.map(a => `<li><b>${esc(a.famille)}</b> : ${esc(a.clips)}</li>`).join("")}</ul>
+  h += `<section class="bloc" id="avenir"><h2>En production</h2><ul class="avenir">${A.avenir.length?"":"<li>Les 45 clips sont faits. Prochaines étapes : attente bâton, clips d'instruments.</li>"}${A.avenir.map(a => `<li><b>${esc(a.famille)}</b> : ${esc(a.clips)}</li>`).join("")}</ul>
     <p>Le fichier sera remplacé au même endroit à chaque nouveau lot, avec tous les clips déjà faits.</p></section>`;
   $("#fiche").innerHTML = h;
   brancher();
