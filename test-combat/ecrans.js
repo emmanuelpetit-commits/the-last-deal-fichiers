@@ -1,5 +1,5 @@
 // Écrans entre les missions : accueil, fiche joueur, briefing, questions, fin.
-import { PROFIL, SUS, FINAL, BLOQUE, questionsMission } from './questions.js?v=10';
+import { PROFIL, SUS, FINAL, BLOQUE, questionsMission } from './questions.js?v=11';
 
 const ecran = () => document.getElementById('ecran');
 export function montrerEcran(html) { const e = ecran(); e.innerHTML = `<div class="boite">${html}</div>`; e.classList.remove('cache'); e.scrollTop = 0; return e; }

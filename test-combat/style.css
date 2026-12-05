@@ -11,7 +11,7 @@ button { font: inherit; color: inherit; }
 #hud > * { pointer-events: auto; }
 #etiquettes, #messages, #anneau-joystick, #incant-joueur { pointer-events: none !important; }
 
-#groupe { position: absolute; left: max(8px, env(safe-area-inset-left)); top: 46px; display: flex; flex-direction: column; gap: 6px; }
+#groupe { z-index: 3; position: absolute; left: max(8px, env(safe-area-inset-left)); top: 46px; display: flex; flex-direction: column; gap: 6px; }
 .portrait { display: flex; align-items: center; gap: 6px; background: rgba(15,18,24,.78); border: 2px solid transparent;
   border-radius: 8px; padding: 2px 6px; width: 160px; position: relative; }
 .portrait.cible { border-color: #7dff9b; }
@@ -39,7 +39,7 @@ button { font: inherit; color: inherit; }
 #cible .incant i { position: absolute; left: 0; top: 0; bottom: 0; background: #ff8a2a; }
 #cible .etats { font-size: 13px; min-height: 0; }
 
-#mission { position: absolute; right: max(8px, env(safe-area-inset-right)); top: 8px; width: 250px; background: rgba(15,18,24,.82);
+#mission { position: absolute; right: max(8px, env(safe-area-inset-right)); top: 8px; width: clamp(180px, 31vw, 250px); background: rgba(15,18,24,.82);
   border-radius: 8px; padding: 6px 9px; border-left: 4px solid #ffcc33; }
 #mission .titre { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 60px; font-size: 11px; color: #ffcc33; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
 #mission .texte { font-size: 12.5px; line-height: 1.28; margin: 2px 0 0; }
@@ -48,7 +48,7 @@ button { font: inherit; color: inherit; }
 #mission.flash { animation: flash .6s 2; }
 @keyframes flash { 50% { background: rgba(255,204,51,.45); } }
 
-#zoom { position: absolute; right: calc(max(8px, env(safe-area-inset-right)) + 262px); top: 8px; display: flex; flex-direction: column; gap: 6px; }
+#zoom { position: absolute; right: calc(max(8px, env(safe-area-inset-right)) + clamp(180px, 31vw, 250px) + 8px); top: 8px; display: flex; flex-direction: row-reverse; gap: 6px; }
 #zoom button { width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(15,18,24,.6); font-size: 18px; }
 
 #incant-joueur { position: absolute; left: 50%; bottom: 22%; transform: translateX(-50%); width: 220px; height: 14px;
@@ -187,3 +187,25 @@ html.paysage-force .ecran { touch-action: none; }
 .portrait .ligne-barre .barre { flex: 1; }
 .portrait .bons, .portrait .mauvais { font-size: 12px; line-height: 12px; white-space: nowrap; }
 .portrait .bons:empty, .portrait .mauvais:empty { display: none; }
+
+/* Groupe jusqu'à 8 : deux colonnes compactes */
+#groupe.grand { display: grid; grid-template-columns: repeat(2, 104px); grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: 3px 4px; }
+#groupe.grand .portrait { width: 104px; padding: 1px 5px; gap: 4px; border-radius: 6px; }
+#groupe.grand .portrait .pastille { width: 5px; height: 22px; border-radius: 2px; }
+#groupe.grand .portrait .nom { font-size: 10px; line-height: 12px; }
+#groupe.grand .barre { height: 7px; }
+#groupe.grand .portrait .bons, #groupe.grand .portrait .mauvais { font-size: 10px; line-height: 10px; }
+
+/* Fenêtre du familier */
+#fam { position: absolute; left: 180px; top: 46px; width: 152px; z-index: 3; background: rgba(15,18,24,.82); border: 2px solid transparent; border-radius: 8px; padding: 3px 5px; }
+#fam.cible { border-color: #7dff9b; }
+#fam .fam-tete { display: flex; align-items: center; gap: 4px; font-size: 11px; }
+#fam .fam-tete .ic { font-size: 14px; } #fam .fam-tete .barre { flex: 1; }
+#fam .bons, #fam .mauvais { font-size: 11px; } #fam .bons:empty, #fam .mauvais:empty { display: none; }
+#fam .fam-btns { display: flex; gap: 4px; margin-top: 3px; }
+#fam .fam-btns button { flex: 1; height: 36px; border: 0; border-radius: 7px; background: #39414f; font-size: 17px; line-height: 1; display: grid; place-items: center; padding: 2px 0; }
+#fam .fam-btns button small { font-size: 8.5px; font-weight: 700; }
+#fam .fam-btns button:active { background: #c99a1e; }
+#fam .fam-plus { display: flex; gap: 4px; margin-top: 4px; }
+#fam .fam-plus button { flex: 1; border: 0; border-radius: 6px; background: #2b3140; font-size: 10.5px; padding: 6px 2px; }
+#fam .fam-plus button.rouge { background: #7a2a2a; }

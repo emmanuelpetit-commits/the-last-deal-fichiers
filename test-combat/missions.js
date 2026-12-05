@@ -339,24 +339,49 @@ export const FINAL_FORT = {
   },
 };
 
+export const GROUPE_8 = {
+  cle: 'groupe_8', titre: 'Groupe de 8 et loup',
+  briefing: `<p>Tu es dans un <b>groupe de 8</b> (toi compris), avec ton <b>loup</b> déjà là. Regarde si la liste du groupe se lit bien, et essaie la <b>fenêtre du loup</b> sous la liste :</p>
+    <p>⚔️ <b>Attaque</b> ta cible · 👣/✋ <b>Suis / Reste</b> · 😠/🛡️/🕊️ <b>Humeur</b> (agressif, défensif, passif) · ⋯ <b>Viens ici, Va là, Relâcher</b>.</p>
+    <p>Garde le groupe en vie et tue les ennemis.</p>`,
+  installer(G) {
+    const noms = [['Ana', '#3a8fd9'], ['Bob', '#d9a33a'], ['Cid', '#9a5ad9'], ['Dora', '#d95a7a'], ['Elio', '#3ad9a0'], ['Fanny', '#d9d93a'], ['Gus', '#8a8a8a']];
+    this.allies = noms.map(([nom, coul], i) => {
+      const a = G.ajouter({ nom, coul, camp: 'allie', x: -6 + (i % 4) * 4, z: 2.5 + Math.floor(i / 4) * 2.5, vie: 100 });
+      a.ia = 'allie'; a.portee = i < 2 ? 2.2 : 16; a.dps = i < 2 ? 4.5 : 3; a.vitesse = 3; return a;
+    });
+    const [ana, bob, cid, dora, elio] = this.allies;
+    G.ajouter({ nom: 'Brute', camp: 'ennemi', coul: '#7a2a2a', x: -1, z: -11, vie: 420, taille: 1.3, ia: 'melee', cibleIA: ana, degats: 9, cadence: 1.5, vitesse: 2.4 });
+    for (const [x, c] of [[-8, bob], [8, cid], [-4, dora], [4, elio]]) G.ajouter({ nom: 'Gobelin', camp: 'ennemi', coul: '#4f7a2a', taille: 0.75, x, z: -14, vie: 55, ia: 'melee', cibleIA: c, degats: 4, cadence: 1, vitesse: 3.2 });
+    const choisir = (G2) => { const a = G2.unites.filter((u) => u.camp === 'allie' && !u.mort); return a[Math.floor(Math.random() * a.length)]; };
+    G.ajouter({ nom: 'Mage', camp: 'ennemi', coul: '#d04a1a', x: 3, z: -20, vie: 90, ia: 'mage', periode: 5, duree: 3, degats: 28, choisir });
+    G.invoquerLoup();
+    this.t0 = G.t; this.prochainEffet = G.t + 9;
+    G.cibler(null);
+    G.objectif('Garde les <b>8</b> en vie et tue les ennemis. Essaie la <b>fenêtre du loup</b>.');
+  },
+  maj(G) {
+    if (G.t > this.prochainEffet) {
+      this.prochainEffet = G.t + 9;
+      const v = this.allies.filter((a) => !a.mort && !a.etats.poison && !a.etats.hebete);
+      if (v.length) { const a = v[Math.floor(Math.random() * v.length)]; if (Math.random() < 0.6) G.etat(a, 'poison', { dps: 3, duree: 999 }); else G.etat(a, 'hebete', { duree: 25 }); }
+    }
+    if (this.allies.filter((u) => u.mort).length >= 3) G.echouer('Trois alliés sont morts.');
+    if (G.joueur.mort) G.echouer('Tu es mort.');
+    if (G.unites.filter((u) => u.camp === 'ennemi' && !u.mort).length === 0) G.reussir();
+  },
+};
+
 // Ce qui a changé à chaque version, par mission : affiché dans la version d'essai.
 export const CHANGEMENTS = {
-  version: 'v9 · 5 déc. soir',
+  version: 'v10 · 6 déc. nuit',
   tout: [
-    'Le cadre de la cible est en bas de l\'écran : il ne cache plus les ennemis.',
-    'Les boutons gris (familles que la classe n\'a pas) ont disparu.',
-    'Chaque sort de la roue affiche son nom.',
-    'Ciblage automatique : un sort d\'attaque vise l\'ennemi le plus proche s\'il n\'y a pas de cible.',
-    'Depuis Facebook / Messenger : le jeu se tourne tout seul à l\'horizontale.',
-    'Barres du groupe : effets positifs en icônes à gauche de la barre (🛡️ 👟), négatifs à droite (☠️ 💤 💫). Rien à toucher dessus.',
+    'Liste du groupe prévue pour 8 (toi compris) : au-delà de 4, elle passe en 2 colonnes compactes.',
+    'Fenêtre du familier sous la liste du groupe, dès que le loup est là : Attaque, Suis / Reste, Humeur (agressif / défensif / passif), et ⋯ pour Viens ici, Va là, Relâcher.',
+    'Le loup suit les règles de DAoC : défensif au départ (il défend si on te frappe), agressif (il attaque tout ennemi proche), passif (il ne se bat jamais).',
   ],
-  tuto: ['Le texte d\'intro ne parle plus des boutons gris.'],
-  poison: ['Plus de raccourci fiole à toucher à côté du nom : il faut cibler l\'allié et lancer Contrepoison (roue Soigner).', 'La consigne ne dit plus qui est empoisonné : à toi de le repérer (☠️ à droite de sa barre).'],
-  final: ['Plus de raccourcis 🧪 / 💤 à toucher, plus de message « X est empoisonné ! » : guette les icônes à droite des barres.'],
-  mez: ['Plus besoin de cibler un garde avant le sommeil : le sort vise le plus proche.'],
-  interrompre: ['Étourdir vise le mage tout seul s\'il n\'y a pas de cible.'],
-  riposte: ['Protéger se lance sur toi sans changer de cible.', 'RIPOSTE reste 2,5 s (avant 1,5 s), ENCHAÎNER a une fenêtre plus large.', '« TOUCHÉ ! » s\'affiche sur la brute.', 'Bug corrigé : la mission pouvait rester bloquée à 2 / 2.'],
-  dos: ['DANS LE DOS / DE FLANC restent 4,5 s (avant 3 s), COUP DANS LE DOS 3 s (avant 2 s).'],
-  familier: ['Bug corrigé : le loup pouvait rester planté sans mordre.', 'Le mannequin n\'est plus caché par le cadre de cible.'],
-  final_fort: ['Nouveau : combat final plus dur, seulement dans la version d\'essai.', 'Poison et hébétement tombent sans prévenir : guette les icônes à droite des barres.'],
+  groupe_8: ['Nouveau (essai seulement) : groupe de 8 avec ton loup, pour juger la liste et la fenêtre du familier.'],
+  familier: ['La fenêtre du loup apparaît dès qu\'il est invoqué. Son bouton ⚔️ Attaque marche comme Attaque ! de la roue.'],
+  final_fort: ['Combat final plus dur, seulement dans la version d\'essai.'],
+  poison: ['(v9) Plus de raccourci fiole : cibler l\'allié et lancer Contrepoison. Repérer qui est empoisonné (☠️ à droite de sa barre).'],
 };

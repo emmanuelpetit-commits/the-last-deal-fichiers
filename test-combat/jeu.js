@@ -1,9 +1,9 @@
 // Cœur du test : personnages, sorts, roues, joystick, caméra, opportunités, déroulé des missions.
-import { initMonde, majCamera, creerCorps, ZoneSol, LigneSol, RectSol, projeter, viser, rendre, redimensionner, M } from './monde.js?v=10';
-import { BOUTONS, SORT, sortsDe } from './sorts.js?v=10';
-import { T } from './telemetrie.js?v=10';
-import { MISSIONS, FINAL_FORT, CHANGEMENTS } from './missions.js?v=10';
-import * as E from './ecrans.js?v=10';
+import { initMonde, majCamera, creerCorps, ZoneSol, LigneSol, RectSol, projeter, viser, rendre, redimensionner, M } from './monde.js?v=11';
+import { BOUTONS, SORT, sortsDe } from './sorts.js?v=11';
+import { T } from './telemetrie.js?v=11';
+import { MISSIONS, FINAL_FORT, GROUPE_8, CHANGEMENTS } from './missions.js?v=11';
+import * as E from './ecrans.js?v=11';
 
 const $ = (s) => document.querySelector(s);
 const PARAMS = new URLSearchParams(location.search);
@@ -79,6 +79,7 @@ function viderMonde() {
   fermerOppo(null);
   G.retirerDrapeau();
   G.cible = null; G.familier = null; G.incant = null; G.recharges = {}; groupeCle = '';
+  if ($('#fam')) { $('#fam').classList.add('cache'); $('#fam').dataset.pour = ''; }
   G.joueur = G.ajouter({ nom: 'Toi', camp: 'joueur', coul: '#2a6fdb', x: 0, z: 0, vie: 100 });
   G.joueur.face = Math.PI;
   M.cam.yaw = 0; M.cam.dist = 15; M.cam.pitch = 0.72;
@@ -121,6 +122,8 @@ G.degats = (u, n, src) => {
   G.chiffre(u, '-' + Math.round(n), 'degat');
   if (u.etats.hebete && src) { delete u.etats.hebete; G.chiffre(u, 'Réveillé !', 'info'); G.emit('reveil_coup', { nom: u.nom }); }
   if (u.ia === 'garde' && !u.aggro && src) aggro(u);
+  const f = G.familier;
+  if (f && !f.mort && src && src.camp === 'ennemi' && (u === G.joueur || u === f) && f.humeur !== 'passif' && !(f.ordre && !f.ordre.mort)) f.ordre = src;
   if (u.incant && src) couperIncant(u, 'degats');
   if (u.regen) u.vie = Math.max(u.vie, 1);
   if (u.vie <= 0) mourir(u);
@@ -140,6 +143,7 @@ function mourir(u) {
   if (u.ligne) u.ligne.cacher();
   u.corps.rotation.x = -Math.PI / 2; u.pos.y = 0.3;
   if (G.cible === u && u.camp === 'ennemi') G.cibler(null);
+  if (u === G.familier) { G.familier = null; if (G.cible === u) G.cibler(null); majFenetreFamilier(); }
   G.emit('mort', { nom: u.nom, camp: u.camp });
 }
 
@@ -262,11 +266,14 @@ function appliquer(s, cible, via) {
     if (s.renforce) { c.etats.renforce = { fin: G.t + 20 }; G.chiffre(c, 'Renforcé', 'info'); }
     if (s.ordre) { G.familier.ordre = c; G.chiffre(G.familier, 'Attaque !', 'info'); }
   });
-  if (s.invoque) {
-    G.familier = G.ajouter({ nom: 'Loup', camp: 'familier', forme: 'loup', coul: '#6b5b4b', x: j.pos.x + 1.5, z: j.pos.z + 1, vie: 80 });
-    flash(G.familier.pos, '#8a5a2b', 1.5);
-  }
+  if (s.invoque) G.invoquerLoup();
 }
+G.invoquerLoup = () => {
+  const j = G.joueur;
+  G.familier = G.ajouter({ nom: 'Loup', camp: 'familier', forme: 'loup', coul: '#6b5b4b', x: j.pos.x + 1.5, z: j.pos.z + 1, vie: 80 });
+  G.familier.humeur = 'defensif'; G.familier.mouvement = 'suivre'; majFenetreFamilier();
+  flash(G.familier.pos, '#8a5a2b', 1.5);
+};
 
 function frapperPar(src, c, s) {
   if (c.bloqueFace && !c.etats.etourdi && !c.etats.hebete && devant(c, src)) { G.chiffre(c, 'Bloqué !', 'info'); G.emit('bloque', { id: s.id }); return; }
@@ -321,10 +328,21 @@ function majIA(u, dt) {
   }
 }
 
+// Familier, comme DAoC (étude livrables/familiers) : humeur agressif / défensif / passif, déplacement suivre / rester.
+// Défensif (défaut) : il se bat si on lui ordonne ou si on frappe son maître ou lui. Agressif : il attaque aussi
+// tout ennemi proche. Passif : il ne se bat jamais.
+const RAYON_AGRESSIF = 10; // [INFÉRENCE] 512 unités DAoC, à caler avec Aylic
 function majFamilier(f, dt) {
   if (f.mort) return;
+  if (f.humeur === 'passif') f.ordre = null;
+  if (f.humeur === 'agressif' && !(f.ordre && !f.ordre.mort)) {
+    const e = G.unites.filter((u) => u.camp === 'ennemi' && !u.mort && !u.invulnerable && G.dist(f, u) < RAYON_AGRESSIF).sort((a, b) => G.dist(f, a) - G.dist(f, b))[0];
+    if (e) f.ordre = e;
+  }
   const o = f.ordre && !f.ordre.mort ? f.ordre : null;
   if (!o) {
+    if (f.aller) { if (deplacerVers(f, f.aller, 7, dt, 0.3)) { f.poste = { ...f.aller }; f.aller = null; f.mouvement = 'rester'; majFenetreFamilier(); } return; }
+    if (f.mouvement === 'rester') { if (f.poste && G.dist(f, f.poste) > 0.3) deplacerVers(f, f.poste, 7, dt, 0.2); return; }
     const j = G.joueur, a = avant(j);
     const p = { x: j.pos.x - a.x * 1.6 + a.z * 1.2, z: j.pos.z - a.z * 1.6 - a.x * 1.2 };
     if (G.dist(f, p) > 0.4) deplacerVers(f, p, G.dist(f, p) > 4 ? 7 : 4.5, dt, 0.2);
@@ -337,6 +355,56 @@ function majFamilier(f, dt) {
     G.degats(o, f.etats.renforce ? 16 : 8, f);
     G.emit('morsure', { cible: o.nom, renforce: !!f.etats.renforce });
   }
+}
+
+// ---------------------------------------------------------------- fenêtre du familier (visible quand il est là)
+const HUMEURS = { agressif: ['😠', 'Agressif'], defensif: ['🛡️', 'Défensif'], passif: ['🕊️', 'Passif'] };
+function commandeFamilier(c) {
+  const f = G.familier; if (!f || f.mort || G.pause) return;
+  G.emit('fam_commande', { c });
+  if (c === 'attaque') { lancer(SORT.attaque_fam, 'fenetre'); if (f.humeur === 'passif' && f.ordre) f.humeur = 'defensif'; }
+  else if (c === 'mouv') { f.mouvement = f.mouvement === 'rester' ? 'suivre' : 'rester'; f.poste = { x: f.pos.x, z: f.pos.z }; f.aller = null; G.chiffre(f, f.mouvement === 'rester' ? 'Je reste' : 'Je te suis', 'info'); }
+  else if (c === 'humeur') { f.humeur = { defensif: 'agressif', agressif: 'passif', passif: 'defensif' }[f.humeur]; if (f.humeur === 'passif') f.ordre = null; G.chiffre(f, HUMEURS[f.humeur][1], 'info'); }
+  else if (c === 'plus') { $('#fam .fam-plus').classList.toggle('cache'); return; }
+  else if (c === 'venir') { f.ordre = null; f.aller = null; f.mouvement = 'suivre'; G.chiffre(f, 'J\'arrive', 'info'); }
+  else if (c === 'aller') { const t = G.cible && G.cible !== f ? G.cible : null; if (!t) { G.msg('Choisis d\'abord où l\'envoyer : touche quelqu\'un ou quelque chose.', 'erreur'); return; } f.ordre = null; f.aller = { x: t.pos.x, z: t.pos.z }; }
+  else if (c === 'relacher') { if (!confirm('Relâcher ton familier ? Il disparaît.')) return; f.corps.visible = false; mourir(f); }
+  $('#fam .fam-plus').classList.add('cache');
+  majFenetreFamilier();
+}
+function majFenetreFamilier() {
+  const el = $('#fam'), f = G.familier;
+  if (!el) return;
+  if (!f || f.mort) { el.classList.add('cache'); el.dataset.pour = ''; return; }
+  f.humeur = f.humeur || 'defensif'; f.mouvement = f.mouvement || 'suivre';
+  if (el.dataset.pour !== f.nom) {
+    el.dataset.pour = f.nom;
+    el.innerHTML = `<div class="fam-tete" data-zone="fam-portrait"><span class="ic">🐺</span><b>${f.nom}</b><span class="bons"></span><div class="barre"><i></i></div><span class="mauvais"></span></div>
+      <div class="fam-btns"><button data-c="attaque" data-zone="fam-attaque">⚔️<small>Attaque</small></button><button data-c="mouv" data-zone="fam-mouv"></button><button data-c="humeur" data-zone="fam-humeur"></button><button data-c="plus" data-zone="fam-plus">⋯<small>Plus</small></button></div>
+      <div class="fam-plus cache"><button data-c="venir" data-zone="fam-venir">↩️ Viens ici</button><button data-c="aller" data-zone="fam-aller">📍 Va là</button><button data-c="relacher" data-zone="fam-relacher" class="rouge">✖ Relâcher</button></div>`;
+    el.querySelectorAll('[data-c]').forEach((b) => b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); commandeFamilier(b.dataset.c); }));
+    el.querySelector('.fam-tete').addEventListener('pointerdown', (e) => { e.preventDefault(); if (!G.pause && G.familier) G.cibler(G.familier, 'portrait'); });
+  }
+  el.classList.remove('cache');
+  el.querySelector('[data-c="mouv"]').innerHTML = f.mouvement === 'rester' ? '✋<small>Reste</small>' : '👣<small>Suis</small>';
+  el.querySelector('[data-c="humeur"]').innerHTML = `${HUMEURS[f.humeur][0]}<small>${HUMEURS[f.humeur][1]}</small>`;
+  el.classList.toggle('cible', G.cible === f);
+  placerFenetreFamilier();
+}
+function placerFenetreFamilier() { // à droite de la liste du groupe, en haut
+  const el = $('#fam'); if (!el || el.classList.contains('cache')) return;
+  const g = $('#groupe'), r = g.getBoundingClientRect();
+  el.style.left = (g.offsetLeft + g.offsetWidth + 6) + 'px'; el.style.top = g.offsetTop + 'px';
+}
+function majBarreFamilier() {
+  const el = $('#fam'), f = G.familier; if (!el || !f || f.mort || el.classList.contains('cache')) return;
+  placerFenetreFamilier();
+  const pc = f.vie / f.vieMax * 100;
+  const b = el.querySelector('.barre i'); b.style.width = pc + '%'; b.className = pc < 35 ? 'bas' : pc < 65 ? 'moyen' : '';
+  const bons = (f.etats.renforce ? '🍖' : '') + (f.etats.bulle ? '🛡️' : '');
+  const mauvais = (f.etats.poison ? '☠️' : '') + (f.etats.hebete ? '💤' : '') + (f.etats.etourdi ? '💫' : '');
+  el.querySelector('.bons').textContent = bons; el.querySelector('.mauvais').textContent = mauvais;
+  el.classList.toggle('cible', G.cible === f);
 }
 
 // ====================================================================== zones ennemies au sol
@@ -729,11 +797,12 @@ G.cibler = (u, par = 'jeu') => {
 // ====================================================================== liste du groupe et cadre de cible
 let groupeCle = '';
 function construireGroupe() {
-  const membres = G.unites.filter((u) => ami(u));
+  const membres = G.unites.filter((u) => ami(u) && u.camp !== 'familier');
   const cle = membres.map((u) => u.nom).join(',');
   if (cle === groupeCle) return;
   groupeCle = cle;
   const box = $('#groupe'); box.innerHTML = '';
+  box.classList.toggle('grand', membres.length > 4);
   membres.forEach((u) => {
     const el = document.createElement('div');
     el.className = 'portrait'; el.dataset.zone = 'portrait:' + u.nom;
@@ -742,6 +811,7 @@ function construireGroupe() {
     box.appendChild(el);
     u.portrait = { el, barre: el.querySelector('.barre i'), pc: el.querySelector('.pc'), bons: el.querySelector('.bons'), mauvais: el.querySelector('.mauvais'), cle: '' };
   });
+  majFenetreFamilier();
 }
 
 function majGroupe() {
@@ -879,7 +949,7 @@ function boucle(now) {
   }
   majCamera(G.joueur.pos);
   majApercu(); majRoue(); majCarte(false); majRecharges();
-  majGroupe(); majCadreCible(); majEtiquettes();
+  majGroupe(); majBarreFamilier(); majCadreCible(); majEtiquettes();
   rendre();
 }
 
@@ -1000,6 +1070,7 @@ function demarrerEssai() {
   G.essai = true;
   T.sauver = () => {}; T.sauverBientot = () => {}; T.oublier = () => {}; // ne touche jamais au test d'un vrai joueur
   T.demarrer(); T.s.profil = { prenom: 'essai' };
+  if (!MISSIONS.includes(GROUPE_8)) MISSIONS.push(GROUPE_8);
   if (!MISSIONS.includes(FINAL_FORT)) MISSIONS.push(FINAL_FORT);
   $('#b-bloque').innerHTML = '⬅<span>Menu</span>';
   menuEssai();
