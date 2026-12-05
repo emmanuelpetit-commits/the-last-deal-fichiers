@@ -1,9 +1,9 @@
 // Cœur du test : personnages, sorts, roues, joystick, caméra, opportunités, déroulé des missions.
-import { initMonde, majCamera, creerCorps, ZoneSol, LigneSol, RectSol, projeter, viser, rendre, redimensionner, M } from './monde.js?v=7';
-import { BOUTONS, SORT, sortsDe } from './sorts.js?v=7';
-import { T } from './telemetrie.js?v=7';
-import { MISSIONS } from './missions.js?v=7';
-import * as E from './ecrans.js?v=7';
+import { initMonde, majCamera, creerCorps, ZoneSol, LigneSol, RectSol, projeter, viser, rendre, redimensionner, M } from './monde.js?v=8';
+import { BOUTONS, SORT, sortsDe } from './sorts.js?v=8';
+import { T } from './telemetrie.js?v=8';
+import { MISSIONS } from './missions.js?v=8';
+import * as E from './ecrans.js?v=8';
 
 const $ = (s) => document.querySelector(s);
 const PARAMS = new URLSearchParams(location.search);
@@ -191,11 +191,18 @@ function verifier(s, forcee) {
   let c = null;
   if (s.cible === 'allie') {
     c = forcee || G.cible;
+    if (!forcee && s.b === 'proteger' && (!c || c.mort || !ami(c))) c = G.joueur; // Protéger sans allié ciblé : sur soi
     if (!c || c.mort || !ami(c)) return { ok: false, code: c && !ami(c) ? 'mauvaise_cible' : 'pas_cible', raison: 'Choisis d\'abord un allié : touche son nom en haut à gauche.' };
   } else if (s.cible === 'ennemi') {
     c = forcee || G.cible;
     if (s.ordre && !G.familier) return { ok: false, code: 'pas_familier', raison: 'Tu n\'as pas de loup. Invoque-le d\'abord.' };
-    if (!c || c.mort || c.camp !== 'ennemi') return { ok: false, code: c && ami(c) ? 'mauvaise_cible' : 'pas_cible', raison: 'Choisis d\'abord un ennemi : touche-le.' };
+    let auto = false;
+    if (!forcee && (!c || c.mort || c.camp !== 'ennemi')) { // pas d'ennemi ciblé : le plus proche
+      const en = G.unites.filter((u) => u.camp === 'ennemi' && !u.mort).sort((x, y) => G.dist(G.joueur, x) - G.dist(G.joueur, y))[0];
+      if (en) { c = en; auto = true; }
+    }
+    if (!c || c.mort || c.camp !== 'ennemi') return { ok: false, code: c && ami(c) ? 'mauvaise_cible' : 'pas_cible', raison: 'Aucun ennemi en vue.' };
+    if (auto) { const d = G.dist(G.joueur, c); if (s.portee && d > s.portee) return { ok: false, cible: c, code: 'trop_loin', raison: `Trop loin : ${Math.round(d)} m (portée ${s.portee} m). Approche-toi.` }; return { ok: true, cible: c, auto: true }; }
   } else if (s.cible === 'familier') {
     c = G.familier;
     if (!c) return { ok: false, code: 'pas_familier', raison: 'Tu n\'as pas de loup. Invoque-le d\'abord.' };
@@ -220,6 +227,7 @@ function lancer(s, via, forcee) {
   const v = verifier(s, forcee);
   if (!v.ok) return erreur(s, via, v);
   if (s.temps > 0 && G.bouge) return erreur(s, via, { code: 'bouge', raison: 'Arrête-toi pour incanter (lâche le joystick).' });
+  if (v.auto) G.cibler(v.cible, 'auto');
   if (v.cible && v.cible !== G.joueur) G.tourner(G.joueur, v.cible);
   if (s.temps > 0) {
     G.incant = { s, cible: v.cible, debut: G.t, fin: G.t + s.temps, via };
@@ -439,7 +447,7 @@ function disposerBoutons() {
     pos[id] = { x: piv.x + Math.cos(a) * r * k, y: piv.y + Math.sin(a) * r * k };
   });
   place(['soigner', 'frapper', 'entraver'], 100, 180, 270);
-  place(['proteger', 'renforcer', 'affaiblir', 'familier', 'royaume'], 205, 183, 268);
+  place(['proteger', 'renforcer', 'affaiblir', 'familier', 'royaume'].filter((id) => !BOUTONS.find((b) => b.id === id).absent), 205, 190, 262);
   return pos;
 }
 
@@ -447,6 +455,7 @@ function construireBoutons() {
   const box = $('#boutons'); box.innerHTML = '';
   const pos = disposerBoutons();
   BOUTONS.forEach((b) => {
+    if (b.absent) { b.el = null; return; } // familles que la classe n'a pas : retirées (avis des testeurs)
     const el = document.createElement('div');
     el.className = 'bouton' + (b.absent ? ' absent' : '');
     el.dataset.zone = 'btn:' + b.id;
@@ -507,7 +516,7 @@ function dessinerRoue() {
     d.className = 'item'; d.style.left = it.x + 'px'; d.style.top = it.y + 'px';
     d.style.borderColor = R.b.coul;
     const qui = { un: '👤', groupe: '👥', zone: '◎', soi: '•' }[it.s.qui];
-    d.innerHTML = `<div class="rech"></div><span>${it.s.ic}</span><div class="temps ${it.s.temps ? '' : 'zero'}">${it.s.temps ? it.s.temps : 0}</div><div class="qui">${qui}</div>${G.favoris[R.b.id] === it.s.id ? '<div class="etoile">★</div>' : ''}<div class="charge" style="--p:0%"></div>`;
+    d.innerHTML = `<div class="rech"></div><span>${it.s.ic}</span><div class="temps ${it.s.temps ? '' : 'zero'}">${it.s.temps ? it.s.temps : 0}</div><div class="qui">${qui}</div><small class="nom-sort">${it.s.nom}</small>${G.favoris[R.b.id] === it.s.id ? '<div class="etoile">★</div>' : ''}<div class="charge" style="--p:0%"></div>`;
     box.appendChild(d); it.el = d;
   });
 }
@@ -642,7 +651,7 @@ function construireAnneauJoystick() {
     { id: 'sprint', ic: '🏃', nom: 'Sprint' }, { id: 'furtivite', ic: '🥷', nom: 'Furtivité', absent: true },
     { id: 'escorte', ic: '🤝', nom: 'Escorte', absent: true }, { id: 'technique', ic: '🤺', nom: 'Technique', absent: true },
   ];
-  bs.forEach((b, i) => {
+  bs.filter((b) => !b.absent).forEach((b, i) => {
     const a = (-22 + i * 30) * Math.PI / 180;
     const el = document.createElement('div');
     el.className = 'bouton-joy' + (b.absent ? ' absent' : '') + (b.id === 'sprint' && G.sprint ? ' actif' : '');

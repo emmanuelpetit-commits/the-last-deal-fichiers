@@ -21,15 +21,17 @@ button { font: inherit; color: inherit; }
 .barre { height: 9px; background: #3a1d1d; border-radius: 3px; overflow: hidden; position: relative; }
 .barre i { position: absolute; left: 0; top: 0; bottom: 0; background: #3fd46b; transition: width .15s; }
 .barre i.moyen { background: #e8c547; } .barre i.bas { background: #ff4d4d; }
-.portrait .badges { display: flex; gap: 3px; position: absolute; right: -40px; top: 0; }
-.badge { width: 32px; height: 32px; border-radius: 50%; border: 2px solid #fff; display: grid; place-items: center;
-  font-size: 17px; background: #5a2a7a; animation: pulse 1s infinite; }
+.portrait .badges { display: flex; gap: 4px; position: absolute; right: -46px; top: -3px; }
+.badge { width: 38px; height: 38px; border-radius: 10px; border: 3px solid #ffcc33; display: grid; place-items: center;
+  font-size: 19px; background: #5a2a7a; animation: pulse 1s infinite; box-shadow: 0 0 10px #ffcc33, 0 3px 0 #000; position: relative; }
+.badge::after { content: '◀ TOUCHE'; position: absolute; left: 100%; top: 50%; transform: translateY(-50%); margin-left: 4px; font-size: 8px; font-weight: 800;
+  color: #ffcc33; text-shadow: 0 0 3px #000, 0 0 3px #000; letter-spacing: .03em; }
 .badge.poison { background: #2f7a2a; } .badge.hebete { background: #2a6f7a; }
 .portrait.mort { opacity: .45; filter: grayscale(1); }
 @keyframes pulse { 50% { transform: scale(1.12); } }
 
-#cible { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); background: rgba(15,18,24,.8);
-  border-radius: 8px; padding: 4px 8px; width: 190px; border: 2px solid #ffcc33; }
+#cible { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); background: rgba(15,18,24,.8);
+  border-radius: 8px; padding: 3px 7px; width: 170px; border: 2px solid #ffcc33; pointer-events: none !important; }
 #cible.ami { border-color: #7dff9b; }
 #cible .nom { font-size: 12px; font-weight: 700; margin-bottom: 2px; }
 #cible .barre span, #incant-joueur span, #cible .incant span { position: absolute; inset: 0; font-size: 9px; text-align: center; line-height: 9px; color: #fff; text-shadow: 0 0 2px #000; }
@@ -163,3 +165,12 @@ button { font: inherit; color: inherit; }
 #b-bloque { position: absolute; left: max(8px, env(safe-area-inset-left)); top: 6px; height: 34px; display: flex; align-items: center; gap: 5px;
   background: #c62828; border: 2px solid #fff; border-radius: 8px; padding: 0 10px 0 6px; font-size: 18px; font-weight: 800; z-index: 5; }
 #b-bloque span { font-size: 12px; }
+
+/* Paysage forcé (navigateurs de Facebook / Messenger qui bloquent la rotation) */
+html.paysage-force body { position: fixed; left: 0; top: 0; width: var(--gw); height: var(--gh); transform-origin: 0 0; transform: translateX(var(--sw)) rotate(90deg); }
+html.paysage-force #scene { width: var(--gw); height: var(--gh); }
+html.paysage-force .ecran { touch-action: none; }
+
+.item .nom-sort { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 6px; font-size: 10px; font-weight: 700;
+  white-space: nowrap; color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000, 0 0 3px #000; pointer-events: none; }
+.item.survol .nom-sort { font-size: 9px; }

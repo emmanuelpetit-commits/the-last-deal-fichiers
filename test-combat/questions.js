@@ -84,7 +84,6 @@ export const SUS = [
 export const FINAL = [
   { id: 'sept', type: 'echelle', q: 'Ranger les sorts en 7 boutons (Soigner, Protéger, Renforcer, Frapper, Affaiblir, Entraver, Familier), c\'est logique ?', min: 1, max: 5, bornes: ['Pas du tout', 'Évident'] },
   { id: 'nombre', type: 'choix', q: 'Combien de gros boutons de sorts serait idéal sur téléphone ?', options: ['4', '5', '6', '7', '8 ou plus'] },
-  { id: 'gris', type: 'choix', q: 'Les petits boutons gris (sorts que ta classe n\'a pas)', options: ['Compris, c\'est bien', 'Compris, mais je préfère qu\'ils disparaissent', 'Pas compris', 'Pas vus'] },
   { id: 'icones', type: 'echelle', q: 'Les icônes des sorts étaient faciles à reconnaître ?', min: 1, max: 5, bornes: ['Pas du tout', 'Très'] },
   { id: 'mieux', type: 'texte', q: 'Ce que tu as préféré' },
   { id: 'changer', type: 'texte', q: 'La première chose que tu changerais' },

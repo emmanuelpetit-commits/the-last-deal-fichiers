@@ -15,7 +15,7 @@ export const MISSIONS = [
     cle: 'tuto', titre: 'Tutoriel',
     briefing: `<p>On apprend les gestes de base. Suis le texte en haut à droite, étape par étape.</p>
       <p>À gauche : le <b>joystick</b> pour marcher. À droite : tes <b>boutons de sorts</b>, rangés par effet (Soigner, Protéger, Frapper...).</p>
-      <p>Les <b>petits boutons gris</b> sont des familles de sorts que ta classe n'a pas. Ils restent à leur place pour que l'écran soit le même pour toutes les classes.</p>`,
+`,
     installer(G) {
       G.ajouter({ nom: 'Mannequin', camp: 'ennemi', forme: 'mannequin', x: 0, z: -17, vie: 999, regen: true });
       G.drapeau(0, -10);
@@ -87,7 +87,7 @@ export const MISSIONS = [
       this.v = g[Math.floor(Math.random() * 3)];
       this.v.vie = 55;
       G.etat(this.v, 'poison', { dps: 2.5, duree: 999 });
-      G.objectif(`<b>${this.v.nom}</b> est empoisonné 🧪. Enlève le poison avant qu'il ne meure.`);
+      G.objectif(`<b>${this.v.nom}</b> est empoisonné. Touche la fiole 🧪 à côté de son nom (ou Contrepoison dans Soigner).`);
     },
     ev(G, type, d) {
       if (type === 'sort' && d.id === 'contrepoison' && d.cible === this.v.nom) { G.detail('methode', d.via); G.reussir(); }
@@ -150,15 +150,15 @@ export const MISSIONS = [
       const b = this.brute;
       G.tourner(b, G.joueur);
       if (G.t < this.prochain || b.etats.etourdi || this.ripostes >= 2) return;
-      this.prochain = G.t + 2.4;
+      this.prochain = G.t + 3.2;
       const pare = this.motif[this.n++ % this.motif.length];
       G.animerCoup(b);
       if (!pare) { G.degats(G.joueur, 5, b); return; }
       G.chiffre(G.joueur, 'PARADE !', 'info');
-      G.opportunite({ id: 'riposte', duree: 1.5, choix: [{ txt: 'RIPOSTE', ic: '⚔️', coul: '#b8331f', action: () => {
-        G.degats(b, 22, G.joueur); this.ripostes++; G.emit('riposte', { n: this.ripostes });
+      G.opportunite({ id: 'riposte', duree: 2.5, choix: [{ txt: 'RIPOSTE', ic: '⚔️', coul: '#b8331f', action: () => {
+        G.degats(b, 22, G.joueur); G.chiffre(b, 'TOUCHÉ !', 'info'); this.ripostes++; G.emit('riposte', { n: this.ripostes });
         G.objectif(`Ripostes : <b>${this.ripostes} / 2</b>`);
-        G.opportunite({ id: 'enchainer', choix: [{ txt: 'ENCHAÎNER', ic: '🔗', coul: '#7a4a1a', timing: { montee: 0.9, fenetre: 0.55 }, action: () => {
+        G.opportunite({ id: 'enchainer', choix: [{ txt: 'ENCHAÎNER', ic: '🔗', coul: '#7a4a1a', timing: { montee: 0.9, fenetre: 0.9 }, action: () => {
           G.degats(b, 30, G.joueur); G.chiffre(b, 'ENCHAÎNÉ !', 'info');
           if (this.ripostes >= 2) setTimeout(() => G.reussir(), 600);
         } }], fin: () => { if (this.ripostes >= 2) G.reussir(); } });
@@ -182,7 +182,7 @@ export const MISSIONS = [
     ev(G, type, d) {
       const b = this.brute;
       if (type === 'sort' && d.id === 'etourdir' && d.cible === 'Brute') {
-        G.opportunite({ id: 'position', duree: 3, choix: [
+        G.opportunite({ id: 'position', duree: 4.5, choix: [
           { txt: 'DANS LE DOS', ic: '⤵️', coul: '#2f6fd1', action: () => { G.contourner(b, 'dos'); this.ouvrirCoup(G, 'dos'); } },
           { txt: 'DE FLANC', ic: '↪️', coul: '#6a6a6a', action: () => { G.contourner(b, 'flanc'); this.ouvrirCoup(G, 'flanc'); } },
         ] });
@@ -192,7 +192,7 @@ export const MISSIONS = [
     ouvrirCoup(G, cote) {
       const b = this.brute;
       setTimeout(() => {
-        G.opportunite({ id: 'coup_' + cote, duree: 2, choix: [{ txt: cote === 'dos' ? 'COUP DANS LE DOS' : 'COUP DE FLANC', ic: '🗡️', coul: '#b8331f', action: () => {
+        G.opportunite({ id: 'coup_' + cote, duree: 3, choix: [{ txt: cote === 'dos' ? 'COUP DANS LE DOS' : 'COUP DE FLANC', ic: '🗡️', coul: '#b8331f', action: () => {
           if (cote === 'dos') { G.degats(b, 45, G.joueur); G.chiffre(b, 'DANS LE DOS !', 'info'); G.emit('coup_dos', { via: 'opportunite' }); }
           else { G.degats(b, 25, G.joueur); G.msg('Touché de flanc. L\'objectif, c\'est le dos.', 'info'); }
         } }] });
