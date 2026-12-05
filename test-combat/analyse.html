@@ -37,7 +37,12 @@
   <div class="petit">Glisse ici les fichiers <b>test-combat_*.json</b> envoyés par les testeurs. Rien n'est envoyé sur Internet : tout est lu dans ce navigateur.</div>
 </header>
 <main>
-  <label class="depot" id="depot">📂 Glisse les fichiers ici, ou touche pour les choisir<input type="file" id="fichiers" multiple accept=".json,application/json" style="display:none"></label>
+  <label class="depot" id="depot">📂 Glisse les fichiers ici, ou touche pour les choisir<input type="file" id="fichiers" multiple accept=".json,.txt,.eml,application/json,text/plain" style="display:none"></label>
+  <details id="coller-bloc" open><summary style="cursor:pointer;color:#ffcc33;font-weight:700">📧 Coller un ou plusieurs mails de résultats</summary>
+    <div class="petit" style="margin:6px 0">Dans le mail reçu sur thelastdealgame@gmail.com : tout sélectionner, copier, puis coller ici. Tu peux coller plusieurs mails d'un coup.</div>
+    <textarea id="coller" style="width:100%;min-height:90px;background:#0d0f13;color:#eee;border:1px solid #444;border-radius:6px;font-size:13px" placeholder="Colle le mail ici"></textarea>
+    <button class="btn" id="lire-coller">Ajouter</button> <span id="coller-info" class="petit"></span>
+  </details>
   <div id="vue"></div>
 </main>
 <script type="module">
@@ -62,13 +67,34 @@ $('#fichiers').addEventListener('change', (ev) => lire(ev.target.files));
 async function lire(fs) {
   for (const f of fs) {
     try {
-      const s = JSON.parse(await f.text());
+      const brut = await f.text();
+      if (/TLD[01]:/.test(brut)) { await lireTexte(brut); continue; }
+      const s = JSON.parse(brut);
       if (!s.evenements) continue;
       if (!SESSIONS.find((x) => x.id === s.id)) SESSIONS.push(calculer(s));
     } catch (e) { alert('Fichier illisible : ' + f.name); }
   }
   vueGlobale();
 }
+
+// ---------- mails collés (code TLD1:...:FIN)
+async function decoder(bloc) {
+  const v = bloc.slice(0, 4), b64 = bloc.slice(5).replace(/[^A-Za-z0-9_-]/g, '').replace(/-/g, '+').replace(/_/g, '/');
+  const bin = atob(b64 + '='.repeat((4 - b64.length % 4) % 4));
+  let octets = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+  if (v === 'TLD1') octets = new Uint8Array(await new Response(new Blob([octets]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  return JSON.parse(new TextDecoder().decode(octets));
+}
+async function lireTexte(txt) {
+  const blocs = [...txt.matchAll(/TLD[01]:[\s\S]*?:FIN/g)].map((m) => m[0].replace(/:FIN$/, ''));
+  let ok = 0, ko = 0;
+  for (const b of blocs) {
+    try { const s = await decoder(b); if (!SESSIONS.find((x) => x.id === s.id)) SESSIONS.push(calculer(s)); ok++; } catch (e) { ko++; }
+  }
+  $('#coller-info').textContent = blocs.length ? `${ok} résultat(s) ajouté(s)${ko ? `, ${ko} illisible(s) (mail coupé ?)` : ''}.` : 'Aucun code de résultat trouvé dans ce texte.';
+  vueGlobale();
+}
+$('#lire-coller').onclick = () => { lireTexte($('#coller').value); $('#coller').value = ''; };
 
 // ---------- indicateurs par personne
 function calculer(s) {

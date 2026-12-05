@@ -58,7 +58,7 @@ export function ecranAccueil({ ancien, demarrer, envoyerAncien }) {
     <p>Merci de tester ! Tu vas jouer environ <b>20 minutes</b> : un petit tutoriel, puis 10 courtes missions.</p>
     <p>On teste <b>la logique des boutons</b> sur téléphone, pas les graphismes. Le monde est en blocs, <b>c'est moche exprès</b>.</p>
     <p>Après chaque mission, quelques questions rapides. Réponds franchement : si c'est nul, dis-le, c'est ça qui nous aide.</p>
-    <p class="petit">Ce qui est enregistré : tes réponses, ton prénom et ton âge, où et quand tu touches l'écran, et ce que tu fais dans le jeu. Tout reste sur ton téléphone. À la fin, c'est toi qui envoies le fichier à Emmanuel.</p>
+    <p class="petit">Ce qui est enregistré : tes réponses, ton prénom et ton âge, où et quand tu touches l'écran, et ce que tu fais dans le jeu. Tout reste sur ton téléphone. À la fin, un mail tout prêt s'ouvre : c'est toi qui appuies sur Envoyer.</p>
     <p class="petit">Conseil : téléphone à l'horizontale, son coupé, deux pouces.</p>
     <button class="gros" id="go" data-zone="ecran-go">Commencer</button>
     ${ancien ? `<button class="gros gris" id="ancien" data-zone="ecran-ancien">Envoyer le test interrompu de ${ancien}</button>` : ''}
@@ -102,14 +102,17 @@ export function ecranFinal(rappel) {
   formulaire([...sus, ...FINAL], 'Terminer', rappel, '<h2>Dernières questions sur tout le système</h2><p class="petit">Réponds à l\'instinct, sans trop réfléchir.</p>');
 }
 
-export function ecranFin({ prenom, reussies, total, partager, telecharger, recommencer }) {
+export function ecranFin({ prenom, reussies, total, mail, partager, telecharger, recommencer }) {
   const e = montrerEcran(`<div class="resultat">🎉</div><h2 style="text-align:center">Merci ${prenom} !</h2>
     <p style="text-align:center">${reussies} missions réussies sur ${total}.</p>
-    <p><b>Dernière étape, la plus importante :</b> envoie ton fichier de résultats à Emmanuel (WhatsApp, mail, Messages...).</p>
-    <button class="gros" id="pa" data-zone="ecran-partager">📤 Envoyer mes résultats</button>
-    <button class="gros gris" id="te" data-zone="ecran-telecharger">💾 Télécharger le fichier</button>
-    <p class="petit">Si « Envoyer » ne marche pas : télécharge le fichier, puis envoie-le depuis tes téléchargements.</p>
+    <p><b>Dernière étape, la plus importante :</b> envoie tes résultats. Le mail est déjà prêt (adresse, objet, message) : tu n'as plus qu'à appuyer sur <b>Envoyer</b> dans ta boîte mail.</p>
+    <button class="gros" id="ma" data-zone="ecran-mail">📧 Envoyer mes résultats par mail</button>
+    <p class="petit" id="ma-info"></p>
+    <p class="petit">Si rien ne s'ouvre : envoie le fichier à <b>thelastdealgame@gmail.com</b> avec un des boutons ci-dessous.</p>
+    <div class="ligne-boutons"><button class="gros gris" id="pa" data-zone="ecran-partager">📤 Partager le fichier</button>
+    <button class="gros gris" id="te" data-zone="ecran-telecharger">💾 Télécharger</button></div>
     <button class="gros gris" id="re" data-zone="ecran-recommencer" style="margin-top:30px">Nouveau testeur sur ce téléphone</button>`);
+  e.querySelector('#ma').onclick = async () => { e.querySelector('#ma-info').textContent = 'Ouverture de ta boîte mail...'; await mail(); };
   e.querySelector('#pa').onclick = partager;
   e.querySelector('#te').onclick = telecharger;
   e.querySelector('#re').onclick = recommencer;

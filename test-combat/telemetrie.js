@@ -130,6 +130,46 @@ export const T = {
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
   },
 
+  // Code compact du résultat (gzip + base64), à coller dans la page d'analyse. Entre TLD1: et :FIN.
+  async code(sansGlisses = false) {
+    const s = sansGlisses ? { ...this.s, touches: this.s.touches.filter((x) => x[2] !== 'm'), allege: true } : this.s;
+    const brut = new TextEncoder().encode(JSON.stringify(s));
+    let octets = brut;
+    if (window.CompressionStream) {
+      const flux = new Blob([brut]).stream().pipeThrough(new CompressionStream('gzip'));
+      octets = new Uint8Array(await new Response(flux).arrayBuffer());
+    }
+    let bin = '';
+    for (let i = 0; i < octets.length; i += 8192) bin += String.fromCharCode.apply(null, octets.subarray(i, i + 8192));
+    const b64 = btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    return (window.CompressionStream ? 'TLD1:' : 'TLD0:') + b64 + ':FIN';
+  },
+
+  resume() {
+    const p = this.s.profil, ms = this.s.missions;
+    return [
+      `Prénom : ${p.prenom || ''}`, `Âge : ${p.age || ''}`, `Sexe : ${p.sexe || ''}`, `Jeu vidéo : ${p.joueur || ''}`,
+      `Joue sur : ${p.plateforme || ''}`, `MMORPG : ${p.mmorpg || ''}`, `Tenue de l'écran : ${p.tenue || ''}`,
+      `Missions réussies : ${ms.filter((m) => m.resultat === 'reussie').length} / ${ms.length}`,
+      this.s.score_sus != null ? `Score d'utilisabilité (SUS) : ${this.s.score_sus} / 100` : '',
+      this.s.final && this.s.final.mieux ? `Ce que j'ai préféré : ${this.s.final.mieux}` : '',
+      this.s.final && this.s.final.changer ? `Ce que je changerais : ${this.s.final.changer}` : '',
+    ].filter(Boolean).join('\n');
+  },
+
+  async mail() {
+    const p = this.s.profil;
+    const sujet = `Test combat · ${p.prenom || 'anonyme'}, ${p.age || '?'} ans, ${p.sexe || ''} · ${p.joueur || ''} · ${p.plateforme || ''} · MMORPG : ${p.mmorpg || ''}`;
+    const debut = `Salut,\n\nVoici mes résultats du test de combat de The Last Deal.\n\n${this.resume()}`;
+    const fin = `\n\nÀ bientôt !\n\n--- Données du test (ne rien modifier sous cette ligne) ---\n`;
+    let code = await this.code(false);
+    if (code.length > 30000) code = await this.code(true); // trop long pour un mail : on garde les touches, pas les glissés
+    const corps = debut + fin + code;
+    window.__dernierMail = `mailto:thelastdealgame@gmail.com?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`;
+    location.href = window.__dernierMail;
+    return code.length;
+  },
+
   async partager() {
     const f = this.fichier();
     if (navigator.canShare && navigator.canShare({ files: [f] })) {

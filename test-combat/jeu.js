@@ -982,6 +982,7 @@ function fin() {
 function ecranFin() {
   E.ecranFin({
     prenom: T.s.profil.prenom, reussies: T.s.missions.filter((m) => m.resultat === 'reussie').length, total: MISSIONS.length,
+    mail: async () => { T.ev('export', { par: 'mail' }); T.sauver(); return T.mail(); },
     partager: () => { T.ev('export', { par: 'partage' }); T.partager(); },
     telecharger: () => { T.ev('export', { par: 'telechargement' }); T.telecharger(); },
     recommencer: () => { if (confirm('Tu as bien envoyé le fichier ? Il sera effacé de ce téléphone.')) { T.oublier(); location.reload(); } },
@@ -1020,7 +1021,7 @@ if (PARAMS.has('m')) {
 } else {
   E.ecranAccueil({
     ancien: ancien && !ancien.fin && ancien.profil && ancien.profil.prenom ? ancien.profil.prenom : (ancien && ancien.fin ? ancien.profil.prenom + ' (fini)' : null),
-    envoyerAncien: () => { T.s = ancien; T.partager(); },
+    envoyerAncien: () => { T.s = ancien; T.mail(); },
     demarrer: () => {
       const d = document.documentElement;
       if (d.requestFullscreen) d.requestFullscreen().then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(() => {})).catch(() => {});
