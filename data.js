@@ -2394,6 +2394,24 @@ window.DONNEES = {
    "planche": "assets/img/planche_armure_burned_4.webp"
   },
   {
+   "id": "armure:house-1",
+   "faction": "house",
+   "niveau": 1,
+   "nom": "Tissu",
+   "palier": 1,
+   "triangles": "19 676",
+   "pieces": "Képi, redingote à revers rouges et ceinture, pattes d'épaule, gants blancs, pantalon à bande rouge, bottes",
+   "corps": "Humain homme",
+   "glb": "assets/armures/the-house_P1_N1-tissu_tout-equipe.glb",
+   "zip": "assets/armures/the-house_P1_N1-tissu.zip",
+   "fichier": "the-house_P1_N1-tissu.zip",
+   "taille": "22,7 Mo",
+   "tailleGlb": "3,0 Mo",
+   "rendu": "assets/img/3d_armure_house_1.webp",
+   "dessin": "assets/img/armure_house_1.webp",
+   "planche": "assets/img/planche_armure_house_1.webp"
+  },
+  {
    "id": "armure:river-1",
    "faction": "river",
    "niveau": 1,
