@@ -1,9 +1,9 @@
 // Cœur du test : personnages, sorts, roues, joystick, caméra, opportunités, déroulé des missions.
-import { initMonde, majCamera, creerCorps, ZoneSol, LigneSol, RectSol, projeter, viser, rendre, redimensionner, M } from './monde.js?v=5';
-import { BOUTONS, SORT, sortsDe } from './sorts.js?v=5';
-import { T } from './telemetrie.js?v=5';
-import { MISSIONS } from './missions.js?v=5';
-import * as E from './ecrans.js?v=5';
+import { initMonde, majCamera, creerCorps, ZoneSol, LigneSol, RectSol, projeter, viser, rendre, redimensionner, M } from './monde.js?v=6';
+import { BOUTONS, SORT, sortsDe } from './sorts.js?v=6';
+import { T } from './telemetrie.js?v=6';
+import { MISSIONS } from './missions.js?v=6';
+import * as E from './ecrans.js?v=6';
 
 const $ = (s) => document.querySelector(s);
 const PARAMS = new URLSearchParams(location.search);
