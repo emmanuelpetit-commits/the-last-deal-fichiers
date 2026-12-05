@@ -1,7 +1,7 @@
 // Enregistre tout ce que fait le testeur : touches (position, durée, zone touchée), actions du jeu, réponses.
 // Tout reste dans le téléphone (localStorage) jusqu'à l'export du fichier à la fin.
 
-import { URL_ENVOI } from './config.js?v=11';
+import { URL_ENVOI } from './config.js?v=12';
 const VERSION = 'test-combat v1 (5 déc. 2026)';
 const CLE_COURANTE = 'tld-test-courant';
 

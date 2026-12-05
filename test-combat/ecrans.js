@@ -1,5 +1,5 @@
 // Écrans entre les missions : accueil, fiche joueur, briefing, questions, fin.
-import { PROFIL, SUS, FINAL, BLOQUE, questionsMission } from './questions.js?v=11';
+import { PROFIL, SUS, FINAL, BLOQUE, questionsMission } from './questions.js?v=12';
 
 const ecran = () => document.getElementById('ecran');
 export function montrerEcran(html) { const e = ecran(); e.innerHTML = `<div class="boite">${html}</div>`; e.classList.remove('cache'); e.scrollTop = 0; return e; }
@@ -175,5 +175,17 @@ export function ecranEssaiResultat(ok, texte, rejouer, suivante, menu) {
     <div class="ligne-boutons"><button class="gros" id="re">Rejouer</button>${suivante ? '<button class="gros" id="su">Mission suivante</button>' : ''}<button class="gros gris" id="me">⬅ Menu</button></div>`);
   e.querySelector('#re').onclick = rejouer;
   if (suivante) e.querySelector('#su').onclick = suivante;
+  e.querySelector('#me').onclick = menu;
+}
+
+// 8 contre 8 : choisir son rôle avant le combat.
+export function ecranChoixRole(m, ch, roles, choisir, menu) {
+  const nomsB = { soigner: '💚 Soigner', proteger: '🛡️ Protéger', renforcer: '✨ Renforcer', frapper: '⚔️ Frapper', entraver: '🌀 Entraver' };
+  const cartes = roles.map((r) => `<button class="carte-role" data-r="${r.id}"><div class="cr-tete"><span class="cr-ic">${r.ic}</span><span><b>${r.role}</b><br><small>${r.classe} · ${r.vie} PV</small></span></div>
+    <div class="cr-desc">${r.desc}</div><div class="cr-boutons">${Object.keys(r.boutons).map((b) => `<span>${nomsB[b]}</span>`).join('')}</div></button>`).join('');
+  const e = montrerEcran(`<h2>${m.titre} · choisis ton rôle</h2>${ch ? `<div class="essai-tout"><b>Ce qui a changé :</b>${listeChangements(ch)}</div>` : ''}${m.briefing}
+    <div class="grille-roles">${cartes}</div>
+    <div class="ligne-boutons"><button class="gros gris" id="me">⬅ Menu</button></div>`);
+  e.querySelectorAll('[data-r]').forEach((b) => { b.onclick = () => choisir(b.dataset.r); });
   e.querySelector('#me').onclick = menu;
 }

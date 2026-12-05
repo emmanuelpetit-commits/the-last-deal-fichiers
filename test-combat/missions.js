@@ -372,13 +372,55 @@ export const GROUPE_8 = {
   },
 };
 
+// 8 contre 8 (essai seulement) : le joueur choisit son rôle, l'IA remplit les 7 autres places de son groupe.
+export const HUIT_CONTRE_HUIT = {
+  cle: 'huit_contre_huit', titre: '8 contre 8', choixRole: true,
+  briefing: `<p><b>Ton groupe de 8</b> contre <b>8 ennemis</b>. Chaque camp a 2 tanks, 2 DPS, 2 soutiens, 1 soigneur principal et 1 soigneur-soutien.</p>
+    <p>Choisis ton rôle : tes boutons changent selon la classe. Les autres places sont tenues par l'IA.</p>`,
+  installer(G) {
+    const role = G.roleChoisi || 'soin';
+    const R = G.appliquerClasse(role);
+    G.joueur.nom = R.ic + ' Toi';
+    G.joueur.etiq.el.querySelector('.n').textContent = R.classe + ' (toi)';
+    const compo = [...G.EQUIPE_8];
+    compo.splice(compo.findIndex((c) => c.role === role), 1);
+    const prenoms = ['Ana', 'Bob', 'Cid', 'Dora', 'Elio', 'Fanny', 'Gus'];
+    const placeA = { tank: 3, dps_m: 4, dps_d: 8, soutien: 9, soin: 11, soin2: 11 };
+    const placeE = { tank: -12, dps_m: -13, dps_d: -18, soutien: -19, soin: -22, soin2: -22 };
+    const vieDe = (r) => G.ROLES.find((x) => x.id === r).vie;
+    this.allies = compo.map((c, i) => {
+      const a = G.ajouter({ nom: `${c.ic} ${prenoms[i]}`, coul: '#3a8fd9', camp: 'allie', x: -9 + i * 3, z: placeA[c.role], vie: vieDe(c.role) });
+      a.ia = 'role'; a.role = c.role; a.classe = c.classe; a.poison = c.poison; a.prochain = 1 + Math.random();
+      return a;
+    });
+    G.joueur.pos.set(0, 0, placeA[role]);
+    this.ennemis = G.EQUIPE_8.map((c, i) => {
+      const e = G.ajouter({ nom: `${c.ic} ${c.classe}`, coul: '#b8402f', camp: 'ennemi', x: -10.5 + i * 3, z: placeE[c.role], vie: vieDe(c.role), ia: 'role', role: c.role, classe: c.classe, poison: c.poison });
+      e.prochain = 1 + Math.random();
+      return e;
+    });
+    G.cibler(null);
+    G.objectif(`Tu es <b>${R.role}</b> (${R.classe}). ${R.desc} Battez les 8 ennemis.`);
+  },
+  maj(G) {
+    if (G.joueur.mort) G.echouer('Tu es mort.');
+    else if (this.allies.every((a) => a.mort)) G.echouer('Tout ton groupe est mort.');
+    if (this.ennemis.every((e) => e.mort)) G.reussir();
+  },
+};
+
 // Ce qui a changé à chaque version, par mission : affiché dans la version d'essai.
 export const CHANGEMENTS = {
-  version: 'v10 · 6 déc. nuit',
+  version: 'v11 · 6 déc. nuit',
   tout: [
-    'Liste du groupe prévue pour 8 (toi compris) : au-delà de 4, elle passe en 2 colonnes compactes.',
-    'Fenêtre du familier sous la liste du groupe, dès que le loup est là : Attaque, Suis / Reste, Humeur (agressif / défensif / passif), et ⋯ pour Viens ici, Va là, Relâcher.',
-    'Le loup suit les règles de DAoC : défensif au départ (il défend si on te frappe), agressif (il attaque tout ennemi proche), passif (il ne se bat jamais).',
+    'Nouveau : « 8 contre 8 » en dernier exercice. Tu choisis ton rôle avant le combat, tes boutons changent selon ta classe.',
+    'Icône 💪 (renforcé) à gauche des barres du groupe, à côté de 🛡️ et 👟.',
+  ],
+  huit_contre_huit: [
+    'Nouveau (essai seulement) : 8 contre 8. Chaque camp : 2 tanks (Cuirassier, Porte-Étendard), 2 DPS (Sabreur, Tireur d\'élite), 2 soutiens (Clairon, Chimiste), 1 soigneur principal (Chirurgien), 1 soigneur-soutien (Brancardier).',
+    'Tu prends une place, l\'IA tient les 7 autres. Les mêmes 8 classes en face.',
+    'Tes boutons ne montrent que les sorts de ta classe (le tank a Provocation, Cri de défi, Garde, Coup de bouclier).',
+    'En face : leurs DPS visent tes soigneurs, leurs soutiens endorment (💤) et empoisonnent (☠️) ton groupe, leurs soigneurs incantent (trait vert) : coupe-les avec un étourdissement.',
   ],
   groupe_8: ['Nouveau (essai seulement) : groupe de 8 avec ton loup, pour juger la liste et la fenêtre du familier.'],
   familier: ['La fenêtre du loup apparaît dès qu\'il est invoqué. Son bouton ⚔️ Attaque marche comme Attaque ! de la roue.'],

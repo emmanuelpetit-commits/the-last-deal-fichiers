@@ -209,3 +209,13 @@ html.paysage-force .ecran { touch-action: none; }
 #fam .fam-plus { display: flex; gap: 4px; margin-top: 4px; }
 #fam .fam-plus button { flex: 1; border: 0; border-radius: 6px; background: #2b3140; font-size: 10.5px; padding: 6px 2px; }
 #fam .fam-plus button.rouge { background: #7a2a2a; }
+/* 8 contre 8 : choix du rôle */
+.grille-roles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin: 10px 0; }
+.carte-role { text-align: left; background: #222837; border: 2px solid #3a4256; border-radius: 10px; padding: 8px 10px; color: #eee; font: inherit; cursor: pointer; }
+.carte-role:active { border-color: #ffcc33; }
+.cr-tete { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+.cr-tete small { color: #aaa; }
+.cr-ic { font-size: 26px; }
+.cr-desc { font-size: 12px; color: #ccc; margin: 5px 0; line-height: 1.35; }
+.cr-boutons { display: flex; flex-wrap: wrap; gap: 4px; }
+.cr-boutons span { font-size: 11px; background: #2f3647; border-radius: 5px; padding: 1px 5px; }

@@ -1,9 +1,9 @@
 // Cœur du test : personnages, sorts, roues, joystick, caméra, opportunités, déroulé des missions.
-import { initMonde, majCamera, creerCorps, ZoneSol, LigneSol, RectSol, projeter, viser, rendre, redimensionner, M } from './monde.js?v=11';
-import { BOUTONS, SORT, sortsDe } from './sorts.js?v=11';
-import { T } from './telemetrie.js?v=11';
-import { MISSIONS, FINAL_FORT, GROUPE_8, CHANGEMENTS } from './missions.js?v=11';
-import * as E from './ecrans.js?v=11';
+import { initMonde, majCamera, creerCorps, ZoneSol, LigneSol, RectSol, projeter, viser, rendre, redimensionner, M } from './monde.js?v=12';
+import { BOUTONS, SORT, sortsDe as sortsDe0, ROLES, EQUIPE_8 } from './sorts.js?v=12';
+import { T } from './telemetrie.js?v=12';
+import { MISSIONS, FINAL_FORT, GROUPE_8, HUIT_CONTRE_HUIT, CHANGEMENTS } from './missions.js?v=12';
+import * as E from './ecrans.js?v=12';
 
 const $ = (s) => document.querySelector(s);
 const PARAMS = new URLSearchParams(location.search);
@@ -16,7 +16,23 @@ const G = {
   stats: { rotation: 0 }, rec: null, resultats: [],
 };
 window.G = G; // pour les tests automatiques (G._lancer, G._oppo plus bas)
-BOUTONS.forEach((b) => { const s = sortsDe(b.id); if (s.length) G.favoris[b.id] = b.id === 'frapper' ? 'trait' : s[0].id; });
+// Classe du joueur : null = tous les sorts du test (missions normales). Sinon, seuls les sorts du rôle choisi.
+const ABSENTS0 = Object.fromEntries(BOUTONS.map((b) => [b.id, !!b.absent]));
+let sortsClasse = null;
+const sortsDe = (b) => sortsDe0(b).filter((s) => !sortsClasse || sortsClasse.has(s.id)).sort((a, c) => (sortsClasse ? sortsClasse.get(a.id) - sortsClasse.get(c.id) : 0));
+function favorisParDefaut() { G.favoris = {}; BOUTONS.forEach((b) => { const s = sortsDe(b.id); if (s.length) G.favoris[b.id] = !sortsClasse && b.id === 'frapper' ? 'trait' : s[0].id; }); }
+G.appliquerClasse = (role) => {
+  const R = role ? ROLES.find((x) => x.id === role) : null;
+  if (!R) { sortsClasse = null; BOUTONS.forEach((b) => { b.absent = ABSENTS0[b.id]; }); favorisParDefaut(); return null; }
+  sortsClasse = new Map(); let k = 0;
+  for (const ids of Object.values(R.boutons)) ids.forEach((id) => sortsClasse.set(id, k++));
+  BOUTONS.forEach((b) => { b.absent = !(R.boutons[b.id] && R.boutons[b.id].length); });
+  favorisParDefaut();
+  G.joueur.role = R.id; G.joueur.vie = G.joueur.vieMax = R.vie;
+  return R;
+};
+G.ROLES = ROLES; G.EQUIPE_8 = EQUIPE_8;
+favorisParDefaut();
 
 const ami = (u) => u && (u.camp === 'joueur' || u.camp === 'allie' || u.camp === 'familier');
 G.dist = (a, b) => { const p = a.pos || a, q = b.pos || b; return Math.hypot(p.x - q.x, p.z - q.z); };
@@ -55,7 +71,7 @@ G.ajouter = (o) => {
   u.corps.traverse((m) => { m.userData.u = u; });
   u.pos = u.corps.position;
   u.pos.set(o.x || 0, 0, o.z || 0);
-  if (u.ia === 'mage') u.ligne = new LigneSol('#ff5a1a');
+  if (u.ia === 'mage' || (u.ia === 'role' && u.camp === 'ennemi' && u.role !== 'tank' && u.role !== 'dps_m')) u.ligne = new LigneSol(u.role === 'soin' || u.role === 'soin2' ? '#5aff8a' : '#ff5a1a');
   const e = document.createElement('div');
   e.className = 'etiq ' + (u.camp === 'familier' ? 'allie' : u.camp);
   e.innerHTML = `<div class="n">${u.nom}</div><div class="barre"><i></i></div><div class="etats"></div><div class="incant cache"><i></i></div>`;
@@ -82,6 +98,7 @@ function viderMonde() {
   if ($('#fam')) { $('#fam').classList.add('cache'); $('#fam').dataset.pour = ''; }
   G.joueur = G.ajouter({ nom: 'Toi', camp: 'joueur', coul: '#2a6fdb', x: 0, z: 0, vie: 100 });
   G.joueur.face = Math.PI;
+  G.appliquerClasse(null);
   M.cam.yaw = 0; M.cam.dist = 15; M.cam.pitch = 0.72;
   construireGroupe();
 }
@@ -119,12 +136,12 @@ G.degats = (u, n, src) => {
   }
   if (n <= 0) return;
   u.vie -= n;
-  G.chiffre(u, '-' + Math.round(n), 'degat');
+  if (src || n >= 1) G.chiffre(u, '-' + Math.round(n), 'degat'); // le poison (sans source) ne fait pas pleuvoir des « -0 »
   if (u.etats.hebete && src) { delete u.etats.hebete; G.chiffre(u, 'Réveillé !', 'info'); G.emit('reveil_coup', { nom: u.nom }); }
   if (u.ia === 'garde' && !u.aggro && src) aggro(u);
   const f = G.familier;
   if (f && !f.mort && src && src.camp === 'ennemi' && (u === G.joueur || u === f) && f.humeur !== 'passif' && !(f.ordre && !f.ordre.mort)) f.ordre = src;
-  if (u.incant && src) couperIncant(u, 'degats');
+  if (u.incant && src && u.ia !== 'role') couperIncant(u, 'degats'); // 8 contre 8 : seuls étourdir et endormir coupent une incantation
   if (u.regen) u.vie = Math.max(u.vie, 1);
   if (u.vie <= 0) mourir(u);
 };
@@ -148,7 +165,7 @@ function mourir(u) {
 }
 
 G.etat = (u, nom, { duree = 10, dps = 0 } = {}) => {
-  u.etats[nom] = { fin: G.t + duree, dps };
+  u.etats[nom] = { fin: G.t + duree, dps, debut: G.t };
   if (nom === 'hebete' || nom === 'etourdi') couperIncant(u, nom);
   G.emit('etat', { nom: u.nom, etat: nom });
 };
@@ -264,6 +281,7 @@ function appliquer(s, cible, via) {
     if (s.hebete) { if (c.invulnerable) G.chiffre(c, 'Immunisé', 'info'); else { G.etat(c, 'hebete', { duree: s.hebete }); G.emit('hebete', { nom: c.nom }); } }
     if (s.etourdi) { if (c.invulnerable) G.chiffre(c, 'Immunisé', 'info'); else { G.etat(c, 'etourdi', { duree: s.etourdi }); } }
     if (s.renforce) { c.etats.renforce = { fin: G.t + 20 }; G.chiffre(c, 'Renforcé', 'info'); }
+    if (s.provoque) { c.provoque = { par: j, fin: G.t + s.provoque }; G.chiffre(c, 'Provoqué !', 'info'); }
     if (s.ordre) { G.familier.ordre = c; G.chiffre(G.familier, 'Attaque !', 'info'); }
   });
   if (s.invoque) G.invoquerLoup();
@@ -277,7 +295,7 @@ G.invoquerLoup = () => {
 
 function frapperPar(src, c, s) {
   if (c.bloqueFace && !c.etats.etourdi && !c.etats.hebete && devant(c, src)) { G.chiffre(c, 'Bloqué !', 'info'); G.emit('bloque', { id: s.id }); return; }
-  let n = s.degats;
+  let n = s.degats * (src.etats && src.etats.renforce && src !== G.familier ? 1.5 : 1);
   if (s.id === 'coup' && derriere(c, src)) { n *= 2; G.chiffre(c, 'DANS LE DOS !', 'info'); G.emit('coup_dos', { via: 'manuel' }); }
   G.animerCoup(src);
   G.degats(c, n, src);
@@ -288,6 +306,7 @@ function frapperPar(src, c, s) {
 function majIA(u, dt) {
   if (u.mort || u.etats.hebete || u.etats.etourdi) { if (u.ligne) u.ligne.cacher(); return; }
   if (u.ia === 'garde') { if (G.dist(u, G.joueur) < 7) aggro(u); return; }
+  if (u.ia === 'role') return majRole(u, dt);
   if (u.ia === 'melee') {
     let c = u.cibleIA && !u.cibleIA.mort ? u.cibleIA : null;
     if (!c) c = G.joueur.mort ? null : G.joueur;
@@ -326,6 +345,104 @@ function majIA(u, dt) {
     G.tourner(u, c);
     if (G.t >= u.prochainCoup) { u.prochainCoup = G.t + 1; G.animerCoup(u); G.degats(c, u.dps, u); }
   }
+}
+
+// IA des rôles (8 contre 8) : tank, DPS mêlée, DPS distance, soutien, soigneur principal, soigneur-soutien.
+// Même cerveau pour les deux camps. Réglages volontairement simples, à caler en jouant.
+const ROLE_IA = {
+  tank:    { portee: 2.2, degats: 4, cadence: 1.4 },
+  dps_m:   { portee: 2.2, degats: 6, cadence: 1.2 },
+  dps_d:   { portee: 20, degats: 13, incant: 2, pause: 0.8 },
+  soutien: { portee: 18, degats: 4, cadence: 1.6 },
+  soin:    { portee: 18, soin: 30, incant: 2.5, pause: 0.6, nettoie: 5 },
+  soin2:   { portee: 18, soin: 16, incant: 2, pause: 1.2, nettoie: 8 },
+};
+const estSoin = (u) => u.role === 'soin' || u.role === 'soin2';
+const campDe = (u) => (u.camp === 'ennemi' ? 'e' : 'a');
+const adversaires = (u) => G.unites.filter((x) => !x.mort && x.camp !== 'familier' && (campDe(x) !== campDe(u)) && (x.camp === 'ennemi' || ami(x)));
+const copains = (u) => G.unites.filter((x) => !x.mort && x.camp !== 'familier' && campDe(x) === campDe(u) && (x.camp === 'ennemi' || ami(x)));
+const plusProche = (u, l) => l.sort((a, b) => G.dist(u, a) - G.dist(u, b))[0];
+
+function choisirCible(u, foes) {
+  if (u.provoque && u.provoque.fin > G.t && !u.provoque.par.mort) return u.provoque.par;
+  const libres = foes.filter((f) => !f.etats.hebete);
+  if (!libres.length) return null;
+  if (u.camp !== 'ennemi' && u.role !== 'tank' && G.cible && G.cible.camp === 'ennemi' && !G.cible.mort && !G.cible.etats.hebete) return G.cible; // les alliés aident ta cible
+  if (u.cibleR && !u.cibleR.mort && !u.cibleR.etats.hebete && G.t < u.revoir) return u.cibleR;
+  let c;
+  if (u.role === 'tank') { // va sur l'ennemi qui frappe nos soigneurs, sinon le plus proche
+    const nosSoins = copains(u).filter(estSoin);
+    c = plusProche(u, libres.filter((f) => f.cibleR && nosSoins.includes(f.cibleR))) || plusProche(u, libres);
+  } else if (u.role === 'dps_m' || u.role === 'dps_d') { // vise les soigneurs d'abord
+    const soins = libres.filter(estSoin);
+    c = soins.length && Math.random() < 0.7 ? plusProche(u, soins) : plusProche(u, libres);
+  } else c = plusProche(u, libres.filter((f) => f.role !== 'tank')) || plusProche(u, libres);
+  u.cibleR = c; u.revoir = G.t + 4 + Math.random() * 3;
+  return c;
+}
+
+function majRole(u, dt) {
+  const P = ROLE_IA[u.role];
+  const foes = adversaires(u), amis = copains(u);
+  // incantation en cours
+  if (u.incant) {
+    const I = u.incant;
+    if (I.cible.mort) { u.incant = null; if (u.ligne) u.ligne.cacher(); return; }
+    G.tourner(u, I.cible);
+    if (u.ligne) u.ligne.montrer(u.pos, I.cible.pos, 0.2);
+    if (G.t >= I.fin) {
+      u.incant = null; if (u.ligne) u.ligne.cacher(); u.prochain = G.t + (P.pause || 1);
+      if (I.soin) G.soin(I.cible, I.soin); else { G.animerCoup(u); G.degats(I.cible, I.degats * (u.etats.renforce ? 1.5 : 1), u); flash(I.cible.pos, '#ff5a1a', 1); }
+    }
+    return;
+  }
+  if (G.t < u.prochain) return;
+  // soigneurs : nettoyer, soigner, sinon rester derrière
+  if (estSoin(u)) {
+    const sale = amis.find((a) => (a.etats.poison && G.t - a.etats.poison.debut > P.nettoie) || (a.etats.hebete && G.t - a.etats.hebete.debut > P.nettoie));
+    if (sale && G.t >= (u.nettoyage || 0) && G.dist(u, sale) <= P.portee) {
+      delete sale.etats.poison; delete sale.etats.hebete; delete sale.etats.etourdi;
+      G.chiffre(sale, 'Nettoyé', 'info'); flash(sale.pos, '#3fd46b', 1); u.nettoyage = G.t + 6; u.prochain = G.t + 1; return;
+    }
+    const blesse = amis.filter((a) => a.vie / a.vieMax < 0.75).sort((a, b) => a.vie / a.vieMax - b.vie / b.vieMax)[0];
+    if (blesse) {
+      if (G.dist(u, blesse) > P.portee) { deplacerVers(u, blesse.pos, 3, dt, P.portee * 0.8); return; }
+      u.incant = { nom: 'Soin', debut: G.t, fin: G.t + P.incant, cible: blesse, soin: P.soin };
+      return;
+    }
+    // soigneur-soutien : rempart de temps en temps
+    if (u.role === 'soin2' && G.t >= (u.rempart || 12)) { u.rempart = G.t + 30; amis.forEach((a) => { if (G.dist(u, a) < 20) a.etats.bulle = { pv: 15, fin: G.t + 30 }; }); flash(u.pos, '#2f6fd1', 4); u.prochain = G.t + 1; return; }
+    const tank = amis.find((a) => a.role === 'tank') || amis[0];
+    if (tank && G.dist(u, tank) > 9) deplacerVers(u, tank.pos, 3, dt, 7);
+    return;
+  }
+  // soutiens : sommeil, poison, chant
+  if (u.role === 'soutien') {
+    if (G.t >= (u.chant || 6)) { u.chant = G.t + 25; amis.forEach((a) => { if (G.dist(u, a) < 20) a.etats.renforce = { fin: G.t + 20 }; }); G.chiffre(u, 'Chant de force', 'info'); u.prochain = G.t + 1; return; }
+    if (G.t >= (u.cc || 8 + Math.random() * 4)) {
+      const proie = foes.filter((f) => f !== G.joueur && f.role !== 'tank' && !f.etats.hebete && G.dist(u, f) < 20);
+      const v = proie[Math.floor(Math.random() * proie.length)];
+      if (v) {
+        u.cc = G.t + 11 + Math.random() * 4; G.animerCoup(u);
+        if (u.poison) G.etat(v, 'poison', { dps: 2.5, duree: 999 }); else G.etat(v, 'hebete', { duree: 12 });
+        flash(v.pos, u.poison ? '#7bdc3a' : '#9a7bff', 1.2); u.prochain = G.t + 1; return;
+      }
+    }
+  }
+  const c = choisirCible(u, foes);
+  if (!c) return;
+  const d = G.dist(u, c);
+  if (d > P.portee) { deplacerVers(u, c.pos, u.role === 'dps_m' ? 3.4 : 3, dt, P.portee * 0.85); return; }
+  G.tourner(u, c);
+  if (P.incant) { u.incant = { nom: 'Tir', debut: G.t, fin: G.t + P.incant, cible: c, degats: P.degats }; return; }
+  // tank : provoque ceux qui frappent ses soigneurs
+  if (u.role === 'tank' && G.t >= (u.provoc || 0)) {
+    u.provoc = G.t + 8;
+    foes.filter((f) => G.dist(u, f) < 8).forEach((f) => { f.provoque = { par: u, fin: G.t + 5 }; });
+  }
+  u.prochain = G.t + P.cadence;
+  G.animerCoup(u);
+  G.degats(c, P.degats * (u.etats.renforce ? 1.5 : 1), u);
 }
 
 // Familier, comme DAoC (étude livrables/familiers) : humeur agressif / défensif / passif, déplacement suivre / rester.
@@ -514,7 +631,7 @@ function disposerBoutons() {
     const a = (a0 + (a1 - a0) * (ids.length > 1 ? i / (ids.length - 1) : 0)) * Math.PI / 180;
     pos[id] = { x: piv.x + Math.cos(a) * r * k, y: piv.y + Math.sin(a) * r * k };
   });
-  place(['soigner', 'frapper', 'entraver'], 100, 180, 270);
+  place(['soigner', 'frapper', 'entraver'].filter((id) => !BOUTONS.find((b) => b.id === id).absent), 100, 180, 270);
   place(['proteger', 'renforcer', 'affaiblir', 'familier', 'royaume'].filter((id) => !BOUTONS.find((b) => b.id === id).absent), 205, 190, 262);
   return pos;
 }
@@ -824,13 +941,13 @@ function majGroupe() {
     p.el.classList.toggle('cible', G.cible === u);
     p.el.classList.toggle('mort', u.mort);
     // effets : positifs à gauche de la barre, négatifs à droite. Juste des icônes, rien à toucher.
-    const bons = (u.etats.bulle ? '🛡️' : '') + (u.etats.vitesse ? '👟' : '') + (u.etats.renforce ? '🍖' : '');
+    const bons = (u.etats.bulle ? '🛡️' : '') + (u.etats.vitesse ? '👟' : '') + (u.etats.renforce ? '💪' : '');
     const mauvais = (u.etats.poison ? '☠️' : '') + (u.etats.hebete ? '💤' : '') + (u.etats.etourdi ? '💫' : '');
     if (bons + '|' + mauvais !== p.cle) { p.cle = bons + '|' + mauvais; p.bons.textContent = bons; p.mauvais.textContent = mauvais; }
   });
 }
 
-const icEtats = (u) => (u.etats.poison ? '☠️' : '') + (u.etats.hebete ? '💤' : '') + (u.etats.etourdi ? '💫' : '') + (u.etats.bulle ? '🛡️' : '') + (u.etats.vitesse ? '👟' : '') + (u.etats.renforce ? '🍖' : '');
+const icEtats = (u) => (u.etats.poison ? '☠️' : '') + (u.etats.hebete ? '💤' : '') + (u.etats.etourdi ? '💫' : '') + (u.etats.bulle ? '🛡️' : '') + (u.etats.vitesse ? '👟' : '') + (u.etats.renforce ? '💪' : '');
 
 function majCadreCible() {
   const el = $('#cible'), c = G.cible;
@@ -987,7 +1104,12 @@ function lancerMission(i, nouvelEssai = false) {
     G.debutEssai = G.t; G.actif = true; G.pause = false;
     G.emit('mission_debut', { essai: G.rec.essais });
   };
-  if (G.essai) { if (nouvelEssai) go(); else E.ecranEssaiBriefing(MISSIONS[i], CHANGEMENTS[MISSIONS[i].cle], go, menuEssai); return; }
+  if (G.essai) {
+    if (nouvelEssai) go();
+    else if (MISSIONS[i].choixRole) E.ecranChoixRole(MISSIONS[i], CHANGEMENTS[MISSIONS[i].cle], ROLES, (r) => { G.roleChoisi = r; installerMission(i); go(); }, menuEssai);
+    else E.ecranEssaiBriefing(MISSIONS[i], CHANGEMENTS[MISSIONS[i].cle], go, menuEssai);
+    return;
+  }
   if (G.rec.essais > 1 || PARAMS.has('direct')) go();
   else E.ecranBriefing(MISSIONS[i], i, MISSIONS.length - 1, go);
 }
@@ -1072,6 +1194,7 @@ function demarrerEssai() {
   T.demarrer(); T.s.profil = { prenom: 'essai' };
   if (!MISSIONS.includes(GROUPE_8)) MISSIONS.push(GROUPE_8);
   if (!MISSIONS.includes(FINAL_FORT)) MISSIONS.push(FINAL_FORT);
+  if (!MISSIONS.includes(HUIT_CONTRE_HUIT)) MISSIONS.push(HUIT_CONTRE_HUIT);
   $('#b-bloque').innerHTML = '⬅<span>Menu</span>';
   menuEssai();
 }
