@@ -1,9 +1,9 @@
 // Cœur du test : personnages, sorts, roues, joystick, caméra, opportunités, déroulé des missions.
-import { initMonde, majCamera, creerCorps, ZoneSol, LigneSol, RectSol, projeter, viser, rendre, redimensionner, M } from './monde.js?v=6';
-import { BOUTONS, SORT, sortsDe } from './sorts.js?v=6';
-import { T } from './telemetrie.js?v=6';
-import { MISSIONS } from './missions.js?v=6';
-import * as E from './ecrans.js?v=6';
+import { initMonde, majCamera, creerCorps, ZoneSol, LigneSol, RectSol, projeter, viser, rendre, redimensionner, M } from './monde.js?v=7';
+import { BOUTONS, SORT, sortsDe } from './sorts.js?v=7';
+import { T } from './telemetrie.js?v=7';
+import { MISSIONS } from './missions.js?v=7';
+import * as E from './ecrans.js?v=7';
 
 const $ = (s) => document.querySelector(s);
 const PARAMS = new URLSearchParams(location.search);
@@ -168,7 +168,7 @@ G.animerCoup = (u) => { u.coup = G.t; };
 
 function deplacerVers(u, p, vitesse, dt, arret = 0) {
   const dx = p.x - u.pos.x, dz = p.z - u.pos.z, d = Math.hypot(dx, dz);
-  if (d <= arret) return true;
+  if (d <= arret + 0.01) return true;
   const pas = Math.min(d - arret, vitesse * dt);
   u.pos.x += dx / d * pas; u.pos.z += dz / d * pas;
   u.face = Math.atan2(dx, dz);
@@ -375,7 +375,7 @@ function majZones() {
 
 // ====================================================================== opportunités (actions qui apparaissent au bon moment)
 G.opportunite = (o) => {
-  fermerOppo('remplacee');
+  { const prec = G.oppo && G.oppo.fin; fermerOppo('remplacee'); if (prec) prec(); }
   const box = $('#opportunites');
   const n = o.choix.length;
   const els = o.choix.map((c, i) => {

@@ -149,7 +149,7 @@ export const MISSIONS = [
     maj(G) {
       const b = this.brute;
       G.tourner(b, G.joueur);
-      if (G.t < this.prochain || b.etats.etourdi) return;
+      if (G.t < this.prochain || b.etats.etourdi || this.ripostes >= 2) return;
       this.prochain = G.t + 2.4;
       const pare = this.motif[this.n++ % this.motif.length];
       G.animerCoup(b);
