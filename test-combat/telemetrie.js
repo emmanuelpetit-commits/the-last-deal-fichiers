@@ -160,13 +160,13 @@ export const T = {
 
   async mail() {
     const p = this.s.profil;
-    const sujet = `Test combat · ${p.prenom || 'anonyme'}, ${p.age || '?'} ans, ${p.sexe || ''} · ${p.joueur || ''} · ${p.plateforme || ''} · MMORPG : ${p.mmorpg || ''}`;
+    const sujet = `[TLD-TEST-COMBAT] ${p.prenom || 'anonyme'}, ${p.age || '?'} ans, ${p.sexe || ''} · ${p.joueur || ''} · ${p.plateforme || ''} · MMORPG : ${p.mmorpg || ''}`;
     const debut = `Salut,\n\nVoici mes résultats du test de combat de The Last Deal.\n\n${this.resume()}`;
     const fin = `\n\nÀ bientôt !\n\n--- Données du test (ne rien modifier sous cette ligne) ---\n`;
     let code = await this.code(false);
     if (code.length > 30000) code = await this.code(true); // trop long pour un mail : on garde les touches, pas les glissés
     const corps = debut + fin + code;
-    window.__dernierMail = `mailto:thelastdealgame@gmail.com?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`;
+    window.__dernierMail = `mailto:emmanuel.petit@liberty-rider.com?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`;
     location.href = window.__dernierMail;
     return code.length;
   },

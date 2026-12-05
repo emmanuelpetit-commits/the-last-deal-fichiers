@@ -111,7 +111,7 @@ export function ecranFin({ prenom, reussies, total, envoye, mail, partager, tele
     <p><b>Dernière étape, la plus importante :</b> envoie tes résultats. Le mail est déjà prêt (adresse, objet, message) : tu n'as plus qu'à appuyer sur <b>Envoyer</b> dans ta boîte mail.</p>
     <button class="gros" id="ma" data-zone="ecran-mail">📧 Envoyer mes résultats par mail</button>
     <p class="petit" id="ma-info"></p>
-    <p class="petit">Si rien ne s'ouvre : envoie le fichier à <b>thelastdealgame@gmail.com</b> avec un des boutons ci-dessous.</p>
+    <p class="petit">Si rien ne s'ouvre : envoie le fichier à <b>emmanuel.petit@liberty-rider.com</b> avec un des boutons ci-dessous.</p>
     <div class="ligne-boutons"><button class="gros gris" id="pa" data-zone="ecran-partager">📤 Partager le fichier</button>
     <button class="gros gris" id="te" data-zone="ecran-telecharger">💾 Télécharger</button></div>
     ${envoye ? '</details>' : '</div>'}
