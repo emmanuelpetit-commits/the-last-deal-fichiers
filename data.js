@@ -1,5 +1,5 @@
 window.DONNEES = {
- "maj": "4 décembre 2026",
+ "maj": "5 décembre 2026",
  "driveRacine": "https://drive.google.com/drive/folders/1N_1LC3E9dGrvlbrKNIJuqGBKqpwT0H4x",
  "factions": [
   {
@@ -2328,5 +2328,123 @@ window.DONNEES = {
  "noteCorps": [
   "Les doigts ne sont pas encore reliés à leurs os : la main ne se ferme pas.",
   "Si tu changes de matériau dans three.js, recopie normalMap ET normalScale."
- ]
+ ],
+ "anims": {
+  "id": "anims:v1",
+  "fichier": "the-last-deal_animations_sorts.glb",
+  "glb": "assets/anims/the-last-deal_animations_sorts.glb",
+  "contenu": "9 sorts + Idle_Loop",
+  "taille": "2,0 Mo",
+  "total": 45,
+  "clips": [
+   {
+    "nom": "Cast_Aim_Start",
+    "famille": "Visé",
+    "images": 9,
+    "cle": null,
+    "boucle": false,
+    "voir": "Le bras monte vers la cible. Finit sur la 1re image de la boucle.",
+    "video": "assets/anims/Cast_Aim_Start_34.mp4",
+    "video12": "assets/anims/Cast_Aim_Start_12.mp4"
+   },
+   {
+    "nom": "Cast_Aim_Loop",
+    "famille": "Visé",
+    "images": 64,
+    "cle": null,
+    "boucle": true,
+    "voir": "On tient le sort, main tendue vers l'ennemi (2,1 s).",
+    "video": "assets/anims/Cast_Aim_Loop_34.mp4",
+    "video12": "assets/anims/Cast_Aim_Loop_12.mp4"
+   },
+   {
+    "nom": "Cast_Aim_Release",
+    "famille": "Visé",
+    "images": 18,
+    "cle": 6,
+    "boucle": false,
+    "voir": "Poussée de la main, lâcher image 6, puis retour à l'attente.",
+    "video": "assets/anims/Cast_Aim_Release_34.mp4",
+    "video12": "assets/anims/Cast_Aim_Release_12.mp4"
+   },
+   {
+    "nom": "Cast_Raise_Start",
+    "famille": "Levé",
+    "images": 9,
+    "cle": null,
+    "boucle": false,
+    "voir": "Les bras montent. Finit sur la 1re image de la boucle.",
+    "video": "assets/anims/Cast_Raise_Start_34.mp4",
+    "video12": "assets/anims/Cast_Raise_Start_12.mp4"
+   },
+   {
+    "nom": "Cast_Raise_Loop",
+    "famille": "Levé",
+    "images": 60,
+    "cle": null,
+    "boucle": true,
+    "voir": "Bras levés, on tient le sort (2 s).",
+    "video": "assets/anims/Cast_Raise_Loop_34.mp4",
+    "video12": "assets/anims/Cast_Raise_Loop_12.mp4"
+   },
+   {
+    "nom": "Cast_Raise_Release",
+    "famille": "Levé",
+    "images": 18,
+    "cle": 6,
+    "boucle": false,
+    "voir": "Lâcher image 6, puis retour à l'attente.",
+    "video": "assets/anims/Cast_Raise_Release_34.mp4",
+    "video12": "assets/anims/Cast_Raise_Release_12.mp4"
+   },
+   {
+    "nom": "Cast_Slam_Start",
+    "famille": "Frappé au sol",
+    "images": 9,
+    "cle": null,
+    "boucle": false,
+    "voir": "Le bras monte au-dessus de la tête.",
+    "video": "assets/anims/Cast_Slam_Start_34.mp4",
+    "video12": "assets/anims/Cast_Slam_Start_12.mp4"
+   },
+   {
+    "nom": "Cast_Slam_Loop",
+    "famille": "Frappé au sol",
+    "images": 60,
+    "cle": null,
+    "boucle": true,
+    "voir": "Bras levé, on charge (2 s).",
+    "video": "assets/anims/Cast_Slam_Loop_34.mp4",
+    "video12": "assets/anims/Cast_Slam_Loop_12.mp4"
+   },
+   {
+    "nom": "Cast_Slam_Release",
+    "famille": "Frappé au sol",
+    "images": 18,
+    "cle": 6,
+    "boucle": false,
+    "voir": "Le bras s'abat vers le sol, contact image 6. Jambes droites : c'est le buste qui se penche.",
+    "video": "assets/anims/Cast_Slam_Release_34.mp4",
+    "video12": "assets/anims/Cast_Slam_Release_12.mp4"
+   }
+  ],
+  "avenir": [
+   {
+    "famille": "Une main et bouclier",
+    "clips": "OneHand_Swing_A, OneHand_Swing_B, OneHand_Short, OneHand_Thrust, Shield_Bash, Shield_Block"
+   },
+   {
+    "famille": "Estoc, deux mains, hast, deux armes",
+    "clips": "Thrust_*, TwoHand_*, Polearm_*, Dual_* (16 clips)"
+   },
+   {
+    "famille": "Tirs",
+    "clips": "Shoot_Rifle, Shoot_Bow, Shoot_Throw × Start/Loop/Release (9 clips)"
+   },
+   {
+    "famille": "Réactions",
+    "clips": "React_Hit, React_Parry, React_Evade, React_Stunned_Loop, React_Mesmerized_Loop"
+   }
+  ]
+ }
 };
