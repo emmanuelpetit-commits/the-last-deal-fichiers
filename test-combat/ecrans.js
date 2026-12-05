@@ -1,5 +1,5 @@
 // Écrans entre les missions : accueil, fiche joueur, briefing, questions, fin.
-import { PROFIL, SUS, FINAL, BLOQUE, questionsMission } from './questions.js?v=4';
+import { PROFIL, SUS, FINAL, BLOQUE, questionsMission } from './questions.js?v=5';
 
 const ecran = () => document.getElementById('ecran');
 export function montrerEcran(html) { const e = ecran(); e.innerHTML = `<div class="boite">${html}</div>`; e.classList.remove('cache'); e.scrollTop = 0; return e; }
@@ -107,14 +107,14 @@ export function ecranFinal(rappel) {
 export function ecranFin({ prenom, reussies, total, envoye, mail, partager, telecharger, recommencer }) {
   const e = montrerEcran(`<div class="resultat">🎉</div><h2 style="text-align:center">Merci ${prenom} !</h2>
     <p style="text-align:center">${reussies} missions réussies sur ${total}.</p>
-    ${envoye ? '<p style="text-align:center;color:#7dff9b;font-weight:700">✅ Tes résultats sont envoyés. Tu peux fermer la page.</p><details><summary class="petit">Envoyer aussi par mail (facultatif)</summary>' : '<div>'}
+    <div>
     <p><b>Dernière étape, la plus importante :</b> envoie tes résultats. Le mail est déjà prêt (adresse, objet, message) : tu n'as plus qu'à appuyer sur <b>Envoyer</b> dans ta boîte mail.</p>
     <button class="gros" id="ma" data-zone="ecran-mail">📧 Envoyer mes résultats par mail</button>
     <p class="petit" id="ma-info"></p>
     <p class="petit">Si rien ne s'ouvre : envoie le fichier à <b>emmanuel.petit@liberty-rider.com</b> avec un des boutons ci-dessous.</p>
     <div class="ligne-boutons"><button class="gros gris" id="pa" data-zone="ecran-partager">📤 Partager le fichier</button>
     <button class="gros gris" id="te" data-zone="ecran-telecharger">💾 Télécharger</button></div>
-    ${envoye ? '</details>' : '</div>'}
+    </div>
     <button class="gros gris" id="re" data-zone="ecran-recommencer" style="margin-top:30px">Nouveau testeur sur ce téléphone</button>`);
   e.querySelector('#ma').onclick = async () => { e.querySelector('#ma-info').textContent = 'Ouverture de ta boîte mail...'; await mail(); };
   e.querySelector('#pa').onclick = partager;
