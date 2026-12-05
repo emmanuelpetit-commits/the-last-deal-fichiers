@@ -11,7 +11,7 @@ button { font: inherit; color: inherit; }
 #hud > * { pointer-events: auto; }
 #etiquettes, #messages, #anneau-joystick, #incant-joueur { pointer-events: none !important; }
 
-#groupe { position: absolute; left: max(8px, env(safe-area-inset-left)); top: 8px; display: flex; flex-direction: column; gap: 6px; }
+#groupe { position: absolute; left: max(8px, env(safe-area-inset-left)); top: 46px; display: flex; flex-direction: column; gap: 6px; }
 .portrait { display: flex; align-items: center; gap: 6px; background: rgba(15,18,24,.78); border: 2px solid transparent;
   border-radius: 8px; padding: 2px 6px; width: 160px; position: relative; }
 .portrait.cible { border-color: #7dff9b; }
@@ -160,3 +160,6 @@ button { font: inherit; color: inherit; }
 .montre { outline: 3px solid #ffd400; outline-offset: 4px; animation: montre 1s infinite; }
 @keyframes montre { 50% { outline-color: rgba(255,212,0,.2); } }
 #boutons.roue-ouverte .bouton:not(.ouvert) { opacity: .25; }
+#b-bloque { position: absolute; left: max(8px, env(safe-area-inset-left)); top: 6px; height: 34px; display: flex; align-items: center; gap: 5px;
+  background: #c62828; border: 2px solid #fff; border-radius: 8px; padding: 0 10px 0 6px; font-size: 18px; font-weight: 800; z-index: 5; }
+#b-bloque span { font-size: 12px; }

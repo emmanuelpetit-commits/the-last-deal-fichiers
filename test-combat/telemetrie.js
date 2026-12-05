@@ -1,6 +1,7 @@
 // Enregistre tout ce que fait le testeur : touches (position, durée, zone touchée), actions du jeu, réponses.
 // Tout reste dans le téléphone (localStorage) jusqu'à l'export du fichier à la fin.
 
+import { URL_ENVOI } from './config.js';
 const VERSION = 'test-combat v1 (5 déc. 2026)';
 const CLE_COURANTE = 'tld-test-courant';
 
@@ -168,6 +169,16 @@ export const T = {
     window.__dernierMail = `mailto:thelastdealgame@gmail.com?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`;
     location.href = window.__dernierMail;
     return code.length;
+  },
+
+  // Envoi automatique au script Google (sans réponse lisible : mode no-cors). Renvoie false si pas configuré ou hors ligne.
+  async envoyer() {
+    if (!URL_ENVOI) return false;
+    try {
+      await fetch(URL_ENVOI, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(this.s) });
+      this.s.envoye = new Date().toISOString(); this.sauver();
+      return true;
+    } catch (e) { return false; }
   },
 
   async partager() {

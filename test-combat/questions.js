@@ -90,3 +90,8 @@ export const FINAL = [
   { id: 'changer', type: 'texte', q: 'La première chose que tu changerais' },
   { id: 'nps', type: 'echelle', q: 'Tu conseillerais ce système de combat à un ami joueur sur téléphone ?', min: 0, max: 10, bornes: ['Jamais', 'Sans hésiter'] },
 ];
+
+export const BLOQUE = [
+  { id: 'cause', type: 'choix', q: 'Qu\'est-ce qui t\'a bloqué ?', options: ['Je ne comprenais pas ce qu\'il fallait faire', 'Je ne trouvais pas le bon bouton ou le bon sort', 'Je savais quoi faire mais le geste ne marchait pas', 'C\'était trop rapide ou trop dur', 'Un bug', 'Autre'] },
+  { id: 'recit', type: 'texte', q: 'Raconte ce qui s\'est passé, avec tes mots (facultatif mais très utile)' },
+];

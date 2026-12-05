@@ -1,5 +1,5 @@
 // Écrans entre les missions : accueil, fiche joueur, briefing, questions, fin.
-import { PROFIL, SUS, FINAL, questionsMission } from './questions.js';
+import { PROFIL, SUS, FINAL, BLOQUE, questionsMission } from './questions.js';
 
 const ecran = () => document.getElementById('ecran');
 export function montrerEcran(html) { const e = ecran(); e.innerHTML = `<div class="boite">${html}</div>`; e.classList.remove('cache'); e.scrollTop = 0; return e; }
@@ -61,9 +61,11 @@ export function ecranAccueil({ ancien, demarrer, envoyerAncien }) {
     <p class="petit">Ce qui est enregistré : tes réponses, ton prénom et ton âge, où et quand tu touches l'écran, et ce que tu fais dans le jeu. Tout reste sur ton téléphone. À la fin, un mail tout prêt s'ouvre : c'est toi qui appuies sur Envoyer.</p>
     <p class="petit">Conseil : téléphone à l'horizontale, son coupé, deux pouces.</p>
     <button class="gros" id="go" data-zone="ecran-go">Commencer</button>
+    <button class="gros gris" id="analyse" data-zone="ecran-analyse" style="margin-top:28px">📊 Analyse des résultats (code)</button>
     ${ancien ? `<button class="gros gris" id="ancien" data-zone="ecran-ancien">Envoyer le test interrompu de ${ancien}</button>` : ''}
   `);
   e.querySelector('#go').onclick = demarrer;
+  e.querySelector('#analyse').onclick = () => { location.href = 'analyse.html'; };
   if (ancien) e.querySelector('#ancien').onclick = envoyerAncien;
 }
 
@@ -102,18 +104,25 @@ export function ecranFinal(rappel) {
   formulaire([...sus, ...FINAL], 'Terminer', rappel, '<h2>Dernières questions sur tout le système</h2><p class="petit">Réponds à l\'instinct, sans trop réfléchir.</p>');
 }
 
-export function ecranFin({ prenom, reussies, total, mail, partager, telecharger, recommencer }) {
+export function ecranFin({ prenom, reussies, total, envoye, mail, partager, telecharger, recommencer }) {
   const e = montrerEcran(`<div class="resultat">🎉</div><h2 style="text-align:center">Merci ${prenom} !</h2>
     <p style="text-align:center">${reussies} missions réussies sur ${total}.</p>
+    ${envoye ? '<p style="text-align:center;color:#7dff9b;font-weight:700">✅ Tes résultats sont envoyés. Tu peux fermer la page.</p><details><summary class="petit">Envoyer aussi par mail (facultatif)</summary>' : '<div>'}
     <p><b>Dernière étape, la plus importante :</b> envoie tes résultats. Le mail est déjà prêt (adresse, objet, message) : tu n'as plus qu'à appuyer sur <b>Envoyer</b> dans ta boîte mail.</p>
     <button class="gros" id="ma" data-zone="ecran-mail">📧 Envoyer mes résultats par mail</button>
     <p class="petit" id="ma-info"></p>
     <p class="petit">Si rien ne s'ouvre : envoie le fichier à <b>thelastdealgame@gmail.com</b> avec un des boutons ci-dessous.</p>
     <div class="ligne-boutons"><button class="gros gris" id="pa" data-zone="ecran-partager">📤 Partager le fichier</button>
     <button class="gros gris" id="te" data-zone="ecran-telecharger">💾 Télécharger</button></div>
+    ${envoye ? '</details>' : '</div>'}
     <button class="gros gris" id="re" data-zone="ecran-recommencer" style="margin-top:30px">Nouveau testeur sur ce téléphone</button>`);
   e.querySelector('#ma').onclick = async () => { e.querySelector('#ma-info').textContent = 'Ouverture de ta boîte mail...'; await mail(); };
   e.querySelector('#pa').onclick = partager;
   e.querySelector('#te').onclick = telecharger;
   e.querySelector('#re').onclick = recommencer;
+}
+
+export function ecranBloque(m, rappel) {
+  formulaire(BLOQUE, 'Passer à la suite', rappel, `<div class="resultat">⚠️</div><h2 style="text-align:center">${m.titre} : pas de souci, on passe</h2>
+    <p class="petit" style="text-align:center">Être bloqué, c'est exactement ce qu'on cherche à repérer. Dis-nous ce qui s'est passé.</p>`);
 }

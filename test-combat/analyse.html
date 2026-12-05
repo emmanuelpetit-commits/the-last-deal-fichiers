@@ -34,11 +34,15 @@
 <body>
 <header>
   <h1>⚔️ Analyse des tests de combat</h1>
-  <div class="petit">Glisse ici les fichiers <b>test-combat_*.json</b> envoyés par les testeurs. Rien n'est envoyé sur Internet : tout est lu dans ce navigateur.</div>
+  <div class="petit">Tape le code pour voir tous les tests reçus. Sinon, colle des mails ou glisse des fichiers ci-dessous.</div>
 </header>
 <main>
   <label class="depot" id="depot">📂 Glisse les fichiers ici, ou touche pour les choisir<input type="file" id="fichiers" multiple accept=".json,.txt,.eml,application/json,text/plain" style="display:none"></label>
-  <details id="coller-bloc" open><summary style="cursor:pointer;color:#ffcc33;font-weight:700">📧 Coller un ou plusieurs mails de résultats</summary>
+  <div id="code-bloc" style="margin:12px 0">
+    <b>🔑 Code d'accès</b> <input id="code" type="password" style="background:#0d0f13;color:#eee;border:1px solid #444;border-radius:6px;padding:7px;font-size:15px;width:180px">
+    <button class="btn" id="charger">Voir tous les résultats</button> <span id="code-info" class="petit"></span>
+  </div>
+  <details id="coller-bloc"><summary style="cursor:pointer;color:#ffcc33;font-weight:700">📧 Coller un ou plusieurs mails de résultats</summary>
     <div class="petit" style="margin:6px 0">Dans le mail reçu sur thelastdealgame@gmail.com : tout sélectionner, copier, puis coller ici. Tu peux coller plusieurs mails d'un coup.</div>
     <textarea id="coller" style="width:100%;min-height:90px;background:#0d0f13;color:#eee;border:1px solid #444;border-radius:6px;font-size:13px" placeholder="Colle le mail ici"></textarea>
     <button class="btn" id="lire-coller">Ajouter</button> <span id="coller-info" class="petit"></span>
@@ -48,6 +52,7 @@
 <script type="module">
 import { MISSIONS } from './missions.js';
 import { SUS } from './questions.js';
+import { URL_ENVOI } from './config.js';
 
 const SESSIONS = [];
 const NOMS = Object.fromEntries(MISSIONS.map((m, i) => [m.cle, i === 0 ? 'Tutoriel' : `${i}. ${m.titre}`]));
@@ -76,6 +81,25 @@ async function lire(fs) {
   }
   vueGlobale();
 }
+
+// ---------- résultats envoyés automatiquement (script Google, avec code)
+async function charger() {
+  const code = $('#code').value.trim();
+  if (!URL_ENVOI) { $('#code-info').textContent = 'Envoi automatique pas encore branché : colle les mails ci-dessous.'; return; }
+  $('#code-info').textContent = 'Chargement...';
+  try {
+    const r = await (await fetch(URL_ENVOI + '?code=' + encodeURIComponent(code))).json();
+    if (r.erreur) { $('#code-info').textContent = 'Code faux.'; return; }
+    localStorage.setItem('tld-code', code);
+    let n = 0;
+    r.sessions.forEach((s) => { if (!SESSIONS.find((x) => x.id === s.id)) { SESSIONS.push(calculer(s)); n++; } });
+    $('#code-info').textContent = `${r.sessions.length} test(s) reçu(s).`;
+    vueGlobale();
+  } catch (e) { $('#code-info').textContent = 'Pas de connexion au tableur.'; }
+}
+$('#charger').onclick = charger;
+$('#code').addEventListener('keydown', (e) => { if (e.key === 'Enter') charger(); });
+if (localStorage.getItem('tld-code')) { $('#code').value = localStorage.getItem('tld-code'); setTimeout(charger, 0); }
 
 // ---------- mails collés (code TLD1:...:FIN)
 async function decoder(bloc) {
@@ -134,6 +158,7 @@ function constats(s) {
   const k = s.k, c = [];
   const add = (txt, rouge) => c.push(`<div class="constat ${rouge ? 'rouge' : ''}">${txt}</div>`);
   s.missions.forEach((m) => {
+    if (m.resultat === 'bloque') add(`${NOMS[m.cle]} : <b>BLOQUÉ</b> sur « ${esc(m.bloque_objectif || '')} ». Cause : ${esc((s.reponses[m.cle] || {}).cause || '?')}. ${esc((s.reponses[m.cle] || {}).recit || '')}`, true);
     if (m.resultat === 'passee') add(`${NOMS[m.cle]} : <b>passée</b> (${m.echecs.length} échec(s) : ${esc(m.echecs.join(' ; ')) || 'aucun'}).`, true);
     else if (m.essais >= 3) add(`${NOMS[m.cle]} : réussie mais en <b>${m.essais} essais</b>.`, true);
     const e = Object.values(m.erreurs || {}).reduce((a, b) => a + b, 0);
@@ -212,7 +237,7 @@ function vuePersonne(i) {
   const lignes = s.missions.map((m) => {
     const r = s.reponses[m.cle] || {};
     const autres = Object.entries(r).filter(([q]) => !['facilite', 'compris', 'libre'].includes(q)).map(([q, v]) => `${q} : <b>${esc(v)}</b>`).join('<br>');
-    return `<tr><td>${NOMS[m.cle]}</td><td class="${m.resultat === 'reussie' ? 'ok' : 'ko'}">${m.resultat === 'reussie' ? '✓' : 'passée'}</td><td>${m.essais}</td><td>${f1(m.duree_totale_s, ' s')}</td>
+    return `<tr><td>${NOMS[m.cle]}</td><td class="${m.resultat === 'reussie' ? 'ok' : 'ko'}">${m.resultat === 'reussie' ? '✓' : m.resultat === 'bloque' ? 'bloqué' : 'passée'}</td><td>${m.essais}</td><td>${f1(m.duree_totale_s, ' s')}</td>
       <td>${Object.entries(m.erreurs || {}).map(([c, v]) => `${CODES[c] || c} ×${v}`).join('<br>')}</td><td class="gris">${esc(JSON.stringify(m.details)).slice(0, 120)}</td>
       <td>${r.facilite ?? '·'}/7</td><td>${esc(r.compris)}</td><td>${autres}</td><td class="citation">${esc(r.libre)}</td></tr>`;
   }).join('');

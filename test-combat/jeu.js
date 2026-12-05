@@ -643,7 +643,7 @@ function construireAnneauJoystick() {
     { id: 'escorte', ic: '🤝', nom: 'Escorte', absent: true }, { id: 'technique', ic: '🤺', nom: 'Technique', absent: true },
   ];
   bs.forEach((b, i) => {
-    const a = (-50 + i * 34) * Math.PI / 180;
+    const a = (-22 + i * 30) * Math.PI / 180;
     const el = document.createElement('div');
     el.className = 'bouton-joy' + (b.absent ? ' absent' : '') + (b.id === 'sprint' && G.sprint ? ' actif' : '');
     el.dataset.zone = 'joy:' + b.id;
@@ -975,12 +975,13 @@ function fin() {
     T.s.fin = new Date().toISOString();
     T.ev('fin', { sus });
     T.sauver();
-    ecranFin();
+    T.envoyer().then((ok) => ecranFin(ok));
   });
 }
 
-function ecranFin() {
+function ecranFin(envoye) {
   E.ecranFin({
+    envoye,
     prenom: T.s.profil.prenom, reussies: T.s.missions.filter((m) => m.resultat === 'reussie').length, total: MISSIONS.length,
     mail: async () => { T.ev('export', { par: 'mail' }); T.sauver(); return T.mail(); },
     partager: () => { T.ev('export', { par: 'partage' }); T.partager(); },
@@ -1008,6 +1009,19 @@ $('#b-revoir').addEventListener('click', () => {
   if (!G.actif) return;
   G.pause = true; G.emit('revoir', {});
   E.ecranRevoir(G.mission, () => { E.cacherEcran(); G.pause = false; });
+});
+$('#b-bloque').addEventListener('click', () => {
+  if (!G.actif) return;
+  const m = MISSIONS[G.iMission];
+  G.emit('bloque_bouton', { objectif: $('#mission .texte').textContent, etape: m.etape ?? null });
+  finEssai();
+  G.rec.resultat = 'bloque'; G.rec.bloque_objectif = $('#mission .texte').textContent; if (m.etape !== undefined) G.rec.bloque_etape = m.etape;
+  T.s.missions.push(G.rec); T.sauver();
+  E.ecranBloque(m, (rep) => {
+    T.s.reponses[m.cle] = { bloque: true, ...rep };
+    T.ev('reponses', { cle: m.cle, bloque: true }); T.sauver();
+    if (G.iMission + 1 < MISSIONS.length) lancerMission(G.iMission + 1); else fin();
+  });
 });
 $('#b-passer').addEventListener('click', () => { if (G.actif && confirm('Passer cette mission ?')) passer('bouton'); });
 orientation();
