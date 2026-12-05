@@ -89,6 +89,12 @@ header.top{background:var(--panel);border-bottom:1px solid var(--line);position:
 .apercu img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:8px 8px 36px}
 .arme.pret .vue{aspect-ratio:4/3;border-radius:10px;border:1px solid var(--line)}
 .arme.pris-ok .vue{filter:grayscale(1);opacity:.55}
+.armures2{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.armure .vue{aspect-ratio:5/4}
+.armure .seg{z-index:2}
+.armure .vue img.dessin{object-fit:contain;background:#ecebee}
+.armure .liens{font-size:12.5px;display:flex;gap:12px;flex-wrap:wrap}
+.armure .liens a{color:var(--ink);text-decoration:underline;cursor:pointer}
 .tcl{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
 .tcl .r{display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(110px,.8fr) 90px minmax(160px,1.6fr);border-top:1px solid var(--line)}
 .tcl .r:first-child{border-top:0}
@@ -333,6 +339,7 @@ function fichiersFaction(f){
     out.push(co.etat === "pret" ? {id: co.id, drive: co.drive, pret: true} : {id: co.id, pret: false});
   for (const o of D.objets.filter(o => o.faction === f))
     out.push(o.etat === "pret" ? {id: o.id, drive: o.drive, pret: true} : {id: o.id, pret: false});
+  for (const a of D.armuresPretes.filter(a => a.faction === f)) out.push({id: a.id, url: a.zip, pret: true});
   return out;
 }
 function bilan(f){
@@ -392,17 +399,31 @@ function carteArme(o){
     ${ok?`<span class="etat">✓ Téléchargé le ${dateCourte(ok)}</span>`:""}</div>`;
 }
 
+function carteArmure(a, fac){
+  const ok = pris[a.id];
+  return `<div class="arme pret armure ${ok?"pris-ok":""}" data-id="${a.id}"><div class="vue" data-rendu="${a.rendu}" data-dessin="${a.dessin}"><div class="seg"><button aria-pressed="true" data-v="dessin">Dessin et 3D</button><button aria-pressed="false" data-v="rendu">3D</button></div><img class="dessin" src="${a.dessin}" alt="Armure ${esc(a.nom)} : dessin et 3D" loading="lazy"></div>
+    <div class="h"><span class="num">N${a.niveau}</span><div><span class="g">Palier ${a.palier} · ${esc(a.corps)}</span><b>${esc(a.nom)}</b></div></div>
+    <span class="tag daoc">DAoC : ${esc(a.daoc)}</span>
+    <p class="fn" style="margin:0">${esc(a.pieces)}. ${a.triangles} triangles tout équipé.</p>
+    <span class="fn">${esc(a.fichier)} · ${a.taille} (pièces séparées + tout équipé)</span>
+    <div class="acts"><button class="btn sm" data-3d="${a.glb}" data-t="${esc(fac.nom+" · armure "+a.nom)}">Voir en 3D</button><a class="btn sm pri" href="${a.zip}" download data-pris="${a.id}">⬇ Télécharger</a></div>
+    <div class="liens"><a href="${a.planche}" target="_blank" rel="noopener">Planche : chaque pièce de face, gauche, dos, droite</a></div>
+    ${ok?`<span class="etat">✓ Téléchargé le ${dateCourte(ok)}</span>`:""}</div>`;
+}
+
 function fiche(fac){
   const b = bilan(fac.id);
   const peuples = D.peuples.filter(p => p.faction === fac.id);
   const cls = D.classes.filter(c => c.faction === fac.id);
   const objs = D.objets.filter(o => o.faction === fac.id);
+  const arms = D.armuresPretes.filter(a => a.faction === fac.id).map(a => ({...a, daoc: (fac.armures.find(x => x.niveau === a.niveau) || {}).daoc || ""}));
   const pc = n => b.total ? (n / b.total * 100) : 0;
   let h = `<div class="tete">
     <h1>${esc(fac.nom)}</h1>
     <div class="tags">
       <span class="tag daoc">DAoC : ${esc(fac.daoc)}</span>
       <span class="tag">${peuples.length} peuples · ${peuples.length*2} corps</span>
+      ${arms.length?`<span class="tag">${arms.length} armures</span>`:""}
       <span class="tag">${objs.length} armes et accessoires</span>
       <span class="tag">${cls.length} classes</span>
     </div>
@@ -413,7 +434,7 @@ function fiche(fac){
       </div>
       <button class="btn pri" id="toutPrendre" ${b.nouveaux.length?"":"disabled"}>⬇ ${b.nouveaux.length ? "Télécharger les " + b.nouveaux.length + " nouveaux" : "Rien de nouveau"}</button>
     </div>
-    <div class="ancres"><a data-go="corps">Corps</a><a data-go="armes">Armes et accessoires</a><a data-go="classes">Classes</a></div>
+    <div class="ancres"><a data-go="corps">Corps</a>${arms.length?'<a data-go="armures">Armures</a>':""}<a data-go="armes">Armes et accessoires</a><a data-go="classes">Classes</a></div>
   </div>`;
 
   // Corps
@@ -425,9 +446,17 @@ function fiche(fac){
   }
   h += `</div></section>`;
 
+  // Armures
+  if (arms.length) {
+    const manque = fac.armures.filter(x => !arms.some(a => a.niveau === x.niveau));
+    h += `<section class="bloc" id="armures"><h2>Armures · palier 1</h2>
+    <div class="planche"><p><b>Une pièce par emplacement</b> (tête, torse, bras, mains, jambes, pieds, et épaulières à part en N3 et N4), skinnées sur le squelette du corps. La peau cachée sous chaque pièce est effacée. Tout équipé, on reste sous 17 000 triangles. Faites sur l'humain homme ; les autres corps viendront ensuite.${manque.length?" Encore en production : "+manque.map(x => "N"+x.niveau+" "+esc(x.nom)).join(", ")+".":""}</p></div>
+    <div class="armures2">${arms.map(a => carteArmure(a, fac)).join("")}</div></section>`;
+  }
+
   // Armes et accessoires
   h += `<section class="bloc" id="armes"><h2>Armes et accessoires de la faction</h2>
-    <div class="planche"><p><b>Un seul modèle par objet pour toute la faction.</b> Les stats changent selon la classe, pas l'apparence. Un seul palier pour l'instant. Les numéros sont ceux de la planche validée. Les armures viendront plus tard.</p><details><summary>Voir la planche validée (chaque objet de face, de gauche, de dos et de droite)</summary><a href="${D.planches[fac.id]}" target="_blank" rel="noopener"><img src="${D.planches[fac.id]}" alt="Planche 3D validée des armes et accessoires de ${esc(fac.nom)}" loading="lazy"></a></details></div>
+    <div class="planche"><p><b>Un seul modèle par objet pour toute la faction.</b> Les stats changent selon la classe, pas l'apparence. Un seul palier pour l'instant. Les numéros sont ceux de la planche validée.</p><details><summary>Voir la planche validée (chaque objet de face, de gauche, de dos et de droite)</summary><a href="${D.planches[fac.id]}" target="_blank" rel="noopener"><img src="${D.planches[fac.id]}" alt="Planche 3D validée des armes et accessoires de ${esc(fac.nom)}" loading="lazy"></a></details></div>
     <div class="armes">${objs.map(carteArme).join("")}</div></section>`;
 
   // Classes
@@ -510,7 +539,7 @@ function brancher(){
   if (tp) tp.onclick = async () => {
     const l = bilan(etat.f).nouveaux;
     for (const x of l) {
-      const a = document.createElement("a"); a.href = lienDrive(x.drive); a.target = "_blank"; a.rel = "noopener";
+      const a = document.createElement("a"); a.href = x.url || lienDrive(x.drive); a.target = "_blank"; if (x.url) a.download = ""; a.rel = "noopener";
       document.body.append(a); a.click(); a.remove(); marquer(x.id);
       await new Promise(r => setTimeout(r, 700));
     }

@@ -89,7 +89,7 @@ window.DONNEES = {
     },
     {
      "niveau": 4,
-     "nom": "Mailles",
+     "nom": "Tôle boulonnée",
      "daoc": "Chain"
     }
    ]
@@ -2318,6 +2318,80 @@ window.DONNEES = {
    "taille": "3,2 Mo",
    "rendu": "assets/img/3d_arme_burned_17.webp",
    "dessin": "assets/img/arme_burned_17.webp"
+  }
+ ],
+ "armuresPretes": [
+  {
+   "id": "armure:burned-1",
+   "faction": "burned",
+   "niveau": 1,
+   "nom": "Tissu",
+   "palier": 1,
+   "triangles": "16 964",
+   "pieces": "Chapeau, manteau, brassards, gants, pantalon, bottes",
+   "corps": "Humain homme",
+   "glb": "assets/armures/the-burned_P1_N1-tissu_tout-equipe.glb",
+   "zip": "assets/armures/the-burned_P1_N1-tissu.zip",
+   "fichier": "the-burned_P1_N1-tissu.zip",
+   "taille": "18,6 Mo",
+   "tailleGlb": "3,6 Mo",
+   "rendu": "assets/img/3d_armure_burned_1.webp",
+   "dessin": "assets/img/armure_burned_1.webp",
+   "planche": "assets/img/planche_armure_burned_1.webp"
+  },
+  {
+   "id": "armure:burned-2",
+   "faction": "burned",
+   "niveau": 2,
+   "nom": "Cuir",
+   "palier": 1,
+   "triangles": "16 383",
+   "pieces": "Chapeau, manteau long, brassards, gants, pantalon, bottes",
+   "corps": "Humain homme",
+   "glb": "assets/armures/the-burned_P1_N2-cuir_tout-equipe.glb",
+   "zip": "assets/armures/the-burned_P1_N2-cuir.zip",
+   "fichier": "the-burned_P1_N2-cuir.zip",
+   "taille": "17,1 Mo",
+   "tailleGlb": "3,2 Mo",
+   "rendu": "assets/img/3d_armure_burned_2.webp",
+   "dessin": "assets/img/armure_burned_2.webp",
+   "planche": "assets/img/planche_armure_burned_2.webp"
+  },
+  {
+   "id": "armure:burned-3",
+   "faction": "burned",
+   "niveau": 3,
+   "nom": "Cuir clouté",
+   "palier": 1,
+   "triangles": "16 321",
+   "pieces": "Chapeau, veste, épaulières (pointes à droite seulement), brassards, gants, jambières, bottes",
+   "corps": "Humain homme",
+   "glb": "assets/armures/the-burned_P1_N3-cuir-cloute_tout-equipe.glb",
+   "zip": "assets/armures/the-burned_P1_N3-cuir-cloute.zip",
+   "fichier": "the-burned_P1_N3-cuir-cloute.zip",
+   "taille": "22,3 Mo",
+   "tailleGlb": "4,0 Mo",
+   "rendu": "assets/img/3d_armure_burned_3.webp",
+   "dessin": "assets/img/armure_burned_3.webp",
+   "planche": "assets/img/planche_armure_burned_3.webp"
+  },
+  {
+   "id": "armure:burned-4",
+   "faction": "burned",
+   "niveau": 4,
+   "nom": "Tôle boulonnée",
+   "palier": 1,
+   "triangles": "16 190",
+   "pieces": "Chapeau, veste, épaulières, brassards, gants, jambières, bottes",
+   "corps": "Humain homme",
+   "glb": "assets/armures/the-burned_P1_N4-tole-boulonnee_tout-equipe.glb",
+   "zip": "assets/armures/the-burned_P1_N4-tole-boulonnee.zip",
+   "fichier": "the-burned_P1_N4-tole-boulonnee.zip",
+   "taille": "20,7 Mo",
+   "tailleGlb": "3,8 Mo",
+   "rendu": "assets/img/3d_armure_burned_4.webp",
+   "dessin": "assets/img/armure_burned_4.webp",
+   "planche": "assets/img/planche_armure_burned_4.webp"
   }
  ],
  "planches": {
