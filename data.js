@@ -2330,7 +2330,7 @@ window.DONNEES = {
   "Si tu changes de matériau dans three.js, recopie normalMap ET normalScale."
  ],
  "anims": {
-  "id": "anims:v1",
+  "id": "anims:v2",
   "fichier": "the-last-deal_animations_sorts.glb",
   "glb": "assets/anims/the-last-deal_animations_sorts.glb",
   "contenu": "9 sorts + Idle_Loop",
@@ -2343,7 +2343,7 @@ window.DONNEES = {
     "images": 9,
     "cle": null,
     "boucle": false,
-    "voir": "Le bras monte vers la cible. Finit sur la 1re image de la boucle.",
+    "voir": "Le bras droit (celui de l'arme) monte vers la cible. Finit sur la 1re image de la boucle.",
     "video": "assets/anims/Cast_Aim_Start_34.mp4",
     "video12": "assets/anims/Cast_Aim_Start_12.mp4"
    },
@@ -2353,7 +2353,7 @@ window.DONNEES = {
     "images": 64,
     "cle": null,
     "boucle": true,
-    "voir": "On tient le sort, main tendue vers l'ennemi (2,1 s).",
+    "voir": "On tient le sort, main droite tendue vers l'ennemi (2,1 s).",
     "video": "assets/anims/Cast_Aim_Loop_34.mp4",
     "video12": "assets/anims/Cast_Aim_Loop_12.mp4"
    },
@@ -2363,7 +2363,7 @@ window.DONNEES = {
     "images": 18,
     "cle": 6,
     "boucle": false,
-    "voir": "Poussée de la main, lâcher image 6, puis retour à l'attente.",
+    "voir": "Poussée de la main droite, lâcher image 6, puis retour à l'attente.",
     "video": "assets/anims/Cast_Aim_Release_34.mp4",
     "video12": "assets/anims/Cast_Aim_Release_12.mp4"
    },
@@ -2426,6 +2426,20 @@ window.DONNEES = {
     "voir": "Le bras s'abat vers le sol, contact image 6. Jambes droites : c'est le buste qui se penche.",
     "video": "assets/anims/Cast_Slam_Release_34.mp4",
     "video12": "assets/anims/Cast_Slam_Release_12.mp4"
+   }
+  ],
+  "demos": [
+   {
+    "famille": "Visé",
+    "video": "assets/anims/Demo_Vise_avec_batons.mp4"
+   },
+   {
+    "famille": "Levé",
+    "video": "assets/anims/Demo_Leve_avec_batons.mp4"
+   },
+   {
+    "famille": "Frappé au sol",
+    "video": "assets/anims/Demo_Frappe_avec_batons.mp4"
    }
   ],
   "avenir": [

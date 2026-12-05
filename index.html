@@ -243,6 +243,7 @@ dialog#v3d::backdrop{background:rgba(10,10,10,.6)}
 .anim-dl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card, transparent);margin:6px 0 14px}
 .anim-dl.pris-ok{opacity:.55}
 .anim-dl .fn{font-size:13px}
+.demo-t{margin:18px 0 6px;font-size:15px}.demo-p{margin:0 0 10px;color:var(--mute,#666);font-size:13px;max-width:900px}.clips.demos{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}.clip.large video{aspect-ratio:16/9}
 .clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .clip{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .clip video{width:100%;aspect-ratio:3/4;object-fit:cover;background:#2a2d33;display:block}
@@ -456,6 +457,10 @@ function ficheAnims(){
       <div class="acts"><button class="btn sm" data-3d="${A.glb}" data-t="Animations de sorts">Voir en 3D</button>
       <a class="btn sm pri" href="${A.glb}" download="${esc(A.fichier)}" data-pris="${A.id}">⬇ Télécharger</a></div>
       ${ok?`<span class="etat">✓ Téléchargé le ${dateCourte(ok)}</span>`:""}</div>
+    <h3 class="demo-t">Avec les bâtons de chaque faction</h3>
+    <p class="demo-p">Démo seulement : le bâton n'est pas dans le fichier. Il est accroché à l'os <b>hand_r</b>, traversant le poing (axe des jointures, de l'auriculaire vers l'index), tenu aux 6/10 de sa hauteur. De gauche à droite : Maison (bâton aigle et cristal), River (bâton feuillu), Burned (bâton à lanterne). Séquence : attente, Start, une boucle, Release, attente.</p>
+    <div class="clips demos">${(A.demos||[]).map(d => `<div class="clip large"><video src="${d.video}" muted loop playsinline autoplay preload="metadata"></video><div class="ct"><b>${esc(d.famille)}</b></div></div>`).join("")}</div>
+    <h3 class="demo-t">Clip par clip</h3>
     <div class="clips">${A.clips.map(c => `<div class="clip"><video src="${c.video}" muted loop playsinline autoplay preload="metadata"></video>
       <div class="ct"><b>${esc(c.nom)}</b><div class="ctags"><span class="tag">${esc(c.famille)}</span><span class="tag">${c.images} images</span>${c.cle!=null?`<span class="tag daoc">lâcher image ${c.cle}</span>`:""}${c.boucle?'<span class="tag">boucle</span>':""}</div>
       <span>${esc(c.voir)}</span><a href="${c.video12}" target="_blank" rel="noopener">Voir sur les 12 corps</a></div></div>`).join("")}</div></section>`;
