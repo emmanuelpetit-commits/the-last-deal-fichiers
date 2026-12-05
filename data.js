@@ -2330,11 +2330,11 @@ window.DONNEES = {
   "Si tu changes de matériau dans three.js, recopie normalMap ET normalScale."
  ],
  "anims": {
-  "id": "anims:v3",
+  "id": "anims:v4",
   "fichier": "the-last-deal_animations_sorts.glb",
   "glb": "assets/anims/the-last-deal_animations_sorts.glb",
-  "contenu": "45 clips + Idle_Loop",
-  "taille": "2,3 Mo",
+  "contenu": "45 clips + 7 en plus + Idle_Loop",
+  "taille": "2,7 Mo",
   "total": 45,
   "clips": [
    {
@@ -2802,7 +2802,145 @@ window.DONNEES = {
     "video": "assets/anims/Demo_Frappe_avec_batons.mp4"
    }
   ],
-  "avenir": []
+  "avenir": [],
+  "plus": [
+   {
+    "nom": "Idle_Staff_Loop",
+    "famille": "Attente bâton",
+    "images": 76,
+    "cle": null,
+    "boucle": true,
+    "voir": "Attente, bâton tenu droit dans la main droite, à côté du corps (2,5 s)."
+   },
+   {
+    "nom": "Play_Bugle_Start",
+    "famille": "Clairon",
+    "images": 9,
+    "cle": null,
+    "boucle": false,
+    "voir": "Le clairon monte à la bouche."
+   },
+   {
+    "nom": "Play_Bugle_Loop",
+    "famille": "Clairon",
+    "images": 76,
+    "cle": null,
+    "boucle": true,
+    "voir": "Il souffle, la poitrine se gonfle, le pavillon se lève deux fois (2,5 s)."
+   },
+   {
+    "nom": "Play_Bugle_Release",
+    "famille": "Clairon",
+    "images": 18,
+    "cle": 6,
+    "boucle": false,
+    "voir": "Note finale image 6, pavillon haut, puis retour à l'attente."
+   },
+   {
+    "nom": "Play_Banjo_Start",
+    "famille": "Banjo",
+    "images": 9,
+    "cle": null,
+    "boucle": false,
+    "voir": "Le banjo passe en position de jeu."
+   },
+   {
+    "nom": "Play_Banjo_Loop",
+    "famille": "Banjo",
+    "images": 76,
+    "cle": null,
+    "boucle": true,
+    "voir": "Main gauche au manche, main droite qui gratte, 8 coups par boucle (2,5 s)."
+   },
+   {
+    "nom": "Play_Banjo_Release",
+    "famille": "Banjo",
+    "images": 18,
+    "cle": 6,
+    "boucle": false,
+    "voir": "Dernier coup large image 6, puis retour à l'attente."
+   }
+  ],
+  "plusVideos": [
+   {
+    "famille": "Attente bâton",
+    "v12": "assets/anims/1_attente-baton_12-corps.mp4",
+    "gros": "assets/anims/1_attente-baton_gros-plan.mp4"
+   },
+   {
+    "famille": "Clairon",
+    "v12": "assets/anims/2_clairon_12-corps.mp4",
+    "gros": "assets/anims/2_clairon_gros-plan.mp4"
+   },
+   {
+    "famille": "Banjo",
+    "v12": "assets/anims/3_banjo_12-corps.mp4",
+    "gros": "assets/anims/3_banjo_gros-plan.mp4"
+   }
+  ],
+  "prises": "assets/anims/prises-par-personnage.json",
+  "persos": [
+   {
+    "fichier": "the-burned_fouisseur-femme_niv0_1m60.glb",
+    "glb": "assets/anims/instruments-par-personnage/the-burned_fouisseur-femme_niv0_1m60.glb",
+    "taille": "2,3 Mo"
+   },
+   {
+    "fichier": "the-burned_fouisseur-homme_niv0_1m60.glb",
+    "glb": "assets/anims/instruments-par-personnage/the-burned_fouisseur-homme_niv0_1m60.glb",
+    "taille": "2,2 Mo"
+   },
+   {
+    "fichier": "the-house_ecaille-femme_niv0_2m00.glb",
+    "glb": "assets/anims/instruments-par-personnage/the-house_ecaille-femme_niv0_2m00.glb",
+    "taille": "2,5 Mo"
+   },
+   {
+    "fichier": "the-house_ecaille-homme_niv0_2m00.glb",
+    "glb": "assets/anims/instruments-par-personnage/the-house_ecaille-homme_niv0_2m00.glb",
+    "taille": "2,5 Mo"
+   },
+   {
+    "fichier": "the-house_fils-de-fer-femme_niv0_2m00.glb",
+    "glb": "assets/anims/instruments-par-personnage/the-house_fils-de-fer-femme_niv0_2m00.glb",
+    "taille": "2,3 Mo"
+   },
+   {
+    "fichier": "the-house_fils-de-fer-homme_niv0_2m00.glb",
+    "glb": "assets/anims/instruments-par-personnage/the-house_fils-de-fer-homme_niv0_2m00.glb",
+    "taille": "2,3 Mo"
+   },
+   {
+    "fichier": "the-house_humain-femme_niv0_1m75.glb",
+    "glb": "assets/anims/instruments-par-personnage/the-house_humain-femme_niv0_1m75.glb",
+    "taille": "2,2 Mo"
+   },
+   {
+    "fichier": "the-house_humain-homme_niv0_1m75.glb",
+    "glb": "assets/anims/instruments-par-personnage/the-house_humain-homme_niv0_1m75.glb",
+    "taille": "2,3 Mo"
+   },
+   {
+    "fichier": "the-house_vif-argent-femme_niv0_1m50.glb",
+    "glb": "assets/anims/instruments-par-personnage/the-house_vif-argent-femme_niv0_1m50.glb",
+    "taille": "2,3 Mo"
+   },
+   {
+    "fichier": "the-house_vif-argent-homme_niv0_1m50.glb",
+    "glb": "assets/anims/instruments-par-personnage/the-house_vif-argent-homme_niv0_1m50.glb",
+    "taille": "2,3 Mo"
+   },
+   {
+    "fichier": "the-river_ramure-femme_niv0_2m00.glb",
+    "glb": "assets/anims/instruments-par-personnage/the-river_ramure-femme_niv0_2m00.glb",
+    "taille": "2,3 Mo"
+   },
+   {
+    "fichier": "the-river_ramure-homme_niv0_2m00.glb",
+    "glb": "assets/anims/instruments-par-personnage/the-river_ramure-homme_niv0_2m00.glb",
+    "taille": "2,2 Mo"
+   }
+  ]
  },
  "effets": {
   "grille": "assets/effets/0_les-9-a-17-metres.mp4",

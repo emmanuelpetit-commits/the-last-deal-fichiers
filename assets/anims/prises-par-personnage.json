@@ -1,0 +1,530 @@
+{
+ "the-burned_fouisseur-femme_niv0_1m60": {
+  "banjo": {
+   "os": "hand_l",
+   "position_m": [
+    -0.0298,
+    0.1326,
+    -0.4012
+   ],
+   "rotation_quaternion_xyzw": [
+    0.3227,
+    0.6375,
+    0.6512,
+    0.2557
+   ]
+  },
+  "baton": {
+   "os": "hand_r",
+   "position_m": [
+    -0.0054,
+    -0.1596,
+    -0.9832
+   ],
+   "rotation_quaternion_xyzw": [
+    0.024,
+    0.792,
+    0.6093,
+    0.0309
+   ]
+  },
+  "clairon": {
+   "os": "hand_r",
+   "position_m": [
+    -0.1621,
+    0.0885,
+    -0.0135
+   ],
+   "rotation_quaternion_xyzw": [
+    -0.0685,
+    -0.0305,
+    -0.6832,
+    0.7263
+   ]
+  }
+ },
+ "the-burned_fouisseur-homme_niv0_1m60": {
+  "banjo": {
+   "os": "hand_l",
+   "position_m": [
+    -0.1782,
+    0.0031,
+    -0.5849
+   ],
+   "rotation_quaternion_xyzw": [
+    0.3569,
+    0.7271,
+    0.5398,
+    0.2291
+   ]
+  },
+  "baton": {
+   "os": "hand_r",
+   "position_m": [
+    0.0867,
+    -0.1542,
+    -1.0121
+   ],
+   "rotation_quaternion_xyzw": [
+    -0.0007,
+    0.7903,
+    0.6097,
+    0.0608
+   ]
+  },
+  "clairon": {
+   "os": "hand_r",
+   "position_m": [
+    -0.1656,
+    0.0829,
+    -0.1324
+   ],
+   "rotation_quaternion_xyzw": [
+    0.0059,
+    0.0109,
+    -0.6839,
+    0.7295
+   ]
+  }
+ },
+ "the-house_ecaille-femme_niv0_2m00": {
+  "banjo": {
+   "os": "hand_l",
+   "position_m": [
+    -0.102,
+    -0.102,
+    -0.3854
+   ],
+   "rotation_quaternion_xyzw": [
+    0.2468,
+    0.8176,
+    0.4859,
+    0.1861
+   ]
+  },
+  "baton": {
+   "os": "hand_r",
+   "position_m": [
+    -0.0458,
+    -0.0596,
+    -1.0093
+   ],
+   "rotation_quaternion_xyzw": [
+    0.1102,
+    0.7475,
+    0.6489,
+    0.0897
+   ]
+  },
+  "clairon": {
+   "os": "hand_r",
+   "position_m": [
+    -0.1446,
+    0.0556,
+    -0.0703
+   ],
+   "rotation_quaternion_xyzw": [
+    -0.0225,
+    -0.0973,
+    -0.6804,
+    0.726
+   ]
+  }
+ },
+ "the-house_ecaille-homme_niv0_2m00": {
+  "banjo": {
+   "os": "hand_l",
+   "position_m": [
+    -0.1426,
+    0.0473,
+    -0.5172
+   ],
+   "rotation_quaternion_xyzw": [
+    0.3112,
+    0.704,
+    0.6256,
+    0.1275
+   ]
+  },
+  "baton": {
+   "os": "hand_r",
+   "position_m": [
+    -0.0212,
+    -0.0511,
+    -1.0157
+   ],
+   "rotation_quaternion_xyzw": [
+    0.1241,
+    0.7312,
+    0.6583,
+    0.1283
+   ]
+  },
+  "clairon": {
+   "os": "hand_r",
+   "position_m": [
+    -0.1533,
+    0.0329,
+    -0.0951
+   ],
+   "rotation_quaternion_xyzw": [
+    -0.0199,
+    -0.1165,
+    -0.693,
+    0.7112
+   ]
+  }
+ },
+ "the-house_fils-de-fer-femme_niv0_2m00": {
+  "banjo": {
+   "os": "hand_l",
+   "position_m": [
+    -0.1314,
+    -0.0834,
+    -0.3151
+   ],
+   "rotation_quaternion_xyzw": [
+    0.2926,
+    0.848,
+    0.4063,
+    0.1736
+   ]
+  },
+  "baton": {
+   "os": "hand_r",
+   "position_m": [
+    -0.0301,
+    -0.1467,
+    -0.985
+   ],
+   "rotation_quaternion_xyzw": [
+    0.0463,
+    0.7914,
+    0.608,
+    0.0444
+   ]
+  },
+  "clairon": {
+   "os": "hand_r",
+   "position_m": [
+    -0.1644,
+    0.0994,
+    -0.0517
+   ],
+   "rotation_quaternion_xyzw": [
+    -0.0161,
+    -0.0501,
+    -0.6815,
+    0.7299
+   ]
+  }
+ },
+ "the-house_fils-de-fer-homme_niv0_2m00": {
+  "banjo": {
+   "os": "hand_l",
+   "position_m": [
+    -0.1049,
+    -0.1207,
+    -0.3296
+   ],
+   "rotation_quaternion_xyzw": [
+    0.2743,
+    0.8481,
+    0.3752,
+    0.2545
+   ]
+  },
+  "baton": {
+   "os": "hand_r",
+   "position_m": [
+    -0.0098,
+    -0.1456,
+    -0.989
+   ],
+   "rotation_quaternion_xyzw": [
+    0.0282,
+    0.7918,
+    0.6091,
+    0.0364
+   ]
+  },
+  "clairon": {
+   "os": "hand_r",
+   "position_m": [
+    -0.1661,
+    0.1065,
+    0.0025
+   ],
+   "rotation_quaternion_xyzw": [
+    -0.0617,
+    -0.065,
+    -0.6807,
+    0.727
+   ]
+  }
+ },
+ "the-house_humain-femme_niv0_1m75": {
+  "banjo": {
+   "os": "hand_l",
+   "position_m": [
+    -0.0824,
+    -0.0245,
+    -0.393
+   ],
+   "rotation_quaternion_xyzw": [
+    0.2916,
+    0.7719,
+    0.5184,
+    0.2245
+   ]
+  },
+  "baton": {
+   "os": "hand_r",
+   "position_m": [
+    -0.0481,
+    -0.161,
+    -0.9829
+   ],
+   "rotation_quaternion_xyzw": [
+    0.0525,
+    0.7917,
+    0.6075,
+    0.0382
+   ]
+  },
+  "clairon": {
+   "os": "hand_r",
+   "position_m": [
+    -0.1656,
+    0.0922,
+    0.0202
+   ],
+   "rotation_quaternion_xyzw": [
+    -0.0627,
+    -0.0486,
+    -0.68,
+    0.7289
+   ]
+  }
+ },
+ "the-house_humain-homme_niv0_1m75": {
+  "banjo": {
+   "os": "hand_l",
+   "position_m": [
+    -0.3584,
+    -0.1576,
+    0.1552
+   ],
+   "rotation_quaternion_xyzw": [
+    -0.4053,
+    -0.612,
+    -0.2104,
+    0.6457
+   ]
+  },
+  "baton": {
+   "os": "hand_r",
+   "position_m": [
+    0.9803,
+    -0.1342,
+    0.066
+   ],
+   "rotation_quaternion_xyzw": [
+    -0.2701,
+    0.3222,
+    0.5466,
+    0.7242
+   ]
+  },
+  "clairon": {
+   "os": "hand_r",
+   "position_m": [
+    0.0561,
+    0.094,
+    -0.1157
+   ],
+   "rotation_quaternion_xyzw": [
+    -0.4515,
+    0.6856,
+    0.4596,
+    -0.3391
+   ]
+  }
+ },
+ "the-house_vif-argent-femme_niv0_1m50": {
+  "banjo": {
+   "os": "hand_l",
+   "position_m": [
+    -0.1161,
+    -0.0005,
+    -0.3759
+   ],
+   "rotation_quaternion_xyzw": [
+    0.2993,
+    0.7858,
+    0.5125,
+    0.1738
+   ]
+  },
+  "baton": {
+   "os": "hand_r",
+   "position_m": [
+    -0.0092,
+    -0.149,
+    -0.9867
+   ],
+   "rotation_quaternion_xyzw": [
+    0.0532,
+    0.7896,
+    0.6074,
+    0.069
+   ]
+  },
+  "clairon": {
+   "os": "hand_r",
+   "position_m": [
+    -0.1638,
+    0.1025,
+    0.0085
+   ],
+   "rotation_quaternion_xyzw": [
+    -0.0243,
+    -0.0447,
+    -0.6826,
+    0.729
+   ]
+  }
+ },
+ "the-house_vif-argent-homme_niv0_1m50": {
+  "banjo": {
+   "os": "hand_l",
+   "position_m": [
+    -0.0928,
+    -0.072,
+    -0.4226
+   ],
+   "rotation_quaternion_xyzw": [
+    0.3138,
+    0.7754,
+    0.4629,
+    0.2933
+   ]
+  },
+  "baton": {
+   "os": "hand_r",
+   "position_m": [
+    -0.0553,
+    -0.1683,
+    -0.9841
+   ],
+   "rotation_quaternion_xyzw": [
+    0.028,
+    0.7926,
+    0.6091,
+    0
+   ]
+  },
+  "clairon": {
+   "os": "hand_r",
+   "position_m": [
+    -0.169,
+    0.0802,
+    -0.0277
+   ],
+   "rotation_quaternion_xyzw": [
+    -0.0537,
+    0.0097,
+    -0.6831,
+    0.7282
+   ]
+  }
+ },
+ "the-river_ramure-femme_niv0_2m00": {
+  "banjo": {
+   "os": "hand_l",
+   "position_m": [
+    -0.027,
+    0.006,
+    -0.4725
+   ],
+   "rotation_quaternion_xyzw": [
+    0.2814,
+    0.7219,
+    0.5527,
+    0.307
+   ]
+  },
+  "baton": {
+   "os": "hand_r",
+   "position_m": [
+    -0.0424,
+    -0.1489,
+    -0.9809
+   ],
+   "rotation_quaternion_xyzw": [
+    0.0247,
+    0.7926,
+    0.6092,
+    0.0022
+   ]
+  },
+  "clairon": {
+   "os": "hand_r",
+   "position_m": [
+    -0.1624,
+    0.1007,
+    0.0017
+   ],
+   "rotation_quaternion_xyzw": [
+    -0.0691,
+    0.0111,
+    -0.683,
+    0.7271
+   ]
+  }
+ },
+ "the-river_ramure-homme_niv0_2m00": {
+  "banjo": {
+   "os": "hand_l",
+   "position_m": [
+    -0.0823,
+    -0.1586,
+    -0.5451
+   ],
+   "rotation_quaternion_xyzw": [
+    0.2718,
+    0.7928,
+    0.4388,
+    0.324
+   ]
+  },
+  "baton": {
+   "os": "hand_r",
+   "position_m": [
+    -0.0379,
+    -0.1345,
+    -0.9954
+   ],
+   "rotation_quaternion_xyzw": [
+    0.0362,
+    0.7922,
+    0.6087,
+    0.025
+   ]
+  },
+  "clairon": {
+   "os": "hand_r",
+   "position_m": [
+    -0.1853,
+    0.1029,
+    -0.106
+   ],
+   "rotation_quaternion_xyzw": [
+    -0.0968,
+    0.0126,
+    -0.6827,
+    0.7241
+   ]
+  }
+ }
+}

@@ -243,7 +243,7 @@ dialog#v3d::backdrop{background:rgba(10,10,10,.6)}
 .anim-dl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card, transparent);margin:6px 0 14px}
 .anim-dl.pris-ok{opacity:.55}
 .anim-dl .fn{font-size:13px}
-.demo-t{margin:18px 0 6px;font-size:15px}.demo-p{margin:0 0 10px;color:var(--mute,#666);font-size:13px;max-width:900px}.clips.demos{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}.clip.large video{aspect-ratio:16/9}
+.persos-dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(480px,1fr));gap:0 10px}.demo-t{margin:18px 0 6px;font-size:15px}.demo-p{margin:0 0 10px;color:var(--mute,#666);font-size:13px;max-width:900px}.clips.demos{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}.clip.large video{aspect-ratio:16/9}
 .clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .clip{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .clip video{width:100%;aspect-ratio:3/4;object-fit:cover;background:#2a2d33;display:block}
@@ -452,7 +452,7 @@ function ficheAnims(){
       <li>Contrôlé sur nos 12 premiers corps (Maison, Ramures, Fouisseurs) : aucun défaut sur les 45 clips.</li>
     </ul>
   </div>`;
-  h += `<section class="bloc" id="sorts"><h2>Les 45 clips de ta bible</h2>
+  h += `<section class="bloc" id="sorts"><h2>Les 45 clips de ta bible (et 7 en plus, plus bas)</h2>
     <div class="anim-dl ${ok?"pris-ok":""}"><span class="fn"><b>${esc(A.fichier)}</b> · ${esc(A.contenu)} · ${A.taille}</span>
       <div class="acts"><button class="btn sm" data-3d="${A.glb}" data-t="Animations de sorts">Voir en 3D</button>
       <a class="btn sm pri" href="${A.glb}" download="${esc(A.fichier)}" data-pris="${A.id}">⬇ Télécharger</a></div>
@@ -464,6 +464,18 @@ function ficheAnims(){
     <div class="clips">${A.clips.map(c => `<div class="clip"><video src="${c.video}" muted loop playsinline autoplay preload="metadata"></video>
       <div class="ct"><b>${esc(c.nom)}</b><div class="ctags"><span class="tag">${esc(c.famille)}</span><span class="tag">${c.images} images</span>${c.cle!=null?`<span class="tag daoc">image clé ${c.cle}</span>`:""}${c.boucle?'<span class="tag">boucle</span>':""}</div>
       <span>${esc(c.voir)}</span>${c.video12?`<a href="${c.video12}" target="_blank" rel="noopener">Voir sur les 12 corps</a>`:""}</div></div>`).join("")}</div></section>`;
+  if (A.plus && A.plus.length) h += `<section class="bloc" id="plus"><h2>En plus de la bible · attente bâton et instruments</h2>
+    <ul class="regles"><li><b>7 clips de plus, dans le même fichier</b> que les 45 (même squelette, mêmes règles : 30 images/s, haut du corps seulement, Start 9 images, Release 18 avec l'instant fort à l'image 6, boucles de 2,5 s).</li>
+    <li><b>Idle_Staff_Loop</b> : attente quand le perso porte un bâton. <b>Play_Bugle_*</b> (clairon) et <b>Play_Banjo_*</b> (banjo) : les 8 chants qui se jouent à l'instrument (4 au clairon, 4 au banjo, d'après la base de DAoC). Pas d'accordéon : aucun sort du Meneur ne demande d'instrument.</li>
+    <li><b>Prise par corps.</b> Avec un seul clip pour tous, le bec du clairon tombe à 2 à 18 cm de la bouche selon le corps. Deux solutions au choix : <b>prises-par-personnage.json</b> donne pour chaque corps l'os qui tient l'objet, et la position et la rotation de l'objet dans le repère de cet os (bâton, clairon, banjo) ; ou les <b>fichiers par personnage</b> plus bas, où la main droite est déjà recalée sur la bouche (clairon) ou sur les cordes (banjo) de ce corps.</li>
+    <li>Contrôlé sur les 12 corps : aucun défaut. Limites : Fils-de-Fer et Vif-Argent ont la main ouverte (l'objet traverse la paume) ; sur l'Écaillé homme de profil droit, le bras cache le museau au clairon.</li></ul>
+    <div class="anim-dl"><span class="fn"><b>prises-par-personnage.json</b> · position de l'objet dans la main, pour chaque corps</span>
+      <div class="acts"><a class="btn sm pri" href="${A.prises}" download>⬇ Télécharger</a></div></div>
+    <div class="clips demos">${A.plusVideos.map(d => `<div class="clip large"><video src="${d.v12}" muted loop playsinline autoplay preload="metadata"></video><div class="ct"><span><b>${esc(d.famille)}</b>, les 12 corps. <a href="${d.gros}" target="_blank" rel="noopener">Voir le gros plan</a></span></div></div>`).join("")}</div>
+    <h3 class="demo-t">Les 7 clips</h3>
+    <div class="clips">${A.plus.map(c => `<div class="clip"><div class="ct"><b>${esc(c.nom)}</b><div class="ctags"><span class="tag">${esc(c.famille)}</span><span class="tag">${c.images} images</span>${c.cle!=null?`<span class="tag daoc">image clé ${c.cle}</span>`:""}${c.boucle?'<span class="tag">boucle</span>':""}</div><span>${esc(c.voir)}</span></div></div>`).join("")}</div>
+    <h3 class="demo-t">Fichiers par personnage (main recalée sur chaque corps)</h3>
+    <div class="persos-dl">${A.persos.map(f => `<div class="anim-dl"><span class="fn"><b>${esc(f.fichier)}</b> · ${f.taille}</span><div class="acts"><a class="btn sm" href="${f.glb}" download>⬇ Télécharger</a></div></div>`).join("")}</div></section>`;
   const F = D.effets;
   if (F) h += `<section class="bloc" id="effets"><h2>Effets visuels des sorts · 9 effets de base</h2>
     <ul class="regles"><li><b>9 effets seulement.</b> La « Forme de l'effet » de ta feuille donne l'effet, l'« Élément » donne la couleur (Chaleur orange, Froid bleu, Énergie jaune, Matière vert acide, Esprit violet, Corps rouge sombre, Naturel blanc doré, Physique gris). Un soin est toujours vert.</li>
@@ -477,7 +489,7 @@ function ficheAnims(){
     <h3 class="demo-t">Chaque effet de près</h3>
     <div class="clips demos">${F.liste.map(e => `<div class="clip large"><video src="${e.video}" muted loop playsinline autoplay preload="metadata"></video>
       <div class="ct"><b>${esc(e.nom)}</b><div class="ctags"><span class="tag">${esc(e.posture)}</span><span class="tag">${e.nb} sorts</span><span class="tag daoc">${esc(e.formes)}</span></div><span>${esc(e.voir)}</span></div></div>`).join("")}</div></section>`;
-  h += `<section class="bloc" id="avenir"><h2>En production</h2><ul class="avenir">${A.avenir.length?"":"<li>Les 45 clips sont faits. Prochaines étapes : attente bâton, clips d'instruments.</li>"}${A.avenir.map(a => `<li><b>${esc(a.famille)}</b> : ${esc(a.clips)}</li>`).join("")}</ul>
+  h += `<section class="bloc" id="avenir"><h2>En production</h2><ul class="avenir">${A.avenir.length?"":"<li>Les 45 clips de la bible, l'attente bâton et les clips d'instruments sont faits.</li>"}${A.avenir.map(a => `<li><b>${esc(a.famille)}</b> : ${esc(a.clips)}</li>`).join("")}</ul>
     <p>Le fichier sera remplacé au même endroit à chaque nouveau lot, avec tous les clips déjà faits.</p></section>`;
   $("#fiche").innerHTML = h;
   brancher();
