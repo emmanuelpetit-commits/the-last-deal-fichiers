@@ -546,10 +546,11 @@ function ficheAnims(){
       <li><b>Un seul .glb</b>, squelette de l'humain homme de la Maison (65 os), noms de clips exacts, 30 images/s. L'humain est dans le fichier pour pouvoir regarder ; seules les animations comptent.</li>
       <li><b>Haut du corps seulement</b> : bassin et jambes restent ceux de l'attente, tu peux les jouer en marchant.</li>
       <li><b>Mains vides</b> dans le fichier, placées comme si elles tenaient l'arme. Les vidéos des coups, tirs et réactions montrent nos vraies armes en main (accrochées à hand_r / hand_l, axe des jointures). Pour les armes à deux mains, la main gauche tombe juste sur l'humain mais peut être à 5-25 cm du manche sur les autres corps : il faudra la reposer sur l'arme dans le moteur (IK). Les durées suivent la bible : sorts Start 9 images et Release 18 avec le lâcher à l'image 6 ; coups 27 images avec l'impact à l'image 9 ; tirs Release 11 images, départ image 3 ; boucles de 2 à 5 s.</li>
-      <li>Contrôlé sur nos 12 premiers corps (Maison, Ramures, Fouisseurs) : aucun défaut sur les 45 clips.</li>
+      <li><b>Nouveau (6 déc.)</b> : les fusils sont abandonnés, les tirs se font au pistolet. <b>Shoot_Pistols_*</b> = deux pistolets, un dans chaque main, tirs alternés ; <b>Shoot_Pistol_*</b> = un seul pistolet tenu à deux mains. C'est le même objet équipé : le jeu choisit d'en afficher un ou deux. Lances et armes à deux mains : <b>garde à deux mains</b> (Idle_Polearm_Loop, Idle_TwoHand_Loop, Idle_TwoHandAxe_Loop, Idle_TwoHandHammer_Loop), <b>coups à une main</b> qui partent de la garde et y reviennent. Épée, hache et marteau ont chacun leur dynamique (épée vive, hache qui emporte le corps, marteau levé puis chute brutale). Le pistolet des vidéos est provisoire, en attendant les revolvers 3D.</li>
+      <li>Contrôlé sans défaut : les clips d'avant sur nos 12 premiers corps, les nouveaux (pistolets, lances, deux mains) sur 3 corps (humain, Ramure, Fouisseur).</li>
     </ul>
   </div>`;
-  h += `<section class="bloc" id="sorts"><h2>Les 45 clips de ta bible (et 7 en plus, plus bas)</h2>
+  h += `<section class="bloc" id="sorts"><h2>Les ${A.total} clips de ta bible, version pistolets (et 7 en plus, plus bas)</h2>
     <div class="anim-dl ${ok?"pris-ok":""}"><span class="fn"><b>${esc(A.fichier)}</b> · ${esc(A.contenu)} · ${A.taille}</span>
       <div class="acts"><button class="btn sm" data-3d="${A.glb}" data-t="Animations de sorts">Voir en 3D</button>
       <a class="btn sm pri" href="${A.glb}" download="${esc(A.fichier)}" data-pris="${A.id}">⬇ Télécharger</a></div>
@@ -562,7 +563,7 @@ function ficheAnims(){
       <div class="ct"><b>${esc(c.nom)}</b><div class="ctags"><span class="tag">${esc(c.famille)}</span><span class="tag">${c.images} images</span>${c.cle!=null?`<span class="tag daoc">image clé ${c.cle}</span>`:""}${c.boucle?'<span class="tag">boucle</span>':""}</div>
       <span>${esc(c.voir)}</span>${c.video12?`<a href="${c.video12}" target="_blank" rel="noopener">Voir sur les 12 corps</a>`:""}</div></div>`).join("")}</div></section>`;
   if (A.plus && A.plus.length) h += `<section class="bloc" id="plus"><h2>En plus de la bible · attente bâton et instruments</h2>
-    <ul class="regles"><li><b>7 clips de plus, dans le même fichier</b> que les 45 (même squelette, mêmes règles : 30 images/s, haut du corps seulement, Start 9 images, Release 18 avec l'instant fort à l'image 6, boucles de 2,5 s).</li>
+    <ul class="regles"><li><b>7 clips de plus, dans le même fichier</b> que ceux de la bible (même squelette, mêmes règles : 30 images/s, haut du corps seulement, Start 9 images, Release 18 avec l'instant fort à l'image 6, boucles de 2,5 s).</li>
     <li><b>Idle_Staff_Loop</b> : attente quand le perso porte un bâton. <b>Play_Bugle_*</b> (clairon) et <b>Play_Banjo_*</b> (banjo) : les 8 chants qui se jouent à l'instrument (4 au clairon, 4 au banjo, d'après la base de DAoC). Pas d'accordéon : aucun sort du Meneur ne demande d'instrument.</li>
     <li><b>Prise par corps.</b> Avec un seul clip pour tous, le bec du clairon tombe à 2 à 18 cm de la bouche selon le corps. Deux solutions au choix : <b>prises-par-personnage.json</b> donne pour chaque corps l'os qui tient l'objet, et la position et la rotation de l'objet dans le repère de cet os (bâton, clairon, banjo) ; ou les <b>fichiers par personnage</b> plus bas, où la main droite est déjà recalée sur la bouche (clairon) ou sur les cordes (banjo) de ce corps.</li>
     <li>Contrôlé sur les 12 corps : aucun défaut. Limites : Fils-de-Fer et Vif-Argent ont la main ouverte (l'objet traverse la paume) ; sur l'Écaillé homme de profil droit, le bras cache le museau au clairon.</li></ul>
@@ -586,7 +587,7 @@ function ficheAnims(){
     <h3 class="demo-t">Chaque effet de près</h3>
     <div class="clips demos">${F.liste.map(e => `<div class="clip large"><video src="${e.video}" muted loop playsinline autoplay preload="metadata"></video>
       <div class="ct"><b>${esc(e.nom)}</b><div class="ctags"><span class="tag">${esc(e.posture)}</span><span class="tag">${e.nb} sorts</span><span class="tag daoc">${esc(e.formes)}</span></div><span>${esc(e.voir)}</span></div></div>`).join("")}</div></section>`;
-  h += `<section class="bloc" id="avenir"><h2>En production</h2><ul class="avenir">${A.avenir.length?"":"<li>Les 45 clips de la bible, l'attente bâton et les clips d'instruments sont faits.</li>"}${A.avenir.map(a => `<li><b>${esc(a.famille)}</b> : ${esc(a.clips)}</li>`).join("")}</ul>
+  h += `<section class="bloc" id="avenir"><h2>En production</h2><ul class="avenir">${A.avenir.length?"":"<li>Les clips de la bible, l'attente bâton et les clips d'instruments sont faits.</li>"}${A.avenir.map(a => `<li><b>${esc(a.famille)}</b> : ${esc(a.clips)}</li>`).join("")}</ul>
     <p>Le fichier sera remplacé au même endroit à chaque nouveau lot, avec tous les clips déjà faits.</p></section>`;
   $("#fiche").innerHTML = h;
   brancher();

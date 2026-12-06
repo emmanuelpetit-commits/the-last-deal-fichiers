@@ -3802,12 +3802,12 @@ window.DONNEES = {
   "Si tu changes de matériau dans three.js, recopie normalMap ET normalScale."
  ],
  "anims": {
-  "id": "anims:v4",
+  "id": "anims:v5",
   "fichier": "the-last-deal_animations_sorts.glb",
   "glb": "assets/anims/the-last-deal_animations_sorts.glb",
-  "contenu": "45 clips + 7 en plus + Idle_Loop",
-  "taille": "2,7 Mo",
-  "total": 45,
+  "contenu": "69 clips + Idle_Loop (fusils remplacés par les pistolets, gardes à deux mains)",
+  "taille": "3,2 Mo",
+  "total": 62,
   "clips": [
    {
     "nom": "Cast_Aim_Start",
@@ -4000,43 +4000,163 @@ window.DONNEES = {
     "video12": ""
    },
    {
+    "nom": "Idle_TwoHand_Loop",
+    "famille": "Épée à deux mains",
+    "images": 60,
+    "cle": null,
+    "boucle": true,
+    "voir": "Garde : épée tenue à deux mains, pointe haute.",
+    "video": "assets/anims/Idle_TwoHand_Loop_armes.mp4",
+    "video12": ""
+   },
+   {
     "nom": "TwoHand_Swing_A",
-    "famille": "Deux mains",
+    "famille": "Épée à deux mains",
     "images": 27,
     "cle": 9,
     "boucle": false,
-    "voir": "Taille à deux mains.",
+    "voir": "Taille rapide et fluide, petit élan. Part de la garde à deux mains et y revient ; le coup se donne à une main.",
     "video": "assets/anims/TwoHand_Swing_A_armes.mp4",
     "video12": ""
    },
    {
     "nom": "TwoHand_Swing_B",
-    "famille": "Deux mains",
+    "famille": "Épée à deux mains",
     "images": 27,
     "cle": 9,
     "boucle": false,
-    "voir": "Coup de haut en bas.",
+    "voir": "Coup de haut en bas, lame qui file. Part de la garde à deux mains et y revient ; le coup se donne à une main.",
     "video": "assets/anims/TwoHand_Swing_B_armes.mp4",
     "video12": ""
    },
    {
     "nom": "TwoHand_Short",
-    "famille": "Deux mains",
+    "famille": "Épée à deux mains",
     "images": 27,
     "cle": 9,
     "boucle": false,
-    "voir": "Coup court.",
+    "voir": "Coup court et vif. Part de la garde à deux mains et y revient ; le coup se donne à une main.",
     "video": "assets/anims/TwoHand_Short_armes.mp4",
     "video12": ""
    },
    {
     "nom": "TwoHand_Thrust",
-    "famille": "Deux mains",
+    "famille": "Épée à deux mains",
     "images": 27,
     "cle": 9,
     "boucle": false,
-    "voir": "Estoc à deux mains.",
+    "voir": "Estoc à une main. Part de la garde à deux mains et y revient ; le coup se donne à une main.",
     "video": "assets/anims/TwoHand_Thrust_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "Idle_TwoHandAxe_Loop",
+    "famille": "Hache à deux mains",
+    "images": 60,
+    "cle": null,
+    "boucle": true,
+    "voir": "Garde : hache tenue à deux mains, tête haute en arrière.",
+    "video": "assets/anims/Idle_TwoHandAxe_Loop_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "TwoHandAxe_Swing_A",
+    "famille": "Hache à deux mains",
+    "images": 27,
+    "cle": 9,
+    "boucle": false,
+    "voir": "Gros élan, le buste tourne, coup qui emporte le corps. Part de la garde à deux mains et y revient ; le coup se donne à une main.",
+    "video": "assets/anims/TwoHandAxe_Swing_A_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "TwoHandAxe_Swing_B",
+    "famille": "Hache à deux mains",
+    "images": 27,
+    "cle": 9,
+    "boucle": false,
+    "voir": "Hache levée haut puis abattue, poids qui suit. Part de la garde à deux mains et y revient ; le coup se donne à une main.",
+    "video": "assets/anims/TwoHandAxe_Swing_B_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "TwoHandAxe_Short",
+    "famille": "Hache à deux mains",
+    "images": 27,
+    "cle": 9,
+    "boucle": false,
+    "voir": "Coup court mais lourd. Part de la garde à deux mains et y revient ; le coup se donne à une main.",
+    "video": "assets/anims/TwoHandAxe_Short_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "TwoHandAxe_Thrust",
+    "famille": "Hache à deux mains",
+    "images": 27,
+    "cle": 9,
+    "boucle": false,
+    "voir": "Poussée de la tête de hache. Part de la garde à deux mains et y revient ; le coup se donne à une main.",
+    "video": "assets/anims/TwoHandAxe_Thrust_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "Idle_TwoHandHammer_Loop",
+    "famille": "Marteau à deux mains",
+    "images": 60,
+    "cle": null,
+    "boucle": true,
+    "voir": "Garde : marteau tenu à deux mains, tête basse et lourde.",
+    "video": "assets/anims/Idle_TwoHandHammer_Loop_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "TwoHandHammer_Swing_A",
+    "famille": "Marteau à deux mains",
+    "images": 27,
+    "cle": 9,
+    "boucle": false,
+    "voir": "Marteau levé, temps d'arrêt, chute brutale (image 9), rebond. Part de la garde à deux mains et y revient ; le coup se donne à une main.",
+    "video": "assets/anims/TwoHandHammer_Swing_A_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "TwoHandHammer_Swing_B",
+    "famille": "Marteau à deux mains",
+    "images": 27,
+    "cle": 9,
+    "boucle": false,
+    "voir": "Écrasement de haut en bas, reste bas après le choc. Part de la garde à deux mains et y revient ; le coup se donne à une main.",
+    "video": "assets/anims/TwoHandHammer_Swing_B_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "TwoHandHammer_Short",
+    "famille": "Marteau à deux mains",
+    "images": 27,
+    "cle": 9,
+    "boucle": false,
+    "voir": "Coup court et sourd. Part de la garde à deux mains et y revient ; le coup se donne à une main.",
+    "video": "assets/anims/TwoHandHammer_Short_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "TwoHandHammer_Thrust",
+    "famille": "Marteau à deux mains",
+    "images": 27,
+    "cle": 9,
+    "boucle": false,
+    "voir": "Poussée de la tête du marteau. Part de la garde à deux mains et y revient ; le coup se donne à une main.",
+    "video": "assets/anims/TwoHandHammer_Thrust_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "Idle_Polearm_Loop",
+    "famille": "Hast",
+    "images": 60,
+    "cle": null,
+    "boucle": true,
+    "voir": "Garde : lance tenue à deux mains, pointe vers l'ennemi.",
+    "video": "assets/anims/Idle_Polearm_Loop_armes.mp4",
     "video12": ""
    },
    {
@@ -4045,7 +4165,7 @@ window.DONNEES = {
     "images": 27,
     "cle": 9,
     "boucle": false,
-    "voir": "Balayage de droite à gauche.",
+    "voir": "Balayage à une main, retour en garde à deux mains.",
     "video": "assets/anims/Polearm_Swing_A_armes.mp4",
     "video12": ""
    },
@@ -4055,7 +4175,7 @@ window.DONNEES = {
     "images": 27,
     "cle": 9,
     "boucle": false,
-    "voir": "Hampe levée puis abattue.",
+    "voir": "Hampe levée puis abattue à une main, retour en garde.",
     "video": "assets/anims/Polearm_Swing_B_armes.mp4",
     "video12": ""
    },
@@ -4065,7 +4185,7 @@ window.DONNEES = {
     "images": 27,
     "cle": 9,
     "boucle": false,
-    "voir": "Coup court à hauteur d'épaule.",
+    "voir": "Coup court à une main à hauteur d'épaule, retour en garde.",
     "video": "assets/anims/Polearm_Short_armes.mp4",
     "video12": ""
    },
@@ -4075,7 +4195,7 @@ window.DONNEES = {
     "images": 27,
     "cle": 9,
     "boucle": false,
-    "voir": "Estoc qui part de la hanche, la hampe glisse dans la main gauche.",
+    "voir": "Estoc à une main, bras tendu, retour en garde à deux mains.",
     "video": "assets/anims/Polearm_Thrust_armes.mp4",
     "video12": ""
    },
@@ -4120,33 +4240,83 @@ window.DONNEES = {
     "video12": ""
    },
    {
-    "nom": "Shoot_Rifle_Start",
-    "famille": "Tir fusil",
+    "nom": "Shoot_Pistols_Start",
+    "famille": "Deux pistolets",
     "images": 9,
     "cle": null,
     "boucle": false,
-    "voir": "Épaulé : crosse à l'épaule, main gauche sous le canon.",
-    "video": "assets/anims/Shoot_Rifle_Start_armes.mp4",
+    "voir": "Les deux pistolets montent, un dans chaque main.",
+    "video": "assets/anims/Shoot_Pistols_Start_armes.mp4",
     "video12": ""
    },
    {
-    "nom": "Shoot_Rifle_Loop",
-    "famille": "Tir fusil",
+    "nom": "Shoot_Pistols_Loop",
+    "famille": "Deux pistolets",
     "images": 90,
     "cle": null,
     "boucle": true,
-    "voir": "Visée tenue, respiration.",
-    "video": "assets/anims/Shoot_Rifle_Loop_armes.mp4",
+    "voir": "Visée tenue avec les deux pistolets.",
+    "video": "assets/anims/Shoot_Pistols_Loop_armes.mp4",
     "video12": ""
    },
    {
-    "nom": "Shoot_Rifle_Release",
-    "famille": "Tir fusil",
+    "nom": "Shoot_Pistols_Release",
+    "famille": "Deux pistolets",
+    "images": 11,
+    "cle": 3,
+    "boucle": false,
+    "voir": "Droite tire image 3, gauche image 5, recul, retour.",
+    "video": "assets/anims/Shoot_Pistols_Release_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "Shoot_Pistols_Rapid_Loop",
+    "famille": "Deux pistolets",
+    "images": 36,
+    "cle": 0,
+    "boucle": true,
+    "voir": "Bam, bam, bam : tirs alternés, droite images 0/12/24, gauche 6/18/30.",
+    "video": "assets/anims/Shoot_Pistols_Rapid_Loop_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "Shoot_Pistol_Start",
+    "famille": "Un pistolet",
+    "images": 9,
+    "cle": null,
+    "boucle": false,
+    "voir": "Le pistolet monte, tenu à deux mains.",
+    "video": "assets/anims/Shoot_Pistol_Start_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "Shoot_Pistol_Loop",
+    "famille": "Un pistolet",
+    "images": 90,
+    "cle": null,
+    "boucle": true,
+    "voir": "Visée tenue, pistolet à deux mains.",
+    "video": "assets/anims/Shoot_Pistol_Loop_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "Shoot_Pistol_Release",
+    "famille": "Un pistolet",
     "images": 11,
     "cle": 3,
     "boucle": false,
     "voir": "Coup parti image 3, recul, retour.",
-    "video": "assets/anims/Shoot_Rifle_Release_armes.mp4",
+    "video": "assets/anims/Shoot_Pistol_Release_armes.mp4",
+    "video12": ""
+   },
+   {
+    "nom": "Shoot_Pistol_Rapid_Loop",
+    "famille": "Un pistolet",
+    "images": 36,
+    "cle": 0,
+    "boucle": true,
+    "voir": "Tirs en rafale avec un seul pistolet.",
+    "video": "assets/anims/Shoot_Pistol_Rapid_Loop_armes.mp4",
     "video12": ""
    },
    {
