@@ -1,0 +1,197 @@
+Royaume TLD	Classe TLD	Classe DAoC	Ligne DAoC	Niveau du sort	Nom DAoC	Type (code)	Cible	Damage (% niveau ou % charme)	Value (plafond)	Duree (s, 65535=permanent)	Pulse	Frequence (1/10 s)	Cout (neg = % mana)	Incantation (s)	Recharge (s)	Charme: types (AmnesiaChance)	Modele du familier (TemplateId)	Description DAoC
+La Maison	Chimiste	Sorcerer	Domination	1	Persuade Will	Charm	Enemy	100	10	65535	0	0	-25	4	0	0	0	Attempt to bring the target under the caster's control.
+La Maison	Chimiste	Sorcerer	Domination	7	Coerce Will	Charm	Enemy	100	15	65535	0	0	-25	4	0	0	0	Attempt to bring the target under the caster's control.
+La Maison	Chimiste	Sorcerer	Domination	12	Compel Will	Charm	Enemy	100	26	65535	0	0	-25	4	0	0	0	Attempt to bring the target under the caster's control.
+La Maison	Chimiste	Sorcerer	Domination	20	Control Will	Charm	Enemy	100	40	65535	0	0	-25	4	0	0	0	Attempt to bring the target under the caster's control.
+La Maison	Chimiste	Sorcerer	Domination	32	Wrest Will	Charm	Enemy	100	50	65535	0	0	-25	4	0	0	0	Attempt to bring the target under the caster's control.
+La Maison	Clairon	Minstrel	Instruments	5	Captivating Melodies	Charm	Enemy	152	76	10	1	50	0	0	0	1	0	Attempt to bring the target under the caster's control.
+La Maison	Clairon	Minstrel	Instruments	13	Enchanting Melodies	Charm	Enemy	152	76	10	1	50	0	0	0	4	0	Attempt to bring the target under the caster's control.
+La Maison	Clairon	Minstrel	Instruments	20	Attracting Melodies	Charm	Enemy	152	76	10	1	50	0	0	0	5	0	Attempt to bring the target under the caster's control.
+La Maison	Clairon	Minstrel	Instruments	28	Pleasurable Melodies	Charm	Enemy	152	76	10	1	50	0	0	0	6	0	Attempt to bring the target under the caster's control.
+La Maison	Clairon	Minstrel	Instruments	34	Enticing Melodies	Charm	Enemy	152	76	10	1	50	0	0	0	6	0	Attempt to bring the target under the caster's control.
+La Maison	Clairon	Minstrel	Instruments	41	Alluring Melodies	Charm	Enemy	152	76	10	1	50	0	0	0	6	0	Attempt to bring the target under the caster's control.
+La Maison	Ingénieur	Theurgist	Abrasion	1	Call Minor Earth Elemental	SummonTheurgistPet	Enemy	-88	10	30	0	0	-15	3	0	0	11	Summon an elemental sprit to fight for the caster briefly. Max L10
+La Maison	Ingénieur	Theurgist	Abrasion	7	Call Lesser Earth Elemental	SummonTheurgistPet	Enemy	-88	15	30	0	0	-12	3	0	0	12	Summon an elemental sprit to fight for the caster briefly. Max L15
+La Maison	Ingénieur	Theurgist	Abrasion	12	Call Earth Elemental	SummonTheurgistPet	Enemy	-88	25	30	0	0	-12	3	0	0	13	Summon an elemental sprit to fight for the caster briefly.  Max L25
+La Maison	Ingénieur	Theurgist	Abrasion	20	Call Potent Earth Elemental	SummonTheurgistPet	Enemy	-88	37	30	0	0	-12	3	0	0	14	Summon an elemental sprit to fight for the caster briefly. Max L37
+La Maison	Ingénieur	Theurgist	Abrasion	32	Call Mighty Earth Elemental	SummonTheurgistPet	Enemy	-88	50	60	0	0	-12	3	0	0	15	Summon an elemental sprit to fight for the caster briefly. Max L50
+La Maison	Ingénieur	Theurgist	Abrasion	40	Call Supreme Earth Elemental	SummonTheurgistPet	Enemy	-88	50	60	0	0	-12	3	0	0	16	Summon an elemental sprit to fight for the caster briefly. Max L50
+La Maison	Ingénieur	Theurgist	Abrasion	48	Call Earthlord	SummonTheurgistPet	Enemy	-88	50	60	0	0	-12	3	0	0	17	Summon an elemental sprit to fight for the caster briefly.  Max L50
+La Maison	Ingénieur	Theurgist	Refrigeration	1	Summon Minor Ice Spirit	SummonTheurgistPet	Enemy	-88	10	25	0	0	-15	3	0	0	18	Summon an elemental sprit to fight for the caster briefly. Max L10
+La Maison	Ingénieur	Theurgist	Refrigeration	7	Summon Lesser Ice Spirit	SummonTheurgistPet	Enemy	-88	15	25	0	0	-12	3	0	0	19	Summon an elemental sprit to fight for the caster briefly. Max L15
+La Maison	Ingénieur	Theurgist	Refrigeration	13	Summon Ice Spirit	SummonTheurgistPet	Enemy	-88	25	25	0	0	-12	3	0	0	20	Summon an elemental sprit to fight for the caster briefly. Max L25
+La Maison	Ingénieur	Theurgist	Refrigeration	18	Summon Aged Ice Spirit	SummonTheurgistPet	Enemy	-88	37	25	0	0	-12	3	0	0	21	Summon an elemental sprit to fight for the caster briefly. Max L37
+La Maison	Ingénieur	Theurgist	Refrigeration	25	Summon Elder Ice Spirit	SummonTheurgistPet	Enemy	-88	50	25	0	0	-12	3	0	0	22	Summon an elemental sprit to fight for the caster briefly. Max L50
+La Maison	Ingénieur	Theurgist	Refrigeration	32	Summon Ice Elemental	SummonTheurgistPet	Enemy	-88	50	25	0	0	-12	3	0	23	23	Summon an elemental sprit to fight for the caster briefly. Max L50
+La Maison	Ingénieur	Theurgist	Refrigeration	40	Summon Aged Ice Elemental	SummonTheurgistPet	Enemy	-88	50	25	0	0	-12	3	0	24	24	Summon an elemental sprit to fight for the caster briefly. Max L50
+La Maison	Ingénieur	Theurgist	Vapormancy	1	Call Lesser Air Sprite	SummonTheurgistPet	Enemy	-88	10	20	0	0	-15	3	0	0	26	Summon an elemental to fight for the caster. Max L10
+La Maison	Ingénieur	Theurgist	Vapormancy	7	Call Minor Air Sprite	SummonTheurgistPet	Enemy	-88	15	20	0	0	-12	3	0	0	27	Summon an elemental to fight for the caster. Max L15
+La Maison	Ingénieur	Theurgist	Vapormancy	12	Call Air Sprite	SummonTheurgistPet	Enemy	-88	25	20	0	0	-12	3	0	0	28	Summon an elemental to fight for the caster. Max L25
+La Maison	Ingénieur	Theurgist	Vapormancy	20	Call Potent Air Sprite	SummonTheurgistPet	Enemy	-88	37	20	0	0	-12	3	0	0	29	Summon an elemental to fight for the caster. Max L37
+La Maison	Ingénieur	Theurgist	Vapormancy	32	Call Mighty Air Sprite	SummonTheurgistPet	Enemy	-88	50	20	0	0	-12	3	0	0	30	Summon an elemental to fight for the caster. Max L50
+La Maison	Spirite	Cabalist	Spirit Animation	1	Amber Simulacrum	SummonSimulacrum	Self	-88	50	65535	0	0	-25	6	0	0	6	Summons a pet to serve the caster.
+La Maison	Spirite	Cabalist	Spirit Animation	3	Strengthen Spirit	StrengthBuff	Pet	0	12	1200	0	0	2	3	0	0	0	Increases target's Str by 12
+La Maison	Spirite	Cabalist	Spirit Animation	4	Improve Dexterity	DexterityBuff	Pet	0	13	1200	0	0	2	3	0	0	0	Increases target's Dex by 13
+La Maison	Spirite	Cabalist	Spirit Animation	5	Mend Simulacrum	Heal	Pet	0	31	0	0	0	4	3	0	0	0	Heals the target for 31
+La Maison	Spirite	Cabalist	Spirit Animation	6	Enhance Spirit	StrengthBuff	Pet	0	14	1200	0	0	3	3	0	0	0	Increases target's Str by 14
+La Maison	Spirite	Cabalist	Spirit Animation	7	Ruby Simulacrum	SummonSimulacrum	Self	-88	50	65535	0	0	-25	6	0	0	7	Summons a pet to serve the caster.
+La Maison	Spirite	Cabalist	Spirit Animation	8	Develop Dexterity	DexterityBuff	Pet	0	16	1200	0	0	4	3	0	0	0	Increases target's Dex by 16
+La Maison	Spirite	Cabalist	Spirit Animation	9	Patch Simulacrum	Heal	Pet	0	51	0	0	0	6	3	0	0	0	Heals the target for 51
+La Maison	Spirite	Cabalist	Spirit Animation	11	Imbue Spirit	StrengthBuff	Pet	0	18	1200	0	0	5	3	0	0	0	Increases target's Str by 18
+La Maison	Spirite	Cabalist	Spirit Animation	12	Sapphire Simulacrum	SummonSimulacrum	Self	-88	50	65535	0	0	-25	6	0	0	8	Summons a pet to serve the caster.
+La Maison	Spirite	Cabalist	Spirit Animation	13	Repair Simulacrum	Heal	Pet	0	71	0	0	0	8	3	0	0	0	Heals the target for 71
+La Maison	Spirite	Cabalist	Spirit Animation	14	Increase Dexterity	DexterityBuff	Pet	0	21	1200	0	0	7	3	0	0	0	Increases target's Dex by 21
+La Maison	Spirite	Cabalist	Spirit Animation	18	Amplify Spirit	StrengthBuff	Pet	0	24	1200	0	0	8	3	0	0	0	Increases target's Str by 24
+La Maison	Spirite	Cabalist	Spirit Animation	19	Restore Simulacrum	Heal	Pet	0	101	0	0	0	12	3	0	0	0	Heals the target for 101
+La Maison	Spirite	Cabalist	Spirit Animation	20	Emerald Simulacrum	SummonSimulacrum	Self	-88	50	65535	0	0	-25	6	0	0	9	Summons a pet to serve the caster.
+La Maison	Spirite	Cabalist	Spirit Animation	21	Enhance Dexterity	DexterityBuff	Pet	0	26	1200	0	0	10	3	0	0	0	Increases target's Dex by 26
+La Maison	Spirite	Cabalist	Spirit Animation	24	Intensify Spirit	StrengthBuff	Pet	0	29	1200	0	0	12	3	0	0	0	Increases target's Str by 29
+La Maison	Spirite	Cabalist	Spirit Animation	28	Reconstruct Simulacrum	Heal	Pet	0	146	0	0	0	17	3	0	0	0	Heals the target for 146
+La Maison	Spirite	Cabalist	Spirit Animation	31	Magnify Spirit	StrengthBuff	Pet	0	34	1200	0	0	15	3	0	0	0	Increases target's Str by 34
+La Maison	Spirite	Cabalist	Spirit Animation	32	Jade Simulacrum	SummonSimulacrum	Self	-88	50	65535	0	0	-25	6	0	0	10	Summons a pet to serve the caster.
+La Maison	Spirite	Cabalist	Spirit Animation	33	Amplify Dexterity	DexterityBuff	Pet	0	36	1200	0	0	16	3	0	0	0	Increases target's Dex by 36
+La Maison	Spirite	Cabalist	Spirit Animation	35	Reanimate Simulacrum	Heal	Pet	0	181	0	0	0	22	3	0	0	0	Heals the target for 181
+La Maison	Spirite	Cabalist	Spirit Animation	38	Augment Dexterity	DexterityBuff	Pet	0	40	1200	0	0	19	3	0	0	0	Increases target's Dex by 40
+La Maison	Spirite	Cabalist	Spirit Animation	41	Empower Spirit	StrengthBuff	Pet	0	42	1200	0	0	20	3	0	0	0	Increases target's Str by 42
+La Maison	Spirite	Cabalist	Spirit Animation	44	Rebuild Simulacrum	Heal	Pet	0	226	0	0	0	28	3	0	0	0	Heals the target for 226
+La Maison	Spirite	Cabalist	Spirit Animation	48	Magnify Dexterity	DexterityBuff	Pet	0	48	1200	0	0	24	3	0	0	0	Increases target's Dex by 48
+La Maison	Spirite	Cabalist	Vivification	1	Detect Flaw	DamageAdd	Pet	1.2	0	1200	0	0	1	3	0	0	0	Target's melee attacks do 1.2 additional damage.
+La Maison	Spirite	Cabalist	Vivification	2	Encourage Aggression	CombatSpeedBuff	Pet	0	5	1200	0	0	2	3.5	0	0	0	Increases the target's combat speed by 5%
+La Maison	Spirite	Cabalist	Vivification	3	Convert Spirit	PetConversion	Pet	0	10	0	0	0	-5	3	0	0	0	Banishes the caster's pet and reclaims 10% of its health as power
+La Maison	Spirite	Cabalist	Vivification	4	Find Flaw	DamageAdd	Pet	1.9	0	1200	0	0	2	3	0	0	0	Target's melee attacks do 1.9 additional damage.
+La Maison	Spirite	Cabalist	Vivification	7	Discover Flaw	DamageAdd	Pet	2.6	0	1200	0	0	4	3	0	0	0	Target's melee attacks do 2.6 additional damage.
+La Maison	Spirite	Cabalist	Vivification	8	Enhance Aggression	CombatSpeedBuff	Pet	0	7	1200	0	0	5	3.5	0	0	0	Increases the target's combat speed by 7%
+La Maison	Spirite	Cabalist	Vivification	10	Expose Flaw	DamageAdd	Pet	3.3	0	1200	0	0	4	3	0	0	0	Target's melee attacks do 3.3 additional damage.
+La Maison	Spirite	Cabalist	Vivification	11	Strengthen Golem	StrengthConstitutionBuff	Pet	0	27	1200	0	0	9	3	0	0	0	Increases target's Str/Con by 27
+La Maison	Spirite	Cabalist	Vivification	12	Hurry Golem	DexterityQuicknessBuff	Pet	0	28	1200	0	0	10	3	0	0	0	Increases target's Dex/Qui by 28
+La Maison	Spirite	Cabalist	Vivification	14	Amplify Aggression	CombatSpeedBuff	Pet	0	8	1200	0	0	9	3.5	0	0	0	Increases the target's combat speed by 8%
+La Maison	Spirite	Cabalist	Vivification	15	Pinpoint Flaw	DamageAdd	Pet	4.5	0	1200	0	0	7	3	0	0	0	Target's melee attacks do 4.5 additional damage.
+La Maison	Spirite	Cabalist	Vivification	18	Invigorate Golem	StrengthConstitutionBuff	Pet	0	36	1200	0	0	15	3	0	0	0	Increases target's Str/Con by 36
+La Maison	Spirite	Cabalist	Vivification	19	Animate Golem	DexterityQuicknessBuff	Pet	0	37	1200	0	0	15	3	0	0	0	Increases target's Dex/Qui by 37
+La Maison	Spirite	Cabalist	Vivification	20	Illuminate Flaw	DamageAdd	Pet	5.7	0	1200	0	0	9	3	0	0	0	Target's melee attacks do 5.7 additional damage.
+La Maison	Spirite	Cabalist	Vivification	21	Increase Aggression	CombatSpeedBuff	Pet	0	10	1200	0	0	13	3.5	0	0	0	Increases the target's combat speed by 10%
+La Maison	Spirite	Cabalist	Vivification	25	Tracker Enhancement	SpeedEnhancement	Pet	0	120	1200	0	0	15	3	0	0	0	The movement speed of the target is increased by 120%
+La Maison	Spirite	Cabalist	Vivification	26	Unveil Flaw	DamageAdd	Pet	7.2	0	1200	0	0	12	3	0	0	0	Target's melee attacks do 7.2 additional damage.
+La Maison	Spirite	Cabalist	Vivification	27	Excite Aggression	CombatSpeedBuff	Pet	0	11	1200	0	0	17	3.5	0	0	0	Increases the target's combat speed by 11%
+La Maison	Spirite	Cabalist	Vivification	29	Foritify Golem	StrengthConstitutionBuff	Pet	0	49	1200	0	0	24	3	0	0	0	Increases target's Str/Con by 49
+La Maison	Spirite	Cabalist	Vivification	31	Quicken Golem	DexterityQuicknessBuff	Pet	0	51	1200	0	0	25	3	0	0	0	Increases target's Dex/Qui by 51
+La Maison	Spirite	Cabalist	Vivification	32	Magnify Aggression	CombatSpeedBuff	Pet	0	13	1200	0	0	20	3.5	0	0	0	Increases the target's combat speed by 13%
+La Maison	Spirite	Cabalist	Vivification	34	Pierce Flaw	DamageAdd	Pet	9.1	0	1200	0	0	16	3	0	0	0	Target's melee attacks do 9.1 additional damage.
+La Maison	Spirite	Cabalist	Vivification	35	Chaser Enhancement	SpeedEnhancement	Pet	0	140	1200	0	0	22	3	0	0	0	The movement speed of the target is increased by 140%
+La Maison	Spirite	Cabalist	Vivification	39	Empower Golem	StrengthConstitutionBuff	Pet	0	61	1200	0	0	33	3	0	0	0	Increases target's Str/Con by 61
+La Maison	Spirite	Cabalist	Vivification	40	Overcharge Aggression	CombatSpeedBuff	Pet	0	15	1200	0	0	25	3.5	0	0	0	Increases the target's combat speed by 15%
+La Maison	Spirite	Cabalist	Vivification	41	Accelerate Golem	DexterityQuicknessBuff	Pet	0	63	1200	0	0	35	3	0	0	0	Increases target's Dex/Qui by 63
+La Maison	Spirite	Cabalist	Vivification	44	Exploit Flaw	DamageAdd	Pet	11.5	0	1200	0	0	22	3	0	0	0	Target's melee attacks do 11.5 additional damage.
+La Maison	Spirite	Cabalist	Vivification	45	Pursuer Enhancement	SpeedEnhancement	Pet	0	160	1200	0	0	29	3	0	0	0	The movement speed of the target is increased by 160%
+La Maison	Spirite	Cabalist	Vivification	50	Vivify Golem	StrengthConstitutionBuff	Pet	0	75	1200	0	0	43	3	0	0	0	Increases target's Str/Con by 75
+La Rivière	Guérisseur	Druid	Druid Nature Spec	1	Call Minor Nature Spirit	SummonDruidPet	Self	-75	7	65535	0	0	-25	6	0	0	43	Summons a pet to serve the caster. Max L7
+La Rivière	Guérisseur	Druid	Druid Nature Spec	7	Call Lesser Nature Spirit	SummonDruidPet	Self	-75	12	65535	0	0	-25	6	0	0	44	Summons a pet to serve the caster. Max L12
+La Rivière	Guérisseur	Druid	Druid Nature Spec	12	Call Nature Spirit	SummonDruidPet	Self	-75	20	65535	0	0	-25	6	0	0	45	Summons a pet to serve the caster. Max L20
+La Rivière	Guérisseur	Druid	Druid Nature Spec	20	Call Major Nature Spirit	SummonDruidPet	Self	-75	32	65535	0	0	-25	6	0	0	46	Summons a pet to serve the caster. Max L32
+La Rivière	Guérisseur	Druid	Druid Nature Spec	32	Call Greater Nature Spirit	SummonDruidPet	Self	-76	50	65535	0	0	-25	6	0	0	47	Summons a pet to serve the caster. Max L50
+La Rivière	Herboriste	Mentalist	Illusions	4	Illusory Enemy	Charm	Enemy	152	76	10	1	48	0	3	0	1	0	Attempt to bring the target under the caster's control.
+La Rivière	Herboriste	Mentalist	Illusions	10	Fabricated Enemy	Charm	Enemy	152	76	10	1	48	0	3	0	4	0	Attempt to bring the target under the caster's control.
+La Rivière	Herboriste	Mentalist	Illusions	17	Imaginary Enemy	Charm	Enemy	152	76	10	1	48	0	3	0	5	0	Attempt to bring the target under the caster's control.
+La Rivière	Herboriste	Mentalist	Illusions	25	Phantom Enemy	Charm	Enemy	152	76	10	1	48	0	3	0	6	0	Attempt to bring the target under the caster's control.
+La Rivière	Herboriste	Mentalist	Illusions	33	Ghostly Enemy	Charm	Enemy	152	76	10	1	48	0	3	0	7	0	Attempt to bring the target under the caster's control.
+La Rivière	Herboriste	Mentalist	Illusions	42	Dream Enemy	Charm	Enemy	152	76	10	1	48	0	3	0	0	0	Attempt to bring the target under the caster's control.
+La Rivière	Lanternier	Enchanter	Enchantment	1	Underhill Friend	SummonUnderhill	Self	-88	50	65535	0	0	-25	6	0	0	31	Summons a pet to serve the caster.
+La Rivière	Lanternier	Enchanter	Enchantment	6	Assist Ally	Heal	Pet	0	36	0	0	0	4	3	0	0	0	Heals the target for 36
+La Rivière	Lanternier	Enchanter	Enchantment	7	Underhill Companion	SummonUnderhill	Self	-88	50	65535	0	0	-25	6	0	0	32	Summons a pet to serve the caster.
+La Rivière	Lanternier	Enchanter	Enchantment	8	Support Ally	Heal	Pet	0	46	0	0	0	5	3	0	0	0	Heals the target for 46
+La Rivière	Lanternier	Enchanter	Enchantment	11	Help Ally	Heal	Pet	0	61	0	0	0	7	3	0	0	0	Heals the target for 61
+La Rivière	Lanternier	Enchanter	Enchantment	12	Underhill Ally	SummonUnderhill	Self	-88	50	65535	0	0	-25	6	0	0	33	Summons a pet to serve the caster.
+La Rivière	Lanternier	Enchanter	Enchantment	15	Invest Ally	Heal	Pet	0	81	0	0	0	9	3	0	0	0	Heals the target for 81
+La Rivière	Lanternier	Enchanter	Enchantment	20	Underhill Compatriot	SummonUnderhill	Self	-88	50	65535	0	0	-25	6	0	0	34	Summons a pet to serve the caster.
+La Rivière	Lanternier	Enchanter	Enchantment	21	Reinforce Ally	Heal	Pet	0	111	0	0	0	13	3	0	0	0	Heals the target for 111
+La Rivière	Lanternier	Enchanter	Enchantment	28	Infuse Ally	Heal	Pet	0	146	0	0	0	17	3	0	0	0	Heals the target for 146
+La Rivière	Lanternier	Enchanter	Enchantment	32	Underhill Zealot	SummonUnderhill	Self	-88	50	65535	0	0	-25	6	0	0	35	Summons a pet to serve the caster.
+La Rivière	Lanternier	Enchanter	Enchantment	35	Imbue Ally	Heal	Pet	0	181	0	0	0	22	3	0	0	0	Heals the target for 181
+La Rivière	Lanternier	Enchanter	Enchantment	44	Succor Ally	Heal	Pet	0	226	0	0	0	28	3	0	0	0	Heals the target for 226
+La Rivière	Lanternier	Enchanter	Enchantment Mastery	1	Craftiness	DexterityQuicknessBuff	Pet	0	15	1200	0	0	2	3	0	0	0	Increases pet's Dex/Qui by 15
+La Rivière	Lanternier	Enchanter	Enchantment Mastery	3	Strength of the Underhill	StrengthConstitutionBuff	Pet	0	18	1200	0	0	3	3	0	0	0	Increases pet's Str/Con by 18
+La Rivière	Lanternier	Enchanter	Enchantment Mastery	5	Subtlety	DexterityQuicknessBuff	Pet	0	21	1200	0	0	5	3	0	0	0	Increases pet's Dex/Qui by 21
+La Rivière	Lanternier	Enchanter	Enchantment Mastery	7	Vigor of the Underhill	StrengthConstitutionBuff	Pet	0	22	1200	0	0	6	3	0	0	0	Increases pet's Str/Con by 22
+La Rivière	Lanternier	Enchanter	Enchantment Mastery	9	Cunning	DexterityQuicknessBuff	Pet	0	25	1200	0	0	8	3	0	0	0	Increases pet's Dex/Qui by 25
+La Rivière	Lanternier	Enchanter	Enchantment Mastery	12	Zest of the Underhill	StrengthConstitutionBuff	Pet	0	28	1200	0	0	10	3	0	0	0	Increases pet's Str/Con by 28
+La Rivière	Lanternier	Enchanter	Enchantment Mastery	13	Slyness	DexterityQuicknessBuff	Pet	0	30	1200	0	0	11	3	0	0	0	Increases pet's Dex/Qui by 30
+La Rivière	Lanternier	Enchanter	Enchantment Mastery	18	Power of the Underhill	StrengthConstitutionBuff	Pet	0	36	1200	0	0	15	3	0	0	0	Increases pet's Str/Con by 36
+La Rivière	Lanternier	Enchanter	Enchantment Mastery	19	Trickiness	DexterityQuicknessBuff	Pet	0	37	1200	0	0	15	3	0	0	0	Increases pet's Dex/Qui by 37
+La Rivière	Lanternier	Enchanter	Enchantment Mastery	24	Vim of the Underhill	StrengthConstitutionBuff	Pet	0	43	1200	0	0	19	3	0	0	0	Increases pet's Str/Con by 43
+La Rivière	Lanternier	Enchanter	Enchantment Mastery	25	Wiliness	DexterityQuicknessBuff	Pet	0	45	1200	0	0	20	3	0	0	0	Increases pet's Dex/Qui by 45
+La Rivière	Lanternier	Enchanter	Enchantment Mastery	29	Enchanted Armor	DefensiveProc	Pet	0	14412	1200	0	20	18	3	0	0	0	Adds a chance that a spell will be cast when the target is struck in melee (heals 53)
+La Rivière	Lanternier	Enchanter	Enchantment Mastery	32	Force of the Underhill	StrengthConstitutionBuff	Pet	0	52	1200	0	0	26	3	0	0	0	Increases pet's Str/Con by 52
+La Rivière	Lanternier	Enchanter	Enchantment Mastery	33	Guile	DexterityQuicknessBuff	Pet	0	54	1200	0	0	27	3	0	0	0	Increases pet's Dex/Qui by 54
+La Rivière	Lanternier	Enchanter	Enchantment Mastery	38	Shimmering Armor	DefensiveProc	Pet	0	14413	1200	0	20	24	3	0	0	0	Adds a chance that a spell will be cast when the target is struck in melee (heals 90)
+La Rivière	Lanternier	Enchanter	Enchantment Mastery	40	Beguiling Will	PiercingMagic	Pet	0	15	1200	0	0	0	3	0	0	0	Effectiveness of the target's spells is increased by 15%. Against higher level opponents than the target, this should reduce the chance of a full resist.
+La Rivière	Lanternier	Enchanter	Enchantment Mastery	42	Fury of the Underhill	StrengthConstitutionBuff	Pet	0	64	1200	0	0	35	3	0	0	0	Increases pet's Str/Con by 64
+La Rivière	Lanternier	Enchanter	Enchantment Mastery	43	Subdolosity	DexterityQuicknessBuff	Pet	0	66	1200	0	0	36	3	0	0	0	Increases pet's Dex/Qui by 66
+La Rivière	Lanternier	Enchanter	Enchantment Mastery	49	Splendorous Armor	DefensiveProc	Pet	0	14414	1200	0	20	32	3	0	0	0	Adds a chance that a spell will be cast when the target is struck in melee.
+La Rivière	Lanternier	Enchanter	Enchantment Mastery	50	Insidious Will	PiercingMagic	Pet	0	40	1200	0	0	0	3	0	0	0	Effectiveness of the target's spells is increased by 40%. Against higher level opponents than the target, this should reduce the chance of a full resist.
+Les Brûlés	Chasseur de primes	Hunter	Beastcraft	1	Hunter's Companion	SummonHunterPet	Self	-80	7	65535	0	0	-25	0	120	0	36	Summons a pet to serve the caster.
+Les Brûlés	Chasseur de primes	Hunter	Beastcraft	1	Minor Call of Gleipnir	Charm	Enemy	82	5	65535	0	0	-25	4	0	2	0	Attempt to bring the target under the caster's control.
+Les Brûlés	Chasseur de primes	Hunter	Beastcraft	3	Influence Insect	Charm	Enemy	82	7	65535	0	0	-25	4	0	3	0	Attempt to bring the target under the caster's control.
+Les Brûlés	Chasseur de primes	Hunter	Beastcraft	7	Hunter's Pet	SummonHunterPet	Self	-80	13	65535	0	0	-25	0	120	0	37	Summons a pet to serve the caster.
+Les Brûlés	Chasseur de primes	Hunter	Beastcraft	7	Lesser Call of Gleipnir	Charm	Enemy	82	10	65535	0	0	-25	4	0	2	0	Attempt to bring the target under the caster's control.
+Les Brûlés	Chasseur de primes	Hunter	Beastcraft	9	Compel Insect	Charm	Enemy	82	14	65535	0	0	-25	4	0	3	0	Attempt to bring the target under the caster's control.
+Les Brûlés	Chasseur de primes	Hunter	Beastcraft	10	Wild Spirit	StrengthConstitutionBuff	Pet	0	18	1200	0	0	16	3	0	0	0	Decreases target's Str/Con by 18
+Les Brûlés	Chasseur de primes	Hunter	Beastcraft	13	Hunter's Ally	SummonHunterPet	Self	-80	20	65535	0	0	-25	0	120	0	38	Summons a pet to serve the caster.
+Les Brûlés	Chasseur de primes	Hunter	Beastcraft	13	Call of Gleipnir	Charm	Enemy	82	16	65535	0	0	-25	4	0	2	0	Attempt to bring the target under the caster's control.
+Les Brûlés	Chasseur de primes	Hunter	Beastcraft	15	Charm Insect	Charm	Enemy	82	18	65535	0	0	-25	4	0	3	0	Attempt to bring the target under the caster's control.
+Les Brûlés	Chasseur de primes	Hunter	Beastcraft	17	Feral Spirit	StrengthConstitutionBuff	Pet	0	23	1200	0	0	28	3	0	0	0	Decreases target's Str/Con by 23
+Les Brûlés	Chasseur de primes	Hunter	Beastcraft	20	Hunter's Protector	SummonHunterPet	Self	-80	32	65535	0	0	-25	0	120	0	39	Summons a pet to serve the caster.
+Les Brûlés	Chasseur de primes	Hunter	Beastcraft	20	Greater Call of Gleipnir	Charm	Enemy	82	25	65535	0	0	-25	4	0	2	0	Attempt to bring the target under the caster's control.
+Les Brûlés	Chasseur de primes	Hunter	Beastcraft	22	Control Insect	Charm	Enemy	82	28	65535	0	0	-25	4	0	3	0	Attempt to bring the target under the caster's control.
+Les Brûlés	Chasseur de primes	Hunter	Beastcraft	24	Furious Spirit	StrengthConstitutionBuff	Pet	0	29	1200	0	0	38	3	0	0	0	Decreases target's Str/Con by 29
+Les Brûlés	Chasseur de primes	Hunter	Beastcraft	32	Hunter's Avatar	SummonHunterPet	Self	-82	45	65535	0	0	-25	0	120	0	40	Summons a pet to serve the caster.
+Les Brûlés	Chasseur de primes	Hunter	Beastcraft	32	Superior Call of Gleipnir	Charm	Enemy	82	41	65535	0	0	-25	4	0	2	0	Attempt to bring the target under the caster's control.
+Les Brûlés	Chasseur de primes	Hunter	Beastcraft	33	Raging Spirit	StrengthConstitutionBuff	Pet	0	36	1200	0	0	54	3	0	0	0	Decreases target's Str/Con by 36
+Les Brûlés	Chasseur de primes	Hunter	Beastcraft	35	Dominate Insect	Charm	Enemy	82	41	65535	0	0	-25	4	0	3	0	Attempt to bring the target under the caster's control.
+Les Brûlés	Chasseur de primes	Hunter	Beastcraft	41	Frenzied Spirit	StrengthConstitutionBuff	Pet	0	42	1200	0	0	70	3	0	0	0	Decreases target's Str/Con by 42
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	1	Valkyrie's Agility	DexterityQuicknessBuff	Pet	0	15	1200	0	0	2	3	0	0	0	Increases target's Dex/Qui by 15
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	2	Spirit's Revenge	DamageShield	Pet	1.5	0	5	1	50	2	2.5	0	0	0	Creates a field that damages for 1.5 anyone who attacks the target in melee.
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	3	Vigor of Valhalla	StrengthConstitutionBuff	Pet	0	18	1200	0	0	3	3	0	0	0	Increases target's Str/Con by 18
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	5	Valkyrie's Nimbleness	DexterityQuicknessBuff	Pet	0	21	1200	0	0	4	3	0	0	0	Increases target's Dex/Qui by 21
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	6	Spirit's Vengeance	DamageShield	Pet	4.5	0	5	1	50	3	2.5	0	0	0	Creates a field that damages for 4.5 anyone who attacks the target in melee.
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	7	Strength of Valhalla	StrengthConstitutionBuff	Pet	0	22	1200	0	0	5	3	0	0	0	Increases target's Str/Con by 22
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	8	Valkyrie's Quickness	DexterityQuicknessBuff	Pet	0	24	1200	0	0	5	3	0	0	0	Increases target's Dex/Qui by 24
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	9	Spirit's Retaliation	DamageShield	Pet	6.8	0	5	1	50	5	2.5	0	0	0	Creates a field that damages for 6.8 anyone who attacks the target in melee.
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	10	Spirit of Melee	CombatSpeedBuff	Pet	0	7	1200	0	0	6	3.5	0	0	0	Increases the target's combat speed by 7%
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	12	Zest of Valhalla	StrengthConstitutionBuff	Pet	0	28	1200	0	0	8	3	0	0	0	Increases target's Str/Con by 28
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	13	Valkyrie's Vivacity	DexterityQuicknessBuff	Pet	0	30	1200	0	0	8	3	0	0	0	Increases target's Dex/Qui by 30
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	15	Spirit's Vendetta	DamageShield	Pet	10.5	0	5	1	50	8	2.5	0	0	0	Creates a field that damages for 10.5 anyone who attacks the target in melee.
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	16	Spirit of Attack	CombatSpeedBuff	Pet	0	9	1200	0	0	10	3.5	0	0	0	Increases the target's combat speed by 9%
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	18	Energy of Valhalla	StrengthConstitutionBuff	Pet	0	36	1200	0	0	11	3	0	0	0	Increases target's Str/Con by 36
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	19	Valkyrie's Spirit	DexterityQuicknessBuff	Pet	0	37	1200	0	0	12	3	0	0	0	Increases target's Dex/Qui by 37
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	21	Spirit of Combat	CombatSpeedBuff	Pet	0	10	1200	0	0	13	3.5	0	0	0	Increases the target's combat speed by 10%
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	22	Spirit's Reckoning	DamageShield	Pet	15.1	0	5	1	50	11	2.5	0	0	0	Creates a field that damages for 15.1 anyone who attacks the target in melee.
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	24	Vitality of Valhalla	StrengthConstitutionBuff	Pet	0	43	1200	0	0	15	3	0	0	0	Increases target's Str/Con by 43
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	25	Valkyrie's Vigilance	DexterityQuicknessBuff	Pet	0	45	1200	0	0	15	3	0	0	0	Increases target's Dex/Qui by 45
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	27	Spirit of Battle	CombatSpeedBuff	Pet	0	11	1200	0	0	17	3.5	0	0	0	Increases the target's combat speed by 11%
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	28	Hinder Prey	OffensiveProc	Pet	0	2895	1200	0	20	17	3	0	0	0	Adds a chance that a snare for 35% will be cast while the target engages in melee.
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	30	Spirit's Retribution	DamageShield	Pet	20.3	0	5	1	50	15	2.5	0	0	0	Creates a field that damages for 20.3 anyone who attacks the target in melee.
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	32	Might of Valhalla	StrengthConstitutionBuff	Pet	0	52	1200	0	0	20	3	0	0	0	Increases target's Str/Con by 52
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	33	Valkyrie's Haste	DexterityQuicknessBuff	Pet	0	54	1200	0	0	21	3	0	0	0	Increases target's Dex/Qui by 54
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	34	Spirit of War	CombatSpeedBuff	Pet	0	13	1200	0	0	21	3.5	0	0	0	Increases the target's combat speed by 13%
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	35	Tenacious Warrior Spirit	MesmerizeDurationBuff	Pet	0	30	1200	0	0	22	4	0	0	0	Mesmerisation spells cast on the target are reduced in duration by 30%
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	38	Snaring Blow	OffensiveProc	Pet	0	2896	1200	0	20	24	3	0	0	0	Adds a chance that a snare for 60% will be cast while the target engages in melee.
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	40	Spirit's Vindication	DamageShield	Pet	27.1	0	5	1	50	20	2.5	0	0	0	Creates a field that damages for 27.1 anyone who attacks the target in melee.
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	41	Spirit of Strife	CombatSpeedBuff	Pet	0	15	1200	0	0	26	3.5	0	0	0	Increases the target's combat speed by 15%
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	42	Force of Valhalla	StrengthConstitutionBuff	Pet	0	64	1200	0	0	27	3	0	0	0	Increases target's Str/Con by 64
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	43	Valkyrie's Alacrity	DexterityQuicknessBuff	Pet	0	66	1200	0	0	27	3	0	0	0	Increases target's Dex/Qui by 66
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	45	Tenacious Warrior Spirit	MesmerizeDurationBuff	Pet	0	55	1200	0	0	29	4	0	0	0	Mesmerisation spells cast on the target are reduced in duration by 55%
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	48	Hunter's Trap	OffensiveProc	Pet	0	2897	1200	0	20	31	3	0	0	0	Adds a chance that a snare for 85% will be cast while the target engages in melee.
+Les Brûlés	Fossoyeur	Spiritmaster	Spirit Enhancement	50	Spirit's Justification	DamageShield	Pet	33.9	0	5	1	50	26	2.5	0	0	0	Creates a field that damages for 33.9 anyone who attacks the target in melee.
+Les Brûlés	Fossoyeur	Spiritmaster	Summoning	1	Summon Spirit Fighter	SummonSpiritFighter	Self	-88	50	65535	0	0	-25	6	0	0	1	Summons a pet to serve the caster.
+Les Brûlés	Fossoyeur	Spiritmaster	Summoning	6	Renew Spirit	Heal	Pet	0	36	0	0	0	4	3	0	0	0	Heals the target for 36
+Les Brûlés	Fossoyeur	Spiritmaster	Summoning	7	Summon Spirit Soldier	SummonSpiritFighter	Self	-88	50	65535	0	0	-25	6	0	0	2	Summons a pet to serve the caster.
+Les Brûlés	Fossoyeur	Spiritmaster	Summoning	8	Recover Spirit	Heal	Pet	0	46	0	0	0	5	3	0	0	0	Heals the target for 46
+Les Brûlés	Fossoyeur	Spiritmaster	Summoning	11	Refresh Spirit	Heal	Pet	0	61	0	0	0	7	3	0	0	0	Heals the target for 61
+Les Brûlés	Fossoyeur	Spiritmaster	Summoning	12	Summon Spirit Swordsman	SummonSpiritFighter	Self	-88	50	65535	0	0	-25	6	0	0	3	Summons a pet to serve the caster.
+Les Brûlés	Fossoyeur	Spiritmaster	Summoning	15	Reconstitute Spirit	Heal	Pet	0	81	0	0	0	9	3	0	0	0	Heals the target for 81
+Les Brûlés	Fossoyeur	Spiritmaster	Summoning	20	Summon Spirit Warrior	SummonSpiritFighter	Self	-88	50	65535	0	0	-25	6	0	0	4	Summons a pet to serve the caster.
+Les Brûlés	Fossoyeur	Spiritmaster	Summoning	21	Replenish Spirit	Heal	Pet	0	111	0	0	0	13	3	0	0	0	Heals the target for 111
+Les Brûlés	Fossoyeur	Spiritmaster	Summoning	28	Rejuvenate Spirit	Heal	Pet	0	146	0	0	0	17	3	0	0	0	Heals the target for 146
+Les Brûlés	Fossoyeur	Spiritmaster	Summoning	32	Summon Spirit Champion	SummonSpiritFighter	Self	-88	50	65535	0	0	-25	6	0	0	5	Summons a pet to serve the caster.
+Les Brûlés	Fossoyeur	Spiritmaster	Summoning	35	Restore Spirit	Heal	Pet	0	181	0	0	0	22	3	0	0	0	Heals the target for 181
+Les Brûlés	Fossoyeur	Spiritmaster	Summoning	44	Regenerate Spirit	Heal	Pet	0	226	0	0	0	28	3	0	0	0	Heals the target for 226

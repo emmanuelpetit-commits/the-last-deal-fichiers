@@ -326,6 +326,7 @@ dialog#v3d::backdrop{background:rgba(10,10,10,.6)}
 </dialog>
 
 <script src="data.js"></script>
+<script src="assets/onglets-extra.js"></script>
 <script>
 const D = window.DONNEES;
 const $ = s => document.querySelector(s);
@@ -366,16 +367,16 @@ let etat = {f: "house"};
 function lireAdresse(){
   const f = location.hash.replace("#","").split("/")[0];
   if (f === "armures") f = "bibliotheque";
-  if (factionParId[f] || f === "animations" || f === "bibliotheque") etat.f = f;
+  if (factionParId[f] || ["animations","bibliotheque","combat","familiers"].includes(f)) etat.f = f;
 }
 function aller(f){ history.replaceState(null, "", "#" + f); lireAdresse(); tout(); }
 
 function tout(){
   document.documentElement.dataset.f = etat.f;
   const fac = factionParId[etat.f];
-  $("#tabs").innerHTML = D.factions.map(f => { const n = bilan(f.id).nouveaux.length; return `<button class="tab" role="tab" aria-selected="${f.id===etat.f}" data-f="${f.id}"><b>${esc(f.nom)}${n?` <span class="mini new">${n} à prendre</span>`:""}</b><span>${esc(f.fr)} · DAoC ${esc(f.daoc)}</span></button>`; }).join("") + `<button class="tab" role="tab" aria-selected="${etat.f==="animations"}" data-f="animations"><b>Animations${pris[D.anims.id]?"":' <span class="mini new">nouveau</span>'}</b><span>Combat · pour toutes les factions</span></button>` + (() => { const n = D.armuresPretes.filter(a => !pris[a.id]).length + D.bibli.pieces.filter(x => !pris[x.id]).length; return `<button class="tab" role="tab" aria-selected="${etat.f==="bibliotheque"}" data-f="bibliotheque"><b>Bibliothèque de pièces${n?` <span class="mini new">${n} à prendre</span>`:""}</b><span>${D.bibli.pieces.length} pièces validées · 3 factions</span></button>`; })();
+  $("#tabs").innerHTML = D.factions.map(f => { const n = bilan(f.id).nouveaux.length; return `<button class="tab" role="tab" aria-selected="${f.id===etat.f}" data-f="${f.id}"><b>${esc(f.nom)}${n?` <span class="mini new">${n} à prendre</span>`:""}</b><span>${esc(f.fr)} · DAoC ${esc(f.daoc)}</span></button>`; }).join("") + `<button class="tab" role="tab" aria-selected="${etat.f==="animations"}" data-f="animations"><b>Animations${pris[D.anims.id]?"":' <span class="mini new">nouveau</span>'}</b><span>Combat · pour toutes les factions</span></button>` + (() => { const n = D.armuresPretes.filter(a => !pris[a.id]).length + D.bibli.pieces.filter(x => !pris[x.id]).length; return `<button class="tab" role="tab" aria-selected="${etat.f==="bibliotheque"}" data-f="bibliotheque"><b>Bibliothèque de pièces${n?` <span class="mini new">${n} à prendre</span>`:""}</b><span>${D.bibli.pieces.length} pièces validées · 3 factions</span></button>`; })() + `<button class="tab" role="tab" aria-selected="${etat.f==="combat"}" data-f="combat"><b>Test de combat mobile${pris[EXTRA.combat.id]?"":' <span class="mini new">nouveau</span>'}</b><span>Jouer · rapport · versions</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="familiers"}" data-f="familiers"><b>Familiers${pris[EXTRA.familiers.id]?"":' <span class="mini new">nouveau</span>'}</b><span>9 classes · étude DAoC</span></button>`;
   $("#tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { aller(b.dataset.f); window.scrollTo({top:0}); });
-  if (etat.f === "animations") ficheAnims(); else if (etat.f === "bibliotheque") ficheBibli(); else fiche(fac);
+  if (etat.f === "animations") ficheAnims(); else if (etat.f === "bibliotheque") ficheBibli(); else if (etat.f === "combat") ficheCombat(); else if (etat.f === "familiers") ficheFamiliers(); else fiche(fac);
   $("#maj").textContent = "Mis à jour le " + D.maj + ". Ce qui est gris est mémorisé dans ton navigateur.";
   $("#drive").href = D.driveRacine;
 }

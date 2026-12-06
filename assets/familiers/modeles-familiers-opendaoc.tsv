@@ -1,0 +1,63 @@
+Classe TLD	TemplateId	Nom DAoC	Taille (Size, 50=normal)	Vitesse max	Modeles client DAoC	Capacites	Sorts et effets du familier	Parade %	Esquive %
+Spirite	6	amber simulacrum	42	200	241		Pet Stun Base ; Pet Con Buff	0	0
+Spirite	7	ruby simulacrum	44	200	242		Pet Damage Add ; Pet Fire DD	0	0
+Spirite	8	sapphire simulacrum	46	200	243		Pet Lifetap Proc base	0	0
+Spirite	9	emerald simulacrum	48	200	244		Pet DOT ; Pet Disease Proc	0	0
+Spirite	10	jade simulacrum	50	200	244		Pet Damage Shield	0	0
+Guérisseur	43	wolf cub	35	200	102			0	0
+Guérisseur	43	lynx cub	35	200	133			0	10
+Guérisseur	43	bear cub	35	200	101			0	0
+Guérisseur	43	minor nature spirit	35	200	1910			0	0
+Guérisseur	44	wolf youth	40	200	102		Pet AF Buff	0	0
+Guérisseur	44	lynx youth	40	200	133		Pet AF Buff	0	10
+Guérisseur	44	bear youth	40	200	101		Pet AF Buff	0	0
+Guérisseur	44	lesser nature spirit	40	200	1910		Pet AF Buff	0	0
+Guérisseur	45	wolf adolescent	50	200	102		Pet AF Buff ; Pet StrCon Buff	0	0
+Guérisseur	45	lynx adolescent	50	200	133		Pet AF Buff ; Pet StrCon Buff	0	10
+Guérisseur	45	bear adolescent	50	200	101		Pet AF Buff ; Pet StrCon Buff	0	0
+Guérisseur	45	nature spirit	50	200	1910		Pet AF Buff ; Pet StrCon Buff	0	0
+Guérisseur	46	wolf adult	55	200	102		Pet AF Buff ; Pet StrCon Buff ; Pet Stun Base	0	0
+Guérisseur	46	lynx adult	55	200	133		Pet AF Buff ; Pet StrCon Buff ; Pet Stun Base	0	10
+Guérisseur	46	bear adult	55	200	101		Pet AF Buff ; Pet StrCon Buff ; Pet Stun Base	0	0
+Guérisseur	46	major nature spirit	55	200	1910		Pet AF Buff ; Pet StrCon Buff ; Pet Stun Base	0	0
+Guérisseur	47	wolf patriarch	60	200	102		Pet AF Buff ; Pet StrCon Buff ; Pet Stun Base ; Pet Bladeturn Base	0	0
+Guérisseur	47	lynx patriarch	60	200	133		Pet AF Buff ; Pet StrCon Buff ; Pet Stun Base ; Pet Bladeturn Base	0	10
+Guérisseur	47	bear patriarch	60	200	101		Pet AF Buff ; Pet StrCon Buff ; Pet Stun Base ; Pet Bladeturn Base	0	0
+Guérisseur	47	greater nature spirit	60	200	1910		Pet AF Buff ; Pet StrCon Buff ; Pet Stun Base ; Pet Bladeturn Base	0	0
+Lanternier	31	underhill friend	50	200	318;319;320;321;322;323;324;325;326;327;			0	0
+Lanternier	32	underhill companion	50	200	318;319;320;321;322;323;324;325;326;327;		Cold DD with Snare	0	0
+Lanternier	33	underhill ally	50	200	318;319;320;321;322;323;324;325;326;327;		Pet Hot ; Pet Heal	0	0
+Lanternier	34	underhill compatriot	50	200	318;319;320;321;322;323;324;325;326;327;		Pet AF Buff	0	0
+Lanternier	35	underhill zealot	50	200	318;319;320;321;322;323;324;325;326;327;		Pet DD-Debuff Zealot	0	0
+Chasseur de primes	36	hunter's companion	50	200	648			0	0
+Chasseur de primes	37	hunter's pet	55	200	648			0	0
+Chasseur de primes	38	hunter's ally	58	200	648			0	0
+Chasseur de primes	39	hunter's protector	60	200	648			0	0
+Chasseur de primes	40	hunter's avatar	60	200	648			0	0
+Chasseur de primes	41	hunter's elder protector	60	200	648			0	0
+Chasseur de primes	42	hunter's elder avatar	60	200	648			0	0
+Fossoyeur	1	spirit fighter	50	200	137;145;169;177;185;193			0	0
+Fossoyeur	2	spirit soldier	50	200	137;145;169;177;185;193	Intercept|1	Pet Stun Base	10	0
+Fossoyeur	3	spirit swordsman	50	200	137;145;169;177;185;193	Intercept|1	Pet Stun Base ; Pet-Cold-DD-Proc base	10	0
+Fossoyeur	4	spirit warrior	50	200	137;145;169;177;185;193	Intercept|1	Pet Stun Base ; Pet-Cold-DD-Proc base ; Pet Lifetap Proc base	10	0
+Fossoyeur	5	spirit champion	50	200	137;145;169;177;185;193	Intercept|1	Pet Stun Base ; Pet-Cold-DD-Proc base ; Pet Lifetap Proc base ; Pet Bladeturn Base	10	0
+Ingénieur (vapeur)	26	air spirit	20	300	114	RootImmunity|1;MezzImmunity|1	Theurg Air Pet Stun	0	0
+Ingénieur (vapeur)	27	air beast	30	300	114	RootImmunity|1;MezzImmunity|1	Theurg Air Pet Stun	0	0
+Ingénieur (vapeur)	28	air creature	40	300	114	RootImmunity|1;MezzImmunity|1	Theurg Air Pet Stun	0	0
+Ingénieur (vapeur)	29	air being	50	300	114	RootImmunity|1;MezzImmunity|1	Theurg Air Pet Stun	0	0
+Ingénieur (vapeur)	30	greater air spirit	60	300	114	RootImmunity|1;MezzImmunity|1	Theurg Air Pet Stun	0	0
+Ingénieur (terre)	11	earth spirit	20	272	124	RootImmunity|1;MezzImmunity|1		0	0
+Ingénieur (terre)	12	earth beast	30	302	124	RootImmunity|1;MezzImmunity|1		0	0
+Ingénieur (terre)	13	earth creature	40	334	124	RootImmunity|1;MezzImmunity|1		0	0
+Ingénieur (terre)	14	earth being	50	365	124	RootImmunity|1;MezzImmunity|1		0	0
+Ingénieur (terre)	15	greater earth spirit	50	397	125	RootImmunity|1;MezzImmunity|1		0	0
+Ingénieur (terre)	16	supreme earth elemental	60	429	125	RootImmunity|1;MezzImmunity|1		0	0
+Ingénieur (terre)	17	earthlord	65	557	125	RootImmunity|1;MezzImmunity|1		0	0
+Ingénieur (glace)	18	minor ice beast	30	200	126	RootImmunity|1;MezzImmunity|1	Cold DD with Snare	0	0
+Ingénieur (glace)	19	lesser ice beast	55	200	126	RootImmunity|1;MezzImmunity|1	Cold DD with Snare	0	0
+Ingénieur (glace)	20	ice creature	60	200	126	RootImmunity|1;MezzImmunity|1	Cold DD with Snare	0	0
+Ingénieur (glace)	21	ice being	65	200	126	RootImmunity|1;MezzImmunity|1	Cold DD with Snare	0	0
+Ingénieur (glace)	22	elder ice spirit	70	200	126	RootImmunity|1;MezzImmunity|1	Cold DD with Snare	0	0
+Ingénieur (glace)	23	ice elemental	70	200	126	RootImmunity|1;MezzImmunity|1	Cold DD with Snare	0	0
+Ingénieur (glace)	24	aged ice elemental	75	200	126	RootImmunity|1;MezzImmunity|1	Cold DD with Snare	0	0
+Ingénieur (glace)	25	greater ice elemental	75	200	126	RootImmunity|1;MezzImmunity|1	Cold DD with Snare	0	0
