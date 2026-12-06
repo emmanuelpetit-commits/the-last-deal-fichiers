@@ -3802,12 +3802,12 @@ window.DONNEES = {
   "Si tu changes de matériau dans three.js, recopie normalMap ET normalScale."
  ],
  "anims": {
-  "id": "anims:v5",
+  "id": "anims:v6",
   "fichier": "the-last-deal_animations_sorts.glb",
   "glb": "assets/anims/the-last-deal_animations_sorts.glb",
-  "contenu": "69 clips + Idle_Loop (fusils remplacés par les pistolets, gardes à deux mains)",
+  "contenu": "65 clips + Idle_Loop (deux pistolets à la place des fusils, gardes à deux mains)",
   "taille": "3,2 Mo",
-  "total": 62,
+  "total": 58,
   "clips": [
    {
     "nom": "Cast_Aim_Start",
@@ -4277,46 +4277,6 @@ window.DONNEES = {
     "boucle": true,
     "voir": "Bam, bam, bam : tirs alternés, droite images 0/12/24, gauche 6/18/30.",
     "video": "assets/anims/Shoot_Pistols_Rapid_Loop_armes.mp4",
-    "video12": ""
-   },
-   {
-    "nom": "Shoot_Pistol_Start",
-    "famille": "Un pistolet",
-    "images": 9,
-    "cle": null,
-    "boucle": false,
-    "voir": "Le pistolet monte, tenu à deux mains.",
-    "video": "assets/anims/Shoot_Pistol_Start_armes.mp4",
-    "video12": ""
-   },
-   {
-    "nom": "Shoot_Pistol_Loop",
-    "famille": "Un pistolet",
-    "images": 90,
-    "cle": null,
-    "boucle": true,
-    "voir": "Visée tenue, pistolet à deux mains.",
-    "video": "assets/anims/Shoot_Pistol_Loop_armes.mp4",
-    "video12": ""
-   },
-   {
-    "nom": "Shoot_Pistol_Release",
-    "famille": "Un pistolet",
-    "images": 11,
-    "cle": 3,
-    "boucle": false,
-    "voir": "Coup parti image 3, recul, retour.",
-    "video": "assets/anims/Shoot_Pistol_Release_armes.mp4",
-    "video12": ""
-   },
-   {
-    "nom": "Shoot_Pistol_Rapid_Loop",
-    "famille": "Un pistolet",
-    "images": 36,
-    "cle": 0,
-    "boucle": true,
-    "voir": "Tirs en rafale avec un seul pistolet.",
-    "video": "assets/anims/Shoot_Pistol_Rapid_Loop_armes.mp4",
     "video12": ""
    },
    {
