@@ -340,6 +340,7 @@ function fichiersFaction(f){
   for (const o of D.objets.filter(o => o.faction === f))
     out.push(o.etat === "pret" ? {id: o.id, drive: o.drive, pret: true} : {id: o.id, pret: false});
   for (const a of D.armuresPretes.filter(a => a.faction === f)) out.push({id: a.id, url: a.zip, pret: true});
+  for (const pc of D.bibli.pieces.filter(x => x.faction === f)) out.push({id: pc.id, url: pc.glb, pret: true});
   return out;
 }
 function bilan(f){
@@ -352,16 +353,17 @@ let etat = {f: "house"};
 
 function lireAdresse(){
   const f = location.hash.replace("#","").split("/")[0];
-  if (factionParId[f] || f === "animations" || f === "armures") etat.f = f;
+  if (f === "armures") f = "bibliotheque";
+  if (factionParId[f] || f === "animations" || f === "bibliotheque") etat.f = f;
 }
 function aller(f){ history.replaceState(null, "", "#" + f); lireAdresse(); tout(); }
 
 function tout(){
   document.documentElement.dataset.f = etat.f;
   const fac = factionParId[etat.f];
-  $("#tabs").innerHTML = D.factions.map(f => { const n = bilan(f.id).nouveaux.length; return `<button class="tab" role="tab" aria-selected="${f.id===etat.f}" data-f="${f.id}"><b>${esc(f.nom)}${n?` <span class="mini new">${n} à prendre</span>`:""}</b><span>${esc(f.fr)} · DAoC ${esc(f.daoc)}</span></button>`; }).join("") + `<button class="tab" role="tab" aria-selected="${etat.f==="animations"}" data-f="animations"><b>Animations${pris[D.anims.id]?"":' <span class="mini new">nouveau</span>'}</b><span>Combat · pour toutes les factions</span></button>` + (() => { const n = D.armuresPretes.filter(a => !pris[a.id]).length; return `<button class="tab" role="tab" aria-selected="${etat.f==="armures"}" data-f="armures"><b>Armures${n?` <span class="mini new">${n} à prendre</span>`:""}</b><span>${D.armuresPretes.length} armures validées · 3 factions</span></button>`; })();
+  $("#tabs").innerHTML = D.factions.map(f => { const n = bilan(f.id).nouveaux.length; return `<button class="tab" role="tab" aria-selected="${f.id===etat.f}" data-f="${f.id}"><b>${esc(f.nom)}${n?` <span class="mini new">${n} à prendre</span>`:""}</b><span>${esc(f.fr)} · DAoC ${esc(f.daoc)}</span></button>`; }).join("") + `<button class="tab" role="tab" aria-selected="${etat.f==="animations"}" data-f="animations"><b>Animations${pris[D.anims.id]?"":' <span class="mini new">nouveau</span>'}</b><span>Combat · pour toutes les factions</span></button>` + (() => { const n = D.armuresPretes.filter(a => !pris[a.id]).length + D.bibli.pieces.filter(x => !pris[x.id]).length; return `<button class="tab" role="tab" aria-selected="${etat.f==="bibliotheque"}" data-f="bibliotheque"><b>Bibliothèque de pièces${n?` <span class="mini new">${n} à prendre</span>`:""}</b><span>${D.bibli.pieces.length} pièces validées · 3 factions</span></button>`; })();
   $("#tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { aller(b.dataset.f); window.scrollTo({top:0}); });
-  if (etat.f === "animations") ficheAnims(); else if (etat.f === "armures") ficheArmures(); else fiche(fac);
+  if (etat.f === "animations") ficheAnims(); else if (etat.f === "bibliotheque") ficheBibli(); else fiche(fac);
   $("#maj").textContent = "Mis à jour le " + D.maj + ". Ce qui est gris est mémorisé dans ton navigateur.";
   $("#drive").href = D.driveRacine;
 }
@@ -401,13 +403,13 @@ function carteArme(o){
 
 function carteArmure(a, fac){
   const ok = pris[a.id];
-  return `<div class="arme pret armure ${ok?"pris-ok":""}" data-id="${a.id}"><div class="vue" data-rendu="${a.rendu}" data-dessin="${a.dessin}"><div class="seg"><button aria-pressed="true" data-v="dessin">Dessin et 3D</button><button aria-pressed="false" data-v="rendu">3D</button></div><img class="dessin" src="${a.dessin}" alt="Armure ${esc(a.nom)} : dessin et 3D" loading="lazy"></div>
+  return `<div class="arme pret armure ${ok?"pris-ok":""}" data-id="${a.id}"><div class="vue" data-rendu="${a.rendu}" data-dessin="${a.dessin}"><div class="seg"><button aria-pressed="true" data-v="dessin">${esc(a.vueNom||"Dessin et 3D")}</button><button aria-pressed="false" data-v="rendu">3D</button></div><img class="dessin" src="${a.dessin}" alt="Armure ${esc(a.nom)} : dessin et 3D" loading="lazy"></div>
     <div class="h"><span class="num">N${a.niveau}</span><div><span class="g">Palier ${a.palier} · ${esc(a.corps)}</span><b>${esc(a.nom)}</b></div></div>
     <span class="tag daoc">DAoC : ${esc(a.daoc)}</span>
     <p class="fn" style="margin:0">${esc(a.pieces)}. ${a.triangles} triangles tout équipé.</p>
     <span class="fn">${esc(a.fichier)} · ${a.taille} (pièces séparées + tout équipé)</span>
     <div class="acts"><button class="btn sm" data-3d="${a.glb}" data-t="${esc(fac.nom+" · armure "+a.nom)}">Voir en 3D</button><a class="btn sm pri" href="${a.zip}" download data-pris="${a.id}">⬇ Télécharger</a></div>
-    <div class="liens"><a href="${a.planche}" target="_blank" rel="noopener">Planche : chaque pièce de face, gauche, dos, droite</a></div>
+    <div class="liens"><a href="${a.planche}" target="_blank" rel="noopener">${esc(a.plancheNom||"Planche")}</a></div>
     ${ok?`<span class="etat">✓ Téléchargé le ${dateCourte(ok)}</span>`:""}</div>`;
 }
 
@@ -434,7 +436,7 @@ function fiche(fac){
       </div>
       <button class="btn pri" id="toutPrendre" ${b.nouveaux.length?"":"disabled"}>⬇ ${b.nouveaux.length ? "Télécharger les " + b.nouveaux.length + " nouveaux" : "Rien de nouveau"}</button>
     </div>
-    <div class="ancres"><a data-go="corps">Corps</a>${arms.length?'<a data-go="armures">Armures</a>':""}<a data-go="armes">Armes et accessoires</a><a data-go="classes">Classes</a></div>
+    <div class="ancres"><a data-go="corps">Corps</a>${arms.length?'<a data-go="armures">Armure</a>':""}<a data-go="armes">Armes et accessoires</a><a data-go="classes">Classes</a></div>
   </div>`;
 
   // Corps
@@ -448,9 +450,8 @@ function fiche(fac){
 
   // Armures
   if (arms.length) {
-    const manque = fac.armures.filter(x => !arms.some(a => a.niveau === x.niveau));
-    h += `<section class="bloc" id="armures"><h2>Armures · palier 1</h2>
-    <div class="planche"><p><b>Une pièce par emplacement</b> (tête, torse, bras, mains, jambes, pieds, et épaulières à part en N3 et N4), skinnées sur le squelette du corps. La peau cachée sous chaque pièce est effacée. Les triangles tout équipé sont indiqués sur chaque carte. Faites sur l'humain homme ; les autres corps viendront ensuite.${manque.length?" Encore en production : "+manque.map(x => "N"+x.niveau+" "+esc(x.nom)).join(", ")+".":""}</p></div>
+    h += `<section class="bloc" id="armures"><h2>Armure gardée</h2>
+    <div class="planche"><p><b>Les armures se construisent maintenant pièce par pièce</b> dans l'onglet <a href="#bibliotheque">Bibliothèque de pièces</a>. Ici, seule l'armure déjà validée et gardée telle quelle.</p></div>
     <div class="armures2">${arms.map(a => carteArmure(a, fac)).join("")}</div></section>`;
   }
 
@@ -467,19 +468,41 @@ function fiche(fac){
   brancher();
 }
 
-function ficheArmures(){
-  const tot = D.armuresPretes.length, nv = D.armuresPretes.filter(a => !pris[a.id]);
-  let h = `<div class="tete"><h1>Armures</h1>
-    <div class="tags"><span class="tag">${tot} armures validées par Emmanuel</span><span class="tag">Palier 1 · humain homme</span></div>
-    <div class="planche"><p><b>Toutes les armures validées, faction par faction.</b> Chaque zip contient l'armure tout équipée, chaque pièce seule (skinnée sur le squelette du corps, 65 os) et le corps sous chaque pièce avec la peau cachée effacée. Les clips d'animation sont ceux du corps. Une armure apparaît ici dès qu'Emmanuel la valide.</p></div>
-    <div class="ancres">${D.factions.filter(f => D.armuresPretes.some(a => a.faction === f.id)).map(f => `<a data-go="arm-${f.id}">${esc(f.nom)}</a>`).join("")}</div>
+function cartePiece(pc){
+  const ok = pris[pc.id];
+  const vues = [["dessin","Dessin"],["photo","Photo"],["rendu","3D"]].filter(([k]) => pc[k]);
+  const prem = pc.rendu ? "rendu" : (vues[0] || [""])[0];
+  const seg = vues.length > 1 ? `<div class="seg">${vues.map(([k, n]) => `<button aria-pressed="${k===prem}" data-v="${k}">${n}</button>`).join("")}</div>` : "";
+  return `<div class="arme pret ${ok?"pris-ok":""}" data-id="${pc.id}"><div class="vue" data-rendu="${pc.rendu||""}" data-dessin="${pc.dessin||""}" data-photo="${pc.photo||""}">${seg}${prem?`<img src="${pc[prem]}" alt="${esc(pc.nom)}" loading="lazy">`:""}</div>
+    <div class="h"><div><span class="g">${esc(pc.matiere||"")}</span><b>${esc(pc.nom)}</b></div></div>
+    ${pc.armures && pc.armures.length ? `<div class="qui">${pc.armures.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
+    <span class="fn">${esc(pc.fichier)} · ${pc.taille}${pc.tris?` · ${pc.tris} triangles`:""}</span>
+    <div class="acts"><button class="btn sm" data-3d="${pc.glb}" data-t="${esc(pc.nom)}" data-objet="1">Voir en 3D</button><a class="btn sm pri" href="${pc.glb}" download data-pris="${pc.id}">⬇ Télécharger</a></div>
+    <div class="liens">${pc.planche?`<a href="${pc.planche}" target="_blank" rel="noopener">Planche : 4 vues et gros plan</a>`:""}${pc.video?`<a href="${pc.video}" target="_blank" rel="noopener">Vidéo</a>`:""}</div>
+    ${ok?`<span class="etat">✓ Téléchargé le ${dateCourte(ok)}</span>`:""}</div>`;
+}
+
+function ficheBibli(){
+  const P = D.bibli.pieces;
+  let h = `<div class="tete"><h1>Bibliothèque de pièces</h1>
+    <div class="tags"><span class="tag">${P.length} pièces validées</span><span class="tag">Par faction, puis par emplacement</span></div>
+    <div class="planche"><p><b>Une pièce = un objet</b> (chapeau, épaulière, gant long, plastron, veste, pantalon, bottes, ceinture, cape...). Chaque pièce est validée seule par Emmanuel, d'après le dessin validé, puis réutilisée par toutes les armures et toutes les classes qui la portent. Chaque .glb est une pièce seule, skinnée sur le squelette du corps (65 os). Les armures (N1, N2...) qui utilisent la pièce sont indiquées sous son nom. Une pièce apparaît ici dès qu'elle est validée.</p></div>
+    <div class="ancres"><a data-go="gardee">Armure gardée</a>${D.factions.map(f => `<a data-go="bib-${f.id}">${esc(f.nom)}</a>`).join("")}</div>
   </div>`;
+  h += `<section class="bloc" id="gardee"><h2>Armure gardée telle quelle</h2>`;
   for (const fac of D.factions) {
-    const arms = D.armuresPretes.filter(a => a.faction === fac.id).sort((x, y) => x.niveau - y.niveau).map(a => ({...a, daoc: (fac.armures.find(x => x.niveau === a.niveau) || {}).daoc || ""}));
-    const manque = fac.armures.filter(x => !arms.some(a => a.niveau === x.niveau));
-    h += `<section class="bloc" id="arm-${fac.id}"><h2>${esc(fac.nom)} · armures palier 1</h2>`;
-    h += arms.length ? `<div class="armures2">${arms.map(a => carteArmure(a, fac)).join("")}</div>` : "";
-    if (manque.length) h += `<p class="fn">Encore en production : ${manque.map(x => "N" + x.niveau + " " + esc(x.nom)).join(", ")}.</p>`;
+    const arms = D.armuresPretes.filter(a => a.faction === fac.id).map(a => ({...a, daoc: (fac.armures.find(x => x.niveau === a.niveau) || {}).daoc || ""}));
+    if (arms.length) h += `<div class="armures2">${arms.map(a => carteArmure(a, fac)).join("")}</div>`;
+  }
+  h += `</section>`;
+  for (const fac of D.factions) {
+    const pf = P.filter(x => x.faction === fac.id);
+    h += `<section class="bloc" id="bib-${fac.id}"><h2>${esc(fac.nom)} · ${pf.length} pièce${pf.length>1?"s":""}</h2>`;
+    for (const e of D.bibli.emplacements) {
+      const l = pf.filter(x => x.emplacement === e.id);
+      h += `<h3 style="margin:14px 0 6px;font-size:15px">${esc(e.nom)}</h3>`;
+      h += l.length ? `<div class="armes">${l.map(cartePiece).join("")}</div>` : `<p class="fn">◌ En cours de production</p>`;
+    }
     h += `</section>`;
   }
   $("#fiche").innerHTML = h;
