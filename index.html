@@ -430,7 +430,7 @@ function blocHolster(o){
   const ok = pris[h.id];
   return `<div class="holster ${ok?"pris-ok":""}"><div class="hh"><b>+ ${esc(h.nom)}</b><a class="lis-point" href="${h.lisezmoi}" target="_blank" rel="noopener" title="Comment et quand afficher les holsters, par-dessus pantalon et armures, tailles par race"><span class="pt"></span>Lis-moi</a></div>
     <p>Livrés avec les revolvers, un par cuisse. Les revolvers y sont rangés hors tir.</p>
-    <img src="${h.image}" alt="Holsters de cuisse portés par un humain, revolvers rangés" loading="lazy">
+    <img src="${h.image}" alt="Holsters de cuisse portés, revolvers rangés" loading="lazy">
     <span class="fn">${esc(h.fichier)} · ${h.taille}</span>
     <div class="acts"><button class="btn sm" data-3d="${h.glb}" data-t="${esc(h.nom)}" data-objet="1">Voir en 3D</button><a class="btn sm pri" href="${lienDrive(h.drive)}" target="_blank" rel="noopener" data-pris="${h.id}">⬇ Télécharger</a></div>
     <div class="liens"><a href="${h.json}" download>⬇ ${esc(h.json.split("/").pop())}</a><a href="${h.lisezmoi}" download>⬇ LISEZ-MOI-CLAUDE_holsters.md</a><a href="${voirDrive(h.lisezmoiDrive)}" target="_blank" rel="noopener">dans le Drive</a></div>

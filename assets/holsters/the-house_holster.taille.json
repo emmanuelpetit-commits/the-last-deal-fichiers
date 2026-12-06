@@ -1,20 +1,24 @@
 {
- "objet": "Holster de cuisse (paire, un par cuisse)",
+ "objet": "Holster de cuisse simple v2 (paire, un par cuisse)",
  "faction": "The House",
  "fichier": "the-house_holster.glb",
- "taille_livree_m": 0.4,
- "note_taille": "hauteur totale avec la sangle, livré pour un revolver à l'échelle 1 (revolver 30 cm)",
- "regle_echelle": "échelle du holster = échelle du revolver de ce corps (même nombre), donc le revolver rentre toujours. Le fil des animations mesure cette échelle par la main (humain homme 1,17 ; Ramure homme 1,37 ; Fouisseur homme 1,10).",
+ "taille_livree_m": 0.36,
+ "note_taille": "hauteur totale avec la boucle de ceinture, pour un revolver à l'échelle 1 (30 cm)",
+ "regle_echelle": "échelle du holster = échelle du revolver de ce corps (mesurée par la main), le revolver rentre toujours",
  "paire": {
-  "cuisse_gauche": "os thigh_l, le .glb en miroir sur l'axe Z (échelle z = -1) : face décorée vers l'extérieur, crosse vers l'arrière",
-  "cuisse_droite": "os thigh_r, le .glb tourné de 180° autour de Y (pas de miroir)"
+  "cuisse_gauche": "os thigh_l, .glb en miroir sur Z (échelle z = -1)",
+  "cuisse_droite": "os thigh_r, .glb tourné de 180° autour de Y"
+ },
+ "placement": {
+  "haut_du_holster": "5 cm × échelle SOUS l'origine de thigh_* (pour que la main au repos ne passe pas sur la crosse)",
+  "ecart": "collé au côté extérieur de la cuisse mesuré 17 cm × échelle sous la hanche ; + épaisseur de la jambière portée (voir LISEZ-MOI)"
  },
  "revolver_range": {
-  "repere": "repère du holster (avant échelle), le revolver est enfant du holster",
+  "repere": "repère du holster avant échelle (revolver enfant du holster)",
   "position": [
    0,
-   0.125,
-   0.18
+   0.15,
+   0.17
   ],
   "rotation_euler_deg_YXZ": [
    -85,
@@ -22,57 +26,164 @@
    0
   ],
   "echelle": 1,
-  "sens": "canon vers le bas dans l'étui, barillet à l'ouverture, crosse qui dépasse vers l'arrière"
+  "sens": "canon en bas, crosse dégagée vers l'arrière, rien au-dessus"
  },
- "pose_humain_homme_echelle_1_17": {
-  "note": "calculé sur l'humain homme de The House, clip Idle_Loop image 0, marge 3 cm. Valeurs locales à l'os, à recalculer pour les autres corps avec scripts/holperso.html.",
-  "gauche": {
-   "os": "thigh_l",
-   "position_locale": [
-    0.0903,
-    0.4215,
-    0.1978
-   ],
-   "quaternion_local": [
-    -0.10773,
-    -0.18913,
-    0.97161,
-    -0.0927
-   ],
-   "echelle_locale": [
-    -1.17,
-    1.17,
-    1.17
-   ],
-   "crosse_locale_os": [
-    0.1282,
-    0.0959,
-    0.2347
-   ]
+ "poses_calculees_Idle_Loop_image0": {
+  "humain homme": {
+   "echelle": 1.17,
+   "faction_essayee": "the-house",
+   "gauche": {
+    "os": "thigh_l",
+    "position_locale": [
+     0.0792,
+     0.464,
+     0.2139
+    ],
+    "quaternion_local": [
+     -0.10773,
+     -0.18913,
+     0.97161,
+     -0.0927
+    ],
+    "echelle_locale": [
+     -1.17,
+     1.17,
+     1.17
+    ],
+    "crosse_locale_os": [
+     0.1256,
+     0.1164,
+     0.23
+    ]
+   },
+   "droite": {
+    "os": "thigh_r",
+    "position_locale": [
+     -0.1006,
+     0.5065,
+     -0.1068
+    ],
+    "quaternion_local": [
+     -0.12129,
+     0.06737,
+     0.98474,
+     0.10502
+    ],
+    "echelle_locale": [
+     1.17,
+     1.1701,
+     1.1701
+    ],
+    "crosse_locale_os": [
+     -0.2041,
+     0.2173,
+     0.0634
+    ]
+   }
   },
-  "droite": {
-   "os": "thigh_r",
-   "position_locale": [
-    -0.1118,
-    0.4613,
-    -0.102
-   ],
-   "quaternion_local": [
-    -0.12129,
-    0.06737,
-    0.98474,
-    0.10502
-   ],
-   "echelle_locale": [
-    1.17,
-    1.1701,
-    1.1701
-   ],
-   "crosse_locale_os": [
-    -0.2114,
-    0.2023,
-    0.0763
-   ]
+  "Ramure homme": {
+   "echelle": 1.37,
+   "faction_essayee": "the-river",
+   "gauche": {
+    "os": "thigh_l",
+    "position_locale": [
+     0.0859,
+     0.5425,
+     0.2484
+    ],
+    "quaternion_local": [
+     -0.10776,
+     -0.18883,
+     0.97167,
+     -0.09267
+    ],
+    "echelle_locale": [
+     -1.37,
+     1.37,
+     1.37
+    ],
+    "crosse_locale_os": [
+     0.1402,
+     0.1354,
+     0.2675
+    ]
+   },
+   "droite": {
+    "os": "thigh_r",
+    "position_locale": [
+     -0.1054,
+     0.5905,
+     -0.1221
+    ],
+    "quaternion_local": [
+     -0.12126,
+     0.06768,
+     0.98472,
+     0.10506
+    ],
+    "echelle_locale": [
+     1.37,
+     1.37,
+     1.37
+    ],
+    "crosse_locale_os": [
+     -0.2266,
+     0.2521,
+     0.0774
+    ]
+   }
+  },
+  "Fouisseur homme": {
+   "echelle": 1.1,
+   "faction_essayee": "the-burned",
+   "gauche": {
+    "os": "thigh_l",
+    "position_locale": [
+     0.0933,
+     0.4388,
+     0.2065
+    ],
+    "quaternion_local": [
+     -0.10767,
+     -0.18976,
+     0.97149,
+     -0.09277
+    ],
+    "echelle_locale": [
+     -1.1,
+     1.1,
+     1.1
+    ],
+    "crosse_locale_os": [
+     0.1371,
+     0.1119,
+     0.2212
+    ]
+   },
+   "droite": {
+    "os": "thigh_r",
+    "position_locale": [
+     -0.1231,
+     0.482,
+     -0.1074
+    ],
+    "quaternion_local": [
+     -0.12136,
+     0.06673,
+     0.98479,
+     0.10494
+    ],
+    "echelle_locale": [
+     1.1,
+     1.1,
+     1.1
+    ],
+    "crosse_locale_os": [
+     -0.2203,
+     0.2099,
+     0.0523
+    ]
+   }
   }
  }
 }

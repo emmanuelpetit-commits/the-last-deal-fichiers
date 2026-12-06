@@ -1487,17 +1487,17 @@ window.DONNEES = {
    "rendu": "assets/img/3d_arme_house_09.webp",
    "dessin": "assets/img/arme_house_09.webp",
    "holster": {
-    "id": "holster:house:v1",
+    "id": "holster:house:v2",
     "nom": "Holsters de cuisse (paire)",
     "fichier": "the-house_holster.glb",
     "glb": "assets/holsters/the-house_holster.glb",
-    "taille": "2,2 Mo",
-    "drive": "1leVsw6zVRtR4jWhBp6Z-OweYT8-QAV4e",
+    "taille": "2,0 Mo",
+    "drive": "19kT0V1En87GHeE2gyKB7HihMljnz-nB0",
     "json": "assets/holsters/the-house_holster.taille.json",
-    "jsonDrive": "1TpQX4zuurdMpl7uB1N0WiaV8IgcS_wSF",
+    "jsonDrive": "1Ye49PgaacdW40FgUZ9se4SHmdgQVloN5",
     "lisezmoi": "assets/holsters/LISEZ-MOI-CLAUDE_holsters.md",
-    "lisezmoiDrive": "1EmAKDxvl49wZ0flaEDdBlNrGryKbTFMF",
-    "image": "assets/holsters/the-house_holsters_sur-humain.webp"
+    "lisezmoiDrive": "11fu0dOj5sMda5N0KUxkeczSrUQkRgX_c",
+    "image": "assets/holsters/the-house_holsters_v2_sur-perso.webp"
    }
   },
   {
@@ -2430,17 +2430,17 @@ window.DONNEES = {
    "rendu": "assets/img/3d_arme_river_10.webp",
    "dessin": "assets/img/arme_river_10.webp",
    "holster": {
-    "id": "holster:river:v1",
+    "id": "holster:river:v2",
     "nom": "Holsters de cuisse (paire)",
     "fichier": "the-river_holster.glb",
     "glb": "assets/holsters/the-river_holster.glb",
-    "taille": "2,2 Mo",
-    "drive": "1_aY1XQvzNRDtIkL7mZ8hEwm0pymlSzR2",
+    "taille": "2,1 Mo",
+    "drive": "104VBrH1CO75ESsbWQPcBGSdZ3eRM86Un",
     "json": "assets/holsters/the-river_holster.taille.json",
-    "jsonDrive": "1U-CLg-Cuh3I4F7Jp5WpvBRb85DN9YZVD",
+    "jsonDrive": "1sgxqMHKEwx_4sEicV-yEDdZVsmtfw4HI",
     "lisezmoi": "assets/holsters/LISEZ-MOI-CLAUDE_holsters.md",
-    "lisezmoiDrive": "1ShWOZ9ub2p08UIO-dq_BQn6b0DZPBR0Q",
-    "image": "assets/holsters/the-river_holsters_sur-humain.webp"
+    "lisezmoiDrive": "1_IjKBCJ7orGzXkbw-OJv9cE3IIpmbLYD",
+    "image": "assets/holsters/the-river_holsters_v2_sur-perso.webp"
    }
   },
   {
@@ -3447,17 +3447,17 @@ window.DONNEES = {
    "rendu": "assets/img/3d_arme_burned_12.webp",
    "dessin": "assets/img/arme_burned_12.webp",
    "holster": {
-    "id": "holster:burned:v1",
+    "id": "holster:burned:v2",
     "nom": "Holsters de cuisse (paire)",
     "fichier": "the-burned_holster.glb",
     "glb": "assets/holsters/the-burned_holster.glb",
     "taille": "1,8 Mo",
-    "drive": "14zfcSlYqnH8z0VZsCm1ai4jIvK1JfZHF",
+    "drive": "1syLmHF3QH9IJm6ebv0d-rOYc_rWn9mIw",
     "json": "assets/holsters/the-burned_holster.taille.json",
-    "jsonDrive": "15DOgyUpuDtCXhCsj3KfRCdCicVnPPqfy",
+    "jsonDrive": "16akq-Efp003S0pBMISvWCtQDG6bjU7qs",
     "lisezmoi": "assets/holsters/LISEZ-MOI-CLAUDE_holsters.md",
-    "lisezmoiDrive": "18nrPV0xBcFYZQ1qO99TrdeLHP0cwZ9kp",
-    "image": "assets/holsters/the-burned_holsters_sur-humain.webp"
+    "lisezmoiDrive": "1QnjO8C0XkFuWxBFi2kf5O9Sa0AFj2KaJ",
+    "image": "assets/holsters/the-burned_holsters_v2_sur-perso.webp"
    }
   },
   {
