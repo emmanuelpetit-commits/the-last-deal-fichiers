@@ -1,0 +1,148 @@
+{
+ "regle": "Revolvers équipés = la vraie main est cachée, la main gantée + revolver (objet rigide sans os) est accrochée à hand_r, et en miroir (échelle X = -1) à hand_l.",
+ "repere_objet": "origine = centre du poing ; +Z = canon vers l'avant ; +Y = dessus du revolver ; taille de base = main de 19,4 cm",
+ "objets": {
+  "The House": "the-house_main-revolver.glb (gant blanc)",
+  "The River": "the-river_main-revolver.glb (gant cuir)",
+  "The Burned": "the-burned_main-revolver.glb (gant cuir)"
+ },
+ "par_corps": {
+  "humain-homme": {
+   "echelle": 1.68,
+   "recul_masque_cm": 1,
+   "enfonce_manche_m": 0.03
+  },
+  "ramure-homme": {
+   "echelle": 1.97,
+   "recul_masque_cm": 1,
+   "enfonce_manche_m": 0.03
+  },
+  "fouisseur-homme": {
+   "echelle": 2.2,
+   "recul_masque_cm": 4,
+   "enfonce_manche_m": 0.03
+  }
+ },
+ "pose": "Calculée sur l'image 0 du clip Shoot_Pistols_Loop CORRIGÉ (coudes dehors, bras tendus, livraison du 6 déc. 18:05) : +Z de l'objet = axe de l'avant-bras (lowerarm_x vers hand_x) ; +Y = haut du monde projeté ; le centre de la manchette du gant est posé sur l'axe de l'avant-bras, recul_masque_cm avant l'os hand_x, puis enfoncé de enfonce_manche_m dans la manche. Cette pose est gardée dans le repère de l'os hand_x (enfant de hand_x) pour tous les clips.",
+ "masque": "Cacher tout triangle du corps qui touche un sommet de masque-main_<corps>.json (listes main_r / main_l). Sinon, recalcul : sommets pesés sur hand/lowerarm/upperarm/doigts du côté, au-delà du plan perpendiculaire à l'avant-bras placé recul_masque_cm avant l'os hand_x, à moins de 0,7 x longueur d'avant-bras de l'axe (pose de liaison).",
+ "autres_races": "Pas encore réglées : échelle = 0,08 x longueur de main du corps en cm, décalage 0, recul 1 cm, puis vérifier à côté de la vraie main.",
+ "accroche_locale": {
+  "humain-homme": {
+   "hand_r": {
+    "position_m": [
+     -0.00184,
+     0.11382,
+     0.02483
+    ],
+    "quaternion_xyzw": [
+     -0.48015,
+     0.38978,
+     0.45524,
+     0.64054
+    ],
+    "echelle_xyz": [
+     1.68,
+     1.68,
+     1.68
+    ]
+   },
+   "hand_l": {
+    "position_m": [
+     0.00186,
+     0.11383,
+     0.02477
+    ],
+    "quaternion_xyzw": [
+     -0.48028,
+     -0.38999,
+     -0.45533,
+     0.64023
+    ],
+    "echelle_xyz": [
+     -1.68,
+     1.68,
+     1.68
+    ]
+   }
+  },
+  "ramure-homme": {
+   "hand_r": {
+    "position_m": [
+     -0.02823,
+     0.13734,
+     0.03057
+    ],
+    "quaternion_xyzw": [
+     0.02855,
+     0.65489,
+     0.72767,
+     -0.20202
+    ],
+    "echelle_xyz": [
+     1.97,
+     1.97,
+     1.97
+    ]
+   },
+   "hand_l": {
+    "position_m": [
+     0.02828,
+     0.13731,
+     0.03063
+    ],
+    "quaternion_xyzw": [
+     -0.02858,
+     0.65469,
+     0.72772,
+     0.20243
+    ],
+    "echelle_xyz": [
+     -1.97,
+     1.97,
+     1.97
+    ]
+   }
+  },
+  "fouisseur-homme": {
+   "hand_r": {
+    "position_m": [
+     -0.03469,
+     0.12173,
+     0.047
+    ],
+    "quaternion_xyzw": [
+     -0.05881,
+     0.60501,
+     0.77978,
+     -0.14978
+    ],
+    "echelle_xyz": [
+     2.2,
+     2.2,
+     2.2
+    ]
+   },
+   "hand_l": {
+    "position_m": [
+     0.03474,
+     0.1217,
+     0.04705
+    ],
+    "quaternion_xyzw": [
+     0.05881,
+     0.60484,
+     0.77984,
+     0.15019
+    ],
+    "echelle_xyz": [
+     -2.2,
+     2.2,
+     2.2
+    ]
+   }
+  }
+ },
+ "accroche_locale_note": "Transformation LOCALE de l'objet (glb du dossier jeu) en enfant direct de l'os hand_r / hand_l, déjà calculée pour chaque corps. Main gauche : échelle X négative = miroir (mettre les faces en double face ou inverser l'ordre des sommets).",
+ "regle_proportion": "La main gantée doit avoir la taille de la vraie main du corps (mains de style, plus grosses que réelles). Échelle ≈ 0,08 x longueur de la main mesurée sur le corps en cm (humain 21 cm -> 1,68 ; Ramure 24,6 -> 1,97) ; Fouisseur 2,2 (main très large). Toujours vérifier en gros plan à côté de la vraie main.",
+ "clips_de_reference": "fichiers-par-personnage/coudes-dehors-3-corps (Shoot_Pistols_* corrigés). Si les clips de tir changent, ces valeurs changent."
+}

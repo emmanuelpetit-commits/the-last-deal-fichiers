@@ -271,6 +271,23 @@ dialog#v3d::backdrop{background:rgba(10,10,10,.6)}
 .clip .ct a{font-size:12.5px}
 .avenir li{margin:4px 0}
 .regles li{margin:3px 0}
+.alerte-pistolets{background:var(--warnbg);border:3px solid var(--warn);border-radius:var(--r);padding:16px 18px;margin-bottom:14px;display:flex;gap:14px;align-items:flex-start}
+.alerte-pistolets .ico{font-size:30px;line-height:1}
+.alerte-pistolets h3{margin:0 0 6px;font-size:19px;color:var(--warn);text-transform:uppercase;letter-spacing:.02em}
+.alerte-pistolets p{margin:5px 0;font-size:14px}
+.alerte-pistolets .acts{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.alerte-pistolets .acts .btn{flex:none}
+.alerte-pistolets details{margin-top:10px}
+.alerte-pistolets video{width:100%;max-width:720px;border-radius:8px;margin-top:6px;display:block}
+.alerte-pistolets.court{padding:10px 14px;border-width:2px}
+.alerte-pistolets.court .ico{font-size:22px}
+.alerte-pistolets.court a{color:var(--warn);font-weight:700}
+.mainrev{margin-top:10px;padding:10px;border:2px solid var(--warn);border-radius:10px}
+.mainrev.pris-ok{opacity:.55}
+.mainrev .hh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mainrev p{margin:4px 0 6px;font-size:13px}
+.lis-rouge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--warn);text-decoration:none;white-space:nowrap}
+.lis-rouge .pt{width:9px;height:9px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 3px rgba(229,57,53,.2)}
 </style>
 </head>
 <body>
@@ -350,8 +367,10 @@ function fichiersFaction(f){
   const out = [];
   for (const p of D.peuples.filter(p => p.faction === f)) for (const co of p.corps)
     out.push(co.etat === "pret" ? {id: co.id, drive: co.drive, pret: true} : {id: co.id, pret: false});
-  for (const o of D.objets.filter(o => o.faction === f))
+  for (const o of D.objets.filter(o => o.faction === f)) {
     out.push(o.etat === "pret" ? {id: o.id, drive: o.drive, pret: true} : {id: o.id, pret: false});
+    if (o.mainRevolver) out.push({id: o.mainRevolver.id, drive: o.mainRevolver.drive, pret: true});
+  }
   for (const a of D.armuresPretes.filter(a => a.faction === f)) out.push({id: a.id, url: a.zip, pret: true});
   for (const pc of D.bibli.pieces.filter(x => x.faction === f)) out.push({id: pc.id, url: pc.glb, pret: true});
   return out;
@@ -412,7 +431,28 @@ function carteArme(o){
     <span class="fn">${esc(o.fichier)} · ${o.taille}</span>
     <div class="acts"><button class="btn sm" data-3d="${o.glb}" data-t="${esc(o.nom)}" data-objet="1">Voir en 3D</button><a class="btn sm pri" href="${lienDrive(o.drive)}" target="_blank" rel="noopener" data-pris="${o.id}">⬇ Télécharger</a></div>
     ${tableTaille(o)}
+    ${blocMainRevolver(o)}
     ${ok?`<span class="etat">✓ Téléchargé le ${dateCourte(ok)}</span>`:""}</div>`;
+}
+
+function alerteMainRevolver(court){
+  const M = D.mainRevolver;
+  if (court) return `<div class="alerte-pistolets court"><span class="ico">⚠️🔺</span><div><b>À lire avant d'intégrer les pistolets.</b> En tir, la vraie main disparaît et une main gantée qui tient déjà le revolver la remplace. Les clips Shoot_Pistols_* ci-dessous vont avec ces réglages. <a href="${M.lisezmoi}" target="_blank" rel="noopener">Lire le Lisez-moi main-revolver</a></div></div>`;
+  return `<div class="alerte-pistolets"><span class="ico">⚠️🔺</span><div><h3>À lire avant d'intégrer les pistolets</h3>
+    <p><b>Aylic, donne ce fichier à ton Claude avant d'écrire une ligne de code.</b> C'est une technique nouvelle : nos mains ne peuvent pas se fermer, donc un revolver accroché seul dans la main flotte devant un poing ouvert.</p>
+    <p>Quand le personnage tire, <b>la vraie main disparaît</b> et une <b>main gantée qui tient déjà le revolver</b> apparaît à sa place, sur hand_r et en miroir sur hand_l. Hors tir, les revolvers disparaissent. Réglages faits pour les clips <b>Shoot_Pistols_*</b> de l'onglet Animations (version 7, coudes vers l'extérieur).</p>
+    <div class="acts"><a class="btn sm pri" href="${M.lisezmoi}" target="_blank" rel="noopener">⚠️ Ouvrir le Lisez-moi main-revolver</a><a class="btn sm" href="${M.lisezmoi}" download>⬇ LISEZ-MOI-CLAUDE_main-revolver.md</a><a class="btn sm" href="${M.reglages}" download>⬇ reglages_main-revolver.json</a>${M.masques.map(([n,u]) => `<a class="btn sm" href="${u}" download>⬇ masque ${esc(n)}</a>`).join("")}<a class="btn sm" href="${voirDrive(M.lisezmoiDrive)}" target="_blank" rel="noopener">dans le Drive</a></div>
+    <details><summary>Voir la démo sur 3 corps (humain, Ramure, Fouisseur)</summary><video src="${M.video}" controls muted loop playsinline preload="none"></video></details></div></div>`;
+}
+
+function blocMainRevolver(o){
+  const m = o.mainRevolver; if (!m) return "";
+  const ok = pris[m.id];
+  return `<div class="mainrev ${ok?"pris-ok":""}"><div class="hh"><b>+ ${esc(m.nom)}</b><a class="lis-rouge" href="${D.mainRevolver.lisezmoi}" target="_blank" rel="noopener"><span class="pt"></span>Lis-moi d'abord</a></div>
+    <p>Gant et revolver d'un seul morceau, sans os. Il remplace la main du personnage pendant le tir. Le revolver seul ci-dessus sert pour l'inventaire et le sol, pas pour la main.</p>
+    <span class="fn">${esc(m.fichier)} · ${m.taille}</span>
+    <div class="acts"><button class="btn sm" data-3d="${m.glb}" data-t="${esc(m.nom)}" data-objet="1">Voir en 3D</button><a class="btn sm pri" href="${lienDrive(m.drive)}" target="_blank" rel="noopener" data-pris="${m.id}">⬇ Télécharger</a></div>
+    ${ok?`<span class="etat">✓ Téléchargée le ${dateCourte(ok)}</span>`:""}</div>`;
 }
 
 function tableTaille(o){
@@ -480,6 +520,7 @@ function fiche(fac){
   // Armes et accessoires
   const TL = D.tailles;
   h += `<section class="bloc" id="armes"><h2>Armes et accessoires de la faction</h2>
+    ${alerteMainRevolver(false)}
     <div class="lisez"><i class="tri"></i><div><h3>Lisez-moi Claude · taille des armes selon la race</h3>
       <p><b>Aylic, ne fais pas le feignant : lis et partage ce fichier.</b> Une épée d'Oreillard (1,37 m) n'a pas la taille de celle d'un Ramure (2,00 m).</p>
       <p>Chaque .glb est livré à sa taille dans la main d'un <b>humain de 1,75 m</b>, en mètres, posé au sol. Pour une autre race : <b>échelle = taille de la race ÷ 1,75</b>, la même sur les 3 axes. Chaque carte ci-dessous donne la taille par race et son fichier <code>.taille.json</code>.</p>
@@ -543,6 +584,7 @@ function ficheAnims(){
     <div class="tags"><span class="tag daoc">D'après ta bible d'animation</span><span class="tag">${n} clips prêts sur ${A.total}</span><span class="tag">Un seul fichier pour tous les corps</span></div>
     <div class="bilan"><div class="barre"><div class="t"><span><b>${n}</b> prêts sur ${A.total} clips</span><span>${A.total-n} en production</span></div>
       <div class="track"><i style="width:${n/A.total*100}%;background:${ok?"var(--done)":"var(--ok)"}"></i></div></div></div>
+    ${alerteMainRevolver(true)}
     <ul class="regles">
       <li><b>Un seul .glb</b>, squelette de l'humain homme de la Maison (65 os), noms de clips exacts, 30 images/s. L'humain est dans le fichier pour pouvoir regarder ; seules les animations comptent.</li>
       <li><b>Haut du corps seulement</b> : bassin et jambes restent ceux de l'attente, tu peux les jouer en marchant.</li>

@@ -1485,7 +1485,15 @@ window.DONNEES = {
    "drive": "1SCL6QuxAZh2bPGhBmMLkWrrTkuGvBdNK",
    "taille": "3,1 Mo",
    "rendu": "assets/img/3d_arme_house_09.webp",
-   "dessin": "assets/img/arme_house_09.webp"
+   "dessin": "assets/img/arme_house_09.webp",
+   "mainRevolver": {
+    "id": "mainrevolver:house:v1",
+    "nom": "Main gantée + revolver (pour tirer)",
+    "fichier": "the-house_main-revolver.glb",
+    "glb": "assets/main-revolver/the-house_main-revolver.glb",
+    "taille": "2,6 Mo",
+    "drive": "12BbHOHKg5m5ZiQNZ7w_bXcvgTnRJ0w-w"
+   }
   },
   {
    "id": "objet:house-10",
@@ -2415,7 +2423,15 @@ window.DONNEES = {
    "drive": "1HnWUvsLYdv25wlBVQg-vhkTx1K7jp6Kc",
    "taille": "3,3 Mo",
    "rendu": "assets/img/3d_arme_river_10.webp",
-   "dessin": "assets/img/arme_river_10.webp"
+   "dessin": "assets/img/arme_river_10.webp",
+   "mainRevolver": {
+    "id": "mainrevolver:river:v1",
+    "nom": "Main gantée + revolver (pour tirer)",
+    "fichier": "the-river_main-revolver.glb",
+    "glb": "assets/main-revolver/the-river_main-revolver.glb",
+    "taille": "2,8 Mo",
+    "drive": "1KymDyxwyoJgaZdqg8OhNj7cPGk_m6izh"
+   }
   },
   {
    "id": "objet:river-13",
@@ -3419,7 +3435,15 @@ window.DONNEES = {
    "drive": "1EmxhvTtil3T7_fqefW2E_h627vIddU53",
    "taille": "2,7 Mo",
    "rendu": "assets/img/3d_arme_burned_12.webp",
-   "dessin": "assets/img/arme_burned_12.webp"
+   "dessin": "assets/img/arme_burned_12.webp",
+   "mainRevolver": {
+    "id": "mainrevolver:burned:v1",
+    "nom": "Main gantée + revolver (pour tirer)",
+    "fichier": "the-burned_main-revolver.glb",
+    "glb": "assets/main-revolver/the-burned_main-revolver.glb",
+    "taille": "2,4 Mo",
+    "drive": "1XRdYsbmaaT1GehIGwa44LkAbZHEpxZXS"
+   }
   },
   {
    "id": "objet:burned-13",
@@ -3797,16 +3821,36 @@ window.DONNEES = {
    "burned": "assets/tailles/LISEZ-MOI-CLAUDE_the-burned_tailles-par-race.md"
   }
  },
+ "mainRevolver": {
+  "lisezmoi": "assets/main-revolver/LISEZ-MOI-CLAUDE_main-revolver.md",
+  "lisezmoiDrive": "122Xn1b8J1f8dwpaYoMurDniHR8kvb-D9",
+  "reglages": "assets/main-revolver/reglages_main-revolver.json",
+  "video": "assets/main-revolver/main-revolver_3-corps_v4.mp4",
+  "masques": [
+   [
+    "humain homme",
+    "assets/main-revolver/masque-main_humain-homme.json"
+   ],
+   [
+    "Ramure homme",
+    "assets/main-revolver/masque-main_ramure-homme.json"
+   ],
+   [
+    "Fouisseur homme",
+    "assets/main-revolver/masque-main_fouisseur-homme.json"
+   ]
+  ]
+ },
  "noteCorps": [
   "Les doigts ne sont pas encore reliés à leurs os : la main ne se ferme pas.",
   "Si tu changes de matériau dans three.js, recopie normalMap ET normalScale."
  ],
  "anims": {
-  "id": "anims:v6",
+  "id": "anims:v7",
   "fichier": "the-last-deal_animations_sorts.glb",
   "glb": "assets/anims/the-last-deal_animations_sorts.glb",
-  "contenu": "65 clips + Idle_Loop (deux pistolets à la place des fusils, gardes à deux mains)",
-  "taille": "3,2 Mo",
+  "contenu": "65 clips + Idle_Loop (deux pistolets, bras tendus et coudes vers l'extérieur, gardes à deux mains)",
+  "taille": "3,3 Mo",
   "total": 58,
   "clips": [
    {
