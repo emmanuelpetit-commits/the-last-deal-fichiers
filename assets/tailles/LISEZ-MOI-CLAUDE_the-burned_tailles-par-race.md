@@ -26,7 +26,7 @@ Dans chaque case : taille en jeu (plus grande dimension de l'objet), puis entre 
 | 9. Grande lame en rail | `the-burned_09-grande-lame-rail.glb` | 1,35 m | 0,771 | 1,23 m (×0,914) | 1,08 m (×0,800) | 1,54 m (×1,143) |
 | 10. Pique | `the-burned_10-pique.glb` | 2,20 m | 1,257 | 2,01 m (×0,914) | 1,76 m (×0,800) | 2,51 m (×1,143) |
 | 11. Bâton à lanterne | `the-burned_11-baton-lanterne.glb` | 1,75 m | 1,000 | 1,60 m (×0,914) | 1,40 m (×0,800) | 2,00 m (×1,143) |
-| 12. Carabine | `the-burned_12-carabine.glb` | 1,15 m | 0,657 | 1,05 m (×0,914) | 0,92 m (×0,800) | 1,31 m (×1,143) |
+| 12. Revolvers (portés en paire, même .glb main droite et main gauche en miroir) | `the-burned_revolver.glb` | 0,30 m | 0,171 | 0,27 m (×0,914) | 0,24 m (×0,800) | 0,34 m (×1,143) |
 | 13. Petit bouclier | `the-burned_13-petit-bouclier.glb` | 0,45 m | 0,257 | 0,41 m (×0,914) | 0,36 m (×0,800) | 0,51 m (×1,143) |
 | 14. Bouclier roue de locomotive | `the-burned_14-bouclier-roue.glb` | 0,60 m | 0,343 | 0,55 m (×0,914) | 0,48 m (×0,800) | 0,69 m (×1,143) |
 | 15. Grand bouclier porte de coffre-fort | `the-burned_15-grand-bouclier-coffre.glb` | 1,00 m | 0,571 | 0,91 m (×0,914) | 0,80 m (×0,800) | 1,14 m (×1,143) |

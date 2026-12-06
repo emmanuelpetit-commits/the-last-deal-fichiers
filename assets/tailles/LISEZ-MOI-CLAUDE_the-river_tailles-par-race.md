@@ -24,7 +24,7 @@ Dans chaque case : taille en jeu (plus grande dimension de l'objet), puis entre 
 | 6. Grande épée à deux mains | `the-river_06-grande-epee.glb` | 1,40 m | 0,800 | 1,40 m (×1,000) | 1,10 m (×0,783) | 1,60 m (×1,143) |
 | 8. Épieu de chasse | `the-river_08-epieu.glb` | 2,10 m | 1,200 | 2,10 m (×1,000) | 1,64 m (×0,783) | 2,40 m (×1,143) |
 | 9. Bâton vivant feuillu | `the-river_09-baton-feuillu.glb` | 1,75 m | 1,000 | 1,75 m (×1,000) | 1,37 m (×0,783) | 2,00 m (×1,143) |
-| 10. Carabine de trappeur | `the-river_10-carabine.glb` | 1,20 m | 0,686 | 1,20 m (×1,000) | 0,94 m (×0,783) | 1,37 m (×1,143) |
+| 10. Revolvers (portés en paire, même .glb main droite et main gauche en miroir) | `the-river_revolver.glb` | 0,30 m | 0,171 | 0,30 m (×1,000) | 0,23 m (×0,783) | 0,34 m (×1,143) |
 | 13. Petit bouclier | `the-river_13-petit-bouclier.glb` | 0,45 m | 0,257 | 0,45 m (×1,000) | 0,35 m (×0,783) | 0,51 m (×1,143) |
 | 14. Bouclier rond cerclé de fer | `the-river_14-bouclier-rond.glb` | 0,60 m | 0,343 | 0,60 m (×1,000) | 0,47 m (×0,783) | 0,69 m (×1,143) |
 | 15. Grand bouclier | `the-river_15-grand-bouclier.glb` | 1,00 m | 0,571 | 1,00 m (×1,000) | 0,78 m (×0,783) | 1,14 m (×1,143) |

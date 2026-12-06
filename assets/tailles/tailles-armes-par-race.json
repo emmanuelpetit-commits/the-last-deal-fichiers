@@ -208,29 +208,30 @@
     }
    }
   },
-  "the-house_09-fusil.glb": {
-   "objet": "9. Fusil long à lunette",
+  "the-house_revolver.glb": {
+   "objet": "9. Revolvers (portés en paire)",
    "faction": "The House",
-   "fichier": "the-house_09-fusil.glb",
-   "taille_livree_m": 1.45,
+   "fichier": "the-house_revolver.glb",
+   "taille_livree_m": 0.3,
    "reference": "humain 1,75 m",
-   "ratio": 0.8286,
+   "ratio": 0.1714,
    "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "paire": "un seul objet équipé, affiché deux fois : le même .glb sur hand_r, et sur hand_l en miroir (échelle x = -1). Clips Shoot_Pistols_*.",
    "par_race": {
     "Humains": {
-     "taille_m": 1.45,
+     "taille_m": 0.3,
      "echelle": 1.0
     },
     "Vif-Argent": {
-     "taille_m": 1.243,
+     "taille_m": 0.257,
      "echelle": 0.8571
     },
     "Fils-de-Fer": {
-     "taille_m": 1.657,
+     "taille_m": 0.343,
      "echelle": 1.1429
     },
     "Écaillés": {
-     "taille_m": 1.657,
+     "taille_m": 0.343,
      "echelle": 1.1429
     }
    }
@@ -581,25 +582,26 @@
     }
    }
   },
-  "the-river_10-carabine.glb": {
-   "objet": "10. Carabine de trappeur",
+  "the-river_revolver.glb": {
+   "objet": "10. Revolvers (portés en paire)",
    "faction": "The River",
-   "fichier": "the-river_10-carabine.glb",
-   "taille_livree_m": 1.2,
+   "fichier": "the-river_revolver.glb",
+   "taille_livree_m": 0.3,
    "reference": "humain 1,75 m",
-   "ratio": 0.6857,
+   "ratio": 0.1714,
    "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "paire": "un seul objet équipé, affiché deux fois : le même .glb sur hand_r, et sur hand_l en miroir (échelle x = -1). Clips Shoot_Pistols_*.",
    "par_race": {
     "Ondins": {
-     "taille_m": 1.2,
+     "taille_m": 0.3,
      "echelle": 1.0
     },
     "Oreillards": {
-     "taille_m": 0.939,
+     "taille_m": 0.235,
      "echelle": 0.7829
     },
     "Ramures": {
-     "taille_m": 1.371,
+     "taille_m": 0.343,
      "echelle": 1.1429
     }
    }
@@ -949,25 +951,26 @@
     }
    }
   },
-  "the-burned_12-carabine.glb": {
-   "objet": "12. Carabine",
+  "the-burned_revolver.glb": {
+   "objet": "12. Revolvers (portés en paire)",
    "faction": "The Burned",
-   "fichier": "the-burned_12-carabine.glb",
-   "taille_livree_m": 1.15,
+   "fichier": "the-burned_revolver.glb",
+   "taille_livree_m": 0.3,
    "reference": "humain 1,75 m",
-   "ratio": 0.6571,
+   "ratio": 0.1714,
    "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "paire": "un seul objet équipé, affiché deux fois : le même .glb sur hand_r, et sur hand_l en miroir (échelle x = -1). Clips Shoot_Pistols_*.",
    "par_race": {
     "Fouisseurs": {
-     "taille_m": 1.051,
+     "taille_m": 0.274,
      "echelle": 0.9143
     },
     "Escarbilles": {
-     "taille_m": 0.92,
+     "taille_m": 0.24,
      "echelle": 0.8
     },
     "Vert-de-Gris": {
-     "taille_m": 1.314,
+     "taille_m": 0.343,
      "echelle": 1.1429
     }
    }

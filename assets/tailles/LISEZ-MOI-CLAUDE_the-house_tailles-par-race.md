@@ -23,7 +23,7 @@ Dans chaque case : taille en jeu (plus grande dimension de l'objet), puis entre 
 | 6. Lance de cavalerie | `the-house_06-lance-cavalerie.glb` | 2,60 m | 1,486 | 2,60 m (×1,000) | 2,23 m (×0,857) | 2,97 m (×1,143) | 2,97 m (×1,143) |
 | 7. Bâton de mage | `the-house_07-baton-mage.glb` | 1,70 m | 0,971 | 1,70 m (×1,000) | 1,46 m (×0,857) | 1,94 m (×1,143) | 1,94 m (×1,143) |
 | 8. Couteau de lancer | `the-house_08-couteau-lancer.glb` | 0,28 m | 0,160 | 0,28 m (×1,000) | 0,24 m (×0,857) | 0,32 m (×1,143) | 0,32 m (×1,143) |
-| 9. Fusil long à lunette | `the-house_09-fusil.glb` | 1,45 m | 0,829 | 1,45 m (×1,000) | 1,24 m (×0,857) | 1,66 m (×1,143) | 1,66 m (×1,143) |
+| 9. Revolvers (portés en paire, même .glb main droite et main gauche en miroir) | `the-house_revolver.glb` | 0,30 m | 0,171 | 0,30 m (×1,000) | 0,26 m (×0,857) | 0,34 m (×1,143) | 0,34 m (×1,143) |
 | 10. Petit bouclier | `the-house_10-petit-bouclier.glb` | 0,45 m | 0,257 | 0,45 m (×1,000) | 0,39 m (×0,857) | 0,51 m (×1,143) | 0,51 m (×1,143) |
 | 11. Bouclier moyen | `the-house_11-bouclier-moyen.glb` | 0,65 m | 0,371 | 0,65 m (×1,000) | 0,56 m (×0,857) | 0,74 m (×1,143) | 0,74 m (×1,143) |
 | 12. Grand bouclier pavois | `the-house_12-grand-bouclier.glb` | 1,00 m | 0,571 | 1,00 m (×1,000) | 0,86 m (×0,857) | 1,14 m (×1,143) | 1,14 m (×1,143) |
