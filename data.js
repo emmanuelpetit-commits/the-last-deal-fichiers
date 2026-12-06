@@ -1434,10 +1434,10 @@ window.DONNEES = {
    "dessin": "assets/img/arme_house_08.webp"
   },
   {
-   "id": "objet:house-09",
+   "id": "objet:house-09:revolver",
    "faction": "house",
    "num": 9,
-   "nom": "Fusil long à lunette",
+   "nom": "Revolvers (portés en paire)",
    "groupe": "Arme à distance",
    "daoc": "Arc long (Longbow)",
    "classes": [
@@ -1449,41 +1449,41 @@ window.DONNEES = {
    "etat": "pret",
    "vue": "assets/img/arme_house_09.webp",
    "tailleRace": {
-    "livree": 1.45,
-    "ratio": 0.8286,
-    "json": "assets/tailles/the-house_09-fusil.taille.json",
+    "livree": 0.3,
+    "ratio": 0.1714,
+    "json": "assets/tailles/the-house_revolver.taille.json",
     "races": [
      {
       "race": "Humains",
       "hauteur": 1.75,
-      "taille": 1.45,
+      "taille": 0.3,
       "echelle": 1.0
      },
      {
       "race": "Écaillés",
       "hauteur": 2.0,
-      "taille": 1.66,
+      "taille": 0.34,
       "echelle": 1.143
      },
      {
       "race": "Vif-Argent",
       "hauteur": 1.5,
-      "taille": 1.24,
+      "taille": 0.26,
       "echelle": 0.857
      },
      {
       "race": "Fils-de-Fer",
       "hauteur": 2.0,
-      "taille": 1.66,
+      "taille": 0.34,
       "echelle": 1.143
      }
     ]
    },
-   "tailleDrive": "1VwDgwqsj4y22OeGWpFwVjG2xQq1I0l-Y",
-   "fichier": "the-house_09-fusil.glb",
-   "glb": "assets/glb/the-house_09-fusil.glb",
-   "drive": "145jg3YrVFRtEudOj0w94UsHkqaUKoH5W",
-   "taille": "2,5 Mo",
+   "tailleDrive": "1_c_7jVeq476_B7m0erC9Q81CYtU-kinK",
+   "fichier": "the-house_revolver.glb",
+   "glb": "assets/glb/the-house_revolver.glb",
+   "drive": "1SCL6QuxAZh2bPGhBmMLkWrrTkuGvBdNK",
+   "taille": "3,1 Mo",
    "rendu": "assets/img/3d_arme_house_09.webp",
    "dessin": "assets/img/arme_house_09.webp"
   },
@@ -2364,10 +2364,10 @@ window.DONNEES = {
    "dessin": "assets/img/arme_river_09.webp"
   },
   {
-   "id": "objet:river-10",
+   "id": "objet:river-10:revolver",
    "faction": "river",
    "num": 10,
-   "nom": "Carabine de trappeur gravée de feuilles",
+   "nom": "Revolvers (portés en paire)",
    "groupe": "Arme à distance",
    "daoc": "Arc recourbé (Recurve Bow)",
    "classes": [
@@ -2379,41 +2379,41 @@ window.DONNEES = {
    "etat": "pret",
    "vue": "assets/img/arme_river_10.webp",
    "tailleRace": {
-    "livree": 1.2,
-    "ratio": 0.6857,
-    "json": "assets/tailles/the-river_10-carabine.taille.json",
+    "livree": 0.3,
+    "ratio": 0.1714,
+    "json": "assets/tailles/the-river_revolver.taille.json",
     "races": [
      {
       "race": "Humains",
       "hauteur": 1.75,
-      "taille": 1.2,
+      "taille": 0.3,
       "echelle": 1.0
      },
      {
       "race": "Ramures",
       "hauteur": 2.0,
-      "taille": 1.37,
+      "taille": 0.34,
       "echelle": 1.143
      },
      {
       "race": "Ondins",
       "hauteur": 1.75,
-      "taille": 1.2,
+      "taille": 0.3,
       "echelle": 1.0
      },
      {
       "race": "Oreillards",
       "hauteur": 1.37,
-      "taille": 0.94,
+      "taille": 0.23,
       "echelle": 0.783
      }
     ]
    },
-   "tailleDrive": "1vdLeab5MORohB-wAEGtZWpqTtj7c1Huz",
-   "fichier": "the-river_10-carabine.glb",
-   "glb": "assets/glb/the-river_10-carabine.glb",
-   "drive": "13Lc-N_9kvuCcyQJGh8L4E6ODqnPntiHx",
-   "taille": "2,3 Mo",
+   "tailleDrive": "1XKcpESYTJvx0NM4qrJtZsfzGWsD_I6qP",
+   "fichier": "the-river_revolver.glb",
+   "glb": "assets/glb/the-river_revolver.glb",
+   "drive": "1HnWUvsLYdv25wlBVQg-vhkTx1K7jp6Kc",
+   "taille": "3,3 Mo",
    "rendu": "assets/img/3d_arme_river_10.webp",
    "dessin": "assets/img/arme_river_10.webp"
   },
@@ -3368,10 +3368,10 @@ window.DONNEES = {
    "dessin": "assets/img/arme_burned_11.webp"
   },
   {
-   "id": "objet:burned-12",
+   "id": "objet:burned-12:revolver",
    "faction": "burned",
    "num": 12,
-   "nom": "Carabine",
+   "nom": "Revolvers (portés en paire)",
    "groupe": "Arme à distance",
    "daoc": "Arc composite (Composite Bow)",
    "classes": [
@@ -3383,41 +3383,41 @@ window.DONNEES = {
    "etat": "pret",
    "vue": "assets/img/arme_burned_12.webp",
    "tailleRace": {
-    "livree": 1.15,
-    "ratio": 0.6571,
-    "json": "assets/tailles/the-burned_12-carabine.taille.json",
+    "livree": 0.3,
+    "ratio": 0.1714,
+    "json": "assets/tailles/the-burned_revolver.taille.json",
     "races": [
      {
       "race": "Humains",
       "hauteur": 1.75,
-      "taille": 1.15,
+      "taille": 0.3,
       "echelle": 1.0
      },
      {
       "race": "Vert-de-Gris",
       "hauteur": 2.0,
-      "taille": 1.31,
+      "taille": 0.34,
       "echelle": 1.143
      },
      {
       "race": "Fouisseurs",
       "hauteur": 1.6,
-      "taille": 1.05,
+      "taille": 0.27,
       "echelle": 0.914
      },
      {
       "race": "Escarbilles",
       "hauteur": 1.4,
-      "taille": 0.92,
+      "taille": 0.24,
       "echelle": 0.8
      }
     ]
    },
-   "tailleDrive": "1qARyfhIy97YncmclAUw54gr39qFNMbes",
-   "fichier": "the-burned_12-carabine.glb",
-   "glb": "assets/glb/the-burned_12-carabine.glb",
-   "drive": "1TtdJVObQYrLFkAMO2fIpVeCH0ycPoqRT",
-   "taille": "2,3 Mo",
+   "tailleDrive": "1_kqno0CO-ZiOP6kc-_8uI-94DUkZ5yvd",
+   "fichier": "the-burned_revolver.glb",
+   "glb": "assets/glb/the-burned_revolver.glb",
+   "drive": "1EmxhvTtil3T7_fqefW2E_h627vIddU53",
+   "taille": "2,7 Mo",
    "rendu": "assets/img/3d_arme_burned_12.webp",
    "dessin": "assets/img/arme_burned_12.webp"
   },

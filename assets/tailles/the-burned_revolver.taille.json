@@ -1,0 +1,24 @@
+{
+ "objet": "Revolver (porté en paire)",
+ "faction": "The Burned",
+ "fichier": "the-burned_revolver.glb",
+ "taille_livree_m": 0.3,
+ "reference": "humain 1,75 m",
+ "ratio": 0.1714,
+ "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+ "paire": "un seul objet équipé, affiché deux fois : le même .glb sur hand_r, et sur hand_l en miroir (échelle x = -1). Clips Shoot_Pistols_*.",
+ "par_race": {
+  "Fouisseurs": {
+   "taille_m": 0.274,
+   "echelle": 0.9143
+  },
+  "Escarbilles": {
+   "taille_m": 0.24,
+   "echelle": 0.8
+  },
+  "Vert-de-Gris": {
+   "taille_m": 0.343,
+   "echelle": 1.1429
+  }
+ }
+}
