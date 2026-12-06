@@ -2394,7 +2394,7 @@ window.DONNEES = {
    "planche": "assets/img/planche_armure_burned_4.webp"
   },
   {
-   "id": "armure:house-1",
+   "id": "armure:house-1:v2",
    "faction": "house",
    "niveau": 1,
    "nom": "Tissu",
@@ -2405,11 +2405,29 @@ window.DONNEES = {
    "glb": "assets/armures/the-house_P1_N1-tissu_tout-equipe.glb",
    "zip": "assets/armures/the-house_P1_N1-tissu.zip",
    "fichier": "the-house_P1_N1-tissu.zip",
-   "taille": "22,7 Mo",
+   "taille": "22,4 Mo",
    "tailleGlb": "3,0 Mo",
    "rendu": "assets/img/3d_armure_house_1.webp",
    "dessin": "assets/img/armure_house_1.webp",
    "planche": "assets/img/planche_armure_house_1.webp"
+  },
+  {
+   "id": "armure:house-2",
+   "faction": "house",
+   "niveau": 2,
+   "nom": "Cuir",
+   "palier": 1,
+   "triangles": "22 545",
+   "pieces": "Chapeau de cavalerie à cordon rouge, pourpoint à buffleteries et épaulières, brassards lacés, gants blancs, culotte à bande rouge, bottes",
+   "corps": "Humain homme",
+   "glb": "assets/armures/the-house_P1_N2-cuir_tout-equipe.glb",
+   "zip": "assets/armures/the-house_P1_N2-cuir.zip",
+   "fichier": "the-house_P1_N2-cuir.zip",
+   "taille": "19,0 Mo",
+   "tailleGlb": "2,6 Mo",
+   "rendu": "assets/img/3d_armure_house_2.webp",
+   "dessin": "assets/img/armure_house_2.webp",
+   "planche": "assets/img/planche_armure_house_2.webp"
   },
   {
    "id": "armure:river-1",
