@@ -7,6 +7,8 @@ window.EXTRA = {
     essai: "test-combat/?essai=1",
     rapport: "assets/combat/rapport-test-combat-mobile.pdf",
     md: "assets/combat/UX-combat-mobile_pour-le-Claude-d-Aylic.md",
+    coder: "assets/combat/CODER-le-combat-mobile_pour-le-Claude-d-Aylic.md",
+    idCoder: "combat-coder-v1",
     image: "assets/combat/apercu-missions.png",
     versions: [
       ["v12", "6 déc.", "Bouton 🎯 Cibler dans l'anneau du joystick : ennemi le plus proche, puis le suivant à chaque appui (30 m max). Cadre de cible en bas au milieu, plus gros, bord rouge si ennemi, distance et barre de vie."],
@@ -55,6 +57,11 @@ function ficheCombat(){
     <div class="tags"><span class="tag daoc">Logique du combat sur téléphone</span><span class="tag">Version ${C.versions[0][0]}</span><span class="tag">Jouable dans le navigateur</span></div>
     <ul class="regles"><li><b>But</b> : vérifier que le combat de DAoC se joue au pouce sur téléphone avant que tu le codes : ciblage, soins, contrôle, riposte, familier, groupe de 8, 8 contre 8.</li>
     <li><b>Le rapport</b> réunit le test IA (12 testeurs IA naïfs et 1 000 joueurs simulés, verdict : jouable mais pas encore agréable) et les testeurs humains, anonymes. Le .md est fait pour ton Claude : règles exactes, sorts, missions, format des données, recommandations.</li></ul></div>
+  <section class="bloc" style="border:3px solid #e0453a;background:rgba(224,69,58,.08)"><h2>⚠️🔺 Lisez-moi Claude : comment coder le combat</h2>
+    <ul class="regles"><li><b>À donner à ton Claude avant qu'il code le combat.</b> Les conclusions des tests et la façon de coder roue, favori, ciblage, incantation, opportunités, groupe, familier et 8 contre 8, avec pseudo-code.</li>
+    <li><b>Priorité n°1 : que ça marche bien. Priorité n°2 : respecter les classes et les sorts de DAoC.</b> Le nom et l'icône sont ceux de The Last Deal, mais derrière chaque sort est le sort DAoC (données OpenDAoC). Les sorts du test sont des doublures.</li></ul>
+    <div class="anim-dl ${pris[C.idCoder]?"pris-ok":""}"><span class="fn"><b>CODER le combat mobile</b> (.md pour ton Claude)</span><div class="acts"><a class="btn sm pri" href="${C.coder}" download data-pris="${C.idCoder}">⬇ Lisez-moi Claude .md</a></div>
+      ${pris[C.idCoder]?`<span class="etat">✓ Téléchargé le ${dateCourte(pris[C.idCoder])}</span>`:""}</div></section>
   <section class="bloc"><h2>Jouer</h2>
     <div class="anim-dl"><span class="fn"><b>Le test</b> · tutoriel puis missions, questions après chaque mission</span><div class="acts"><a class="btn sm pri" href="${C.lien}" target="_blank" rel="noopener">▶ Jouer</a><a class="btn sm" href="${C.essai}" target="_blank" rel="noopener">Version d'essai</a></div></div>
     <img src="${C.image}" alt="Aperçu des missions du test" loading="lazy" style="width:100%;border-radius:var(--r);margin-top:12px"></section>
