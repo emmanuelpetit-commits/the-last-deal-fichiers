@@ -19,22 +19,32 @@ window.EXTRA = {
     ]
   },
   familiers: {
-    id: "familiers-choix-2",
+    id: "familiers-choix-3",
     doc: "assets/familiers/familiers-daoc-et-the-last-deal.md",
     sorts: "assets/familiers/sorts-familiers-opendaoc.tsv",
     modeles: "assets/familiers/modeles-familiers-opendaoc.tsv",
     planche: "assets/familiers/planche-bases-retenues.jpg",
     planche9: "assets/familiers/familiers-un-par-classe.jpg",
     choix: [
-      ["Fossoyeur", "Spiritmaster", "The Burned", "Squelette (le chef à cornes au sommet)", "Invoqué"],
-      ["Chasseur de primes", "Hunter", "The Burned", "Lama", "Invoqué (charme fusionné : meilleur niveau des deux)"],
-      ["Spirite", "Cabalist", "The House", "Brise-marée", "Invoqué"],
-      ["Ingénieur", "Theurgist", "The House", "Puglin", "Invoqué court, plusieurs"],
-      ["Chimiste", "Sorcerer", "The House", "Lycan", "Règles du charme permanent"],
-      ["Clairon", "Minstrel", "The House", "Cheval de cavalerie", "Règles du charme pulsé"],
-      ["Guérisseur", "Druid", "The River", "Loup", "Invoqué"],
-      ["Lanternier", "Enchanter", "The River", "Diablotin", "Invoqué"],
-      ["Herboriste", "Mentalist", "The River", "Biche-mirage", "Règles du charme pulsé"]
+      ["Fossoyeur", "Spiritmaster", "The Burned", "Squelette (le chef à cornes au sommet)", "Invoqué", "Validé"],
+      ["Chasseur de primes", "Hunter", "The Burned", "Fennec guerrier", "Invoqué (charme fusionné : meilleur niveau des deux)", "Dessin en choix"],
+      ["Spirite", "Cabalist", "The House", "Brise-marée (1,4 fois un humain, comme le simulacre DAoC)", "Invoqué", "3D en fabrication"],
+      ["Ingénieur", "Theurgist", "The House", "Gnome zouave de l'armée", "Invoqué court, plusieurs", "Couleurs en choix"],
+      ["Chimiste", "Sorcerer", "The House", "Rat de laboratoire muté", "Règles du charme permanent", "Validé"],
+      ["Clairon", "Minstrel", "The House", "Molosse de guerre", "Règles du charme pulsé", "Validé"],
+      ["Guérisseur", "Druid", "The River", "Cerf-mirage", "Invoqué", "Validé"],
+      ["Lanternier", "Enchanter", "The River", "Diablotin à lanterne (couleurs River)", "Invoqué", "Validé"],
+      ["Herboriste", "Mentalist", "The River", "Loup", "Règles du charme pulsé", "Validé"]
+    ],
+    // Familiers validés par Emmanuel le 6 déc. 2026 (usine à familiers). Fichiers dans assets/familiers/<slug>/.
+    valides: [
+      ["fossoyeur-squelette", "Fossoyeur", "Spiritmaster", "The Burned", "Squelette", "Invoqué en nombre"],
+      ["fossoyeur-chef", "Fossoyeur", "Spiritmaster", "The Burned", "Chef squelette à cornes", "Le plus fort, au sommet de la ligne"],
+      ["chimiste-rat", "Chimiste", "Sorcerer", "The House", "Rat de laboratoire muté", "Règles du charme permanent"],
+      ["clairon-molosse", "Clairon", "Minstrel", "The House", "Molosse de guerre", "Règles du charme pulsé"],
+      ["guerisseur-cerf-mirage", "Guérisseur", "Druid", "The River", "Cerf-mirage", "Invoqué"],
+      ["lanternier-diablotin", "Lanternier", "Enchanter", "The River", "Diablotin à lanterne", "Invoqué"],
+      ["herboriste-loup", "Herboriste", "Mentalist", "The River", "Loup", "Règles du charme pulsé"]
     ]
   }
 };
@@ -59,20 +69,33 @@ function ficheCombat(){
 function ficheFamiliers(){
   const F = EXTRA.familiers, ok = pris[F.id];
   $("#fiche").innerHTML = `<div class="tete"><h1>Familiers</h1>
-    <div class="tags"><span class="tag daoc">D'après DAoC et le code d'OpenDAoC</span><span class="tag">9 classes sur 33</span><span class="tag">9 familiers choisis</span></div>
+    <div class="tags"><span class="tag daoc">D'après DAoC et le code d'OpenDAoC</span><span class="tag">9 classes sur 33</span><span class="tag">${F.valides.length} familiers validés en 3D sur 9</span></div>
     <ul class="regles"><li><b>Ce qu'il y a</b> : qui a un familier, à quel niveau (88 % du niveau du joueur en général, fixé à l'invocation), sa puissance, les commandes, les règles du charme, et la recette pour ton moteur (partie 4 du document, fichiers et lignes d'OpenDAoC cités).</li>
     <li><b>Dans ta feuille Sorts</b>, tous les sorts d'invocation et de charme sont encore « Pas encore lançable ».</li>
-    <li><b>Les modèles 3D définitifs</b> sont à fabriquer à partir des bases ci-dessous.</li></ul></div>
+    <li><b>Modèles 3D</b> : ${F.valides.length} validés, téléchargeables plus bas (15 000 triangles environ, texture 2048, un seul matériau). <b>Pas encore d'os ni d'animation</b> : ils arrivent ensuite, même dossier, nouveau fichier.</li></ul></div>
   <section class="bloc"><h2>Un familier par classe (validé par Emmanuel le 6 déc.)</h2>
     <ul class="regles"><li><b>Un seul familier par classe</b>, unique à sa classe. Ce n'est que l'apparence : force, niveau et règles viennent de DAoC.</li>
     <li><b>Pas de monstres à charmer en jeu</b> : Chimiste, Clairon et Herboriste invoquent leur familier mais gardent les règles du charme DAoC (niveau, pulsation, casse qui retourne la créature, coûts).</li>
     <li><b>Squelettes réservés au Fossoyeur</b>. Le Guérisseur n'a que le loup (DAoC tirait au hasard loup, lynx, ours ou esprit).</li></ul>
-    <table class="tr" style="width:100%"><tr><th>Classe</th><th>DAoC</th><th>Faction</th><th>Familier</th><th>Sorte</th></tr>${F.choix.map(c => `<tr>${c.map((x,i) => `<td>${i===3?`<b>${esc(x)}</b>`:esc(x)}</td>`).join("")}</tr>`).join("")}</table>
-    <img src="${F.planche9}" alt="Les 9 familiers retenus" loading="lazy" style="width:100%;border-radius:var(--r);margin-top:12px">
-    <p class="fn">Bases : kit Bestiaire (Quaternius, même squelette de 65 os que nos personnages) et Ultimate Animated Animals (Quaternius, CC0, 12 animations). Tout sera retravaillé dans le style du jeu. Les fichiers 3D du kit Bestiaire ne sont pas sur cette page (licence) : ils arriveront refaits.</p></section>
+    <table class="tr" style="width:100%"><tr><th>Classe</th><th>DAoC</th><th>Faction</th><th>Familier</th><th>Sorte</th><th>État</th></tr>${F.choix.map(c => `<tr>${c.map((x,i) => `<td>${i===3?`<b>${esc(x)}</b>`:esc(x)}</td>`).join("")}</tr>`).join("")}</table>
+    </section>
+  <section class="bloc"><h2>Familiers validés en 3D</h2>
+    <ul class="regles"><li>Faits d'après le dessin validé, dans le style du jeu. Taille dans le fichier : à régler en jeu par rapport au joueur (le dessin montre la proportion voulue).</li></ul>
+    ${F.valides.map(v => { const b = "assets/familiers/"+v[0]+"/", id = "fam:"+v[0]+":v1", pv = pris[id]; return `<div class="anim-dl ${pv?"pris-ok":""}" style="display:block">
+      <span class="fn"><b>${esc(v[4])}</b> · ${esc(v[1])} (${esc(v[2])}) · ${esc(v[3])} · ${esc(v[5])}</span>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0">
+        <img src="${b}dessin.webp" alt="Dessin validé" loading="lazy" style="width:100%;border-radius:var(--r)">
+        <img src="${b}3d.webp" alt="Rendu 3D" loading="lazy" style="width:100%;border-radius:var(--r)">
+        <video src="${b}tourne.mp4" muted loop autoplay playsinline style="width:100%;border-radius:var(--r)"></video></div>
+      <div class="acts"><button class="btn sm" data-3d="${b}${v[0]}.glb" data-t="${esc(v[4])}">Voir en 3D</button><a class="btn sm pri" href="${b}${v[0]}.glb" download data-pris="${id}">⬇ Télécharger .glb</a></div>
+      ${pv?`<span class="etat">✓ Téléchargé le ${dateCourte(pv)}</span>`:""}</div>`; }).join("")}</section>
+  <section class="bloc"><h2>Le premier choix du 6 déc. (avant les dessins)</h2>
+    <img src="${F.planche9}" alt="Les 9 familiers du premier choix" loading="lazy" style="width:100%;border-radius:var(--r)">
+    <p class="fn">Remplacé par le tableau du haut. Les fichiers 3D du kit Bestiaire ne sont pas sur cette page (licence).</p></section>
   <section class="bloc"><h2>À télécharger</h2>
     <div class="anim-dl ${ok?"pris-ok":""}"><span class="fn"><b>L'étude complète</b> (.md) et les données extraites d'OpenDAoC : 196 sorts liés aux familiers, 62 modèles (taille, vitesse, pouvoirs)</span>
       <div class="acts"><a class="btn sm pri" href="${F.doc}" download data-pris="${F.id}">⬇ Étude .md</a><a class="btn sm" href="${F.sorts}" download>⬇ Sorts .tsv</a><a class="btn sm" href="${F.modeles}" download>⬇ Modèles .tsv</a></div>
       ${ok?`<span class="etat">✓ Téléchargé le ${dateCourte(ok)}</span>`:""}</div></section>
   <section class="bloc"><h2>Anciennes bases essayées le 5 déc. (remplacées)</h2><img src="${F.planche}" alt="Bases 3D retenues pour les familiers" loading="lazy" style="width:100%;border-radius:var(--r)"></section>`;
+  brancher();
 }
