@@ -19,15 +19,22 @@ window.EXTRA = {
     ]
   },
   familiers: {
-    id: "familiers-etude-1",
+    id: "familiers-choix-2",
     doc: "assets/familiers/familiers-daoc-et-the-last-deal.md",
     sorts: "assets/familiers/sorts-familiers-opendaoc.tsv",
     modeles: "assets/familiers/modeles-familiers-opendaoc.tsv",
     planche: "assets/familiers/planche-bases-retenues.jpg",
-    classes: [
-      ["Invoqué permanent", "Spirite, Fossoyeur, Lanternier, Guérisseur, Chasseur de primes"],
-      ["Invoqué court (20 à 60 s, 16 max)", "Ingénieur"],
-      ["Monstre charmé", "Chimiste (permanent), Clairon et Herboriste (pulsé), Chasseur de primes (animaux, insectes)"]
+    planche9: "assets/familiers/familiers-un-par-classe.jpg",
+    choix: [
+      ["Fossoyeur", "Spiritmaster", "The Burned", "Squelette (le chef à cornes au sommet)", "Invoqué"],
+      ["Chasseur de primes", "Hunter", "The Burned", "Lama", "Invoqué (charme fusionné : meilleur niveau des deux)"],
+      ["Spirite", "Cabalist", "The House", "Brise-marée", "Invoqué"],
+      ["Ingénieur", "Theurgist", "The House", "Puglin", "Invoqué court, plusieurs"],
+      ["Chimiste", "Sorcerer", "The House", "Lycan", "Règles du charme permanent"],
+      ["Clairon", "Minstrel", "The House", "Cheval de cavalerie", "Règles du charme pulsé"],
+      ["Guérisseur", "Druid", "The River", "Loup", "Invoqué"],
+      ["Lanternier", "Enchanter", "The River", "Diablotin", "Invoqué"],
+      ["Herboriste", "Mentalist", "The River", "Biche-mirage", "Règles du charme pulsé"]
     ]
   }
 };
@@ -52,14 +59,20 @@ function ficheCombat(){
 function ficheFamiliers(){
   const F = EXTRA.familiers, ok = pris[F.id];
   $("#fiche").innerHTML = `<div class="tete"><h1>Familiers</h1>
-    <div class="tags"><span class="tag daoc">D'après DAoC et le code d'OpenDAoC</span><span class="tag">9 classes sur 33</span><span class="tag">Rien dans le moteur pour l'instant</span></div>
+    <div class="tags"><span class="tag daoc">D'après DAoC et le code d'OpenDAoC</span><span class="tag">9 classes sur 33</span><span class="tag">9 familiers choisis</span></div>
     <ul class="regles"><li><b>Ce qu'il y a</b> : qui a un familier, à quel niveau (88 % du niveau du joueur en général, fixé à l'invocation), sa puissance, les commandes, les règles du charme, et la recette pour ton moteur (partie 4 du document, fichiers et lignes d'OpenDAoC cités).</li>
     <li><b>Dans ta feuille Sorts</b>, tous les sorts d'invocation et de charme sont encore « Pas encore lançable ».</li>
-    <li><b>Les modèles 3D ne sont pas encore validés</b> : la planche plus bas montre les bases libres de droits retenues pour essai.</li></ul></div>
-  <section class="bloc"><h2>Qui a un familier</h2><ul class="regles">${F.classes.map(c => `<li><b>${esc(c[0])}</b> : ${esc(c[1])}</li>`).join("")}</ul></section>
+    <li><b>Les modèles 3D définitifs</b> sont à fabriquer à partir des bases ci-dessous.</li></ul></div>
+  <section class="bloc"><h2>Un familier par classe (validé par Emmanuel le 6 déc.)</h2>
+    <ul class="regles"><li><b>Un seul familier par classe</b>, unique à sa classe. Ce n'est que l'apparence : force, niveau et règles viennent de DAoC.</li>
+    <li><b>Pas de monstres à charmer en jeu</b> : Chimiste, Clairon et Herboriste invoquent leur familier mais gardent les règles du charme DAoC (niveau, pulsation, casse qui retourne la créature, coûts).</li>
+    <li><b>Squelettes réservés au Fossoyeur</b>. Le Guérisseur n'a que le loup (DAoC tirait au hasard loup, lynx, ours ou esprit).</li></ul>
+    <table class="tr" style="width:100%"><tr><th>Classe</th><th>DAoC</th><th>Faction</th><th>Familier</th><th>Sorte</th></tr>${F.choix.map(c => `<tr>${c.map((x,i) => `<td>${i===3?`<b>${esc(x)}</b>`:esc(x)}</td>`).join("")}</tr>`).join("")}</table>
+    <img src="${F.planche9}" alt="Les 9 familiers retenus" loading="lazy" style="width:100%;border-radius:var(--r);margin-top:12px">
+    <p class="fn">Bases : kit Bestiaire (Quaternius, même squelette de 65 os que nos personnages) et Ultimate Animated Animals (Quaternius, CC0, 12 animations). Tout sera retravaillé dans le style du jeu. Les fichiers 3D du kit Bestiaire ne sont pas sur cette page (licence) : ils arriveront refaits.</p></section>
   <section class="bloc"><h2>À télécharger</h2>
     <div class="anim-dl ${ok?"pris-ok":""}"><span class="fn"><b>L'étude complète</b> (.md) et les données extraites d'OpenDAoC : 196 sorts liés aux familiers, 62 modèles (taille, vitesse, pouvoirs)</span>
       <div class="acts"><a class="btn sm pri" href="${F.doc}" download data-pris="${F.id}">⬇ Étude .md</a><a class="btn sm" href="${F.sorts}" download>⬇ Sorts .tsv</a><a class="btn sm" href="${F.modeles}" download>⬇ Modèles .tsv</a></div>
       ${ok?`<span class="etat">✓ Téléchargé le ${dateCourte(ok)}</span>`:""}</div></section>
-  <section class="bloc"><h2>Bases 3D à l'essai (pas validées)</h2><img src="${F.planche}" alt="Bases 3D retenues pour les familiers" loading="lazy" style="width:100%;border-radius:var(--r)"></section>`;
+  <section class="bloc"><h2>Anciennes bases essayées le 5 déc. (remplacées)</h2><img src="${F.planche}" alt="Bases 3D retenues pour les familiers" loading="lazy" style="width:100%;border-radius:var(--r)"></section>`;
 }
