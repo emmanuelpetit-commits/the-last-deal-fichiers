@@ -271,13 +271,6 @@ dialog#v3d::backdrop{background:rgba(10,10,10,.6)}
 .clip .ct a{font-size:12.5px}
 .avenir li{margin:4px 0}
 .regles li{margin:3px 0}
-.holster{margin-top:10px;padding:10px;border:1px solid #e3d9c6;border-radius:10px;background:#fbf8f2}
-.holster.pris-ok{opacity:.55}
-.holster .hh{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.holster p{margin:4px 0 6px;font-size:13px}
-.holster img{width:100%;border-radius:6px;display:block;margin-bottom:6px}
-.lis-point{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#c62828;text-decoration:none;white-space:nowrap}
-.lis-point .pt{width:9px;height:9px;border-radius:50%;background:#e53935;box-shadow:0 0 0 3px rgba(229,57,53,.2)}
 </style>
 </head>
 <body>
@@ -357,10 +350,8 @@ function fichiersFaction(f){
   const out = [];
   for (const p of D.peuples.filter(p => p.faction === f)) for (const co of p.corps)
     out.push(co.etat === "pret" ? {id: co.id, drive: co.drive, pret: true} : {id: co.id, pret: false});
-  for (const o of D.objets.filter(o => o.faction === f)) {
+  for (const o of D.objets.filter(o => o.faction === f))
     out.push(o.etat === "pret" ? {id: o.id, drive: o.drive, pret: true} : {id: o.id, pret: false});
-    if (o.holster) out.push({id: o.holster.id, drive: o.holster.drive, pret: true});
-  }
   for (const a of D.armuresPretes.filter(a => a.faction === f)) out.push({id: a.id, url: a.zip, pret: true});
   for (const pc of D.bibli.pieces.filter(x => x.faction === f)) out.push({id: pc.id, url: pc.glb, pret: true});
   return out;
@@ -421,20 +412,7 @@ function carteArme(o){
     <span class="fn">${esc(o.fichier)} · ${o.taille}</span>
     <div class="acts"><button class="btn sm" data-3d="${o.glb}" data-t="${esc(o.nom)}" data-objet="1">Voir en 3D</button><a class="btn sm pri" href="${lienDrive(o.drive)}" target="_blank" rel="noopener" data-pris="${o.id}">⬇ Télécharger</a></div>
     ${tableTaille(o)}
-    ${blocHolster(o)}
     ${ok?`<span class="etat">✓ Téléchargé le ${dateCourte(ok)}</span>`:""}</div>`;
-}
-
-function blocHolster(o){
-  const h = o.holster; if (!h) return "";
-  const ok = pris[h.id];
-  return `<div class="holster ${ok?"pris-ok":""}"><div class="hh"><b>+ ${esc(h.nom)}</b><a class="lis-point" href="${h.lisezmoi}" target="_blank" rel="noopener" title="Comment et quand afficher les holsters, par-dessus pantalon et armures, tailles par race"><span class="pt"></span>Lis-moi</a></div>
-    <p>Livrés avec les revolvers, un par cuisse. Les revolvers y sont rangés hors tir.</p>
-    <img src="${h.image}" alt="Holsters de cuisse portés, revolvers rangés" loading="lazy">
-    <span class="fn">${esc(h.fichier)} · ${h.taille}</span>
-    <div class="acts"><button class="btn sm" data-3d="${h.glb}" data-t="${esc(h.nom)}" data-objet="1">Voir en 3D</button><a class="btn sm pri" href="${lienDrive(h.drive)}" target="_blank" rel="noopener" data-pris="${h.id}">⬇ Télécharger</a></div>
-    <div class="liens"><a href="${h.json}" download>⬇ ${esc(h.json.split("/").pop())}</a><a href="${h.lisezmoi}" download>⬇ LISEZ-MOI-CLAUDE_holsters.md</a><a href="${voirDrive(h.lisezmoiDrive)}" target="_blank" rel="noopener">dans le Drive</a></div>
-    ${ok?`<span class="etat">✓ Holsters téléchargés le ${dateCourte(ok)}</span>`:""}</div>`;
 }
 
 function tableTaille(o){

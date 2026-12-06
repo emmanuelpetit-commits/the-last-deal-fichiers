@@ -1485,20 +1485,7 @@ window.DONNEES = {
    "drive": "1SCL6QuxAZh2bPGhBmMLkWrrTkuGvBdNK",
    "taille": "3,1 Mo",
    "rendu": "assets/img/3d_arme_house_09.webp",
-   "dessin": "assets/img/arme_house_09.webp",
-   "holster": {
-    "id": "holster:house:v2b",
-    "nom": "Holsters de cuisse (paire)",
-    "fichier": "the-house_holster.glb",
-    "glb": "assets/holsters/the-house_holster.glb",
-    "taille": "2,0 Mo",
-    "drive": "1y_s76aP0Nj6FWC-8Wa9PFIStGSuIX2d6",
-    "json": "assets/holsters/the-house_holster.taille.json",
-    "jsonDrive": "1LUQ_uIM5CKz325__A4zS1gjLHvQiTnLM",
-    "lisezmoi": "assets/holsters/LISEZ-MOI-CLAUDE_holsters.md",
-    "lisezmoiDrive": "1p2xqjBmVJBKwqDfkEl2BOe1CdrY-mZtP",
-    "image": "assets/holsters/the-house_holsters_v2b_sur-perso.webp"
-   }
+   "dessin": "assets/img/arme_house_09.webp"
   },
   {
    "id": "objet:house-10",
@@ -2428,20 +2415,7 @@ window.DONNEES = {
    "drive": "1HnWUvsLYdv25wlBVQg-vhkTx1K7jp6Kc",
    "taille": "3,3 Mo",
    "rendu": "assets/img/3d_arme_river_10.webp",
-   "dessin": "assets/img/arme_river_10.webp",
-   "holster": {
-    "id": "holster:river:v2b",
-    "nom": "Holsters de cuisse (paire)",
-    "fichier": "the-river_holster.glb",
-    "glb": "assets/holsters/the-river_holster.glb",
-    "taille": "2,1 Mo",
-    "drive": "1svmvymTOrMIWBc4ePl8yzhSu0FERPfbf",
-    "json": "assets/holsters/the-river_holster.taille.json",
-    "jsonDrive": "1eufJaV3RhRzvUBO479m4K4O8cCdlnbok",
-    "lisezmoi": "assets/holsters/LISEZ-MOI-CLAUDE_holsters.md",
-    "lisezmoiDrive": "161kIYjn7JsEhZNJMqkQs-fXXfdk5Mguf",
-    "image": "assets/holsters/the-river_holsters_v2b_sur-perso.webp"
-   }
+   "dessin": "assets/img/arme_river_10.webp"
   },
   {
    "id": "objet:river-13",
@@ -3445,20 +3419,7 @@ window.DONNEES = {
    "drive": "1EmxhvTtil3T7_fqefW2E_h627vIddU53",
    "taille": "2,7 Mo",
    "rendu": "assets/img/3d_arme_burned_12.webp",
-   "dessin": "assets/img/arme_burned_12.webp",
-   "holster": {
-    "id": "holster:burned:v2b",
-    "nom": "Holsters de cuisse (paire)",
-    "fichier": "the-burned_holster.glb",
-    "glb": "assets/holsters/the-burned_holster.glb",
-    "taille": "1,8 Mo",
-    "drive": "1vZ3hmdFpMRC-_Ze1vzbOtUc05RKrBprN",
-    "json": "assets/holsters/the-burned_holster.taille.json",
-    "jsonDrive": "1772j8ckhDVpqpZeJkRUw4D3xnvWhueZB",
-    "lisezmoi": "assets/holsters/LISEZ-MOI-CLAUDE_holsters.md",
-    "lisezmoiDrive": "1SPd3Bh8n-4ze9PXkCaTG1E-_LGNw2Hb8",
-    "image": "assets/holsters/the-burned_holsters_v2b_sur-perso.webp"
-   }
+   "dessin": "assets/img/arme_burned_12.webp"
   },
   {
    "id": "objet:burned-13",
