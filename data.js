@@ -1485,7 +1485,20 @@ window.DONNEES = {
    "drive": "1SCL6QuxAZh2bPGhBmMLkWrrTkuGvBdNK",
    "taille": "3,1 Mo",
    "rendu": "assets/img/3d_arme_house_09.webp",
-   "dessin": "assets/img/arme_house_09.webp"
+   "dessin": "assets/img/arme_house_09.webp",
+   "holster": {
+    "id": "holster:house:v1",
+    "nom": "Holsters de cuisse (paire)",
+    "fichier": "the-house_holster.glb",
+    "glb": "assets/holsters/the-house_holster.glb",
+    "taille": "2,2 Mo",
+    "drive": "1leVsw6zVRtR4jWhBp6Z-OweYT8-QAV4e",
+    "json": "assets/holsters/the-house_holster.taille.json",
+    "jsonDrive": "1TpQX4zuurdMpl7uB1N0WiaV8IgcS_wSF",
+    "lisezmoi": "assets/holsters/LISEZ-MOI-CLAUDE_holsters.md",
+    "lisezmoiDrive": "1EmAKDxvl49wZ0flaEDdBlNrGryKbTFMF",
+    "image": "assets/holsters/the-house_holsters_sur-humain.webp"
+   }
   },
   {
    "id": "objet:house-10",
@@ -2415,7 +2428,20 @@ window.DONNEES = {
    "drive": "1HnWUvsLYdv25wlBVQg-vhkTx1K7jp6Kc",
    "taille": "3,3 Mo",
    "rendu": "assets/img/3d_arme_river_10.webp",
-   "dessin": "assets/img/arme_river_10.webp"
+   "dessin": "assets/img/arme_river_10.webp",
+   "holster": {
+    "id": "holster:river:v1",
+    "nom": "Holsters de cuisse (paire)",
+    "fichier": "the-river_holster.glb",
+    "glb": "assets/holsters/the-river_holster.glb",
+    "taille": "2,2 Mo",
+    "drive": "1_aY1XQvzNRDtIkL7mZ8hEwm0pymlSzR2",
+    "json": "assets/holsters/the-river_holster.taille.json",
+    "jsonDrive": "1U-CLg-Cuh3I4F7Jp5WpvBRb85DN9YZVD",
+    "lisezmoi": "assets/holsters/LISEZ-MOI-CLAUDE_holsters.md",
+    "lisezmoiDrive": "1ShWOZ9ub2p08UIO-dq_BQn6b0DZPBR0Q",
+    "image": "assets/holsters/the-river_holsters_sur-humain.webp"
+   }
   },
   {
    "id": "objet:river-13",
@@ -3419,7 +3445,20 @@ window.DONNEES = {
    "drive": "1EmxhvTtil3T7_fqefW2E_h627vIddU53",
    "taille": "2,7 Mo",
    "rendu": "assets/img/3d_arme_burned_12.webp",
-   "dessin": "assets/img/arme_burned_12.webp"
+   "dessin": "assets/img/arme_burned_12.webp",
+   "holster": {
+    "id": "holster:burned:v1",
+    "nom": "Holsters de cuisse (paire)",
+    "fichier": "the-burned_holster.glb",
+    "glb": "assets/holsters/the-burned_holster.glb",
+    "taille": "1,8 Mo",
+    "drive": "14zfcSlYqnH8z0VZsCm1ai4jIvK1JfZHF",
+    "json": "assets/holsters/the-burned_holster.taille.json",
+    "jsonDrive": "15DOgyUpuDtCXhCsj3KfRCdCicVnPPqfy",
+    "lisezmoi": "assets/holsters/LISEZ-MOI-CLAUDE_holsters.md",
+    "lisezmoiDrive": "18nrPV0xBcFYZQ1qO99TrdeLHP0cwZ9kp",
+    "image": "assets/holsters/the-burned_holsters_sur-humain.webp"
+   }
   },
   {
    "id": "objet:burned-13",

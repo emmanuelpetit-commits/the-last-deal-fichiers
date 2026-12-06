@@ -1,0 +1,236 @@
+{
+ "the-house": {
+  "objet": "Holster de cuisse (paire, un par cuisse)",
+  "faction": "The House",
+  "fichier": "the-house_holster.glb",
+  "taille_livree_m": 0.4,
+  "note_taille": "hauteur totale avec la sangle, livré pour un revolver à l'échelle 1 (revolver 30 cm)",
+  "regle_echelle": "échelle du holster = échelle du revolver de ce corps (même nombre), donc le revolver rentre toujours. Le fil des animations mesure cette échelle par la main (humain homme 1,17 ; Ramure homme 1,37 ; Fouisseur homme 1,10).",
+  "paire": {
+   "cuisse_gauche": "os thigh_l, le .glb en miroir sur l'axe Z (échelle z = -1) : face décorée vers l'extérieur, crosse vers l'arrière",
+   "cuisse_droite": "os thigh_r, le .glb tourné de 180° autour de Y (pas de miroir)"
+  },
+  "revolver_range": {
+   "repere": "repère du holster (avant échelle), le revolver est enfant du holster",
+   "position": [
+    0,
+    0.125,
+    0.18
+   ],
+   "rotation_euler_deg_YXZ": [
+    -85,
+    0,
+    0
+   ],
+   "echelle": 1,
+   "sens": "canon vers le bas dans l'étui, barillet à l'ouverture, crosse qui dépasse vers l'arrière"
+  },
+  "pose_humain_homme_echelle_1_17": {
+   "note": "calculé sur l'humain homme de The House, clip Idle_Loop image 0, marge 3 cm. Valeurs locales à l'os, à recalculer pour les autres corps avec scripts/holperso.html.",
+   "gauche": {
+    "os": "thigh_l",
+    "position_locale": [
+     0.0903,
+     0.4215,
+     0.1978
+    ],
+    "quaternion_local": [
+     -0.10773,
+     -0.18913,
+     0.97161,
+     -0.0927
+    ],
+    "echelle_locale": [
+     -1.17,
+     1.17,
+     1.17
+    ],
+    "crosse_locale_os": [
+     0.1282,
+     0.0959,
+     0.2347
+    ]
+   },
+   "droite": {
+    "os": "thigh_r",
+    "position_locale": [
+     -0.1118,
+     0.4613,
+     -0.102
+    ],
+    "quaternion_local": [
+     -0.12129,
+     0.06737,
+     0.98474,
+     0.10502
+    ],
+    "echelle_locale": [
+     1.17,
+     1.1701,
+     1.1701
+    ],
+    "crosse_locale_os": [
+     -0.2114,
+     0.2023,
+     0.0763
+    ]
+   }
+  }
+ },
+ "the-river": {
+  "objet": "Holster de cuisse (paire, un par cuisse)",
+  "faction": "The River",
+  "fichier": "the-river_holster.glb",
+  "taille_livree_m": 0.4,
+  "note_taille": "hauteur totale avec la sangle, livré pour un revolver à l'échelle 1 (revolver 30 cm)",
+  "regle_echelle": "échelle du holster = échelle du revolver de ce corps (même nombre), donc le revolver rentre toujours. Le fil des animations mesure cette échelle par la main (humain homme 1,17 ; Ramure homme 1,37 ; Fouisseur homme 1,10).",
+  "paire": {
+   "cuisse_gauche": "os thigh_l, le .glb en miroir sur l'axe Z (échelle z = -1) : face décorée vers l'extérieur, crosse vers l'arrière",
+   "cuisse_droite": "os thigh_r, le .glb tourné de 180° autour de Y (pas de miroir)"
+  },
+  "revolver_range": {
+   "repere": "repère du holster (avant échelle), le revolver est enfant du holster",
+   "position": [
+    0,
+    0.2,
+    0.165
+   ],
+   "rotation_euler_deg_YXZ": [
+    -85,
+    0,
+    0
+   ],
+   "echelle": 1,
+   "sens": "canon vers le bas dans l'étui, barillet à l'ouverture, crosse qui dépasse vers l'arrière"
+  },
+  "pose_humain_homme_echelle_1_17": {
+   "note": "calculé sur l'humain homme de The House, clip Idle_Loop image 0, marge 3 cm. Valeurs locales à l'os, à recalculer pour les autres corps avec scripts/holperso.html.",
+   "gauche": {
+    "os": "thigh_l",
+    "position_locale": [
+     0.1003,
+     0.423,
+     0.2004
+    ],
+    "quaternion_local": [
+     -0.10773,
+     -0.18913,
+     0.97161,
+     -0.0927
+    ],
+    "echelle_locale": [
+     -1.17,
+     1.17,
+     1.17
+    ],
+    "crosse_locale_os": [
+     0.1607,
+     0.0242,
+     0.1908
+    ]
+   },
+   "droite": {
+    "os": "thigh_r",
+    "position_locale": [
+     -0.1218,
+     0.4633,
+     -0.1047
+    ],
+    "quaternion_local": [
+     -0.12129,
+     0.06737,
+     0.98474,
+     0.10502
+    ],
+    "echelle_locale": [
+     1.17,
+     1.1701,
+     1.1701
+    ],
+    "crosse_locale_os": [
+     -0.237,
+     0.1165,
+     0.0662
+    ]
+   }
+  }
+ },
+ "the-burned": {
+  "objet": "Holster de cuisse (paire, un par cuisse)",
+  "faction": "The Burned",
+  "fichier": "the-burned_holster.glb",
+  "taille_livree_m": 0.4,
+  "note_taille": "hauteur totale avec la sangle, livré pour un revolver à l'échelle 1 (revolver 30 cm)",
+  "regle_echelle": "échelle du holster = échelle du revolver de ce corps (même nombre), donc le revolver rentre toujours. Le fil des animations mesure cette échelle par la main (humain homme 1,17 ; Ramure homme 1,37 ; Fouisseur homme 1,10).",
+  "paire": {
+   "cuisse_gauche": "os thigh_l, le .glb en miroir sur l'axe Z (échelle z = -1) : face décorée vers l'extérieur, crosse vers l'arrière",
+   "cuisse_droite": "os thigh_r, le .glb tourné de 180° autour de Y (pas de miroir)"
+  },
+  "revolver_range": {
+   "repere": "repère du holster (avant échelle), le revolver est enfant du holster",
+   "position": [
+    0,
+    0.17,
+    0.165
+   ],
+   "rotation_euler_deg_YXZ": [
+    -85,
+    0,
+    0
+   ],
+   "echelle": 1,
+   "sens": "canon vers le bas dans l'étui, barillet à l'ouverture, crosse qui dépasse vers l'arrière"
+  },
+  "pose_humain_homme_echelle_1_17": {
+   "note": "calculé sur l'humain homme de The House, clip Idle_Loop image 0, marge 3 cm. Valeurs locales à l'os, à recalculer pour les autres corps avec scripts/holperso.html.",
+   "gauche": {
+    "os": "thigh_l",
+    "position_locale": [
+     0.127,
+     0.4268,
+     0.2072
+    ],
+    "quaternion_local": [
+     -0.10773,
+     -0.18913,
+     0.97161,
+     -0.0927
+    ],
+    "echelle_locale": [
+     -1.17,
+     1.17,
+     1.17
+    ],
+    "crosse_locale_os": [
+     0.1796,
+     0.0601,
+     0.2098
+    ]
+   },
+   "droite": {
+    "os": "thigh_r",
+    "position_locale": [
+     -0.1481,
+     0.4686,
+     -0.1117
+    ],
+    "quaternion_local": [
+     -0.12129,
+     0.06737,
+     0.98474,
+     0.10502
+    ],
+    "echelle_locale": [
+     1.17,
+     1.1701,
+     1.1701
+    ],
+    "crosse_locale_os": [
+     -0.2555,
+     0.1558,
+     0.0554
+    ]
+   }
+  }
+ }
+}
