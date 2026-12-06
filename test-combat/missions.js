@@ -411,12 +411,15 @@ export const HUIT_CONTRE_HUIT = {
 
 // Ce qui a changé à chaque version, par mission : affiché dans la version d'essai.
 export const CHANGEMENTS = {
-  version: 'v11 · 6 déc. nuit',
+  version: 'v12 · 6 déc. nuit',
   tout: [
+    'Nouveau bouton 🎯 Cibler à côté de Sprint : 1er appui = l\'ennemi le plus proche, chaque appui suivant passe au suivant (jusqu\'à 30 m).',
+    'Cadre de la cible en bas au milieu, plus gros, bord rouge pour un ennemi : nom, distance en mètres, barre de vie, incantation en cours.',
     'Nouveau : « 8 contre 8 » en dernier exercice. Tu choisis ton rôle avant le combat, tes boutons changent selon ta classe.',
     'Icône 💪 (renforcé) à gauche des barres du groupe, à côté de 🛡️ et 👟.',
   ],
   huit_contre_huit: [
+    '(v12) Essaie le bouton 🎯 Cibler pour passer d\'un ennemi à l\'autre et suivre sa barre de vie en bas.',
     'Nouveau (essai seulement) : 8 contre 8. Chaque camp : 2 tanks (Cuirassier, Porte-Étendard), 2 DPS (Sabreur, Tireur d\'élite), 2 soutiens (Clairon, Chimiste), 1 soigneur principal (Chirurgien), 1 soigneur-soutien (Brancardier).',
     'Tu prends une place, l\'IA tient les 7 autres. Les mêmes 8 classes en face.',
     'Tes boutons ne montrent que les sorts de ta classe (le tank a Provocation, Cri de défi, Garde, Coup de bouclier).',

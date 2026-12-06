@@ -75,7 +75,7 @@ SORTS.push(
   // DPS distance
   { id: 'tir_vise', b: 'frapper', nom: 'Tir visé', ic: '🎯', temps: 2, rech: 0, portee: 26, cible: 'ennemi', qui: 'un', degats: 34,
     desc: 'Vise 2 s puis tire fort (26 m). Ne bouge pas pendant la visée.' },
-  { id: 'tir_rapide', b: 'frapper', nom: 'Tir rapide', ic: '➶', temps: 0, rech: 2, portee: 26, cible: 'ennemi', qui: 'un', degats: 12,
+  { id: 'tir_rapide', b: 'frapper', nom: 'Tir rapide', ic: '💨', temps: 0, rech: 2, portee: 26, cible: 'ennemi', qui: 'un', degats: 12,
     desc: 'Instantané. Petit tir, utilisable en bougeant. Recharge 2 s.' },
   { id: 'tir_jambes', b: 'entraver', nom: 'Tir dans les jambes', ic: '🦵', temps: 0, rech: 14, portee: 26, cible: 'ennemi', qui: 'un', degats: 6, etourdi: 3,
     desc: 'Instantané. Étourdit 3 s et coupe l\'incantation. Recharge 14 s.' },

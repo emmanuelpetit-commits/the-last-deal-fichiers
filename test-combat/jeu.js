@@ -1,9 +1,9 @@
 // Cœur du test : personnages, sorts, roues, joystick, caméra, opportunités, déroulé des missions.
-import { initMonde, majCamera, creerCorps, ZoneSol, LigneSol, RectSol, projeter, viser, rendre, redimensionner, M } from './monde.js?v=12';
-import { BOUTONS, SORT, sortsDe as sortsDe0, ROLES, EQUIPE_8 } from './sorts.js?v=12';
-import { T } from './telemetrie.js?v=12';
-import { MISSIONS, FINAL_FORT, GROUPE_8, HUIT_CONTRE_HUIT, CHANGEMENTS } from './missions.js?v=12';
-import * as E from './ecrans.js?v=12';
+import { initMonde, majCamera, creerCorps, ZoneSol, LigneSol, RectSol, projeter, viser, rendre, redimensionner, M } from './monde.js?v=13';
+import { BOUTONS, SORT, sortsDe as sortsDe0, ROLES, EQUIPE_8 } from './sorts.js?v=13';
+import { T } from './telemetrie.js?v=13';
+import { MISSIONS, FINAL_FORT, GROUPE_8, HUIT_CONTRE_HUIT, CHANGEMENTS } from './missions.js?v=13';
+import * as E from './ecrans.js?v=13';
 
 const $ = (s) => document.querySelector(s);
 const PARAMS = new URLSearchParams(location.search);
@@ -833,11 +833,11 @@ function construireAnneauJoystick() {
   const r = $('#joystick').getBoundingClientRect();
   const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
   const bs = [
-    { id: 'sprint', ic: '🏃', nom: 'Sprint' }, { id: 'furtivite', ic: '🥷', nom: 'Furtivité', absent: true },
+    { id: 'sprint', ic: '🏃', nom: 'Sprint' }, { id: 'cibler', ic: '🎯', nom: 'Cibler' }, { id: 'furtivite', ic: '🥷', nom: 'Furtivité', absent: true },
     { id: 'escorte', ic: '🤝', nom: 'Escorte', absent: true }, { id: 'technique', ic: '🤺', nom: 'Technique', absent: true },
   ];
   bs.filter((b) => !b.absent).forEach((b, i) => {
-    const a = (-22 + i * 30) * Math.PI / 180;
+    const a = (-26 + i * 40) * Math.PI / 180;
     const el = document.createElement('div');
     el.className = 'bouton-joy' + (b.absent ? ' absent' : '') + (b.id === 'sprint' && G.sprint ? ' actif' : '');
     el.dataset.zone = 'joy:' + b.id;
@@ -846,10 +846,21 @@ function construireAnneauJoystick() {
     el.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       if (b.absent) { G.emit('tap_gris', { b: b.id }); G.msg(`Ta classe n'a pas « ${b.nom} ».`, 'info'); return; }
+      if (b.id === 'cibler') return ciblerSuivant();
       G.sprint = !G.sprint; el.classList.toggle('actif', G.sprint); G.emit('sprint', { actif: G.sprint });
     });
     box.appendChild(el);
   });
+}
+
+// Bouton Cibler : l'ennemi le plus proche, puis le suivant à chaque appui (seulement à moins de PORTEE_CIBLER).
+const PORTEE_CIBLER = 30;
+function ciblerSuivant() {
+  if (G.pause || !G.joueur) return;
+  const l = G.unites.filter((u) => u.camp === 'ennemi' && !u.mort && G.dist(G.joueur, u) <= PORTEE_CIBLER).sort((a, b) => G.dist(G.joueur, a) - G.dist(G.joueur, b));
+  if (!l.length) { G.msg(`Aucun ennemi à moins de ${PORTEE_CIBLER} m.`, 'info'); return; }
+  const i = l.indexOf(G.cible);
+  G.cibler(l[(i + 1) % l.length], 'bouton_cibler');
 }
 
 // ====================================================================== caméra et toucher du monde
@@ -954,7 +965,8 @@ function majCadreCible() {
   if (!c) { el.classList.add('cache'); anneauCible.cacher(); return; }
   el.classList.remove('cache');
   el.classList.toggle('ami', ami(c));
-  el.querySelector('.nom').textContent = c.nom + (c.mort ? ' (mort)' : '');
+  el.classList.toggle('ennemi', c.camp === 'ennemi');
+  el.querySelector('.nom').textContent = c.nom + (c.mort ? ' (mort)' : '') + (c !== G.joueur ? ` · ${Math.round(G.dist(G.joueur, c))} m` : '');
   const pc = c.vie / c.vieMax * 100;
   el.querySelector('.barre i').style.width = pc + '%';
   el.querySelector('.barre span').textContent = Math.round(c.vie) + ' / ' + c.vieMax;

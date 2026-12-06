@@ -219,3 +219,9 @@ html.paysage-force .ecran { touch-action: none; }
 .cr-desc { font-size: 12px; color: #ccc; margin: 5px 0; line-height: 1.35; }
 .cr-boutons { display: flex; flex-wrap: wrap; gap: 4px; }
 .cr-boutons span { font-size: 11px; background: #2f3647; border-radius: 5px; padding: 1px 5px; }
+/* v12 : cadre de cible plus visible */
+#cible { min-width: 210px; padding: 5px 10px; border-width: 2px; }
+#cible.ennemi { border-color: #e0453a; }
+#cible .nom { font-size: 13px; }
+#cible .barre { height: 12px; }
+#cible .barre span { line-height: 12px; font-size: 10px; }
