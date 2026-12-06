@@ -2430,6 +2430,24 @@ window.DONNEES = {
    "planche": "assets/img/planche_armure_house_2.webp"
   },
   {
+   "id": "armure:house-3",
+   "faction": "house",
+   "niveau": 3,
+   "nom": "Cuir clouté",
+   "palier": 1,
+   "triangles": "26 626",
+   "pieces": "Chapeau de cavalerie à cordon rouge, pourpoint à plastron et basques de cuir durci rivetés, épaulières en dôme à rivets, ceinture, brassards rivetés, gants blancs, culotte à cuissards rivetés, bottes à revers cloutés",
+   "corps": "Humain homme",
+   "glb": "assets/armures/the-house_P1_N3-cuir-cloute_tout-equipe.glb",
+   "zip": "assets/armures/the-house_P1_N3-cuir-cloute.zip",
+   "fichier": "the-house_P1_N3-cuir-cloute.zip",
+   "taille": "23,2 Mo",
+   "tailleGlb": "5,5 Mo",
+   "rendu": "assets/img/3d_armure_house_3.webp",
+   "dessin": "assets/img/armure_house_3.webp",
+   "planche": "assets/img/planche_armure_house_3.webp"
+  },
+  {
    "id": "armure:river-1",
    "faction": "river",
    "niveau": 1,
