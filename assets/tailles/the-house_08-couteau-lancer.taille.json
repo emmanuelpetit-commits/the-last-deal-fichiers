@@ -1,0 +1,27 @@
+{
+ "objet": "8. Couteau de lancer",
+ "faction": "The House",
+ "fichier": "the-house_08-couteau-lancer.glb",
+ "taille_livree_m": 0.28,
+ "reference": "humain 1,75 m",
+ "ratio": 0.16,
+ "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+ "par_race": {
+  "Humains": {
+   "taille_m": 0.28,
+   "echelle": 1.0
+  },
+  "Vif-Argent": {
+   "taille_m": 0.24,
+   "echelle": 0.8571
+  },
+  "Fils-de-Fer": {
+   "taille_m": 0.32,
+   "echelle": 1.1429
+  },
+  "Écaillés": {
+   "taille_m": 0.32,
+   "echelle": 1.1429
+  }
+ }
+}

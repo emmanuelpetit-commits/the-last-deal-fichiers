@@ -1006,6 +1006,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_house_01.webp",
+   "tailleRace": {
+    "livree": 0.95,
+    "ratio": 0.5429,
+    "json": "assets/tailles/the-house_01-sabre.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 0.95,
+      "echelle": 1.0
+     },
+     {
+      "race": "Écaillés",
+      "hauteur": 2.0,
+      "taille": 1.09,
+      "echelle": 1.143
+     },
+     {
+      "race": "Vif-Argent",
+      "hauteur": 1.5,
+      "taille": 0.81,
+      "echelle": 0.857
+     },
+     {
+      "race": "Fils-de-Fer",
+      "hauteur": 2.0,
+      "taille": 1.09,
+      "echelle": 1.143
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-house_01-sabre.glb",
    "glb": "assets/glb/the-house_01-sabre.glb",
    "drive": "16CdrNNtm79mwD1R5tl1v6lRUzRQ7-0B3",
@@ -1048,6 +1080,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_house_02.webp",
+   "tailleRace": {
+    "livree": 1.05,
+    "ratio": 0.6,
+    "json": "assets/tailles/the-house_02-estoc.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 1.05,
+      "echelle": 1.0
+     },
+     {
+      "race": "Écaillés",
+      "hauteur": 2.0,
+      "taille": 1.2,
+      "echelle": 1.143
+     },
+     {
+      "race": "Vif-Argent",
+      "hauteur": 1.5,
+      "taille": 0.9,
+      "echelle": 0.857
+     },
+     {
+      "race": "Fils-de-Fer",
+      "hauteur": 2.0,
+      "taille": 1.2,
+      "echelle": 1.143
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-house_02-estoc.glb",
    "glb": "assets/glb/the-house_02-estoc.glb",
    "drive": "1pWLNk3rqKkum8JBYHUFF5q_dzLVb7rXI",
@@ -1082,6 +1146,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_house_03.webp",
+   "tailleRace": {
+    "livree": 0.6,
+    "ratio": 0.3429,
+    "json": "assets/tailles/the-house_03-matraque.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 0.6,
+      "echelle": 1.0
+     },
+     {
+      "race": "Écaillés",
+      "hauteur": 2.0,
+      "taille": 0.69,
+      "echelle": 1.143
+     },
+     {
+      "race": "Vif-Argent",
+      "hauteur": 1.5,
+      "taille": 0.51,
+      "echelle": 0.857
+     },
+     {
+      "race": "Fils-de-Fer",
+      "hauteur": 2.0,
+      "taille": 0.69,
+      "echelle": 1.143
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-house_03-matraque.glb",
    "glb": "assets/glb/the-house_03-matraque.glb",
    "drive": "1KSLEcRGz5GCscDj-2xh1J-d3gsc-6gBv",
@@ -1108,6 +1204,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_house_05.webp",
+   "tailleRace": {
+    "livree": 1.3,
+    "ratio": 0.7429,
+    "json": "assets/tailles/the-house_05-masse-sapeur.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 1.3,
+      "echelle": 1.0
+     },
+     {
+      "race": "Écaillés",
+      "hauteur": 2.0,
+      "taille": 1.49,
+      "echelle": 1.143
+     },
+     {
+      "race": "Vif-Argent",
+      "hauteur": 1.5,
+      "taille": 1.11,
+      "echelle": 0.857
+     },
+     {
+      "race": "Fils-de-Fer",
+      "hauteur": 2.0,
+      "taille": 1.49,
+      "echelle": 1.143
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-house_05-masse-sapeur.glb",
    "glb": "assets/glb/the-house_05-masse-sapeur.glb",
    "drive": "1mFpjp-Z5w6TLXfxy8WBLUbbTgJRUwKnj",
@@ -1130,6 +1258,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_house_06.webp",
+   "tailleRace": {
+    "livree": 2.6,
+    "ratio": 1.4857,
+    "json": "assets/tailles/the-house_06-lance-cavalerie.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 2.6,
+      "echelle": 1.0
+     },
+     {
+      "race": "Écaillés",
+      "hauteur": 2.0,
+      "taille": 2.97,
+      "echelle": 1.143
+     },
+     {
+      "race": "Vif-Argent",
+      "hauteur": 1.5,
+      "taille": 2.23,
+      "echelle": 0.857
+     },
+     {
+      "race": "Fils-de-Fer",
+      "hauteur": 2.0,
+      "taille": 2.97,
+      "echelle": 1.143
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-house_06-lance-cavalerie.glb",
    "glb": "assets/glb/the-house_06-lance-cavalerie.glb",
    "drive": "1Kd_oi6zTSqKD6-hdlDcE3JtzUoNKgsF1",
@@ -1168,6 +1328,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_house_07.webp",
+   "tailleRace": {
+    "livree": 1.7,
+    "ratio": 0.9714,
+    "json": "assets/tailles/the-house_07-baton-mage.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 1.7,
+      "echelle": 1.0
+     },
+     {
+      "race": "Écaillés",
+      "hauteur": 2.0,
+      "taille": 1.94,
+      "echelle": 1.143
+     },
+     {
+      "race": "Vif-Argent",
+      "hauteur": 1.5,
+      "taille": 1.46,
+      "echelle": 0.857
+     },
+     {
+      "race": "Fils-de-Fer",
+      "hauteur": 2.0,
+      "taille": 1.94,
+      "echelle": 1.143
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-house_07-baton-mage.glb",
    "glb": "assets/glb/the-house_07-baton-mage.glb",
    "drive": "1owKyA_u2MTgPMlMNZCG-3rU9oy-IHY_r",
@@ -1202,6 +1394,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_house_08.webp",
+   "tailleRace": {
+    "livree": 0.28,
+    "ratio": 0.16,
+    "json": "assets/tailles/the-house_08-couteau-lancer.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 0.28,
+      "echelle": 1.0
+     },
+     {
+      "race": "Écaillés",
+      "hauteur": 2.0,
+      "taille": 0.32,
+      "echelle": 1.143
+     },
+     {
+      "race": "Vif-Argent",
+      "hauteur": 1.5,
+      "taille": 0.24,
+      "echelle": 0.857
+     },
+     {
+      "race": "Fils-de-Fer",
+      "hauteur": 2.0,
+      "taille": 0.32,
+      "echelle": 1.143
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-house_08-couteau-lancer.glb",
    "glb": "assets/glb/the-house_08-couteau-lancer.glb",
    "drive": "1tJiRMX8mDPC3LdBUHpvU1krXCIU6UOAi",
@@ -1224,6 +1448,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_house_09.webp",
+   "tailleRace": {
+    "livree": 1.45,
+    "ratio": 0.8286,
+    "json": "assets/tailles/the-house_09-fusil.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 1.45,
+      "echelle": 1.0
+     },
+     {
+      "race": "Écaillés",
+      "hauteur": 2.0,
+      "taille": 1.66,
+      "echelle": 1.143
+     },
+     {
+      "race": "Vif-Argent",
+      "hauteur": 1.5,
+      "taille": 1.24,
+      "echelle": 0.857
+     },
+     {
+      "race": "Fils-de-Fer",
+      "hauteur": 2.0,
+      "taille": 1.66,
+      "echelle": 1.143
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-house_09-fusil.glb",
    "glb": "assets/glb/the-house_09-fusil.glb",
    "drive": "145jg3YrVFRtEudOj0w94UsHkqaUKoH5W",
@@ -1266,6 +1522,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_house_10.webp",
+   "tailleRace": {
+    "livree": 0.45,
+    "ratio": 0.2571,
+    "json": "assets/tailles/the-house_10-petit-bouclier.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 0.45,
+      "echelle": 1.0
+     },
+     {
+      "race": "Écaillés",
+      "hauteur": 2.0,
+      "taille": 0.51,
+      "echelle": 1.143
+     },
+     {
+      "race": "Vif-Argent",
+      "hauteur": 1.5,
+      "taille": 0.39,
+      "echelle": 0.857
+     },
+     {
+      "race": "Fils-de-Fer",
+      "hauteur": 2.0,
+      "taille": 0.51,
+      "echelle": 1.143
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-house_10-petit-bouclier.glb",
    "glb": "assets/glb/the-house_10-petit-bouclier.glb",
    "drive": "1q7OCpGTh8OOMHPo3MniXZhe7H6zrzU1L",
@@ -1300,6 +1588,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_house_11.webp",
+   "tailleRace": {
+    "livree": 0.65,
+    "ratio": 0.3714,
+    "json": "assets/tailles/the-house_11-bouclier-moyen.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 0.65,
+      "echelle": 1.0
+     },
+     {
+      "race": "Écaillés",
+      "hauteur": 2.0,
+      "taille": 0.74,
+      "echelle": 1.143
+     },
+     {
+      "race": "Vif-Argent",
+      "hauteur": 1.5,
+      "taille": 0.56,
+      "echelle": 0.857
+     },
+     {
+      "race": "Fils-de-Fer",
+      "hauteur": 2.0,
+      "taille": 0.74,
+      "echelle": 1.143
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-house_11-bouclier-moyen.glb",
    "glb": "assets/glb/the-house_11-bouclier-moyen.glb",
    "drive": "1whKkimzY3kLck1Si1QFTppXTB3Lnzxpx",
@@ -1326,6 +1646,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_house_12.webp",
+   "tailleRace": {
+    "livree": 1.0,
+    "ratio": 0.5714,
+    "json": "assets/tailles/the-house_12-grand-bouclier.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 1.0,
+      "echelle": 1.0
+     },
+     {
+      "race": "Écaillés",
+      "hauteur": 2.0,
+      "taille": 1.14,
+      "echelle": 1.143
+     },
+     {
+      "race": "Vif-Argent",
+      "hauteur": 1.5,
+      "taille": 0.86,
+      "echelle": 0.857
+     },
+     {
+      "race": "Fils-de-Fer",
+      "hauteur": 2.0,
+      "taille": 1.14,
+      "echelle": 1.143
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-house_12-grand-bouclier.glb",
    "glb": "assets/glb/the-house_12-grand-bouclier.glb",
    "drive": "1UUmvAwo-uXL-gZZZhaEt9MewNClyAgwZ",
@@ -1348,6 +1700,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_house_13.webp",
+   "tailleRace": {
+    "livree": 0.42,
+    "ratio": 0.24,
+    "json": "assets/tailles/the-house_13-clairon.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 0.42,
+      "echelle": 1.0
+     },
+     {
+      "race": "Écaillés",
+      "hauteur": 2.0,
+      "taille": 0.48,
+      "echelle": 1.143
+     },
+     {
+      "race": "Vif-Argent",
+      "hauteur": 1.5,
+      "taille": 0.36,
+      "echelle": 0.857
+     },
+     {
+      "race": "Fils-de-Fer",
+      "hauteur": 2.0,
+      "taille": 0.48,
+      "echelle": 1.143
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-house_13-clairon.glb",
    "glb": "assets/glb/the-house_13-clairon.glb",
    "drive": "1mheQiY_H0s4Lzt_l28uyvv8T4OWTIXxv",
@@ -1370,6 +1754,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_house_14.webp",
+   "tailleRace": {
+    "livree": 1.6,
+    "ratio": 0.9143,
+    "json": "assets/tailles/the-house_14-etendard-dorsal.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 1.6,
+      "echelle": 1.0
+     },
+     {
+      "race": "Écaillés",
+      "hauteur": 2.0,
+      "taille": 1.83,
+      "echelle": 1.143
+     },
+     {
+      "race": "Vif-Argent",
+      "hauteur": 1.5,
+      "taille": 1.37,
+      "echelle": 0.857
+     },
+     {
+      "race": "Fils-de-Fer",
+      "hauteur": 2.0,
+      "taille": 1.83,
+      "echelle": 1.143
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-house_14-etendard-dorsal.glb",
    "glb": "assets/glb/the-house_14-etendard-dorsal.glb",
    "drive": "1uVBPFb9yTAtNugvNWe_ergHY4d45w6g0",
@@ -1392,6 +1808,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_house_15.webp",
+   "tailleRace": {
+    "livree": 0.7,
+    "ratio": 0.4,
+    "json": "assets/tailles/the-house_15-cape.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 0.7,
+      "echelle": 1.0
+     },
+     {
+      "race": "Écaillés",
+      "hauteur": 2.0,
+      "taille": 0.8,
+      "echelle": 1.143
+     },
+     {
+      "race": "Vif-Argent",
+      "hauteur": 1.5,
+      "taille": 0.6,
+      "echelle": 0.857
+     },
+     {
+      "race": "Fils-de-Fer",
+      "hauteur": 2.0,
+      "taille": 0.8,
+      "echelle": 1.143
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-house_15-cape.glb",
    "glb": "assets/glb/the-house_15-cape.glb",
    "drive": "1pyb1l7AKQD6SdVM7TdK242sGpQuIh9y7",
@@ -1438,6 +1886,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_river_01.webp",
+   "tailleRace": {
+    "livree": 0.5,
+    "ratio": 0.2857,
+    "json": "assets/tailles/the-river_01-coutelas.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 0.5,
+      "echelle": 1.0
+     },
+     {
+      "race": "Ramures",
+      "hauteur": 2.0,
+      "taille": 0.57,
+      "echelle": 1.143
+     },
+     {
+      "race": "Ondins",
+      "hauteur": 1.75,
+      "taille": 0.5,
+      "echelle": 1.0
+     },
+     {
+      "race": "Oreillards",
+      "hauteur": 1.37,
+      "taille": 0.39,
+      "echelle": 0.783
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-river_01-coutelas.glb",
    "glb": "assets/glb/the-river_01-coutelas.glb",
    "drive": "1y42T-c9tmja_vhVfFG17ScqR0fE8efds",
@@ -1476,6 +1956,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_river_02.webp",
+   "tailleRace": {
+    "livree": 0.32,
+    "ratio": 0.1829,
+    "json": "assets/tailles/the-river_02-couteau-chasse.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 0.32,
+      "echelle": 1.0
+     },
+     {
+      "race": "Ramures",
+      "hauteur": 2.0,
+      "taille": 0.37,
+      "echelle": 1.143
+     },
+     {
+      "race": "Ondins",
+      "hauteur": 1.75,
+      "taille": 0.32,
+      "echelle": 1.0
+     },
+     {
+      "race": "Oreillards",
+      "hauteur": 1.37,
+      "taille": 0.25,
+      "echelle": 0.783
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-river_02-couteau-chasse.glb",
    "glb": "assets/glb/the-river_02-couteau-chasse.glb",
    "drive": "1C--9Id0FHYK1eRAtUQ2lfeD9muU0ds4w",
@@ -1506,6 +2018,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_river_03.webp",
+   "tailleRace": {
+    "livree": 0.5,
+    "ratio": 0.2857,
+    "json": "assets/tailles/the-river_03-hachette.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 0.5,
+      "echelle": 1.0
+     },
+     {
+      "race": "Ramures",
+      "hauteur": 2.0,
+      "taille": 0.57,
+      "echelle": 1.143
+     },
+     {
+      "race": "Ondins",
+      "hauteur": 1.75,
+      "taille": 0.5,
+      "echelle": 1.0
+     },
+     {
+      "race": "Oreillards",
+      "hauteur": 1.37,
+      "taille": 0.39,
+      "echelle": 0.783
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-river_03-hachette.glb",
    "glb": "assets/glb/the-river_03-hachette.glb",
    "drive": "1Laexo25M84X3FY4TKVl7ZebTwpscPzAd",
@@ -1548,6 +2092,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_river_04.webp",
+   "tailleRace": {
+    "livree": 0.75,
+    "ratio": 0.4286,
+    "json": "assets/tailles/the-river_04-massue.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 0.75,
+      "echelle": 1.0
+     },
+     {
+      "race": "Ramures",
+      "hauteur": 2.0,
+      "taille": 0.86,
+      "echelle": 1.143
+     },
+     {
+      "race": "Ondins",
+      "hauteur": 1.75,
+      "taille": 0.75,
+      "echelle": 1.0
+     },
+     {
+      "race": "Oreillards",
+      "hauteur": 1.37,
+      "taille": 0.59,
+      "echelle": 0.783
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-river_04-massue.glb",
    "glb": "assets/glb/the-river_04-massue.glb",
    "drive": "1oipFWpfEw1F7fXdKLwWE4g__nHiRvMEh",
@@ -1574,6 +2150,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_river_05.webp",
+   "tailleRace": {
+    "livree": 1.3,
+    "ratio": 0.7429,
+    "json": "assets/tailles/the-river_05-cognee.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 1.3,
+      "echelle": 1.0
+     },
+     {
+      "race": "Ramures",
+      "hauteur": 2.0,
+      "taille": 1.49,
+      "echelle": 1.143
+     },
+     {
+      "race": "Ondins",
+      "hauteur": 1.75,
+      "taille": 1.3,
+      "echelle": 1.0
+     },
+     {
+      "race": "Oreillards",
+      "hauteur": 1.37,
+      "taille": 1.02,
+      "echelle": 0.783
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-river_05-cognee.glb",
    "glb": "assets/glb/the-river_05-cognee.glb",
    "drive": "1lSvwh_lHoAElAXQrykPQqU7TaDQRCSc4",
@@ -1600,6 +2208,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_river_06.webp",
+   "tailleRace": {
+    "livree": 1.4,
+    "ratio": 0.8,
+    "json": "assets/tailles/the-river_06-grande-epee.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 1.4,
+      "echelle": 1.0
+     },
+     {
+      "race": "Ramures",
+      "hauteur": 2.0,
+      "taille": 1.6,
+      "echelle": 1.143
+     },
+     {
+      "race": "Ondins",
+      "hauteur": 1.75,
+      "taille": 1.4,
+      "echelle": 1.0
+     },
+     {
+      "race": "Oreillards",
+      "hauteur": 1.37,
+      "taille": 1.1,
+      "echelle": 0.783
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-river_06-grande-epee.glb",
    "glb": "assets/glb/the-river_06-grande-epee.glb",
    "drive": "1bOE8zgVfIzXh6-G12zLECsEui_eB7WUo",
@@ -1622,6 +2262,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_river_08.webp",
+   "tailleRace": {
+    "livree": 2.1,
+    "ratio": 1.2,
+    "json": "assets/tailles/the-river_08-epieu.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 2.1,
+      "echelle": 1.0
+     },
+     {
+      "race": "Ramures",
+      "hauteur": 2.0,
+      "taille": 2.4,
+      "echelle": 1.143
+     },
+     {
+      "race": "Ondins",
+      "hauteur": 1.75,
+      "taille": 2.1,
+      "echelle": 1.0
+     },
+     {
+      "race": "Oreillards",
+      "hauteur": 1.37,
+      "taille": 1.64,
+      "echelle": 0.783
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-river_08-epieu.glb",
    "glb": "assets/glb/the-river_08-epieu.glb",
    "drive": "1F3DhARyu9TgxRrlT2qwcqAI8fZoCxCyt",
@@ -1652,6 +2324,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_river_09.webp",
+   "tailleRace": {
+    "livree": 1.75,
+    "ratio": 1.0,
+    "json": "assets/tailles/the-river_09-baton-feuillu.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 1.75,
+      "echelle": 1.0
+     },
+     {
+      "race": "Ramures",
+      "hauteur": 2.0,
+      "taille": 2.0,
+      "echelle": 1.143
+     },
+     {
+      "race": "Ondins",
+      "hauteur": 1.75,
+      "taille": 1.75,
+      "echelle": 1.0
+     },
+     {
+      "race": "Oreillards",
+      "hauteur": 1.37,
+      "taille": 1.37,
+      "echelle": 0.783
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-river_09-baton-feuillu.glb",
    "glb": "assets/glb/the-river_09-baton-feuillu.glb",
    "drive": "17cSJn5Z1lmfM3EBcQz1fCGKZArPLrOZl",
@@ -1674,6 +2378,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_river_10.webp",
+   "tailleRace": {
+    "livree": 1.2,
+    "ratio": 0.6857,
+    "json": "assets/tailles/the-river_10-carabine.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 1.2,
+      "echelle": 1.0
+     },
+     {
+      "race": "Ramures",
+      "hauteur": 2.0,
+      "taille": 1.37,
+      "echelle": 1.143
+     },
+     {
+      "race": "Ondins",
+      "hauteur": 1.75,
+      "taille": 1.2,
+      "echelle": 1.0
+     },
+     {
+      "race": "Oreillards",
+      "hauteur": 1.37,
+      "taille": 0.94,
+      "echelle": 0.783
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-river_10-carabine.glb",
    "glb": "assets/glb/the-river_10-carabine.glb",
    "drive": "13Lc-N_9kvuCcyQJGh8L4E6ODqnPntiHx",
@@ -1716,6 +2452,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_river_13.webp",
+   "tailleRace": {
+    "livree": 0.45,
+    "ratio": 0.2571,
+    "json": "assets/tailles/the-river_13-petit-bouclier.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 0.45,
+      "echelle": 1.0
+     },
+     {
+      "race": "Ramures",
+      "hauteur": 2.0,
+      "taille": 0.51,
+      "echelle": 1.143
+     },
+     {
+      "race": "Ondins",
+      "hauteur": 1.75,
+      "taille": 0.45,
+      "echelle": 1.0
+     },
+     {
+      "race": "Oreillards",
+      "hauteur": 1.37,
+      "taille": 0.35,
+      "echelle": 0.783
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-river_13-petit-bouclier.glb",
    "glb": "assets/glb/the-river_13-petit-bouclier.glb",
    "drive": "130TrplS8w7Mtg9CqPIy6J6AiDE6GcNsz",
@@ -1746,6 +2514,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_river_14.webp",
+   "tailleRace": {
+    "livree": 0.6,
+    "ratio": 0.3429,
+    "json": "assets/tailles/the-river_14-bouclier-rond.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 0.6,
+      "echelle": 1.0
+     },
+     {
+      "race": "Ramures",
+      "hauteur": 2.0,
+      "taille": 0.69,
+      "echelle": 1.143
+     },
+     {
+      "race": "Ondins",
+      "hauteur": 1.75,
+      "taille": 0.6,
+      "echelle": 1.0
+     },
+     {
+      "race": "Oreillards",
+      "hauteur": 1.37,
+      "taille": 0.47,
+      "echelle": 0.783
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-river_14-bouclier-rond.glb",
    "glb": "assets/glb/the-river_14-bouclier-rond.glb",
    "drive": "1YxrUCIRezkCWZNySiiIiI4iNQC9EwPEG",
@@ -1768,6 +2568,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_river_15.webp",
+   "tailleRace": {
+    "livree": 1.0,
+    "ratio": 0.5714,
+    "json": "assets/tailles/the-river_15-grand-bouclier.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 1.0,
+      "echelle": 1.0
+     },
+     {
+      "race": "Ramures",
+      "hauteur": 2.0,
+      "taille": 1.14,
+      "echelle": 1.143
+     },
+     {
+      "race": "Ondins",
+      "hauteur": 1.75,
+      "taille": 1.0,
+      "echelle": 1.0
+     },
+     {
+      "race": "Oreillards",
+      "hauteur": 1.37,
+      "taille": 0.78,
+      "echelle": 0.783
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-river_15-grand-bouclier.glb",
    "glb": "assets/glb/the-river_15-grand-bouclier.glb",
    "drive": "1Q9YSpryXBIMhyM8w2XYpnpUsyzb1MkYZ",
@@ -1790,6 +2622,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_river_16.webp",
+   "tailleRace": {
+    "livree": 0.75,
+    "ratio": 0.4286,
+    "json": "assets/tailles/the-river_16-banjo.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 0.75,
+      "echelle": 1.0
+     },
+     {
+      "race": "Ramures",
+      "hauteur": 2.0,
+      "taille": 0.86,
+      "echelle": 1.143
+     },
+     {
+      "race": "Ondins",
+      "hauteur": 1.75,
+      "taille": 0.75,
+      "echelle": 1.0
+     },
+     {
+      "race": "Oreillards",
+      "hauteur": 1.37,
+      "taille": 0.59,
+      "echelle": 0.783
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-river_16-banjo.glb",
    "glb": "assets/glb/the-river_16-banjo.glb",
    "drive": "1-m1kDaMNDm-xeSJLymFOfJkIlANfRqJv",
@@ -1812,6 +2676,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_river_17.webp",
+   "tailleRace": {
+    "livree": 0.7,
+    "ratio": 0.4,
+    "json": "assets/tailles/the-river_17-cape.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 0.7,
+      "echelle": 1.0
+     },
+     {
+      "race": "Ramures",
+      "hauteur": 2.0,
+      "taille": 0.8,
+      "echelle": 1.143
+     },
+     {
+      "race": "Ondins",
+      "hauteur": 1.75,
+      "taille": 0.7,
+      "echelle": 1.0
+     },
+     {
+      "race": "Oreillards",
+      "hauteur": 1.37,
+      "taille": 0.55,
+      "echelle": 0.783
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-river_17-cape.glb",
    "glb": "assets/glb/the-river_17-cape.glb",
    "drive": "1ksGCUQLIMmSbXhvv-c0twNLXHQFGSkNc",
@@ -1854,6 +2750,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_burned_01.webp",
+   "tailleRace": {
+    "livree": 0.6,
+    "ratio": 0.3429,
+    "json": "assets/tailles/the-burned_01-machette.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 0.6,
+      "echelle": 1.0
+     },
+     {
+      "race": "Vert-de-Gris",
+      "hauteur": 2.0,
+      "taille": 0.69,
+      "echelle": 1.143
+     },
+     {
+      "race": "Fouisseurs",
+      "hauteur": 1.6,
+      "taille": 0.55,
+      "echelle": 0.914
+     },
+     {
+      "race": "Escarbilles",
+      "hauteur": 1.4,
+      "taille": 0.48,
+      "echelle": 0.8
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-burned_01-machette.glb",
    "glb": "assets/glb/the-burned_01-machette.glb",
    "drive": "1N7qfRCyOdpDSVgJxOxRJtSgK_yGk3qfk",
@@ -1892,6 +2820,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_burned_02.webp",
+   "tailleRace": {
+    "livree": 0.7,
+    "ratio": 0.4,
+    "json": "assets/tailles/the-burned_02-hache.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 0.7,
+      "echelle": 1.0
+     },
+     {
+      "race": "Vert-de-Gris",
+      "hauteur": 2.0,
+      "taille": 0.8,
+      "echelle": 1.143
+     },
+     {
+      "race": "Fouisseurs",
+      "hauteur": 1.6,
+      "taille": 0.64,
+      "echelle": 0.914
+     },
+     {
+      "race": "Escarbilles",
+      "hauteur": 1.4,
+      "taille": 0.56,
+      "echelle": 0.8
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-burned_02-hache.glb",
    "glb": "assets/glb/the-burned_02-hache.glb",
    "drive": "1O5GzJN7dI7aOIYHW4GjSp6LCY6GIrPSx",
@@ -1918,6 +2878,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_burned_03.webp",
+   "tailleRace": {
+    "livree": 0.45,
+    "ratio": 0.2571,
+    "json": "assets/tailles/the-burned_03-hachette.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 0.45,
+      "echelle": 1.0
+     },
+     {
+      "race": "Vert-de-Gris",
+      "hauteur": 2.0,
+      "taille": 0.51,
+      "echelle": 1.143
+     },
+     {
+      "race": "Fouisseurs",
+      "hauteur": 1.6,
+      "taille": 0.41,
+      "echelle": 0.914
+     },
+     {
+      "race": "Escarbilles",
+      "hauteur": 1.4,
+      "taille": 0.36,
+      "echelle": 0.8
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-burned_03-hachette.glb",
    "glb": "assets/glb/the-burned_03-hachette.glb",
    "drive": "1eJcnApCLLBKhKLvbtQqgkDtUs-j1yDQn",
@@ -1960,6 +2952,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_burned_04.webp",
+   "tailleRace": {
+    "livree": 0.7,
+    "ratio": 0.4,
+    "json": "assets/tailles/the-burned_04-masse.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 0.7,
+      "echelle": 1.0
+     },
+     {
+      "race": "Vert-de-Gris",
+      "hauteur": 2.0,
+      "taille": 0.8,
+      "echelle": 1.143
+     },
+     {
+      "race": "Fouisseurs",
+      "hauteur": 1.6,
+      "taille": 0.64,
+      "echelle": 0.914
+     },
+     {
+      "race": "Escarbilles",
+      "hauteur": 1.4,
+      "taille": 0.56,
+      "echelle": 0.8
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-burned_04-masse.glb",
    "glb": "assets/glb/the-burned_04-masse.glb",
    "drive": "1m0Je_AfPIpQJtbejOUj-SWFiZkYM8H2q",
@@ -1986,6 +3010,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_burned_05.webp",
+   "tailleRace": {
+    "livree": 0.5,
+    "ratio": 0.2857,
+    "json": "assets/tailles/the-burned_05-marteau-boule.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 0.5,
+      "echelle": 1.0
+     },
+     {
+      "race": "Vert-de-Gris",
+      "hauteur": 2.0,
+      "taille": 0.57,
+      "echelle": 1.143
+     },
+     {
+      "race": "Fouisseurs",
+      "hauteur": 1.6,
+      "taille": 0.46,
+      "echelle": 0.914
+     },
+     {
+      "race": "Escarbilles",
+      "hauteur": 1.4,
+      "taille": 0.4,
+      "echelle": 0.8
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-burned_05-marteau-boule.glb",
    "glb": "assets/glb/the-burned_05-marteau-boule.glb",
    "drive": "1Asb4y0kT1XoHNhjQWpkQmawaMuP8QElm",
@@ -2024,6 +3080,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_burned_07.webp",
+   "tailleRace": {
+    "livree": 1.3,
+    "ratio": 0.7429,
+    "json": "assets/tailles/the-burned_07-grande-hache.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 1.3,
+      "echelle": 1.0
+     },
+     {
+      "race": "Vert-de-Gris",
+      "hauteur": 2.0,
+      "taille": 1.49,
+      "echelle": 1.143
+     },
+     {
+      "race": "Fouisseurs",
+      "hauteur": 1.6,
+      "taille": 1.19,
+      "echelle": 0.914
+     },
+     {
+      "race": "Escarbilles",
+      "hauteur": 1.4,
+      "taille": 1.04,
+      "echelle": 0.8
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-burned_07-grande-hache.glb",
    "glb": "assets/glb/the-burned_07-grande-hache.glb",
    "drive": "1AILqHZE0rs30AOSQF-b8JFAubjJ2BYVU",
@@ -2058,6 +3146,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_burned_08.webp",
+   "tailleRace": {
+    "livree": 1.3,
+    "ratio": 0.7429,
+    "json": "assets/tailles/the-burned_08-grand-marteau.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 1.3,
+      "echelle": 1.0
+     },
+     {
+      "race": "Vert-de-Gris",
+      "hauteur": 2.0,
+      "taille": 1.49,
+      "echelle": 1.143
+     },
+     {
+      "race": "Fouisseurs",
+      "hauteur": 1.6,
+      "taille": 1.19,
+      "echelle": 0.914
+     },
+     {
+      "race": "Escarbilles",
+      "hauteur": 1.4,
+      "taille": 1.04,
+      "echelle": 0.8
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-burned_08-grand-marteau.glb",
    "glb": "assets/glb/the-burned_08-grand-marteau.glb",
    "drive": "1QCPynQc9r93DqBOx5s9mAS_N9qQqSK4j",
@@ -2096,6 +3216,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_burned_09.webp",
+   "tailleRace": {
+    "livree": 1.35,
+    "ratio": 0.7714,
+    "json": "assets/tailles/the-burned_09-grande-lame-rail.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 1.35,
+      "echelle": 1.0
+     },
+     {
+      "race": "Vert-de-Gris",
+      "hauteur": 2.0,
+      "taille": 1.54,
+      "echelle": 1.143
+     },
+     {
+      "race": "Fouisseurs",
+      "hauteur": 1.6,
+      "taille": 1.23,
+      "echelle": 0.914
+     },
+     {
+      "race": "Escarbilles",
+      "hauteur": 1.4,
+      "taille": 1.08,
+      "echelle": 0.8
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-burned_09-grande-lame-rail.glb",
    "glb": "assets/glb/the-burned_09-grande-lame-rail.glb",
    "drive": "1PMgndDYd9vU1-JdCjJc_jpfhMPzM8BLm",
@@ -2118,6 +3270,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_burned_10.webp",
+   "tailleRace": {
+    "livree": 2.2,
+    "ratio": 1.2571,
+    "json": "assets/tailles/the-burned_10-pique.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 2.2,
+      "echelle": 1.0
+     },
+     {
+      "race": "Vert-de-Gris",
+      "hauteur": 2.0,
+      "taille": 2.51,
+      "echelle": 1.143
+     },
+     {
+      "race": "Fouisseurs",
+      "hauteur": 1.6,
+      "taille": 2.01,
+      "echelle": 0.914
+     },
+     {
+      "race": "Escarbilles",
+      "hauteur": 1.4,
+      "taille": 1.76,
+      "echelle": 0.8
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-burned_10-pique.glb",
    "glb": "assets/glb/the-burned_10-pique.glb",
    "drive": "1BGz0n8bZMXZcgLOThVDFkudGnhNy5gN_",
@@ -2144,6 +3328,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_burned_11.webp",
+   "tailleRace": {
+    "livree": 1.75,
+    "ratio": 1.0,
+    "json": "assets/tailles/the-burned_11-baton-lanterne.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 1.75,
+      "echelle": 1.0
+     },
+     {
+      "race": "Vert-de-Gris",
+      "hauteur": 2.0,
+      "taille": 2.0,
+      "echelle": 1.143
+     },
+     {
+      "race": "Fouisseurs",
+      "hauteur": 1.6,
+      "taille": 1.6,
+      "echelle": 0.914
+     },
+     {
+      "race": "Escarbilles",
+      "hauteur": 1.4,
+      "taille": 1.4,
+      "echelle": 0.8
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-burned_11-baton-lanterne.glb",
    "glb": "assets/glb/the-burned_11-baton-lanterne.glb",
    "drive": "1eAtuzqjMSnawhUUunsto-zcTmiFWqdMr",
@@ -2166,6 +3382,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_burned_12.webp",
+   "tailleRace": {
+    "livree": 1.15,
+    "ratio": 0.6571,
+    "json": "assets/tailles/the-burned_12-carabine.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 1.15,
+      "echelle": 1.0
+     },
+     {
+      "race": "Vert-de-Gris",
+      "hauteur": 2.0,
+      "taille": 1.31,
+      "echelle": 1.143
+     },
+     {
+      "race": "Fouisseurs",
+      "hauteur": 1.6,
+      "taille": 1.05,
+      "echelle": 0.914
+     },
+     {
+      "race": "Escarbilles",
+      "hauteur": 1.4,
+      "taille": 0.92,
+      "echelle": 0.8
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-burned_12-carabine.glb",
    "glb": "assets/glb/the-burned_12-carabine.glb",
    "drive": "1TtdJVObQYrLFkAMO2fIpVeCH0ycPoqRT",
@@ -2204,6 +3452,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_burned_13.webp",
+   "tailleRace": {
+    "livree": 0.45,
+    "ratio": 0.2571,
+    "json": "assets/tailles/the-burned_13-petit-bouclier.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 0.45,
+      "echelle": 1.0
+     },
+     {
+      "race": "Vert-de-Gris",
+      "hauteur": 2.0,
+      "taille": 0.51,
+      "echelle": 1.143
+     },
+     {
+      "race": "Fouisseurs",
+      "hauteur": 1.6,
+      "taille": 0.41,
+      "echelle": 0.914
+     },
+     {
+      "race": "Escarbilles",
+      "hauteur": 1.4,
+      "taille": 0.36,
+      "echelle": 0.8
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-burned_13-petit-bouclier.glb",
    "glb": "assets/glb/the-burned_13-petit-bouclier.glb",
    "drive": "1c7gD_skZ1OPP3dVUBlxf09KNwhlmDNSd",
@@ -2242,6 +3522,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_burned_14.webp",
+   "tailleRace": {
+    "livree": 0.6,
+    "ratio": 0.3429,
+    "json": "assets/tailles/the-burned_14-bouclier-roue.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 0.6,
+      "echelle": 1.0
+     },
+     {
+      "race": "Vert-de-Gris",
+      "hauteur": 2.0,
+      "taille": 0.69,
+      "echelle": 1.143
+     },
+     {
+      "race": "Fouisseurs",
+      "hauteur": 1.6,
+      "taille": 0.55,
+      "echelle": 0.914
+     },
+     {
+      "race": "Escarbilles",
+      "hauteur": 1.4,
+      "taille": 0.48,
+      "echelle": 0.8
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-burned_14-bouclier-roue.glb",
    "glb": "assets/glb/the-burned_14-bouclier-roue.glb",
    "drive": "164ak6nn1dKZUGHC1s6wNyYOIaQ1TfHMI",
@@ -2268,6 +3580,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_burned_15.webp",
+   "tailleRace": {
+    "livree": 1.0,
+    "ratio": 0.5714,
+    "json": "assets/tailles/the-burned_15-grand-bouclier-coffre.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 1.0,
+      "echelle": 1.0
+     },
+     {
+      "race": "Vert-de-Gris",
+      "hauteur": 2.0,
+      "taille": 1.14,
+      "echelle": 1.143
+     },
+     {
+      "race": "Fouisseurs",
+      "hauteur": 1.6,
+      "taille": 0.91,
+      "echelle": 0.914
+     },
+     {
+      "race": "Escarbilles",
+      "hauteur": 1.4,
+      "taille": 0.8,
+      "echelle": 0.8
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-burned_15-grand-bouclier-coffre.glb",
    "glb": "assets/glb/the-burned_15-grand-bouclier-coffre.glb",
    "drive": "15uYPL6uID0yIv9XGHV0iIS_Z97GEwqyb",
@@ -2290,6 +3634,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_burned_16.webp",
+   "tailleRace": {
+    "livree": 0.7,
+    "ratio": 0.4,
+    "json": "assets/tailles/the-burned_16-cape.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 0.7,
+      "echelle": 1.0
+     },
+     {
+      "race": "Vert-de-Gris",
+      "hauteur": 2.0,
+      "taille": 0.8,
+      "echelle": 1.143
+     },
+     {
+      "race": "Fouisseurs",
+      "hauteur": 1.6,
+      "taille": 0.64,
+      "echelle": 0.914
+     },
+     {
+      "race": "Escarbilles",
+      "hauteur": 1.4,
+      "taille": 0.56,
+      "echelle": 0.8
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-burned_16-cape.glb",
    "glb": "assets/glb/the-burned_16-cape.glb",
    "drive": "1k6oHwS8dPffHsuaUwCdYnmm9qAIyKmN9",
@@ -2312,6 +3688,38 @@ window.DONNEES = {
    ],
    "etat": "pret",
    "vue": "assets/img/arme_burned_17.webp",
+   "tailleRace": {
+    "livree": 0.32,
+    "ratio": 0.1829,
+    "json": "assets/tailles/the-burned_17-accordeon.taille.json",
+    "races": [
+     {
+      "race": "Humains",
+      "hauteur": 1.75,
+      "taille": 0.32,
+      "echelle": 1.0
+     },
+     {
+      "race": "Vert-de-Gris",
+      "hauteur": 2.0,
+      "taille": 0.37,
+      "echelle": 1.143
+     },
+     {
+      "race": "Fouisseurs",
+      "hauteur": 1.6,
+      "taille": 0.29,
+      "echelle": 0.914
+     },
+     {
+      "race": "Escarbilles",
+      "hauteur": 1.4,
+      "taille": 0.26,
+      "echelle": 0.8
+     }
+    ]
+   },
+   "tailleDrive": "",
    "fichier": "the-burned_17-accordeon.glb",
    "glb": "assets/glb/the-burned_17-accordeon.glb",
    "drive": "11d94YKlyqKc6ELR_6qtsAadEU3VNRtvK",
@@ -2379,6 +3787,15 @@ window.DONNEES = {
   "house": "assets/img/planche_house.jpg",
   "river": "assets/img/planche_river.jpg",
   "burned": "assets/img/planche_burned.jpg"
+ },
+ "tailles": {
+  "lisezmoi": "assets/tailles/LISEZ-MOI-CLAUDE_tailles-armes-par-race.md",
+  "json": "assets/tailles/tailles-armes-par-race.json",
+  "faction": {
+   "house": "assets/tailles/LISEZ-MOI-CLAUDE_the-house_tailles-par-race.md",
+   "river": "assets/tailles/LISEZ-MOI-CLAUDE_the-river_tailles-par-race.md",
+   "burned": "assets/tailles/LISEZ-MOI-CLAUDE_the-burned_tailles-par-race.md"
+  }
  },
  "noteCorps": [
   "Les doigts ne sont pas encore reliés à leurs os : la main ne se ferme pas.",

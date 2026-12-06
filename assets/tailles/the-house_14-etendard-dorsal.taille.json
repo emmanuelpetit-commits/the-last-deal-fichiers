@@ -1,0 +1,27 @@
+{
+ "objet": "14. Étendard dorsal",
+ "faction": "The House",
+ "fichier": "the-house_14-etendard-dorsal.glb",
+ "taille_livree_m": 1.6,
+ "reference": "humain 1,75 m",
+ "ratio": 0.9143,
+ "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+ "par_race": {
+  "Humains": {
+   "taille_m": 1.6,
+   "echelle": 1.0
+  },
+  "Vif-Argent": {
+   "taille_m": 1.371,
+   "echelle": 0.8571
+  },
+  "Fils-de-Fer": {
+   "taille_m": 1.829,
+   "echelle": 1.1429
+  },
+  "Écaillés": {
+   "taille_m": 1.829,
+   "echelle": 1.1429
+  }
+ }
+}

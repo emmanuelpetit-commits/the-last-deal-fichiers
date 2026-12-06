@@ -1,0 +1,23 @@
+{
+ "objet": "17. Cape (dos seulement)",
+ "faction": "The River",
+ "fichier": "the-river_17-cape.glb",
+ "taille_livree_m": 0.7,
+ "reference": "humain 1,75 m",
+ "ratio": 0.4,
+ "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+ "par_race": {
+  "Ondins": {
+   "taille_m": 0.7,
+   "echelle": 1.0
+  },
+  "Oreillards": {
+   "taille_m": 0.548,
+   "echelle": 0.7829
+  },
+  "Ramures": {
+   "taille_m": 0.8,
+   "echelle": 1.1429
+  }
+ }
+}

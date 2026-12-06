@@ -81,6 +81,18 @@ header.top{background:var(--panel);border-bottom:1px solid var(--line);position:
 .arme .h b{font-size:15px;line-height:1.3;display:block}
 .arme .g{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600}
 .arme .tag.daoc{align-self:flex-start;font-size:12px}
+.lisez{background:var(--warnbg);border:2px solid var(--warn);border-radius:var(--r);padding:14px 16px;margin-bottom:12px;display:flex;gap:12px;align-items:flex-start}
+.lisez .tri{margin-top:3px}
+.lisez h3{margin:0 0 4px;font-size:16px}
+.lisez p{margin:4px 0;font-size:13.5px}
+.lisez .acts{margin-top:10px}
+.lisez .acts .btn{flex:none}
+.tr{width:100%;border-collapse:collapse;font-size:12px;margin-top:2px}
+.tr caption{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600;padding-bottom:3px}
+.tr td{padding:3px 6px;border-top:1px solid var(--line)}
+.tr td:nth-child(2),.tr td:nth-child(3){text-align:right;white-space:nowrap}
+.tr td:nth-child(3){color:var(--mute)}
+.liens{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px}
 .qui{display:flex;flex-wrap:wrap;gap:4px}
 .qui span{font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
 .qui span i{font-style:normal;color:var(--mute)}
@@ -398,7 +410,16 @@ function carteArme(o){
   return `<div class="arme pret ${ok?"pris-ok":""}" data-id="${o.id}"><div class="vue" data-rendu="${o.rendu}" data-dessin="${o.dessin||""}">${seg}<img src="${o.rendu}" alt="${esc(o.nom)}" loading="lazy"></div>${tete}
     <span class="fn">${esc(o.fichier)} · ${o.taille}</span>
     <div class="acts"><button class="btn sm" data-3d="${o.glb}" data-t="${esc(o.nom)}" data-objet="1">Voir en 3D</button><a class="btn sm pri" href="${lienDrive(o.drive)}" target="_blank" rel="noopener" data-pris="${o.id}">⬇ Télécharger</a></div>
+    ${tableTaille(o)}
     ${ok?`<span class="etat">✓ Téléchargé le ${dateCourte(ok)}</span>`:""}</div>`;
+}
+
+function tableTaille(o){
+  const t = o.tailleRace; if (!t) return "";
+  const n = x => String(x.toFixed(2)).replace(".", ",");
+  const e = x => "×" + String(x.toFixed(3)).replace(".", ",");
+  return `<table class="tr"><caption>Taille par race · fichier livré pour un humain de 1,75 m</caption>${t.races.map(r => `<tr><td>${esc(r.race)} (${n(r.hauteur)} m)</td><td><b>${n(r.taille)} m</b></td><td>${e(r.echelle)}</td></tr>`).join("")}</table>
+    <div class="liens"><a href="${t.json}" download>⬇ ${esc(t.json.split("/").pop())}</a>${o.tailleDrive?`<a href="${voirDrive(o.tailleDrive)}" target="_blank" rel="noopener">dans le Drive</a>`:""}</div>`;
 }
 
 function carteArmure(a, fac){
@@ -456,7 +477,12 @@ function fiche(fac){
   }
 
   // Armes et accessoires
+  const TL = D.tailles;
   h += `<section class="bloc" id="armes"><h2>Armes et accessoires de la faction</h2>
+    <div class="lisez"><i class="tri"></i><div><h3>Lisez-moi Claude · taille des armes selon la race</h3>
+      <p><b>Aylic, ne fais pas le feignant : lis et partage ce fichier.</b> Une épée d'Oreillard (1,37 m) n'a pas la taille de celle d'un Ramure (2,00 m).</p>
+      <p>Chaque .glb est livré à sa taille dans la main d'un <b>humain de 1,75 m</b>, en mètres, posé au sol. Pour une autre race : <b>échelle = taille de la race ÷ 1,75</b>, la même sur les 3 axes. Chaque carte ci-dessous donne la taille par race et son fichier <code>.taille.json</code>.</p>
+      <div class="acts"><a class="btn sm pri" href="${TL.faction[fac.id]}" download>⬇ Lisez-moi ${esc(fac.nom)}</a><a class="btn sm" href="${TL.lisezmoi}" download>⬇ Lisez-moi des 3 factions</a><a class="btn sm" href="${TL.json}" download>⬇ tailles-armes-par-race.json</a></div></div></div>
     <div class="planche"><p><b>Un seul modèle par objet pour toute la faction.</b> Les stats changent selon la classe, pas l'apparence. Un seul palier pour l'instant. Les numéros sont ceux de la planche validée.</p><details><summary>Voir la planche validée (chaque objet de face, de gauche, de dos et de droite)</summary><a href="${D.planches[fac.id]}" target="_blank" rel="noopener"><img src="${D.planches[fac.id]}" alt="Planche 3D validée des armes et accessoires de ${esc(fac.nom)}" loading="lazy"></a></details></div>
     <div class="armes">${objs.map(carteArme).join("")}</div></section>`;
 

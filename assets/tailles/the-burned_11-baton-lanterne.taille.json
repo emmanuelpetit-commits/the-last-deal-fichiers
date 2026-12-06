@@ -1,0 +1,23 @@
+{
+ "objet": "11. Bâton à lanterne",
+ "faction": "The Burned",
+ "fichier": "the-burned_11-baton-lanterne.glb",
+ "taille_livree_m": 1.75,
+ "reference": "humain 1,75 m",
+ "ratio": 1.0,
+ "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+ "par_race": {
+  "Fouisseurs": {
+   "taille_m": 1.6,
+   "echelle": 0.9143
+  },
+  "Escarbilles": {
+   "taille_m": 1.4,
+   "echelle": 0.8
+  },
+  "Vert-de-Gris": {
+   "taille_m": 2.0,
+   "echelle": 1.1429
+  }
+ }
+}

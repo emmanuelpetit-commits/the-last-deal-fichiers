@@ -1,0 +1,23 @@
+{
+ "objet": "8. Épieu de chasse",
+ "faction": "The River",
+ "fichier": "the-river_08-epieu.glb",
+ "taille_livree_m": 2.1,
+ "reference": "humain 1,75 m",
+ "ratio": 1.2,
+ "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+ "par_race": {
+  "Ondins": {
+   "taille_m": 2.1,
+   "echelle": 1.0
+  },
+  "Oreillards": {
+   "taille_m": 1.644,
+   "echelle": 0.7829
+  },
+  "Ramures": {
+   "taille_m": 2.4,
+   "echelle": 1.1429
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "objet": "5. Cognée à deux mains",
+ "faction": "The River",
+ "fichier": "the-river_05-cognee.glb",
+ "taille_livree_m": 1.3,
+ "reference": "humain 1,75 m",
+ "ratio": 0.7429,
+ "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+ "par_race": {
+  "Ondins": {
+   "taille_m": 1.3,
+   "echelle": 1.0
+  },
+  "Oreillards": {
+   "taille_m": 1.018,
+   "echelle": 0.7829
+  },
+  "Ramures": {
+   "taille_m": 1.486,
+   "echelle": 1.1429
+  }
+ }
+}

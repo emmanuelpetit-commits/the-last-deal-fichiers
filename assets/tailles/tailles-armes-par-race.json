@@ -1,0 +1,1091 @@
+{
+ "regle": "echelle = taille_race / 1.75, uniforme sur 3 axes ; fichiers livrés pour un humain 1,75 m",
+ "races": {
+  "the-house": {
+   "Humains": 1.75,
+   "Vif-Argent": 1.5,
+   "Fils-de-Fer": 2.0,
+   "Écaillés": 2.0
+  },
+  "the-river": {
+   "Ondins": 1.75,
+   "Oreillards": 1.37,
+   "Ramures": 2.0
+  },
+  "the-burned": {
+   "Fouisseurs": 1.6,
+   "Escarbilles": 1.4,
+   "Vert-de-Gris": 2.0
+  }
+ },
+ "objets": {
+  "the-house_01-sabre.glb": {
+   "objet": "1. Sabre de cavalerie",
+   "faction": "The House",
+   "fichier": "the-house_01-sabre.glb",
+   "taille_livree_m": 0.95,
+   "reference": "humain 1,75 m",
+   "ratio": 0.5429,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Humains": {
+     "taille_m": 0.95,
+     "echelle": 1.0
+    },
+    "Vif-Argent": {
+     "taille_m": 0.814,
+     "echelle": 0.8571
+    },
+    "Fils-de-Fer": {
+     "taille_m": 1.086,
+     "echelle": 1.1429
+    },
+    "Écaillés": {
+     "taille_m": 1.086,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-house_02-estoc.glb": {
+   "objet": "2. Épée d'estoc",
+   "faction": "The House",
+   "fichier": "the-house_02-estoc.glb",
+   "taille_livree_m": 1.05,
+   "reference": "humain 1,75 m",
+   "ratio": 0.6,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Humains": {
+     "taille_m": 1.05,
+     "echelle": 1.0
+    },
+    "Vif-Argent": {
+     "taille_m": 0.9,
+     "echelle": 0.8571
+    },
+    "Fils-de-Fer": {
+     "taille_m": 1.2,
+     "echelle": 1.1429
+    },
+    "Écaillés": {
+     "taille_m": 1.2,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-house_03-matraque.glb": {
+   "objet": "3. Matraque",
+   "faction": "The House",
+   "fichier": "the-house_03-matraque.glb",
+   "taille_livree_m": 0.6,
+   "reference": "humain 1,75 m",
+   "ratio": 0.3429,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Humains": {
+     "taille_m": 0.6,
+     "echelle": 1.0
+    },
+    "Vif-Argent": {
+     "taille_m": 0.514,
+     "echelle": 0.8571
+    },
+    "Fils-de-Fer": {
+     "taille_m": 0.686,
+     "echelle": 1.1429
+    },
+    "Écaillés": {
+     "taille_m": 0.686,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-house_05-masse-sapeur.glb": {
+   "objet": "5. Masse de sapeur (2 mains)",
+   "faction": "The House",
+   "fichier": "the-house_05-masse-sapeur.glb",
+   "taille_livree_m": 1.3,
+   "reference": "humain 1,75 m",
+   "ratio": 0.7429,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Humains": {
+     "taille_m": 1.3,
+     "echelle": 1.0
+    },
+    "Vif-Argent": {
+     "taille_m": 1.114,
+     "echelle": 0.8571
+    },
+    "Fils-de-Fer": {
+     "taille_m": 1.486,
+     "echelle": 1.1429
+    },
+    "Écaillés": {
+     "taille_m": 1.486,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-house_06-lance-cavalerie.glb": {
+   "objet": "6. Lance de cavalerie",
+   "faction": "The House",
+   "fichier": "the-house_06-lance-cavalerie.glb",
+   "taille_livree_m": 2.6,
+   "reference": "humain 1,75 m",
+   "ratio": 1.4857,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Humains": {
+     "taille_m": 2.6,
+     "echelle": 1.0
+    },
+    "Vif-Argent": {
+     "taille_m": 2.229,
+     "echelle": 0.8571
+    },
+    "Fils-de-Fer": {
+     "taille_m": 2.971,
+     "echelle": 1.1429
+    },
+    "Écaillés": {
+     "taille_m": 2.971,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-house_07-baton-mage.glb": {
+   "objet": "7. Bâton de mage",
+   "faction": "The House",
+   "fichier": "the-house_07-baton-mage.glb",
+   "taille_livree_m": 1.7,
+   "reference": "humain 1,75 m",
+   "ratio": 0.9714,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Humains": {
+     "taille_m": 1.7,
+     "echelle": 1.0
+    },
+    "Vif-Argent": {
+     "taille_m": 1.457,
+     "echelle": 0.8571
+    },
+    "Fils-de-Fer": {
+     "taille_m": 1.943,
+     "echelle": 1.1429
+    },
+    "Écaillés": {
+     "taille_m": 1.943,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-house_08-couteau-lancer.glb": {
+   "objet": "8. Couteau de lancer",
+   "faction": "The House",
+   "fichier": "the-house_08-couteau-lancer.glb",
+   "taille_livree_m": 0.28,
+   "reference": "humain 1,75 m",
+   "ratio": 0.16,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Humains": {
+     "taille_m": 0.28,
+     "echelle": 1.0
+    },
+    "Vif-Argent": {
+     "taille_m": 0.24,
+     "echelle": 0.8571
+    },
+    "Fils-de-Fer": {
+     "taille_m": 0.32,
+     "echelle": 1.1429
+    },
+    "Écaillés": {
+     "taille_m": 0.32,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-house_09-fusil.glb": {
+   "objet": "9. Fusil long à lunette",
+   "faction": "The House",
+   "fichier": "the-house_09-fusil.glb",
+   "taille_livree_m": 1.45,
+   "reference": "humain 1,75 m",
+   "ratio": 0.8286,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Humains": {
+     "taille_m": 1.45,
+     "echelle": 1.0
+    },
+    "Vif-Argent": {
+     "taille_m": 1.243,
+     "echelle": 0.8571
+    },
+    "Fils-de-Fer": {
+     "taille_m": 1.657,
+     "echelle": 1.1429
+    },
+    "Écaillés": {
+     "taille_m": 1.657,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-house_10-petit-bouclier.glb": {
+   "objet": "10. Petit bouclier",
+   "faction": "The House",
+   "fichier": "the-house_10-petit-bouclier.glb",
+   "taille_livree_m": 0.45,
+   "reference": "humain 1,75 m",
+   "ratio": 0.2571,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Humains": {
+     "taille_m": 0.45,
+     "echelle": 1.0
+    },
+    "Vif-Argent": {
+     "taille_m": 0.386,
+     "echelle": 0.8571
+    },
+    "Fils-de-Fer": {
+     "taille_m": 0.514,
+     "echelle": 1.1429
+    },
+    "Écaillés": {
+     "taille_m": 0.514,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-house_11-bouclier-moyen.glb": {
+   "objet": "11. Bouclier moyen",
+   "faction": "The House",
+   "fichier": "the-house_11-bouclier-moyen.glb",
+   "taille_livree_m": 0.65,
+   "reference": "humain 1,75 m",
+   "ratio": 0.3714,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Humains": {
+     "taille_m": 0.65,
+     "echelle": 1.0
+    },
+    "Vif-Argent": {
+     "taille_m": 0.557,
+     "echelle": 0.8571
+    },
+    "Fils-de-Fer": {
+     "taille_m": 0.743,
+     "echelle": 1.1429
+    },
+    "Écaillés": {
+     "taille_m": 0.743,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-house_12-grand-bouclier.glb": {
+   "objet": "12. Grand bouclier pavois",
+   "faction": "The House",
+   "fichier": "the-house_12-grand-bouclier.glb",
+   "taille_livree_m": 1.0,
+   "reference": "humain 1,75 m",
+   "ratio": 0.5714,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Humains": {
+     "taille_m": 1.0,
+     "echelle": 1.0
+    },
+    "Vif-Argent": {
+     "taille_m": 0.857,
+     "echelle": 0.8571
+    },
+    "Fils-de-Fer": {
+     "taille_m": 1.143,
+     "echelle": 1.1429
+    },
+    "Écaillés": {
+     "taille_m": 1.143,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-house_13-clairon.glb": {
+   "objet": "13. Clairon",
+   "faction": "The House",
+   "fichier": "the-house_13-clairon.glb",
+   "taille_livree_m": 0.42,
+   "reference": "humain 1,75 m",
+   "ratio": 0.24,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Humains": {
+     "taille_m": 0.42,
+     "echelle": 1.0
+    },
+    "Vif-Argent": {
+     "taille_m": 0.36,
+     "echelle": 0.8571
+    },
+    "Fils-de-Fer": {
+     "taille_m": 0.48,
+     "echelle": 1.1429
+    },
+    "Écaillés": {
+     "taille_m": 0.48,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-house_14-etendard-dorsal.glb": {
+   "objet": "14. Étendard dorsal",
+   "faction": "The House",
+   "fichier": "the-house_14-etendard-dorsal.glb",
+   "taille_livree_m": 1.6,
+   "reference": "humain 1,75 m",
+   "ratio": 0.9143,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Humains": {
+     "taille_m": 1.6,
+     "echelle": 1.0
+    },
+    "Vif-Argent": {
+     "taille_m": 1.371,
+     "echelle": 0.8571
+    },
+    "Fils-de-Fer": {
+     "taille_m": 1.829,
+     "echelle": 1.1429
+    },
+    "Écaillés": {
+     "taille_m": 1.829,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-house_15-cape.glb": {
+   "objet": "15. Cape (dos seulement)",
+   "faction": "The House",
+   "fichier": "the-house_15-cape.glb",
+   "taille_livree_m": 0.7,
+   "reference": "humain 1,75 m",
+   "ratio": 0.4,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Humains": {
+     "taille_m": 0.7,
+     "echelle": 1.0
+    },
+    "Vif-Argent": {
+     "taille_m": 0.6,
+     "echelle": 0.8571
+    },
+    "Fils-de-Fer": {
+     "taille_m": 0.8,
+     "echelle": 1.1429
+    },
+    "Écaillés": {
+     "taille_m": 0.8,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-river_01-coutelas.glb": {
+   "objet": "1. Coutelas forgé",
+   "faction": "The River",
+   "fichier": "the-river_01-coutelas.glb",
+   "taille_livree_m": 0.5,
+   "reference": "humain 1,75 m",
+   "ratio": 0.2857,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Ondins": {
+     "taille_m": 0.5,
+     "echelle": 1.0
+    },
+    "Oreillards": {
+     "taille_m": 0.391,
+     "echelle": 0.7829
+    },
+    "Ramures": {
+     "taille_m": 0.571,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-river_02-couteau-chasse.glb": {
+   "objet": "2. Couteau de chasse",
+   "faction": "The River",
+   "fichier": "the-river_02-couteau-chasse.glb",
+   "taille_livree_m": 0.32,
+   "reference": "humain 1,75 m",
+   "ratio": 0.1829,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Ondins": {
+     "taille_m": 0.32,
+     "echelle": 1.0
+    },
+    "Oreillards": {
+     "taille_m": 0.251,
+     "echelle": 0.7829
+    },
+    "Ramures": {
+     "taille_m": 0.366,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-river_03-hachette.glb": {
+   "objet": "3. Hachette de fer",
+   "faction": "The River",
+   "fichier": "the-river_03-hachette.glb",
+   "taille_livree_m": 0.5,
+   "reference": "humain 1,75 m",
+   "ratio": 0.2857,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Ondins": {
+     "taille_m": 0.5,
+     "echelle": 1.0
+    },
+    "Oreillards": {
+     "taille_m": 0.391,
+     "echelle": 0.7829
+    },
+    "Ramures": {
+     "taille_m": 0.571,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-river_04-massue.glb": {
+   "objet": "4. Massue cerclée de fer",
+   "faction": "The River",
+   "fichier": "the-river_04-massue.glb",
+   "taille_livree_m": 0.75,
+   "reference": "humain 1,75 m",
+   "ratio": 0.4286,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Ondins": {
+     "taille_m": 0.75,
+     "echelle": 1.0
+    },
+    "Oreillards": {
+     "taille_m": 0.587,
+     "echelle": 0.7829
+    },
+    "Ramures": {
+     "taille_m": 0.857,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-river_05-cognee.glb": {
+   "objet": "5. Cognée à deux mains",
+   "faction": "The River",
+   "fichier": "the-river_05-cognee.glb",
+   "taille_livree_m": 1.3,
+   "reference": "humain 1,75 m",
+   "ratio": 0.7429,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Ondins": {
+     "taille_m": 1.3,
+     "echelle": 1.0
+    },
+    "Oreillards": {
+     "taille_m": 1.018,
+     "echelle": 0.7829
+    },
+    "Ramures": {
+     "taille_m": 1.486,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-river_06-grande-epee.glb": {
+   "objet": "6. Grande épée à deux mains",
+   "faction": "The River",
+   "fichier": "the-river_06-grande-epee.glb",
+   "taille_livree_m": 1.4,
+   "reference": "humain 1,75 m",
+   "ratio": 0.8,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Ondins": {
+     "taille_m": 1.4,
+     "echelle": 1.0
+    },
+    "Oreillards": {
+     "taille_m": 1.096,
+     "echelle": 0.7829
+    },
+    "Ramures": {
+     "taille_m": 1.6,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-river_08-epieu.glb": {
+   "objet": "8. Épieu de chasse",
+   "faction": "The River",
+   "fichier": "the-river_08-epieu.glb",
+   "taille_livree_m": 2.1,
+   "reference": "humain 1,75 m",
+   "ratio": 1.2,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Ondins": {
+     "taille_m": 2.1,
+     "echelle": 1.0
+    },
+    "Oreillards": {
+     "taille_m": 1.644,
+     "echelle": 0.7829
+    },
+    "Ramures": {
+     "taille_m": 2.4,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-river_09-baton-feuillu.glb": {
+   "objet": "9. Bâton vivant feuillu",
+   "faction": "The River",
+   "fichier": "the-river_09-baton-feuillu.glb",
+   "taille_livree_m": 1.75,
+   "reference": "humain 1,75 m",
+   "ratio": 1.0,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Ondins": {
+     "taille_m": 1.75,
+     "echelle": 1.0
+    },
+    "Oreillards": {
+     "taille_m": 1.37,
+     "echelle": 0.7829
+    },
+    "Ramures": {
+     "taille_m": 2.0,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-river_10-carabine.glb": {
+   "objet": "10. Carabine de trappeur",
+   "faction": "The River",
+   "fichier": "the-river_10-carabine.glb",
+   "taille_livree_m": 1.2,
+   "reference": "humain 1,75 m",
+   "ratio": 0.6857,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Ondins": {
+     "taille_m": 1.2,
+     "echelle": 1.0
+    },
+    "Oreillards": {
+     "taille_m": 0.939,
+     "echelle": 0.7829
+    },
+    "Ramures": {
+     "taille_m": 1.371,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-river_13-petit-bouclier.glb": {
+   "objet": "13. Petit bouclier",
+   "faction": "The River",
+   "fichier": "the-river_13-petit-bouclier.glb",
+   "taille_livree_m": 0.45,
+   "reference": "humain 1,75 m",
+   "ratio": 0.2571,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Ondins": {
+     "taille_m": 0.45,
+     "echelle": 1.0
+    },
+    "Oreillards": {
+     "taille_m": 0.352,
+     "echelle": 0.7829
+    },
+    "Ramures": {
+     "taille_m": 0.514,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-river_14-bouclier-rond.glb": {
+   "objet": "14. Bouclier rond cerclé de fer",
+   "faction": "The River",
+   "fichier": "the-river_14-bouclier-rond.glb",
+   "taille_livree_m": 0.6,
+   "reference": "humain 1,75 m",
+   "ratio": 0.3429,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Ondins": {
+     "taille_m": 0.6,
+     "echelle": 1.0
+    },
+    "Oreillards": {
+     "taille_m": 0.47,
+     "echelle": 0.7829
+    },
+    "Ramures": {
+     "taille_m": 0.686,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-river_15-grand-bouclier.glb": {
+   "objet": "15. Grand bouclier",
+   "faction": "The River",
+   "fichier": "the-river_15-grand-bouclier.glb",
+   "taille_livree_m": 1.0,
+   "reference": "humain 1,75 m",
+   "ratio": 0.5714,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Ondins": {
+     "taille_m": 1.0,
+     "echelle": 1.0
+    },
+    "Oreillards": {
+     "taille_m": 0.783,
+     "echelle": 0.7829
+    },
+    "Ramures": {
+     "taille_m": 1.143,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-river_16-banjo.glb": {
+   "objet": "16. Banjo",
+   "faction": "The River",
+   "fichier": "the-river_16-banjo.glb",
+   "taille_livree_m": 0.75,
+   "reference": "humain 1,75 m",
+   "ratio": 0.4286,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Ondins": {
+     "taille_m": 0.75,
+     "echelle": 1.0
+    },
+    "Oreillards": {
+     "taille_m": 0.587,
+     "echelle": 0.7829
+    },
+    "Ramures": {
+     "taille_m": 0.857,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-river_17-cape.glb": {
+   "objet": "17. Cape (dos seulement)",
+   "faction": "The River",
+   "fichier": "the-river_17-cape.glb",
+   "taille_livree_m": 0.7,
+   "reference": "humain 1,75 m",
+   "ratio": 0.4,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Ondins": {
+     "taille_m": 0.7,
+     "echelle": 1.0
+    },
+    "Oreillards": {
+     "taille_m": 0.548,
+     "echelle": 0.7829
+    },
+    "Ramures": {
+     "taille_m": 0.8,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-burned_01-machette.glb": {
+   "objet": "1. Machette",
+   "faction": "The Burned",
+   "fichier": "the-burned_01-machette.glb",
+   "taille_livree_m": 0.6,
+   "reference": "humain 1,75 m",
+   "ratio": 0.3429,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Fouisseurs": {
+     "taille_m": 0.549,
+     "echelle": 0.9143
+    },
+    "Escarbilles": {
+     "taille_m": 0.48,
+     "echelle": 0.8
+    },
+    "Vert-de-Gris": {
+     "taille_m": 0.686,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-burned_02-hache.glb": {
+   "objet": "2. Hache",
+   "faction": "The Burned",
+   "fichier": "the-burned_02-hache.glb",
+   "taille_livree_m": 0.7,
+   "reference": "humain 1,75 m",
+   "ratio": 0.4,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Fouisseurs": {
+     "taille_m": 0.64,
+     "echelle": 0.9143
+    },
+    "Escarbilles": {
+     "taille_m": 0.56,
+     "echelle": 0.8
+    },
+    "Vert-de-Gris": {
+     "taille_m": 0.8,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-burned_03-hachette.glb": {
+   "objet": "3. Hachette",
+   "faction": "The Burned",
+   "fichier": "the-burned_03-hachette.glb",
+   "taille_livree_m": 0.45,
+   "reference": "humain 1,75 m",
+   "ratio": 0.2571,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Fouisseurs": {
+     "taille_m": 0.411,
+     "echelle": 0.9143
+    },
+    "Escarbilles": {
+     "taille_m": 0.36,
+     "echelle": 0.8
+    },
+    "Vert-de-Gris": {
+     "taille_m": 0.514,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-burned_04-masse.glb": {
+   "objet": "4. Masse",
+   "faction": "The Burned",
+   "fichier": "the-burned_04-masse.glb",
+   "taille_livree_m": 0.7,
+   "reference": "humain 1,75 m",
+   "ratio": 0.4,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Fouisseurs": {
+     "taille_m": 0.64,
+     "echelle": 0.9143
+    },
+    "Escarbilles": {
+     "taille_m": 0.56,
+     "echelle": 0.8
+    },
+    "Vert-de-Gris": {
+     "taille_m": 0.8,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-burned_05-marteau-boule.glb": {
+   "objet": "5. Marteau à boule",
+   "faction": "The Burned",
+   "fichier": "the-burned_05-marteau-boule.glb",
+   "taille_livree_m": 0.5,
+   "reference": "humain 1,75 m",
+   "ratio": 0.2857,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Fouisseurs": {
+     "taille_m": 0.457,
+     "echelle": 0.9143
+    },
+    "Escarbilles": {
+     "taille_m": 0.4,
+     "echelle": 0.8
+    },
+    "Vert-de-Gris": {
+     "taille_m": 0.571,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-burned_07-grande-hache.glb": {
+   "objet": "7. Grande hache",
+   "faction": "The Burned",
+   "fichier": "the-burned_07-grande-hache.glb",
+   "taille_livree_m": 1.3,
+   "reference": "humain 1,75 m",
+   "ratio": 0.7429,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Fouisseurs": {
+     "taille_m": 1.189,
+     "echelle": 0.9143
+    },
+    "Escarbilles": {
+     "taille_m": 1.04,
+     "echelle": 0.8
+    },
+    "Vert-de-Gris": {
+     "taille_m": 1.486,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-burned_08-grand-marteau.glb": {
+   "objet": "8. Grand marteau",
+   "faction": "The Burned",
+   "fichier": "the-burned_08-grand-marteau.glb",
+   "taille_livree_m": 1.3,
+   "reference": "humain 1,75 m",
+   "ratio": 0.7429,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Fouisseurs": {
+     "taille_m": 1.189,
+     "echelle": 0.9143
+    },
+    "Escarbilles": {
+     "taille_m": 1.04,
+     "echelle": 0.8
+    },
+    "Vert-de-Gris": {
+     "taille_m": 1.486,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-burned_09-grande-lame-rail.glb": {
+   "objet": "9. Grande lame en rail",
+   "faction": "The Burned",
+   "fichier": "the-burned_09-grande-lame-rail.glb",
+   "taille_livree_m": 1.35,
+   "reference": "humain 1,75 m",
+   "ratio": 0.7714,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Fouisseurs": {
+     "taille_m": 1.234,
+     "echelle": 0.9143
+    },
+    "Escarbilles": {
+     "taille_m": 1.08,
+     "echelle": 0.8
+    },
+    "Vert-de-Gris": {
+     "taille_m": 1.543,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-burned_10-pique.glb": {
+   "objet": "10. Pique",
+   "faction": "The Burned",
+   "fichier": "the-burned_10-pique.glb",
+   "taille_livree_m": 2.2,
+   "reference": "humain 1,75 m",
+   "ratio": 1.2571,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Fouisseurs": {
+     "taille_m": 2.011,
+     "echelle": 0.9143
+    },
+    "Escarbilles": {
+     "taille_m": 1.76,
+     "echelle": 0.8
+    },
+    "Vert-de-Gris": {
+     "taille_m": 2.514,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-burned_11-baton-lanterne.glb": {
+   "objet": "11. Bâton à lanterne",
+   "faction": "The Burned",
+   "fichier": "the-burned_11-baton-lanterne.glb",
+   "taille_livree_m": 1.75,
+   "reference": "humain 1,75 m",
+   "ratio": 1.0,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Fouisseurs": {
+     "taille_m": 1.6,
+     "echelle": 0.9143
+    },
+    "Escarbilles": {
+     "taille_m": 1.4,
+     "echelle": 0.8
+    },
+    "Vert-de-Gris": {
+     "taille_m": 2.0,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-burned_12-carabine.glb": {
+   "objet": "12. Carabine",
+   "faction": "The Burned",
+   "fichier": "the-burned_12-carabine.glb",
+   "taille_livree_m": 1.15,
+   "reference": "humain 1,75 m",
+   "ratio": 0.6571,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Fouisseurs": {
+     "taille_m": 1.051,
+     "echelle": 0.9143
+    },
+    "Escarbilles": {
+     "taille_m": 0.92,
+     "echelle": 0.8
+    },
+    "Vert-de-Gris": {
+     "taille_m": 1.314,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-burned_13-petit-bouclier.glb": {
+   "objet": "13. Petit bouclier",
+   "faction": "The Burned",
+   "fichier": "the-burned_13-petit-bouclier.glb",
+   "taille_livree_m": 0.45,
+   "reference": "humain 1,75 m",
+   "ratio": 0.2571,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Fouisseurs": {
+     "taille_m": 0.411,
+     "echelle": 0.9143
+    },
+    "Escarbilles": {
+     "taille_m": 0.36,
+     "echelle": 0.8
+    },
+    "Vert-de-Gris": {
+     "taille_m": 0.514,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-burned_14-bouclier-roue.glb": {
+   "objet": "14. Bouclier roue de locomotive",
+   "faction": "The Burned",
+   "fichier": "the-burned_14-bouclier-roue.glb",
+   "taille_livree_m": 0.6,
+   "reference": "humain 1,75 m",
+   "ratio": 0.3429,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Fouisseurs": {
+     "taille_m": 0.549,
+     "echelle": 0.9143
+    },
+    "Escarbilles": {
+     "taille_m": 0.48,
+     "echelle": 0.8
+    },
+    "Vert-de-Gris": {
+     "taille_m": 0.686,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-burned_15-grand-bouclier-coffre.glb": {
+   "objet": "15. Grand bouclier porte de coffre-fort",
+   "faction": "The Burned",
+   "fichier": "the-burned_15-grand-bouclier-coffre.glb",
+   "taille_livree_m": 1.0,
+   "reference": "humain 1,75 m",
+   "ratio": 0.5714,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Fouisseurs": {
+     "taille_m": 0.914,
+     "echelle": 0.9143
+    },
+    "Escarbilles": {
+     "taille_m": 0.8,
+     "echelle": 0.8
+    },
+    "Vert-de-Gris": {
+     "taille_m": 1.143,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-burned_16-cape.glb": {
+   "objet": "16. Cape (dos seulement)",
+   "faction": "The Burned",
+   "fichier": "the-burned_16-cape.glb",
+   "taille_livree_m": 0.7,
+   "reference": "humain 1,75 m",
+   "ratio": 0.4,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Fouisseurs": {
+     "taille_m": 0.64,
+     "echelle": 0.9143
+    },
+    "Escarbilles": {
+     "taille_m": 0.56,
+     "echelle": 0.8
+    },
+    "Vert-de-Gris": {
+     "taille_m": 0.8,
+     "echelle": 1.1429
+    }
+   }
+  },
+  "the-burned_17-accordeon.glb": {
+   "objet": "17. Accordéon",
+   "faction": "The Burned",
+   "fichier": "the-burned_17-accordeon.glb",
+   "taille_livree_m": 0.32,
+   "reference": "humain 1,75 m",
+   "ratio": 0.1829,
+   "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+   "par_race": {
+    "Fouisseurs": {
+     "taille_m": 0.293,
+     "echelle": 0.9143
+    },
+    "Escarbilles": {
+     "taille_m": 0.256,
+     "echelle": 0.8
+    },
+    "Vert-de-Gris": {
+     "taille_m": 0.366,
+     "echelle": 1.1429
+    }
+   }
+  }
+ }
+}

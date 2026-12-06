@@ -1,0 +1,27 @@
+{
+ "objet": "9. Fusil long à lunette",
+ "faction": "The House",
+ "fichier": "the-house_09-fusil.glb",
+ "taille_livree_m": 1.45,
+ "reference": "humain 1,75 m",
+ "ratio": 0.8286,
+ "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+ "par_race": {
+  "Humains": {
+   "taille_m": 1.45,
+   "echelle": 1.0
+  },
+  "Vif-Argent": {
+   "taille_m": 1.243,
+   "echelle": 0.8571
+  },
+  "Fils-de-Fer": {
+   "taille_m": 1.657,
+   "echelle": 1.1429
+  },
+  "Écaillés": {
+   "taille_m": 1.657,
+   "echelle": 1.1429
+  }
+ }
+}

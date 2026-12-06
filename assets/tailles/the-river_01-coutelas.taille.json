@@ -1,0 +1,23 @@
+{
+ "objet": "1. Coutelas forgé",
+ "faction": "The River",
+ "fichier": "the-river_01-coutelas.glb",
+ "taille_livree_m": 0.5,
+ "reference": "humain 1,75 m",
+ "ratio": 0.2857,
+ "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+ "par_race": {
+  "Ondins": {
+   "taille_m": 0.5,
+   "echelle": 1.0
+  },
+  "Oreillards": {
+   "taille_m": 0.391,
+   "echelle": 0.7829
+  },
+  "Ramures": {
+   "taille_m": 0.571,
+   "echelle": 1.1429
+  }
+ }
+}

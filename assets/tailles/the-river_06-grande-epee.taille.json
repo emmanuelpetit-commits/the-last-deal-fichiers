@@ -1,0 +1,23 @@
+{
+ "objet": "6. Grande épée à deux mains",
+ "faction": "The River",
+ "fichier": "the-river_06-grande-epee.glb",
+ "taille_livree_m": 1.4,
+ "reference": "humain 1,75 m",
+ "ratio": 0.8,
+ "regle": "echelle = taille_race / 1.75, uniforme sur les 3 axes",
+ "par_race": {
+  "Ondins": {
+   "taille_m": 1.4,
+   "echelle": 1.0
+  },
+  "Oreillards": {
+   "taille_m": 1.096,
+   "echelle": 0.7829
+  },
+  "Ramures": {
+   "taille_m": 1.6,
+   "echelle": 1.1429
+  }
+ }
+}
