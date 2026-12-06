@@ -3,8 +3,8 @@
   "objet": "Holster de cuisse simple v2 (paire, un par cuisse)",
   "faction": "The House",
   "fichier": "the-house_holster.glb",
-  "taille_livree_m": 0.36,
-  "note_taille": "hauteur totale avec la boucle de ceinture, pour un revolver à l'échelle 1 (30 cm)",
+  "taille_livree_m": 0.42,
+  "note_taille": "hauteur totale avec la boucle de ceinture, pour un revolver à l'échelle 1 (30 cm) ; étui assez long pour couvrir canon et barillet",
   "regle_echelle": "échelle du holster = échelle du revolver de ce corps (mesurée par la main), le revolver rentre toujours",
   "paire": {
    "cuisse_gauche": "os thigh_l, .glb en miroir sur Z (échelle z = -1)",
@@ -18,16 +18,16 @@
    "repere": "repère du holster avant échelle (revolver enfant du holster)",
    "position": [
     0,
-    0.15,
-    0.17
+    0.19,
+    0.19
    ],
    "rotation_euler_deg_YXZ": [
-    -85,
+    -78,
     0,
     0
    ],
    "echelle": 1,
-   "sens": "canon en bas, crosse dégagée vers l'arrière, rien au-dessus"
+   "sens": "comme un vrai holster : canon et barillet dans l'étui, seuls la crosse, le chien et le pontet dépassent, crosse inclinée vers l'arrière et le haut"
   },
   "poses_calculees_Idle_Loop_image0": {
    "humain homme": {
@@ -36,9 +36,9 @@
     "gauche": {
      "os": "thigh_l",
      "position_locale": [
-      0.0792,
-      0.464,
-      0.2139
+      0.1073,
+      0.5344,
+      0.2494
      ],
      "quaternion_local": [
       -0.10773,
@@ -52,17 +52,17 @@
       1.17
      ],
      "crosse_locale_os": [
-      0.1256,
-      0.1164,
-      0.23
+      0.1581,
+      0.1225,
+      0.2848
      ]
     },
     "droite": {
      "os": "thigh_r",
      "position_locale": [
-      -0.1006,
-      0.5065,
-      -0.1068
+      -0.128,
+      0.5832,
+      -0.1259
      ],
      "quaternion_local": [
       -0.12129,
@@ -76,9 +76,9 @@
       1.1701
      ],
      "crosse_locale_os": [
-      -0.2041,
-      0.2173,
-      0.0634
+      -0.2526,
+      0.2495,
+      0.0901
      ]
     }
    },
@@ -88,9 +88,9 @@
     "gauche": {
      "os": "thigh_l",
      "position_locale": [
-      0.0859,
-      0.5425,
-      0.2484
+      0.1298,
+      0.6264,
+      0.2927
      ],
      "quaternion_local": [
       -0.10776,
@@ -104,17 +104,17 @@
       1.37
      ],
      "crosse_locale_os": [
-      0.1402,
-      0.1354,
-      0.2675
+      0.1734,
+      0.1419,
+      0.3305
      ]
     },
     "droite": {
      "os": "thigh_r",
      "position_locale": [
-      -0.1054,
-      0.5905,
-      -0.1221
+      -0.1483,
+      0.6825,
+      -0.1473
      ],
      "quaternion_local": [
       -0.12126,
@@ -128,9 +128,9 @@
       1.37
      ],
      "crosse_locale_os": [
-      -0.2266,
-      0.2521,
-      0.0774
+      -0.2786,
+      0.2888,
+      0.1099
      ]
     }
    },
@@ -140,9 +140,9 @@
     "gauche": {
      "os": "thigh_l",
      "position_locale": [
-      0.0933,
-      0.4388,
-      0.2065
+      0.1148,
+      0.5042,
+      0.2386
      ],
      "quaternion_local": [
       -0.10767,
@@ -156,17 +156,17 @@
       1.1
      ],
      "crosse_locale_os": [
-      0.1371,
-      0.1119,
-      0.2212
+      0.1627,
+      0.1169,
+      0.2715
      ]
     },
     "droite": {
      "os": "thigh_r",
      "position_locale": [
-      -0.1231,
-      0.482,
-      -0.1074
+      -0.144,
+      0.5531,
+      -0.1239
      ],
      "quaternion_local": [
       -0.12136,
@@ -180,9 +180,9 @@
       1.1
      ],
      "crosse_locale_os": [
-      -0.2203,
-      0.2099,
-      0.0523
+      -0.2611,
+      0.2391,
+      0.0786
      ]
     }
    }
@@ -192,8 +192,8 @@
   "objet": "Holster de cuisse simple v2 (paire, un par cuisse)",
   "faction": "The River",
   "fichier": "the-river_holster.glb",
-  "taille_livree_m": 0.36,
-  "note_taille": "hauteur totale avec la boucle de ceinture, pour un revolver à l'échelle 1 (30 cm)",
+  "taille_livree_m": 0.42,
+  "note_taille": "hauteur totale avec la boucle de ceinture, pour un revolver à l'échelle 1 (30 cm) ; étui assez long pour couvrir canon et barillet",
   "regle_echelle": "échelle du holster = échelle du revolver de ce corps (mesurée par la main), le revolver rentre toujours",
   "paire": {
    "cuisse_gauche": "os thigh_l, .glb en miroir sur Z (échelle z = -1)",
@@ -206,17 +206,17 @@
   "revolver_range": {
    "repere": "repère du holster avant échelle (revolver enfant du holster)",
    "position": [
-    0,
-    0.15,
-    0.17
+    -0.012,
+    0.19,
+    0.19
    ],
    "rotation_euler_deg_YXZ": [
-    -85,
+    -78,
     0,
     0
    ],
    "echelle": 1,
-   "sens": "canon en bas, crosse dégagée vers l'arrière, rien au-dessus"
+   "sens": "comme un vrai holster : canon et barillet dans l'étui, seuls la crosse, le chien et le pontet dépassent, crosse inclinée vers l'arrière et le haut"
   },
   "poses_calculees_Idle_Loop_image0": {
    "humain homme": {
@@ -225,9 +225,9 @@
     "gauche": {
      "os": "thigh_l",
      "position_locale": [
-      0.0792,
-      0.464,
-      0.2139
+      0.1073,
+      0.5344,
+      0.2494
      ],
      "quaternion_local": [
       -0.10773,
@@ -241,17 +241,17 @@
       1.17
      ],
      "crosse_locale_os": [
-      0.1256,
-      0.1164,
-      0.23
+      0.1581,
+      0.1225,
+      0.2848
      ]
     },
     "droite": {
      "os": "thigh_r",
      "position_locale": [
-      -0.1006,
-      0.5065,
-      -0.1068
+      -0.128,
+      0.5832,
+      -0.1259
      ],
      "quaternion_local": [
       -0.12129,
@@ -265,9 +265,9 @@
       1.1701
      ],
      "crosse_locale_os": [
-      -0.2041,
-      0.2173,
-      0.0634
+      -0.2526,
+      0.2495,
+      0.0901
      ]
     }
    },
@@ -277,9 +277,9 @@
     "gauche": {
      "os": "thigh_l",
      "position_locale": [
-      0.0859,
-      0.5425,
-      0.2484
+      0.1298,
+      0.6264,
+      0.2927
      ],
      "quaternion_local": [
       -0.10776,
@@ -293,17 +293,17 @@
       1.37
      ],
      "crosse_locale_os": [
-      0.1402,
-      0.1354,
-      0.2675
+      0.1734,
+      0.1419,
+      0.3305
      ]
     },
     "droite": {
      "os": "thigh_r",
      "position_locale": [
-      -0.1054,
-      0.5905,
-      -0.1221
+      -0.1483,
+      0.6825,
+      -0.1473
      ],
      "quaternion_local": [
       -0.12126,
@@ -317,9 +317,9 @@
       1.37
      ],
      "crosse_locale_os": [
-      -0.2266,
-      0.2521,
-      0.0774
+      -0.2786,
+      0.2888,
+      0.1099
      ]
     }
    },
@@ -329,9 +329,9 @@
     "gauche": {
      "os": "thigh_l",
      "position_locale": [
-      0.0933,
-      0.4388,
-      0.2065
+      0.1148,
+      0.5042,
+      0.2386
      ],
      "quaternion_local": [
       -0.10767,
@@ -345,17 +345,17 @@
       1.1
      ],
      "crosse_locale_os": [
-      0.1371,
-      0.1119,
-      0.2212
+      0.1627,
+      0.1169,
+      0.2715
      ]
     },
     "droite": {
      "os": "thigh_r",
      "position_locale": [
-      -0.1231,
-      0.482,
-      -0.1074
+      -0.144,
+      0.5531,
+      -0.1239
      ],
      "quaternion_local": [
       -0.12136,
@@ -369,9 +369,9 @@
       1.1
      ],
      "crosse_locale_os": [
-      -0.2203,
-      0.2099,
-      0.0523
+      -0.2611,
+      0.2391,
+      0.0786
      ]
     }
    }
@@ -381,8 +381,8 @@
   "objet": "Holster de cuisse simple v2 (paire, un par cuisse)",
   "faction": "The Burned",
   "fichier": "the-burned_holster.glb",
-  "taille_livree_m": 0.36,
-  "note_taille": "hauteur totale avec la boucle de ceinture, pour un revolver à l'échelle 1 (30 cm)",
+  "taille_livree_m": 0.42,
+  "note_taille": "hauteur totale avec la boucle de ceinture, pour un revolver à l'échelle 1 (30 cm) ; étui assez long pour couvrir canon et barillet",
   "regle_echelle": "échelle du holster = échelle du revolver de ce corps (mesurée par la main), le revolver rentre toujours",
   "paire": {
    "cuisse_gauche": "os thigh_l, .glb en miroir sur Z (échelle z = -1)",
@@ -396,16 +396,16 @@
    "repere": "repère du holster avant échelle (revolver enfant du holster)",
    "position": [
     0,
-    0.15,
-    0.17
+    0.19,
+    0.19
    ],
    "rotation_euler_deg_YXZ": [
-    -85,
+    -78,
     0,
     0
    ],
    "echelle": 1,
-   "sens": "canon en bas, crosse dégagée vers l'arrière, rien au-dessus"
+   "sens": "comme un vrai holster : canon et barillet dans l'étui, seuls la crosse, le chien et le pontet dépassent, crosse inclinée vers l'arrière et le haut"
   },
   "poses_calculees_Idle_Loop_image0": {
    "humain homme": {
@@ -414,9 +414,9 @@
     "gauche": {
      "os": "thigh_l",
      "position_locale": [
-      0.0792,
-      0.464,
-      0.2139
+      0.1073,
+      0.5344,
+      0.2494
      ],
      "quaternion_local": [
       -0.10773,
@@ -430,17 +430,17 @@
       1.17
      ],
      "crosse_locale_os": [
-      0.1256,
-      0.1164,
-      0.23
+      0.1581,
+      0.1225,
+      0.2848
      ]
     },
     "droite": {
      "os": "thigh_r",
      "position_locale": [
-      -0.1006,
-      0.5065,
-      -0.1068
+      -0.128,
+      0.5832,
+      -0.1259
      ],
      "quaternion_local": [
       -0.12129,
@@ -454,9 +454,9 @@
       1.1701
      ],
      "crosse_locale_os": [
-      -0.2041,
-      0.2173,
-      0.0634
+      -0.2526,
+      0.2495,
+      0.0901
      ]
     }
    },
@@ -466,9 +466,9 @@
     "gauche": {
      "os": "thigh_l",
      "position_locale": [
-      0.0859,
-      0.5425,
-      0.2484
+      0.1298,
+      0.6264,
+      0.2927
      ],
      "quaternion_local": [
       -0.10776,
@@ -482,17 +482,17 @@
       1.37
      ],
      "crosse_locale_os": [
-      0.1402,
-      0.1354,
-      0.2675
+      0.1734,
+      0.1419,
+      0.3305
      ]
     },
     "droite": {
      "os": "thigh_r",
      "position_locale": [
-      -0.1054,
-      0.5905,
-      -0.1221
+      -0.1483,
+      0.6825,
+      -0.1473
      ],
      "quaternion_local": [
       -0.12126,
@@ -506,9 +506,9 @@
       1.37
      ],
      "crosse_locale_os": [
-      -0.2266,
-      0.2521,
-      0.0774
+      -0.2786,
+      0.2888,
+      0.1099
      ]
     }
    },
@@ -518,9 +518,9 @@
     "gauche": {
      "os": "thigh_l",
      "position_locale": [
-      0.0933,
-      0.4388,
-      0.2065
+      0.1148,
+      0.5042,
+      0.2386
      ],
      "quaternion_local": [
       -0.10767,
@@ -534,17 +534,17 @@
       1.1
      ],
      "crosse_locale_os": [
-      0.1371,
-      0.1119,
-      0.2212
+      0.1627,
+      0.1169,
+      0.2715
      ]
     },
     "droite": {
      "os": "thigh_r",
      "position_locale": [
-      -0.1231,
-      0.482,
-      -0.1074
+      -0.144,
+      0.5531,
+      -0.1239
      ],
      "quaternion_local": [
       -0.12136,
@@ -558,9 +558,9 @@
       1.1
      ],
      "crosse_locale_os": [
-      -0.2203,
-      0.2099,
-      0.0523
+      -0.2611,
+      0.2391,
+      0.0786
      ]
     }
    }

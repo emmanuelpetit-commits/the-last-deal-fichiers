@@ -17,7 +17,7 @@ Les holsters font partie de l'objet « Revolvers » : ils n'occupent pas d'empla
 
 ## Fichiers
 
-- `jeu/<faction>_holster.glb` : 36 cm de haut, environ 2 000 triangles, 1 mesh, 1 matériau. Taille prévue pour un revolver à l'échelle 1.
+- `jeu/<faction>_holster.glb` : 42 cm de haut, environ 2 000 triangles, 1 mesh, 1 matériau. Taille prévue pour un revolver à l'échelle 1.
 - `jeu/<faction>_holster.taille.json` : règles, position du revolver rangé, poses calculées sur 3 corps.
 - `holsters.json` : les 3 fichiers réunis.
 - `scripts/holperso.html` + `holrev.cjs` : calcule la pose de n'importe quel corps.
@@ -33,7 +33,7 @@ Les holsters font partie de l'objet « Revolvers » : ils n'occupent pas d'empla
    - cuir, clouté : 2 cm ;
    - maille, plaques : 4 cm.
    [INFÉRENCE : ces épaisseurs n'ont pas été mesurées jambière par jambière. Si une jambière traverse le holster, augmenter l'écart pour ce niveau.] Le holster est accroché à l'os et ne se déforme jamais.
-6. **Revolver rangé** : il est enfant du holster. Sa position et sa rotation sont dans `revolver_range` et valent la même chose pour les 3 factions : canon vers le bas, crosse dégagée vers l'arrière.
+6. **Revolver rangé** : il est enfant du holster. Sa position et sa rotation sont dans `revolver_range` (River décalé de 1,2 cm vers la jambe) : canon et barillet dans l'étui, seuls la crosse, le chien et le pontet dépassent (comme un vrai holster).
 7. **Crosse au repos** : `crosse_locale_os` donne le point où la main saisit la crosse pour dégainer.
 
 ## Limites
