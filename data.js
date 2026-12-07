@@ -4774,6 +4774,27 @@ window.DONNEES = {
     "video": "assets/pieces/river/n4-tete.mp4"
    },
    {
+    "emplacement": "torse",
+    "slug": "n4-torse",
+    "nom": "Torse N4 écailles",
+    "matiere": "N4 · Écailles",
+    "armures": [
+     "N4"
+    ],
+    "niveau": 4,
+    "partie": "torse",
+    "valide": "2026-12-07",
+    "version": "t2",
+    "faction": "river",
+    "id": "piece:river-n4-torse:t2",
+    "glb": "assets/pieces/river/n4-torse.glb",
+    "fichier": "n4-torse.glb",
+    "taille": "4,3 Mo",
+    "rendu": "assets/pieces/river/n4-torse_rendu.webp",
+    "planche": "assets/pieces/river/n4-torse_planche.webp",
+    "video": "assets/pieces/river/n4-torse.mp4"
+   },
+   {
     "emplacement": "pieds",
     "slug": "n1-bottes",
     "nom": "Bottes N1 tissu",

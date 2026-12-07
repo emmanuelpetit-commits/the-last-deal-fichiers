@@ -1,5 +1,5 @@
 {
- "lu": "2026-12-07T02:15:00Z",
+ "lu": "2026-12-07T10:05:00Z",
  "pieces": [
   {
    "id": "burned-n1-bottes",
@@ -844,12 +844,13 @@
    "faction": "river",
    "niveau": 4,
    "partie": "torse",
-   "etat": "a_valider",
+   "etat": "valide",
    "signe": "2026-12-07T01:15:00Z",
    "dessinOk": "2026-12-06T21:00:00Z",
    "envoyeLe": "2026-12-06T21:00:00Z",
-   "maj": "2026-12-07T01:26:00",
-   "tour": 2
+   "maj": "2026-12-07T10:00:51",
+   "tour": 2,
+   "valideLe": "2026-12-07T10:00:51.574Z"
   }
  ],
  "familiers": [
