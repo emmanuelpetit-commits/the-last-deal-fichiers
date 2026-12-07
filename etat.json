@@ -1168,49 +1168,49 @@
    "faction": "river",
    "niveau": 1,
    "corps": "humaine-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "river-N1__ondin-homme",
    "faction": "river",
    "niveau": 1,
    "corps": "ondin-homme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "river-N1__ondine-femme",
    "faction": "river",
    "niveau": 1,
    "corps": "ondine-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "river-N1__oreillard-homme",
    "faction": "river",
    "niveau": 1,
    "corps": "oreillard-homme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "river-N1__oreillarde-femme",
    "faction": "river",
    "niveau": 1,
    "corps": "oreillarde-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "river-N1__ramure-homme",
    "faction": "river",
    "niveau": 1,
    "corps": "ramure-homme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "river-N1__ramure-femme",
    "faction": "river",
    "niveau": 1,
    "corps": "ramure-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "river-N2__humaine-femme",
@@ -1364,28 +1364,28 @@
    "faction": "burned",
    "niveau": 1,
    "corps": "humaine-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "burned-N1__escarbille-homme",
    "faction": "burned",
    "niveau": 1,
    "corps": "escarbille-homme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "burned-N1__escarbille-femme",
    "faction": "burned",
    "niveau": 1,
    "corps": "escarbille-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "burned-N1__fouisseur-homme",
    "faction": "burned",
    "niveau": 1,
    "corps": "fouisseur-homme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "burned-N1__fouisseur-femme",
@@ -1406,7 +1406,7 @@
    "faction": "burned",
    "niveau": 1,
    "corps": "vert-de-gris-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "burned-N2__humaine-femme",
