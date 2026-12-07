@@ -1,5 +1,5 @@
 {
- "lu": "2026-12-07T01:45:00Z",
+ "lu": "2026-12-07T02:10:34Z",
  "pieces": [
   {
    "id": "burned-n1-bottes",
@@ -854,15 +854,16 @@
  "familiers": [
   {
    "id": "chasseur-lama",
-   "etat": "a_valider",
+   "etat": "valide",
    "etape": "3d",
    "tour": 2,
    "signe": "2026-12-07T00:23:00Z",
    "dessinOk": "2026-12-07T00:00:46.701Z",
    "envoyeLe": "2026-12-07T00:00:46.701Z",
    "nom": "Fennec guerrier (bandana, cartouchière)",
-   "maj": "2026-12-07T00:22:46",
-   "titre": "Chasseur de primes · Fennec guerrier"
+   "maj": "2026-12-07T02:09:50",
+   "titre": "Chasseur de primes · Fennec guerrier",
+   "valideLe": "2026-12-07T02:09:50.185Z"
   },
   {
    "id": "chimiste",

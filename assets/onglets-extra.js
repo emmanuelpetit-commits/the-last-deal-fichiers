@@ -29,7 +29,7 @@ window.EXTRA = {
     planche9: "assets/familiers/familiers-un-par-classe.jpg",
     choix: [
       ["Fossoyeur", "Spiritmaster", "The Burned", "Squelette (le chef à cornes au sommet)", "Invoqué", "Validé"],
-      ["Chasseur de primes", "Hunter", "The Burned", "Fennec guerrier (bandana, cartouchière)", "Invoqué (charme fusionné : meilleur niveau des deux)", "3D en fabrication"],
+      ["Chasseur de primes", "Hunter", "The Burned", "Fennec guerrier (bandana, cartouchière)", "Invoqué (charme fusionné : meilleur niveau des deux)", "Validé"],
       ["Spirite", "Cabalist", "The House", "Brise-marée (1,4 fois un humain, comme le simulacre DAoC)", "Invoqué", "Validé"],
       ["Ingénieur", "Theurgist", "The House", "Gnome zouave de l'armée (4 couleurs)", "Invoqué court, plusieurs", "Validé"],
       ["Chimiste", "Sorcerer", "The House", "Rat de laboratoire muté", "Règles du charme permanent", "Validé"],
@@ -40,6 +40,7 @@ window.EXTRA = {
     ],
     // Familiers validés par Emmanuel le 6 déc. 2026 (usine à familiers). Fichiers dans assets/familiers/<slug>/.
     valides: [
+      ["chasseur-fennec", "Chasseur de primes", "Hunter", "The Burned", "Fennec guerrier (bandana, cartouchière)", "Invoqué, charme fusionné (meilleur niveau des deux)"],
       ["fossoyeur-squelette", "Fossoyeur", "Spiritmaster", "The Burned", "Squelette", "Invoqué en nombre"],
       ["fossoyeur-chef", "Fossoyeur", "Spiritmaster", "The Burned", "Chef squelette à cornes", "Le plus fort, au sommet de la ligne"],
       ["chimiste-rat", "Chimiste", "Sorcerer", "The House", "Rat de laboratoire muté", "Règles du charme permanent"],
