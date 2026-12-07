@@ -1218,147 +1218,147 @@
    "faction": "river",
    "niveau": 2,
    "corps": "humaine-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "river-N2__ondin-homme",
    "faction": "river",
    "niveau": 2,
    "corps": "ondin-homme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "river-N2__ondine-femme",
    "faction": "river",
    "niveau": 2,
    "corps": "ondine-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "river-N2__oreillard-homme",
    "faction": "river",
    "niveau": 2,
    "corps": "oreillard-homme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "river-N2__oreillarde-femme",
    "faction": "river",
    "niveau": 2,
    "corps": "oreillarde-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "river-N2__ramure-homme",
    "faction": "river",
    "niveau": 2,
    "corps": "ramure-homme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "river-N2__ramure-femme",
    "faction": "river",
    "niveau": 2,
    "corps": "ramure-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "river-N3__humaine-femme",
    "faction": "river",
    "niveau": 3,
    "corps": "humaine-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "river-N3__ondin-homme",
    "faction": "river",
    "niveau": 3,
    "corps": "ondin-homme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "river-N3__ondine-femme",
    "faction": "river",
    "niveau": 3,
    "corps": "ondine-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "river-N3__oreillard-homme",
    "faction": "river",
    "niveau": 3,
    "corps": "oreillard-homme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "river-N3__oreillarde-femme",
    "faction": "river",
    "niveau": 3,
    "corps": "oreillarde-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "river-N3__ramure-homme",
    "faction": "river",
    "niveau": 3,
    "corps": "ramure-homme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "river-N3__ramure-femme",
    "faction": "river",
    "niveau": 3,
    "corps": "ramure-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "river-N4__humaine-femme",
    "faction": "river",
    "niveau": 4,
    "corps": "humaine-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "river-N4__ondin-homme",
    "faction": "river",
    "niveau": 4,
    "corps": "ondin-homme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "river-N4__ondine-femme",
    "faction": "river",
    "niveau": 4,
    "corps": "ondine-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "river-N4__oreillard-homme",
    "faction": "river",
    "niveau": 4,
    "corps": "oreillard-homme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "river-N4__oreillarde-femme",
    "faction": "river",
    "niveau": 4,
    "corps": "oreillarde-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "river-N4__ramure-homme",
    "faction": "river",
    "niveau": 4,
    "corps": "ramure-homme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "river-N4__ramure-femme",
    "faction": "river",
    "niveau": 4,
    "corps": "ramure-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "burned-N1__humaine-femme",
@@ -1393,7 +1393,7 @@
    "faction": "burned",
    "niveau": 1,
    "corps": "fouisseur-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "burned-N1__vert-de-gris-homme",
@@ -1414,35 +1414,35 @@
    "faction": "burned",
    "niveau": 2,
    "corps": "humaine-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "burned-N2__escarbille-homme",
    "faction": "burned",
    "niveau": 2,
    "corps": "escarbille-homme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "burned-N2__escarbille-femme",
    "faction": "burned",
    "niveau": 2,
    "corps": "escarbille-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "burned-N2__fouisseur-homme",
    "faction": "burned",
    "niveau": 2,
    "corps": "fouisseur-homme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "burned-N2__fouisseur-femme",
    "faction": "burned",
    "niveau": 2,
    "corps": "fouisseur-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "burned-N2__vert-de-gris-homme",
@@ -1456,42 +1456,42 @@
    "faction": "burned",
    "niveau": 2,
    "corps": "vert-de-gris-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "burned-N3__humaine-femme",
    "faction": "burned",
    "niveau": 3,
    "corps": "humaine-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "burned-N3__escarbille-homme",
    "faction": "burned",
    "niveau": 3,
    "corps": "escarbille-homme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "burned-N3__escarbille-femme",
    "faction": "burned",
    "niveau": 3,
    "corps": "escarbille-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "burned-N3__fouisseur-homme",
    "faction": "burned",
    "niveau": 3,
    "corps": "fouisseur-homme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "burned-N3__fouisseur-femme",
    "faction": "burned",
    "niveau": 3,
    "corps": "fouisseur-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "burned-N3__vert-de-gris-homme",
@@ -1505,42 +1505,42 @@
    "faction": "burned",
    "niveau": 3,
    "corps": "vert-de-gris-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "burned-N4__humaine-femme",
    "faction": "burned",
    "niveau": 4,
    "corps": "humaine-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "burned-N4__escarbille-homme",
    "faction": "burned",
    "niveau": 4,
    "corps": "escarbille-homme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "burned-N4__escarbille-femme",
    "faction": "burned",
    "niveau": 4,
    "corps": "escarbille-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "burned-N4__fouisseur-homme",
    "faction": "burned",
    "niveau": 4,
    "corps": "fouisseur-homme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "burned-N4__fouisseur-femme",
    "faction": "burned",
    "niveau": 4,
    "corps": "fouisseur-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "burned-N4__vert-de-gris-homme",
@@ -1554,7 +1554,7 @@
    "faction": "burned",
    "niveau": 4,
    "corps": "vert-de-gris-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   }
  ]
 }
