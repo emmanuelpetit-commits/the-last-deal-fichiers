@@ -1,5 +1,5 @@
 {
- "lu": "2026-12-07T00:38:22Z",
+ "lu": "2026-12-07T01:20:00Z",
  "pieces": [
   {
    "id": "burned-n1-bottes",
@@ -146,124 +146,134 @@
    "faction": "burned",
    "niveau": 3,
    "partie": "bottes",
-   "etat": "en_cours",
-   "signe": "2026-12-06T22:08:00Z",
+   "etat": "a_valider",
+   "signe": "2026-12-07T01:15:00Z",
    "dessinOk": "2026-12-06T18:18:46.085Z",
-   "maj": "2026-12-06T22:05:56"
+   "maj": "2026-12-07T01:16:00",
+   "tour": 1
   },
   {
    "id": "burned-n3-bras",
    "faction": "burned",
    "niveau": 3,
    "partie": "bras",
-   "etat": "en_cours",
-   "signe": "2026-12-06T22:08:00Z",
+   "etat": "a_valider",
+   "signe": "2026-12-07T01:15:00Z",
    "dessinOk": "2026-12-06T18:18:37.981Z",
-   "maj": "2026-12-06T22:05:56"
+   "maj": "2026-12-07T01:16:00",
+   "tour": 1
   },
   {
    "id": "burned-n3-gants",
    "faction": "burned",
    "niveau": 3,
    "partie": "gants",
-   "etat": "en_cours",
-   "signe": "2026-12-06T22:08:00Z",
+   "etat": "a_valider",
+   "signe": "2026-12-07T01:15:00Z",
    "dessinOk": "2026-12-06T18:18:43.165Z",
-   "maj": "2026-12-06T22:05:56"
+   "maj": "2026-12-07T01:16:00",
+   "tour": 1
   },
   {
    "id": "burned-n3-jambes",
    "faction": "burned",
    "niveau": 3,
    "partie": "jambes",
-   "etat": "en_cours",
-   "signe": "2026-12-06T22:08:00Z",
+   "etat": "a_valider",
+   "signe": "2026-12-07T01:15:00Z",
    "dessinOk": "2026-12-06T18:18:44.098Z",
-   "maj": "2026-12-06T22:05:56"
+   "maj": "2026-12-07T01:16:00",
+   "tour": 1
   },
   {
    "id": "burned-n3-tete",
    "faction": "burned",
    "niveau": 3,
    "partie": "tete",
-   "etat": "en_cours",
-   "signe": "2026-12-06T22:08:00Z",
+   "etat": "a_valider",
+   "signe": "2026-12-07T01:15:00Z",
    "dessinOk": "2026-12-06T18:18:36.314Z",
-   "maj": "2026-12-06T22:05:56"
+   "maj": "2026-12-07T01:16:00",
+   "tour": 1
   },
   {
    "id": "burned-n3-torse",
    "faction": "burned",
    "niveau": 3,
    "partie": "torse",
-   "etat": "en_cours",
-   "quoi": "retours",
-   "signe": "2026-12-06T22:08:00Z",
+   "etat": "a_valider",
+   "signe": "2026-12-07T01:15:00Z",
    "dessinOk": "2026-12-06T21:00:00Z",
    "envoyeLe": "2026-12-06T21:00:00Z",
-   "maj": "2026-12-06T22:05:56"
+   "maj": "2026-12-07T01:16:00",
+   "tour": 1
   },
   {
    "id": "burned-n4-bottes",
    "faction": "burned",
    "niveau": 4,
    "partie": "bottes",
-   "etat": "en_cours",
-   "signe": "2026-12-06T22:08:00Z",
+   "etat": "a_valider",
+   "signe": "2026-12-07T01:15:00Z",
    "dessinOk": "2026-12-06T18:21:30.121Z",
-   "maj": "2026-12-06T22:05:56"
+   "maj": "2026-12-07T01:16:00",
+   "tour": 1
   },
   {
    "id": "burned-n4-bras",
    "faction": "burned",
    "niveau": 4,
    "partie": "bras",
-   "etat": "en_cours",
-   "signe": "2026-12-06T22:08:00Z",
+   "etat": "a_valider",
+   "signe": "2026-12-07T01:15:00Z",
    "dessinOk": "2026-12-06T18:21:24.955Z",
-   "maj": "2026-12-06T22:05:56"
+   "maj": "2026-12-07T01:16:00",
+   "tour": 1
   },
   {
    "id": "burned-n4-gants",
    "faction": "burned",
    "niveau": 4,
    "partie": "gants",
-   "etat": "en_cours",
-   "signe": "2026-12-06T22:08:00Z",
+   "etat": "a_valider",
+   "signe": "2026-12-07T01:15:00Z",
    "dessinOk": "2026-12-06T18:21:27.746Z",
-   "maj": "2026-12-06T22:05:56"
+   "maj": "2026-12-07T01:16:00",
+   "tour": 1
   },
   {
    "id": "burned-n4-jambes",
    "faction": "burned",
    "niveau": 4,
    "partie": "jambes",
-   "etat": "en_cours",
-   "signe": "2026-12-06T22:08:00Z",
+   "etat": "a_valider",
+   "signe": "2026-12-07T01:15:00Z",
    "dessinOk": "2026-12-06T18:21:28.596Z",
-   "maj": "2026-12-06T22:05:56"
+   "maj": "2026-12-07T01:16:00",
+   "tour": 1
   },
   {
    "id": "burned-n4-tete",
    "faction": "burned",
    "niveau": 4,
    "partie": "tete",
-   "etat": "en_cours",
-   "signe": "2026-12-06T22:08:00Z",
+   "etat": "a_valider",
+   "signe": "2026-12-07T01:15:00Z",
    "dessinOk": "2026-12-06T18:20:54.280Z",
-   "maj": "2026-12-06T22:05:56"
+   "maj": "2026-12-07T01:16:00",
+   "tour": 1
   },
   {
    "id": "burned-n4-torse",
    "faction": "burned",
    "niveau": 4,
    "partie": "torse",
-   "etat": "en_cours",
-   "quoi": "retours",
-   "signe": "2026-12-06T22:08:00Z",
+   "etat": "a_valider",
+   "signe": "2026-12-07T01:15:00Z",
    "dessinOk": "2026-12-06T21:00:00Z",
    "envoyeLe": "2026-12-06T21:00:00Z",
-   "maj": "2026-12-06T22:05:56"
+   "maj": "2026-12-07T01:16:00",
+   "tour": 1
   },
   {
    "id": "house-n1-bottes",
@@ -280,13 +290,12 @@
    "faction": "house",
    "niveau": 1,
    "partie": "bras",
-   "etat": "envoye",
-   "quoi": "retours",
-   "tour": 3,
-   "signe": "2026-12-06T22:47:00Z",
+   "etat": "a_valider",
+   "tour": 4,
+   "signe": "2026-12-07T01:15:00Z",
    "dessinOk": "2026-12-06T23:14:47.018Z",
    "envoyeLe": "2026-12-07T00:33:13.995Z",
-   "maj": "2026-12-07T00:33:14"
+   "maj": "2026-12-07T01:16:00"
   },
   {
    "id": "house-n1-gants",
@@ -483,64 +492,68 @@
    "faction": "house",
    "niveau": 4,
    "partie": "bottes",
-   "etat": "en_cours",
-   "signe": "2026-12-06T22:08:00Z",
+   "etat": "a_valider",
+   "signe": "2026-12-07T01:15:00Z",
    "dessinOk": "2026-12-06T18:20:15.769Z",
-   "maj": "2026-12-06T22:05:56"
+   "maj": "2026-12-07T01:16:00",
+   "tour": 1
   },
   {
    "id": "house-n4-bras",
    "faction": "house",
    "niveau": 4,
    "partie": "bras",
-   "etat": "en_cours",
-   "signe": "2026-12-06T22:08:00Z",
+   "etat": "a_valider",
+   "signe": "2026-12-07T01:15:00Z",
    "dessinOk": "2026-12-06T18:19:58.497Z",
-   "maj": "2026-12-06T22:05:56"
+   "maj": "2026-12-07T01:16:00",
+   "tour": 1
   },
   {
    "id": "house-n4-gants",
    "faction": "house",
    "niveau": 4,
    "partie": "gants",
-   "etat": "en_cours",
-   "quoi": "retours",
-   "signe": "2026-12-06T22:08:00Z",
+   "etat": "a_valider",
+   "signe": "2026-12-07T01:15:00Z",
    "dessinOk": "2026-12-06T21:00:00Z",
    "envoyeLe": "2026-12-06T21:00:00Z",
-   "maj": "2026-12-06T22:05:56"
+   "maj": "2026-12-07T01:16:00",
+   "tour": 1
   },
   {
    "id": "house-n4-jambes",
    "faction": "house",
    "niveau": 4,
    "partie": "jambes",
-   "etat": "en_cours",
-   "signe": "2026-12-06T22:08:00Z",
+   "etat": "a_valider",
+   "signe": "2026-12-07T01:15:00Z",
    "dessinOk": "2026-12-06T18:20:14.155Z",
-   "maj": "2026-12-06T22:05:56"
+   "maj": "2026-12-07T01:16:00",
+   "tour": 1
   },
   {
    "id": "house-n4-tete",
    "faction": "house",
    "niveau": 4,
    "partie": "tete",
-   "etat": "en_cours",
-   "quoi": "retours",
-   "signe": "2026-12-06T22:08:00Z",
+   "etat": "a_valider",
+   "signe": "2026-12-07T01:15:00Z",
    "dessinOk": "2026-12-06T21:00:00Z",
    "envoyeLe": "2026-12-06T21:00:00Z",
-   "maj": "2026-12-06T22:05:56"
+   "maj": "2026-12-07T01:16:00",
+   "tour": 1
   },
   {
    "id": "house-n4-torse",
    "faction": "house",
    "niveau": 4,
    "partie": "torse",
-   "etat": "en_cours",
-   "signe": "2026-12-06T22:08:00Z",
+   "etat": "a_valider",
+   "signe": "2026-12-07T01:15:00Z",
    "dessinOk": "2026-12-06T18:19:56.189Z",
-   "maj": "2026-12-06T22:05:56"
+   "maj": "2026-12-07T01:16:00",
+   "tour": 1
   },
   {
    "id": "river-n1-bottes",
@@ -727,13 +740,12 @@
    "faction": "river",
    "niveau": 3,
    "partie": "tete",
-   "etat": "envoye",
-   "quoi": "retours",
-   "tour": 1,
-   "signe": "2026-12-06T22:47:00Z",
+   "etat": "a_valider",
+   "tour": 2,
+   "signe": "2026-12-07T01:15:00Z",
    "dessinOk": "2026-12-06T18:18:15.291Z",
    "envoyeLe": "2026-12-06T23:14:23.901Z",
-   "maj": "2026-12-06T23:14:24"
+   "maj": "2026-12-07T01:16:00"
   },
   {
    "id": "river-n3-torse",
@@ -752,62 +764,67 @@
    "faction": "river",
    "niveau": 4,
    "partie": "bottes",
-   "etat": "en_cours",
-   "signe": "2026-12-06T22:08:00Z",
+   "etat": "a_valider",
+   "signe": "2026-12-07T01:15:00Z",
    "dessinOk": "2026-12-06T18:20:41.165Z",
-   "maj": "2026-12-06T22:05:56"
+   "maj": "2026-12-07T01:16:00",
+   "tour": 1
   },
   {
    "id": "river-n4-bras",
    "faction": "river",
    "niveau": 4,
    "partie": "bras",
-   "etat": "en_cours",
-   "signe": "2026-12-06T22:08:00Z",
+   "etat": "a_valider",
+   "signe": "2026-12-07T01:15:00Z",
    "dessinOk": "2026-12-06T18:20:31.034Z",
-   "maj": "2026-12-06T22:05:56"
+   "maj": "2026-12-07T01:16:00",
+   "tour": 1
   },
   {
    "id": "river-n4-gants",
    "faction": "river",
    "niveau": 4,
    "partie": "gants",
-   "etat": "en_cours",
-   "signe": "2026-12-06T22:08:00Z",
+   "etat": "a_valider",
+   "signe": "2026-12-07T01:15:00Z",
    "dessinOk": "2026-12-06T18:20:35.830Z",
-   "maj": "2026-12-06T22:05:56"
+   "maj": "2026-12-07T01:16:00",
+   "tour": 1
   },
   {
    "id": "river-n4-jambes",
    "faction": "river",
    "niveau": 4,
    "partie": "jambes",
-   "etat": "en_cours",
-   "signe": "2026-12-06T22:08:00Z",
+   "etat": "a_valider",
+   "signe": "2026-12-07T01:15:00Z",
    "dessinOk": "2026-12-06T18:20:38.730Z",
-   "maj": "2026-12-06T22:05:56"
+   "maj": "2026-12-07T01:16:00",
+   "tour": 1
   },
   {
    "id": "river-n4-tete",
    "faction": "river",
    "niveau": 4,
    "partie": "tete",
-   "etat": "en_cours",
-   "signe": "2026-12-06T22:08:00Z",
+   "etat": "a_valider",
+   "signe": "2026-12-07T01:15:00Z",
    "dessinOk": "2026-12-06T18:20:20.972Z",
-   "maj": "2026-12-06T22:05:56"
+   "maj": "2026-12-07T01:16:00",
+   "tour": 1
   },
   {
    "id": "river-n4-torse",
    "faction": "river",
    "niveau": 4,
    "partie": "torse",
-   "etat": "en_cours",
-   "quoi": "retours",
-   "signe": "2026-12-06T22:08:00Z",
+   "etat": "a_valider",
+   "signe": "2026-12-07T01:15:00Z",
    "dessinOk": "2026-12-06T21:00:00Z",
    "envoyeLe": "2026-12-06T21:00:00Z",
-   "maj": "2026-12-06T22:05:56"
+   "maj": "2026-12-07T01:16:00",
+   "tour": 1
   }
  ],
  "familiers": [
