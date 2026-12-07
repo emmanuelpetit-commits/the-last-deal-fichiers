@@ -764,8 +764,10 @@ function ficheAnims(){
     <h3 class="demo-t">Les 9 à 17 m (distance de jeu), impacts au même moment</h3>
     <div class="clips demos"><div class="clip large"><video src="${F.grille}" muted loop playsinline autoplay preload="metadata"></video></div></div>
     <h3 class="demo-t">Chaque effet de près</h3>
-    <div class="clips demos">${F.liste.map(e => `<div class="clip large"><video src="${e.video}" muted loop playsinline autoplay preload="metadata"></video>
-      <div class="ct"><b>${esc(e.nom)}</b><div class="ctags"><span class="tag">${esc(e.posture)}</span><span class="tag">${e.nb} sorts</span><span class="tag daoc">${esc(e.formes)}</span></div><span>${esc(e.voir)}</span></div></div>`).join("")}</div></section>`;
+    <p class="demo-p"><b>Un par un</b> : chaque effet a son bouton. Le .zip contient la vidéo, le code de cet effet seul et la liste de ses sorts.</p>
+    <div class="clips demos">${F.liste.map(e => { const z = "effet_" + e.video.split("/").pop().replace(".mp4", "") + ".zip", id = "effet:" + z.replace(".zip", "") + ":v1", p = pris[id]; return `<div class="clip large${p?" pris-ok":""}"><video src="${e.video}" muted loop playsinline autoplay preload="metadata"></video>
+      <div class="ct"><b>${esc(e.nom)}</b><div class="ctags"><span class="tag">${esc(e.posture)}</span><span class="tag">${e.nb} sorts</span><span class="tag daoc">${esc(e.formes)}</span></div><span>${esc(e.voir)}</span>
+      <div class="clip-dl"><a class="btn sm pri" href="assets/effets/par-effet/${z}" download="${z}" data-pris="${id}">⬇ Télécharger cet effet</a><span class="ok">✓ pris${p?" le "+dateCourte(p):""}</span></div></div></div>`; }).join("")}</div></section>`;
   h += `<section class="bloc" id="avenir"><h2>En production</h2><ul class="avenir">${A.avenir.length?"":"<li>Les clips de la bible, l'attente bâton et les clips d'instruments sont faits.</li>"}${A.avenir.map(a => `<li><b>${esc(a.famille)}</b> : ${esc(a.clips)}</li>`).join("")}</ul>
     <p>Le fichier sera remplacé au même endroit à chaque nouveau lot, avec tous les clips déjà faits.</p></section>`;
   $("#fiche").innerHTML = h;
