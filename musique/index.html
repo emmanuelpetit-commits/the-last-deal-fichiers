@@ -50,9 +50,14 @@ table{border-collapse:collapse;width:100%;font-size:14px}
 td,th{border-bottom:1px solid var(--trait);padding:6px 4px;text-align:left;vertical-align:top}
 #ok{display:none;background:#e3f0dc;border-color:#9cc48a}
 .petit{font-size:13px;color:var(--doux)}
+#accueil{position:fixed;inset:0;background:var(--fond);z-index:10;display:flex;align-items:center;justify-content:center;padding:20px}
+#accueil[hidden]{display:none}
+#accueil .boite{max-width:420px;width:100%;text-align:center}
+#accueil h2{margin:0 0 6px}
 </style>
 </head>
 <body>
+<div id="accueil" hidden><div class="boite"><h2>Bienvenue !</h2><p class="petit">The Last Deal · les musiques du jeu</p><label class="nom" for="qui0">Pour commencer, quel est ton prénom ?</label><input type="text" id="qui0" placeholder="Ton prénom" autocomplete="given-name"><p></p><button class="btn" id="entrer" style="width:100%">C'est parti ▶</button></div></div>
 <header>
   <h1>Les musiques de The Last Deal</h1>
   <p class="sous">Western, 1865-1870. Trois royaumes : The House (l'armée), The River (la confédération des plaines), The Burned (les hors-la-loi du rail). Aide-nous à choisir leurs musiques.</p>
@@ -60,7 +65,7 @@ td,th{border-bottom:1px solid var(--trait);padding:6px 4px;text-align:left;verti
 <main>
   <div class="boite">
     <p id="note" style="margin-top:0"></p>
-    <label class="nom" for="qui">Ton prénom</label>
+    <label class="nom" for="qui">Ton prénom (tu peux le changer)</label>
     <input type="text" id="qui" placeholder="Par exemple : Lisa" autocomplete="given-name">
     <p class="petit">Comment ça marche : écoute, appuie sur « Je prends » pour une musique par case. Le badge doré, c'est le choix de Manu. Si rien ne te plaît dans une case, ouvre « Propose-moi autre chose ». À la fin, envoie tes choix : de nouvelles propositions arrivent, puis on revote tous ensemble.</p>
     <div class="rang"><button class="btn clair" id="tour">▶ Écouter le tour des choix de Manu</button></div>
@@ -170,9 +175,12 @@ $("copier").onclick=function(){
   var t=texte(false);
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("ok").style.display="block"},function(){prompt("Copie ce texte :",t)});
 };
+function accueil(){if(moi.qui){return}$("accueil").hidden=false;$("qui0").focus()}
+$("entrer").onclick=function(){var v=$("qui0").value.trim();if(!v){$("qui0").focus();return}moi.qui=v;$("qui").value=v;garder();$("accueil").hidden=true};
+$("qui0").addEventListener("keydown",function(e){if(e.key=="Enter")$("entrer").click()});
 fetch("musique.json?"+Date.now()).then(function(r){return r.json()}).then(function(d){D=d;
   if(moi.tour!=D.tour){moi.tour=D.tour;if(D.vote){moi.choix={};moi.autre={}}garder()}
-  rendre()});
+  rendre();accueil()});
 </script>
 </body>
 </html>
