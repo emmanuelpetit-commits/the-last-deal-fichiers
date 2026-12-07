@@ -1230,36 +1230,28 @@
    "faction": "river",
    "niveau": 1,
    "corps": "ondin-homme",
-   "etat": "en_cours",
-   "quoi": "retours",
-   "signe": "2026-12-07T15:58:00.000Z"
+   "etat": "a_valider"
   },
   {
    "id": "river-N1__ondine-femme",
    "faction": "river",
    "niveau": 1,
    "corps": "ondine-femme",
-   "etat": "en_cours",
-   "quoi": "retours",
-   "signe": "2026-12-07T15:58:00.000Z"
+   "etat": "a_valider"
   },
   {
    "id": "river-N1__oreillard-homme",
    "faction": "river",
    "niveau": 1,
    "corps": "oreillard-homme",
-   "etat": "en_cours",
-   "quoi": "retours",
-   "signe": "2026-12-07T15:58:00.000Z"
+   "etat": "a_valider"
   },
   {
    "id": "river-N1__oreillarde-femme",
    "faction": "river",
    "niveau": 1,
    "corps": "oreillarde-femme",
-   "etat": "en_cours",
-   "quoi": "retours",
-   "signe": "2026-12-07T15:58:00.000Z"
+   "etat": "a_valider"
   },
   {
    "id": "river-N1__ramure-homme",
@@ -1293,36 +1285,28 @@
    "faction": "river",
    "niveau": 2,
    "corps": "ondin-homme",
-   "etat": "en_cours",
-   "quoi": "retours",
-   "signe": "2026-12-07T15:58:00.000Z"
+   "etat": "a_valider"
   },
   {
    "id": "river-N2__ondine-femme",
    "faction": "river",
    "niveau": 2,
    "corps": "ondine-femme",
-   "etat": "en_cours",
-   "quoi": "retours",
-   "signe": "2026-12-07T15:58:00.000Z"
+   "etat": "a_valider"
   },
   {
    "id": "river-N2__oreillard-homme",
    "faction": "river",
    "niveau": 2,
    "corps": "oreillard-homme",
-   "etat": "en_cours",
-   "quoi": "retours",
-   "signe": "2026-12-07T15:58:00.000Z"
+   "etat": "a_valider"
   },
   {
    "id": "river-N2__oreillarde-femme",
    "faction": "river",
    "niveau": 2,
    "corps": "oreillarde-femme",
-   "etat": "en_cours",
-   "quoi": "retours",
-   "signe": "2026-12-07T15:58:00.000Z"
+   "etat": "a_valider"
   },
   {
    "id": "river-N2__ramure-homme",
@@ -1356,36 +1340,28 @@
    "faction": "river",
    "niveau": 3,
    "corps": "ondin-homme",
-   "etat": "en_cours",
-   "quoi": "retours",
-   "signe": "2026-12-07T15:58:00.000Z"
+   "etat": "a_valider"
   },
   {
    "id": "river-N3__ondine-femme",
    "faction": "river",
    "niveau": 3,
    "corps": "ondine-femme",
-   "etat": "en_cours",
-   "quoi": "retours",
-   "signe": "2026-12-07T15:58:00.000Z"
+   "etat": "a_valider"
   },
   {
    "id": "river-N3__oreillard-homme",
    "faction": "river",
    "niveau": 3,
    "corps": "oreillard-homme",
-   "etat": "en_cours",
-   "quoi": "retours",
-   "signe": "2026-12-07T15:58:00.000Z"
+   "etat": "a_valider"
   },
   {
    "id": "river-N3__oreillarde-femme",
    "faction": "river",
    "niveau": 3,
    "corps": "oreillarde-femme",
-   "etat": "en_cours",
-   "quoi": "retours",
-   "signe": "2026-12-07T15:58:00.000Z"
+   "etat": "a_valider"
   },
   {
    "id": "river-N3__ramure-homme",
@@ -1419,36 +1395,28 @@
    "faction": "river",
    "niveau": 4,
    "corps": "ondin-homme",
-   "etat": "en_cours",
-   "quoi": "retours",
-   "signe": "2026-12-07T15:58:00.000Z"
+   "etat": "a_valider"
   },
   {
    "id": "river-N4__ondine-femme",
    "faction": "river",
    "niveau": 4,
    "corps": "ondine-femme",
-   "etat": "en_cours",
-   "quoi": "retours",
-   "signe": "2026-12-07T15:58:00.000Z"
+   "etat": "a_valider"
   },
   {
    "id": "river-N4__oreillard-homme",
    "faction": "river",
    "niveau": 4,
    "corps": "oreillard-homme",
-   "etat": "en_cours",
-   "quoi": "retours",
-   "signe": "2026-12-07T15:58:00.000Z"
+   "etat": "a_valider"
   },
   {
    "id": "river-N4__oreillarde-femme",
    "faction": "river",
    "niveau": 4,
    "corps": "oreillarde-femme",
-   "etat": "en_cours",
-   "quoi": "retours",
-   "signe": "2026-12-07T15:58:00.000Z"
+   "etat": "a_valider"
   },
   {
    "id": "river-N4__ramure-homme",

@@ -411,8 +411,10 @@ export const HUIT_CONTRE_HUIT = {
 
 // Ce qui a changé à chaque version, par mission : affiché dans la version d'essai.
 export const CHANGEMENTS = {
-  version: 'v12 · 6 déc. nuit',
+  version: 'v13 · 7 déc.',
   tout: [
+    'Correction : depuis la v11, les roues des missions normales montraient aussi les sorts des classes du 8 contre 8 (Tourbillon, Tir visé, Provocation...). Retirés : chaque roue retrouve ses 1 à 5 sorts.',
+    'Toucher un personnage est plus tolérant : un doigt à moins de 45 px de son corps ou de son nom le cible (une testeuse tapait à côté du mannequin sans résultat).',
     'Nouveau bouton 🎯 Cibler à côté de Sprint : 1er appui = l\'ennemi le plus proche, chaque appui suivant passe au suivant (jusqu\'à 30 m).',
     'Cadre de la cible en bas au milieu, plus gros, bord rouge pour un ennemi : nom, distance en mètres, barre de vie, incantation en cours.',
     'Nouveau : « 8 contre 8 » en dernier exercice. Tu choisis ton rôle avant le combat, tes boutons changent selon ta classe.',
