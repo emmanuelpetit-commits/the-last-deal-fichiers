@@ -76,9 +76,8 @@ td,th{border-bottom:1px solid var(--trait);padding:6px 4px;text-align:left;verti
     <h3 style="margin-top:0">Mes choix</h3>
     <p class="petit" id="resume"></p>
     <p id="etatEnvoi" class="petit"></p>
-    <div class="rang"><button class="btn" id="enreg">✓ J'ai fini</button><button class="btn clair" id="copier" hidden>📋 Copier mes choix pour Discord</button></div>
+    <div class="rang"><button class="btn" id="enreg">✓ Enregistrer mes résultats</button></div>
   </div>
-  <div class="boite" id="ok">C'est copié. Colle-le dans le canal Discord « musique et ambiance sonore ».</div>
   <p class="petit">Les extraits sont des écoutes de travail (Epidemic Sound), pas la version finale du jeu.</p>
   <p style="text-align:center;margin-top:30px"><a id="admin" class="petit" href="#" target="_blank" rel="noopener" style="color:var(--doux)">Admin</a></p>
 </main>
@@ -174,27 +173,23 @@ document.addEventListener("input",function(e){
 
 var minuteur=null;
 function envoyer(){
-  if(!D.envoi||!moi.qui)return;
+  if(!moi.qui)return;
+  if(!D.envoi){moi.attente=1;localStorage.setItem(CLE,JSON.stringify(moi));$("etatEnvoi").textContent="✓ Résultats gardés : ils partent tout seuls dans le tableau de l'équipe dès qu'il est ouvert.";return}
   var ligne={"Prénom":moi.qui,"Tour":D.tour};
   D.slots.forEach(function(s){var p=piste(moi.choix[s.id]);ligne[s.faction+" · "+s.nom]=p?p.titre:""});
   ligne["Demandes"]=D.slots.filter(function(s){return moi.autre[s.id]}).map(function(s){return s.faction+" "+s.nom+" : "+moi.autre[s.id]}).join(" | ");
   $("etatEnvoi").textContent="Enregistrement…";
   fetch(D.envoi,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({onglet:"musique",cle:["Prénom","Tour"],ligne:ligne})})
-   .then(function(){$("etatEnvoi").textContent="✓ Enregistré automatiquement."},function(){$("etatEnvoi").textContent="Pas de réseau, réessaie avec « J'ai fini »."});
+   .then(function(){moi.attente=0;localStorage.setItem(CLE,JSON.stringify(moi));$("etatEnvoi").textContent="✓ Résultats enregistrés. Merci !"},function(){moi.attente=1;localStorage.setItem(CLE,JSON.stringify(moi));$("etatEnvoi").textContent="Pas de réseau : appuie de nouveau sur « Enregistrer mes résultats »."});
 }
 function plusTard(){clearTimeout(minuteur);minuteur=setTimeout(envoyer,1200)}
-$("enreg").onclick=function(){if(!moi.qui){$("accueil").hidden=false;return}if(D.envoi){envoyer()}else{$("copier").hidden=false;$("copier").click()}};
-$("copier").onclick=function(){
-  if(!moi.qui){alert("Écris d'abord ton prénom en haut.");$("qui").focus();return}
-  var t=texte(false);
-  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("ok").style.display="block"},function(){prompt("Copie ce texte :",t)});
-};
+$("enreg").onclick=function(){if(!moi.qui){$("accueil").hidden=false;return}envoyer()};
 function accueil(){if(moi.qui){return}$("accueil").hidden=false;$("qui0").focus()}
 $("fAccueil").onsubmit=function(ev){ev.preventDefault();var v=$("qui0").value.trim();if(!v){$("qui0").focus();return}moi.qui=v;$("qui").value=v;garder();$("accueil").hidden=true};
 fetch("musique.json?"+Date.now()).then(function(r){return r.json()}).then(function(d){D=d;
   if(moi.tour!=D.tour){moi.tour=D.tour;if(D.vote){moi.choix={};moi.autre={}}garder()}
   if(D.admin)$("admin").href=D.admin;else $("admin").style.display="none";
-  if(!D.envoi){$("copier").hidden=false;$("enreg").hidden=true}
+  if(D.envoi&&moi.attente)envoyer();
   rendre();accueil()});
 </script>
 </body>
