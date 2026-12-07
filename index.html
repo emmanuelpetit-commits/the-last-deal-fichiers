@@ -269,6 +269,8 @@ dialog#v3d::backdrop{background:rgba(10,10,10,.6)}
 .clip .ct b{font-family:ui-monospace,Menlo,monospace;font-size:13.5px}
 .clip .ct .ctags{display:flex;flex-wrap:wrap;gap:6px}
 .clip .ct a{font-size:12.5px}
+.clip .ct .clip-dl{margin-top:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.clip .ct .clip-dl .btn{font-size:12.5px}.clip .ct .clip-dl .ok{display:none;color:var(--done);font-size:12px}
+.clip.pris-ok video{filter:grayscale(1);opacity:.55}.clip.pris-ok .clip-dl .btn.pri{background:var(--panel);color:var(--mute);border-color:var(--line2)}.clip.pris-ok .clip-dl .ok{display:inline}
 .avenir li{margin:4px 0}
 .regles li{margin:3px 0}
 .alerte-pistolets{background:var(--warnbg);border:3px solid var(--warn);border-radius:var(--r);padding:16px 18px;margin-bottom:14px;display:flex;gap:14px;align-items:flex-start}
@@ -695,6 +697,19 @@ function ficheBibli(){
   brancher();
 }
 
+// Un .glb par clip (squelette seul, extrait du fichier unique) : assets/anims/clips/the-last-deal_<nom>.glb
+const FAM_CLIPS = {"Visé": "Vise", "Levé": "Leve", "Frappé au sol": "Frappe-au-sol", "Clairon": "Clairon", "Banjo": "Banjo", "Attente bâton": "Idle_Staff_Loop"};
+function idClip(nom){ return "animclip:" + nom + ":" + D.anims.id.split(":")[1]; }
+function boutonClip(nom, label){
+  const id = idClip(nom), f = "the-last-deal_" + nom + ".glb", p = pris[id];
+  return `<div class="clip-dl"><a class="btn sm pri" href="assets/anims/clips/${f}" download="${f}" data-pris="${id}">⬇ ${label || "Télécharger ce clip"}</a><span class="ok">✓ pris${p ? " le " + dateCourte(p) : ""}</span></div>`;
+}
+function carteClipPris(nom){ return pris[idClip(nom)] ? " pris-ok" : ""; }
+function boutonFamille(fam){
+  const k = FAM_CLIPS[fam]; if (!k) return "";
+  return k.includes("_") ? boutonClip(k) : boutonClip("famille_" + k, "Télécharger les 3 clips (Start, Loop, Release)");
+}
+function ficheAnimsCle(fam){ const k = FAM_CLIPS[fam]; return k ? (k.includes("_") ? k : "famille_" + k) : ""; }
 function ficheAnims(){
   const A = D.anims, ok = pris[A.id], n = A.clips.length;
   let h = `<div class="tete">
@@ -715,15 +730,17 @@ function ficheAnims(){
   h += `<section class="bloc" id="sorts"><h2>Les ${A.total} clips de ta bible, version pistolets (et 7 en plus, plus bas)</h2>
     <div class="anim-dl ${ok?"pris-ok":""}"><span class="fn"><b>${esc(A.fichier)}</b> · ${esc(A.contenu)} · ${A.taille}</span>
       <div class="acts"><button class="btn sm" data-3d="${A.glb}" data-t="Animations de sorts">Voir en 3D</button>
-      <a class="btn sm pri" href="${A.glb}" download="${esc(A.fichier)}" data-pris="${A.id}">⬇ Télécharger</a></div>
+      <a class="btn sm pri" href="${A.glb}" download="${esc(A.fichier)}" data-pris="${A.id}">⬇ Télécharger tout</a></div>
       ${ok?`<span class="etat">✓ Téléchargé le ${dateCourte(ok)}</span>`:""}</div>
+    <p class="demo-p"><b>Ou un par un</b> : chaque carte plus bas a son bouton. Un clip seul est un petit .glb qui contient <b>le squelette (mêmes 65 os, mêmes noms) et ce clip seulement</b>, sans le corps : il se branche sur le même squelette que le gros fichier. Les cartes de démo donnent les 3 clips de la famille d'un coup.</p>
+    <div class="anim-dl ${carteClipPris("Idle_Loop")}"><span class="fn"><b>Idle_Loop</b> · l'attente de base, celle d'où partent tous les clips</span><div class="acts">${boutonClip("Idle_Loop")}</div></div>
     <h3 class="demo-t">Avec les bâtons de chaque faction</h3>
     <p class="demo-p">Démo seulement : le bâton n'est pas dans le fichier. Il est accroché à l'os <b>hand_r</b>, traversant le poing (axe des jointures, de l'auriculaire vers l'index), tenu aux 6/10 de sa hauteur. De gauche à droite : Maison (bâton aigle et cristal), River (bâton feuillu), Burned (bâton à lanterne). Séquence : attente, Start, une boucle, Release, attente.</p>
-    <div class="clips demos">${(A.demos||[]).map(d => `<div class="clip large"><video src="${d.video}" muted loop playsinline autoplay preload="metadata"></video><div class="ct"><b>${esc(d.famille)}</b></div></div>`).join("")}</div>
+    <div class="clips demos">${(A.demos||[]).map(d => `<div class="clip large${carteClipPris(ficheAnimsCle(d.famille))}"><video src="${d.video}" muted loop playsinline autoplay preload="metadata"></video><div class="ct"><b>${esc(d.famille)}</b>${boutonFamille(d.famille)}</div></div>`).join("")}</div>
     <h3 class="demo-t">Clip par clip</h3>
-    <div class="clips">${A.clips.map(c => `<div class="clip"><video src="${c.video}" muted loop playsinline autoplay preload="metadata"></video>
+    <div class="clips">${A.clips.map(c => `<div class="clip${carteClipPris(c.nom)}"><video src="${c.video}" muted loop playsinline autoplay preload="metadata"></video>
       <div class="ct"><b>${esc(c.nom)}</b><div class="ctags"><span class="tag">${esc(c.famille)}</span><span class="tag">${c.images} images</span>${c.cle!=null?`<span class="tag daoc">image clé ${c.cle}</span>`:""}${c.boucle?'<span class="tag">boucle</span>':""}</div>
-      <span>${esc(c.voir)}</span>${c.video12?`<a href="${c.video12}" target="_blank" rel="noopener">Voir sur les 12 corps</a>`:""}</div></div>`).join("")}</div></section>`;
+      <span>${esc(c.voir)}</span>${c.video12?`<a href="${c.video12}" target="_blank" rel="noopener">Voir sur les 12 corps</a>`:""}${boutonClip(c.nom)}</div></div>`).join("")}</div></section>`;
   if (A.plus && A.plus.length) h += `<section class="bloc" id="plus"><h2>En plus de la bible · attente bâton et instruments</h2>
     <ul class="regles"><li><b>7 clips de plus, dans le même fichier</b> que ceux de la bible (même squelette, mêmes règles : 30 images/s, haut du corps seulement, Start 9 images, Release 18 avec l'instant fort à l'image 6, boucles de 2,5 s).</li>
     <li><b>Idle_Staff_Loop</b> : attente quand le perso porte un bâton. <b>Play_Bugle_*</b> (clairon) et <b>Play_Banjo_*</b> (banjo) : les 8 chants qui se jouent à l'instrument (4 au clairon, 4 au banjo, d'après la base de DAoC). Pas d'accordéon : aucun sort du Meneur ne demande d'instrument.</li>
@@ -731,9 +748,9 @@ function ficheAnims(){
     <li>Contrôlé sur les 12 corps : aucun défaut. Limites : Fils-de-Fer et Vif-Argent ont la main ouverte (l'objet traverse la paume) ; sur l'Écaillé homme de profil droit, le bras cache le museau au clairon.</li></ul>
     <div class="anim-dl"><span class="fn"><b>prises-par-personnage.json</b> · position de l'objet dans la main, pour chaque corps</span>
       <div class="acts"><a class="btn sm pri" href="${A.prises}" download>⬇ Télécharger</a></div></div>
-    <div class="clips demos">${A.plusVideos.map(d => `<div class="clip large"><video src="${d.v12}" muted loop playsinline autoplay preload="metadata"></video><div class="ct"><span><b>${esc(d.famille)}</b>, les 12 corps. <a href="${d.gros}" target="_blank" rel="noopener">Voir le gros plan</a></span></div></div>`).join("")}</div>
+    <div class="clips demos">${A.plusVideos.map(d => `<div class="clip large${carteClipPris(ficheAnimsCle(d.famille))}"><video src="${d.v12}" muted loop playsinline autoplay preload="metadata"></video><div class="ct"><span><b>${esc(d.famille)}</b>, les 12 corps. <a href="${d.gros}" target="_blank" rel="noopener">Voir le gros plan</a></span>${boutonFamille(d.famille)}</div></div>`).join("")}</div>
     <h3 class="demo-t">Les 7 clips</h3>
-    <div class="clips">${A.plus.map(c => `<div class="clip"><div class="ct"><b>${esc(c.nom)}</b><div class="ctags"><span class="tag">${esc(c.famille)}</span><span class="tag">${c.images} images</span>${c.cle!=null?`<span class="tag daoc">image clé ${c.cle}</span>`:""}${c.boucle?'<span class="tag">boucle</span>':""}</div><span>${esc(c.voir)}</span></div></div>`).join("")}</div>
+    <div class="clips">${A.plus.map(c => `<div class="clip${carteClipPris(c.nom)}"><div class="ct"><b>${esc(c.nom)}</b><div class="ctags"><span class="tag">${esc(c.famille)}</span><span class="tag">${c.images} images</span>${c.cle!=null?`<span class="tag daoc">image clé ${c.cle}</span>`:""}${c.boucle?'<span class="tag">boucle</span>':""}</div><span>${esc(c.voir)}</span>${boutonClip(c.nom)}</div></div>`).join("")}</div>
     <h3 class="demo-t">Fichiers par personnage (main recalée sur chaque corps)</h3>
     <div class="persos-dl">${A.persos.map(f => `<div class="anim-dl"><span class="fn"><b>${esc(f.fichier)}</b> · ${f.taille}</span><div class="acts"><a class="btn sm" href="${f.glb}" download>⬇ Télécharger</a></div></div>`).join("")}</div></section>`;
   const F = D.effets;
