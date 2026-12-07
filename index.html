@@ -315,6 +315,17 @@ dialog#v3d::backdrop{background:rgba(10,10,10,.6)}
 .table-etat th,.table-etat td{text-align:left;padding:4px 6px;font-size:12.5px;vertical-align:top;border-bottom:1px solid var(--line, #e4ddd0)}
 .table-etat td .puce{margin:0}
 @media (prefers-color-scheme: dark){.puce.e-val,.mini.vivant{background:#3a3214;color:#ffd970}.puce.e-cours{background:#1c2a3d;color:#9cc3ff}.puce.e-envoye{background:#2e1f3a;color:#d6a9ff}}
+#alerteMaj:empty{display:none}
+.alerte-maj{border:2px solid #7b3fb3;background:#f4ecfb;color:#3d1f5c;border-radius:14px;padding:12px 14px;margin:0 0 14px}
+.alerte-maj>b{font-size:16px;color:#6a2fa0}
+.alerte-maj p{margin:4px 0 8px;font-size:14px}
+.raccourcis{display:flex;flex-wrap:wrap;gap:6px}
+.raccourcis a{display:flex;flex-direction:column;background:#fff;border:1px solid #b48ad9;border-radius:10px;padding:6px 10px;text-decoration:none;color:#3d1f5c;cursor:pointer}
+.raccourcis a b{font-size:13.5px}.raccourcis a span{font-size:11.5px;opacity:.8}
+.mini.maj{background:#7b3fb3;color:#fff;border-color:transparent}
+.badge-maj{display:inline-block;background:#7b3fb3;color:#fff;font-weight:700;font-size:12px;padding:4px 9px;border-radius:8px;margin:0 6px 4px 0}
+.flash{outline:3px solid #7b3fb3;outline-offset:3px}
+@media (prefers-color-scheme: dark){.alerte-maj{background:#2a1a3a;color:#ecdcff;border-color:#a978e0}.alerte-maj>b{color:#d6b4ff}.raccourcis a{background:#1e1528;color:#ecdcff}}
 </style>
 </head>
 <body>
@@ -326,11 +337,12 @@ dialog#v3d::backdrop{background:rgba(10,10,10,.6)}
 </header>
 
 <main class="wrap">
+  <div id="alerteMaj"></div>
   <div class="aide">
     <div><span class="n">1</span><span><b>Choisis la faction</b> en haut : corps, puis armes et accessoires.</span></div>
     <div><span class="n">2</span><span><b>Regarde avant</b> : dessin, rendu, ou 3D qui tourne.</span></div>
     <div><span class="n">3</span><span><b>Télécharge</b> : le fichier vient du Google Drive.</span></div>
-    <div><span class="n">4</span><span><b>Gris = déjà chez toi.</b> Un fichier pris une fois est gris partout.</span></div>
+    <div><span class="n">4</span><span><b>Gris = déjà chez toi.</b> Un fichier pris une fois est gris partout. <b style="color:#7b3fb3">Violet = nouvelle version</b> d’un fichier que tu avais pris : re-télécharge-le.</span></div>
   </div>
   <div class="legende">
     <span><i class="pt" style="background:var(--ok)"></i>Prêt à télécharger</span>
@@ -417,14 +429,72 @@ function lireAdresse(){
 }
 function aller(f){ history.replaceState(null, "", "#" + f); lireAdresse(); tout(); }
 
+// ===== Nouvelles versions : un fichier déjà pris a été remplacé (nouvel id) =====
+function familleId(id){
+  if (id.startsWith("familiers-")) return "familiers-doc";
+  if (id.startsWith("combat-coder")) return "combat-coder";
+  if (id.startsWith("combat-")) return "combat-rapport";
+  const s = id.split(":");
+  if (s[0] === "anims") return "anims";
+  return s.slice(0, 2).join(":");
+}
+function ancienPris(id){
+  if (pris[id]) return null;
+  const f = familleId(id);
+  let best = null;
+  for (const k in pris) if (k !== id && familleId(k) === f && (!best || pris[k] > pris[best])) best = k;
+  return best;
+}
+function catalogue(){
+  const l = [];
+  for (const p of D.peuples) for (const co of p.corps) if (co.etat === "pret") l.push({id: co.id, nom: `${p.nom} ${co.sexe.toLowerCase()}`, onglet: p.faction});
+  for (const o of D.objets) {
+    if (o.etat === "pret") l.push({id: o.id, nom: `${o.num}. ${o.nom}`, onglet: o.faction});
+    if (o.mainRevolver) l.push({id: o.mainRevolver.id, nom: "Main gantée + revolver", onglet: o.faction});
+  }
+  for (const a of D.armuresPretes) l.push({id: a.id, nom: "Armure " + a.nom, onglet: "bibliotheque"});
+  for (const pc of D.bibli.pieces) l.push({id: pc.id, nom: pc.nom, onglet: "bibliotheque"});
+  l.push({id: D.anims.id, nom: "Fichier des animations", onglet: "animations"});
+  if (window.EXTRA) {
+    l.push({id: EXTRA.combat.id, nom: "Rapport du test de combat", onglet: "combat"});
+    if (EXTRA.combat.idCoder) l.push({id: EXTRA.combat.idCoder, nom: "Lisez-moi pour coder le combat", onglet: "combat"});
+    l.push({id: EXTRA.familiers.id, nom: "Étude des familiers", onglet: "familiers"});
+    for (const v of EXTRA.familiers.valides || []) l.push({id: "fam:" + v[0] + ":v1", nom: "Familier " + v[4], onglet: "familiers"});
+  }
+  const fn = {}; for (const f of D.factions) fn[f.id] = f.nom;
+  const autres = {bibliotheque: "Bibliothèque de pièces", animations: "Animations", combat: "Test de combat", familiers: "Familiers"};
+  return l.map(x => ({...x, ou: fn[x.onglet] || autres[x.onglet] || ""}));
+}
+function aRetelecharger(){ return catalogue().map(x => ({...x, ancien: ancienPris(x.id)})).filter(x => x.ancien); }
+function marquerNouvellesVersions(){
+  const l = aRetelecharger();
+  const box = $("#alerteMaj");
+  if (box) {
+    box.innerHTML = l.length ? `<div class="alerte-maj"><b>⟳ Des fichiers que tu as téléchargés ont changé (${l.length})</b>
+    <p>Une nouvelle version est en ligne. Celle que tu as prise n'est plus la bonne : re-télécharge celles-ci.</p>
+    <div class="raccourcis">${l.map(x => `<a href="#${x.onglet}" data-saut="${esc(x.id)}" data-onglet="${x.onglet}"><b>${esc(x.nom)}</b><span>${esc(x.ou)} · ancienne prise le ${dateCourte(pris[x.ancien])}</span></a>`).join("")}</div></div>` : "";
+    box.querySelectorAll("[data-saut]").forEach(a => a.onclick = e => {
+      e.preventDefault(); const id = a.dataset.saut; aller(a.dataset.onglet);
+      setTimeout(() => { const el = document.querySelector(`#fiche [data-pris="${CSS.escape(id)}"]`); if (el) { const c = el.closest("article, .carte, .anim-dl, .mainrev") || el; const h = (document.querySelector("header") || {offsetHeight: 0}).offsetHeight; window.scrollTo({top: c.getBoundingClientRect().top + scrollY - h - 12, behavior: "smooth"}); c.classList.add("flash"); setTimeout(() => c.classList.remove("flash"), 3000); } }, 200);
+    });
+  }
+  const ids = new Set(l.map(x => x.id));
+  document.querySelectorAll("#fiche [data-pris]").forEach(a => {
+    if (!ids.has(a.dataset.pris) || a.parentElement.querySelector(".badge-maj")) return;
+    a.insertAdjacentHTML("beforebegin", `<span class="badge-maj" title="Ancienne version prise le ${dateCourte(pris[ancienPris(a.dataset.pris)])}">⟳ Nouvelle version, à re-télécharger</span>`);
+    a.textContent = "⬇ Re-télécharger";
+  });
+}
+
 function tout(){
   document.documentElement.dataset.f = etat.f;
   const fac = factionParId[etat.f];
-  $("#tabs").innerHTML = `<button class="tab tab-etat" role="tab" aria-selected="${etat.f==="etat"}" data-f="etat"><b>Où on en est</b><span>${ETAT?`<span class="mini vivant">${resumeEtat()}</span> `:""}Tout, item par item, en direct</span></button>` + D.factions.map(f => { const n = bilan(f.id).nouveaux.length; return `<button class="tab" role="tab" aria-selected="${f.id===etat.f}" data-f="${f.id}"><b>${esc(f.nom)}${n?` <span class="mini new">${n} à prendre</span>`:""}</b><span>${esc(f.fr)} · DAoC ${esc(f.daoc)}</span></button>`; }).join("") + `<button class="tab" role="tab" aria-selected="${etat.f==="animations"}" data-f="animations"><b>Animations${pris[D.anims.id]?"":' <span class="mini new">nouveau</span>'}</b><span>Combat · pour toutes les factions</span></button>` + (() => { const n = D.armuresPretes.filter(a => !pris[a.id]).length + D.bibli.pieces.filter(x => !pris[x.id]).length; return `<button class="tab" role="tab" aria-selected="${etat.f==="bibliotheque"}" data-f="bibliotheque"><b>Bibliothèque de pièces${n?` <span class="mini new">${n} à prendre</span>`:""}</b><span>${D.bibli.pieces.length} pièces validées${ETAT?` · ${ETAT.pieces.length-D.bibli.pieces.length} en production`:""}</span></button>`; })() + `<button class="tab" role="tab" aria-selected="${etat.f==="combat"}" data-f="combat"><b>Test de combat mobile${pris[EXTRA.combat.id]?"":' <span class="mini new">nouveau</span>'}</b><span>Jouer · rapport · versions</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="familiers"}" data-f="familiers"><b>Familiers${pris[EXTRA.familiers.id]?"":' <span class="mini new">nouveau</span>'}</b><span>9 classes · étude DAoC</span></button>`;
+  $("#tabs").innerHTML = `<button class="tab tab-etat" role="tab" aria-selected="${etat.f==="etat"}" data-f="etat"><b>Où on en est</b><span>${ETAT?`<span class="mini vivant">${resumeEtat()}</span> `:""}Tout, item par item, en direct</span></button>` + D.factions.map(f => { const n = bilan(f.id).nouveaux.length; return `<button class="tab" role="tab" aria-selected="${f.id===etat.f}" data-f="${f.id}"><b>${esc(f.nom)}${n?` <span class="mini new">${n} à prendre</span>`:""}</b><span>${esc(f.fr)} · DAoC ${esc(f.daoc)}</span></button>`; }).join("") + `<button class="tab" role="tab" aria-selected="${etat.f==="animations"}" data-f="animations"><b>Animations${pris[D.anims.id]?"":(ancienPris(D.anims.id)?' <span class="mini maj">nouvelle version</span>':' <span class="mini new">nouveau</span>')}</b><span>Combat · pour toutes les factions</span></button>` + (() => { const n = D.armuresPretes.filter(a => !pris[a.id]).length + D.bibli.pieces.filter(x => !pris[x.id]).length; return `<button class="tab" role="tab" aria-selected="${etat.f==="bibliotheque"}" data-f="bibliotheque"><b>Bibliothèque de pièces${n?` <span class="mini new">${n} à prendre</span>`:""}</b><span>${D.bibli.pieces.length} pièces validées${ETAT?` · ${ETAT.pieces.length-D.bibli.pieces.length} en production`:""}</span></button>`; })() + `<button class="tab" role="tab" aria-selected="${etat.f==="combat"}" data-f="combat"><b>Test de combat mobile${pris[EXTRA.combat.id]?"":' <span class="mini new">nouveau</span>'}</b><span>Jouer · rapport · versions</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="familiers"}" data-f="familiers"><b>Familiers${pris[EXTRA.familiers.id]?"":' <span class="mini new">nouveau</span>'}</b><span>9 classes · étude DAoC</span></button>`;
   $("#tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { aller(b.dataset.f); window.scrollTo({top:0}); });
   if (etat.f === "etat") ficheEtat(); else if (etat.f === "animations") ficheAnims(); else if (etat.f === "bibliotheque") ficheBibli(); else if (etat.f === "combat") ficheCombat(); else if (etat.f === "familiers") ficheFamiliers(); else fiche(fac);
   $("#maj").textContent = "Mis à jour le " + D.maj + ". Ce qui est gris est mémorisé dans ton navigateur.";
   $("#drive").href = D.driveRacine;
+  marquerNouvellesVersions();
 }
 
 function tuileCorps(co, p){
