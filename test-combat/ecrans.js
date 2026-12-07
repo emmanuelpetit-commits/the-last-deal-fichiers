@@ -58,7 +58,7 @@ export function ecranAccueil({ ancien, demarrer, envoyerAncien, equipe }) {
     <p>Merci de tester ! Tu vas jouer environ <b>20 minutes</b> : un petit tutoriel, puis 10 courtes missions.</p>
     <p>On teste <b>la logique des boutons</b> sur téléphone, pas les graphismes. Le monde est en blocs, <b>c'est moche exprès</b>.</p>
     <p>Après chaque mission, quelques questions rapides. Réponds franchement : si c'est nul, dis-le, c'est ça qui nous aide.</p>
-    <p class="petit">Ce qui est enregistré : tes réponses, ton prénom et ton âge, où et quand tu touches l'écran, et ce que tu fais dans le jeu. Tout reste sur ton téléphone. À la fin, un mail tout prêt s'ouvre : c'est toi qui appuies sur Envoyer.</p>
+    <p class="petit">Ce qui est enregistré : tes réponses, ton prénom et ton âge, où et quand tu touches l'écran, et ce que tu fais dans le jeu. À la fin, tout est envoyé automatiquement à l'équipe, rien à faire.</p>
     <p class="petit">Conseil : téléphone à l'horizontale, son coupé, deux pouces.</p>
     <button class="gros" id="go" data-zone="ecran-go">Commencer</button>
     <button class="gros gris" id="analyse" data-zone="ecran-analyse" style="margin-top:28px">🔧 Espace équipe (code)</button>
@@ -108,12 +108,12 @@ export function ecranFin({ prenom, reussies, total, envoye, mail, partager, tele
   const e = montrerEcran(`<div class="resultat">🎉</div><h2 style="text-align:center">Merci ${prenom} !</h2>
     <p style="text-align:center">${reussies} missions réussies sur ${total}.</p>
     <div>
-    <p style="text-align:center"><b>Dernière étape :</b> appuie sur le bouton, ton mail s'ouvre tout prêt, puis appuie sur <b>Envoyer</b>.</p>
-    <button class="gros" id="ma" data-zone="ecran-mail">📧 Envoyer mes résultats par mail</button>
+    <p style="text-align:center" id="ma-etat">${envoye ? '✓ Tes résultats sont envoyés à l\'équipe. Rien d\'autre à faire.' : 'Tes résultats ne sont pas encore partis (réseau ?).'}</p>
+    <button class="gros${envoye ? ' gris' : ''}" id="ma" data-zone="ecran-mail">${envoye ? '↻ Renvoyer mes résultats' : '📤 Envoyer mes résultats'}</button>
     <p class="petit" id="ma-info"></p>
     </div>
     <button class="gros gris" id="re" data-zone="ecran-recommencer" style="margin-top:30px">Nouveau testeur sur ce téléphone</button>`);
-  e.querySelector('#ma').onclick = async () => { e.querySelector('#ma-info').textContent = 'Ouverture de ta boîte mail...'; await mail(); };
+  e.querySelector('#ma').onclick = async () => { e.querySelector('#ma-info').textContent = 'Envoi...'; const ok = await mail(); e.querySelector('#ma-info').textContent = ok ? '✓ Envoyé.' : 'Pas de réseau : le fichier est proposé au partage.'; };
   e.querySelector('#re').onclick = recommencer;
 }
 

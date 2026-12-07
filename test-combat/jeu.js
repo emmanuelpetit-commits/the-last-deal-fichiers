@@ -1288,7 +1288,7 @@ if (PARAMS.has('essai')) {
 } else {
   E.ecranAccueil({
     ancien: ancien && !ancien.fin && ancien.profil && ancien.profil.prenom ? ancien.profil.prenom : (ancien && ancien.fin ? ancien.profil.prenom + ' (fini)' : null),
-    envoyerAncien: () => { T.s = ancien; T.mail(); },
+    envoyerAncien: async () => { T.s = ancien; const ok = await T.mail(); alert(ok ? 'Envoyé, merci !' : 'Pas de réseau : réessaie plus tard.'); },
     equipe: espaceEquipe,
     demarrer: () => {
       const d = document.documentElement;
