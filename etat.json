@@ -1095,7 +1095,9 @@
    "faction": "house",
    "niveau": 3,
    "corps": "humain-femme",
-   "etat": "a_valider"
+   "etat": "valide",
+   "zip": "assets/races/house-N3__humain-femme.zip",
+   "img": "assets/races/house-N3__humain-femme.webp"
   },
   {
    "id": "house-N3__ecaille-homme",
@@ -1111,35 +1113,45 @@
    "faction": "house",
    "niveau": 3,
    "corps": "ecaille-femme",
-   "etat": "a_valider"
+   "etat": "valide",
+   "zip": "assets/races/house-N3__ecaille-femme.zip",
+   "img": "assets/races/house-N3__ecaille-femme.webp"
   },
   {
    "id": "house-N3__vif-argent-homme",
    "faction": "house",
    "niveau": 3,
    "corps": "vif-argent-homme",
-   "etat": "a_valider"
+   "etat": "valide",
+   "zip": "assets/races/house-N3__vif-argent-homme.zip",
+   "img": "assets/races/house-N3__vif-argent-homme.webp"
   },
   {
    "id": "house-N3__vif-argent-femme",
    "faction": "house",
    "niveau": 3,
    "corps": "vif-argent-femme",
-   "etat": "a_valider"
+   "etat": "valide",
+   "zip": "assets/races/house-N3__vif-argent-femme.zip",
+   "img": "assets/races/house-N3__vif-argent-femme.webp"
   },
   {
    "id": "house-N3__fils-de-fer-homme",
    "faction": "house",
    "niveau": 3,
    "corps": "fils-de-fer-homme",
-   "etat": "a_valider"
+   "etat": "valide",
+   "zip": "assets/races/house-N3__fils-de-fer-homme.zip",
+   "img": "assets/races/house-N3__fils-de-fer-homme.webp"
   },
   {
    "id": "house-N3__fils-de-fer-femme",
    "faction": "house",
    "niveau": 3,
    "corps": "fils-de-fer-femme",
-   "etat": "a_valider"
+   "etat": "valide",
+   "zip": "assets/races/house-N3__fils-de-fer-femme.zip",
+   "img": "assets/races/house-N3__fils-de-fer-femme.webp"
   },
   {
    "id": "house-N4__humain-femme",
