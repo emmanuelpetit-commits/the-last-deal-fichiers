@@ -210,6 +210,6 @@
  "vote": false,
  "note": "Tour 1 : écoute, choisis une musique par case, et demande d'autres propositions si rien ne te plaît.",
  "montrer": false,
- "envoi": "",
- "admin": "https://docs.google.com/spreadsheets/d/17syS_MP27-7Yf-bWn54Qi5TWQ9LSl6AbQcPbVuE0duA/edit"
+ "envoi": "https://script.google.com/macros/s/AKfycbyFQ5YPNwOLwYAyQ-OKNrj-G7sPbjjCpOGppbQcjLdenbzUICe6vuV2oW3lbaLjduyd/exec",
+ "admin": "https://docs.google.com/spreadsheets/d/1Iu_CdkpgGXbKlPsGHVsiDYfEQOlbE1I2DvdRRDEyEfk/edit"
 }
