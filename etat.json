@@ -1242,7 +1242,9 @@
    "faction": "river",
    "niveau": 1,
    "corps": "oreillard-homme",
-   "etat": "a_valider"
+   "etat": "valide",
+   "zip": "assets/races/river-N1__oreillard-homme.zip",
+   "img": "assets/races/river-N1__oreillard-homme.webp"
   },
   {
    "id": "river-N1__oreillarde-femme",
