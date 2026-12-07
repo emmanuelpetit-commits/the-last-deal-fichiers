@@ -813,6 +813,18 @@ function ficheEtat(){
   }
   else h += `<p class="fn">Voir l'onglet Bibliothèque de pièces.</p>`;
   h += `</section>`;
+  // Armures sur toutes les races (règle d'Emmanuel du 7 déc.)
+  if (ETAT && ETAT.races) {
+    const R = ETAT.races, NC = c => c.replace(/-/g," ").replace(/^./,m=>m.toUpperCase()).replace("Ecaille","Écaillé").replace("Vert de gris","Vert-de-Gris").replace("Fils de fer","Fils-de-Fer").replace("Vif argent","Vif-Argent");
+    h += `<section class="bloc" id="et-races"><h2>Armures sur toutes les races · ${R.filter(x => x.etat === "valide").length} validées sur ${R.length}</h2>
+    <div class="fn"><b>Nouveau (7 déc.) : chaque armure validée sur l'humain homme est déclinée sur tous les corps de sa faction.</b> Règles pour ton moteur :
+    <ul><li>Quand une pièce de tête est portée (chapeau, casque, casquette), la tête redevient une tête d'humain standard : plus de piques ni de crête. Seules les cornes et les ramures restent et dépassent.</li>
+    <li>Quand des bottes sont portées, les pieds non standards redeviennent des pieds standards.</li>
+    <li>Chaque déclinaison validée arrivera dans l'onglet Bibliothèque de pièces, avec ses masques (parties du corps à cacher sous chaque pièce).</li></ul></div>`;
+    for (const f of D.factions) { const rf = R.filter(x => x.faction === f.id); if (!rf.length) continue;
+      h += `<h3 class="fac-etat">${esc(f.nom)}</h3>` + [1,2,3,4].map(nv => `<div class="niv-etat"><b>N${nv}</b><div class="liste-etat">${rf.filter(x => x.niveau === nv).map(x => puce({etat: x.etat === "a_faire" ? "a_faire" : x.etat, dessinOk: "1"}, x.etat === "valide", NC(x.corps))).join("")}</div></div>`).join(""); }
+    h += `</section>`;
+  }
   // Familiers
   h += `<section class="bloc" id="et-fam"><h2>Familiers${ETAT?` · ${ETAT.familiers.filter(x => ["valide","chez_aylic"].includes(x.etat)).length} validés sur ${ETAT.familiers.length}`:""}</h2>`;
   if (ETAT) h += `<div class="liste-etat">${ETAT.familiers.map(x => { const cl = x.id.split("-")[0]; const titre = x.titre || (cl.charAt(0).toUpperCase() + cl.slice(1) + (x.nom ? " · " + x.nom : "")); return puce(x, x.etat === "valide" || x.etat === "chez_aylic", titre); }).join("")}</div><p class="fn">Les familiers validés sont dans l'onglet <a href="#familiers">Familiers</a>.</p>`;

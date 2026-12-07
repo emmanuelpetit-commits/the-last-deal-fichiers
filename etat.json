@@ -965,5 +965,595 @@
    "maj": "2026-12-07T00:00:59",
    "titre": "Spirite · Brise-marée (1,4 fois un humain)"
   }
+ ],
+ "races": [
+  {
+   "id": "house-N1__humain-femme",
+   "faction": "house",
+   "niveau": 1,
+   "corps": "humain-femme",
+   "etat": "a_valider"
+  },
+  {
+   "id": "house-N1__ecaille-homme",
+   "faction": "house",
+   "niveau": 1,
+   "corps": "ecaille-homme",
+   "etat": "a_valider"
+  },
+  {
+   "id": "house-N1__ecaille-femme",
+   "faction": "house",
+   "niveau": 1,
+   "corps": "ecaille-femme",
+   "etat": "a_valider"
+  },
+  {
+   "id": "house-N1__vif-argent-homme",
+   "faction": "house",
+   "niveau": 1,
+   "corps": "vif-argent-homme",
+   "etat": "a_valider"
+  },
+  {
+   "id": "house-N1__vif-argent-femme",
+   "faction": "house",
+   "niveau": 1,
+   "corps": "vif-argent-femme",
+   "etat": "a_valider"
+  },
+  {
+   "id": "house-N1__fils-de-fer-homme",
+   "faction": "house",
+   "niveau": 1,
+   "corps": "fils-de-fer-homme",
+   "etat": "a_valider"
+  },
+  {
+   "id": "house-N1__fils-de-fer-femme",
+   "faction": "house",
+   "niveau": 1,
+   "corps": "fils-de-fer-femme",
+   "etat": "a_valider"
+  },
+  {
+   "id": "house-N2__humain-femme",
+   "faction": "house",
+   "niveau": 2,
+   "corps": "humain-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "house-N2__ecaille-homme",
+   "faction": "house",
+   "niveau": 2,
+   "corps": "ecaille-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "house-N2__ecaille-femme",
+   "faction": "house",
+   "niveau": 2,
+   "corps": "ecaille-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "house-N2__vif-argent-homme",
+   "faction": "house",
+   "niveau": 2,
+   "corps": "vif-argent-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "house-N2__vif-argent-femme",
+   "faction": "house",
+   "niveau": 2,
+   "corps": "vif-argent-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "house-N2__fils-de-fer-homme",
+   "faction": "house",
+   "niveau": 2,
+   "corps": "fils-de-fer-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "house-N2__fils-de-fer-femme",
+   "faction": "house",
+   "niveau": 2,
+   "corps": "fils-de-fer-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "house-N3__humain-femme",
+   "faction": "house",
+   "niveau": 3,
+   "corps": "humain-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "house-N3__ecaille-homme",
+   "faction": "house",
+   "niveau": 3,
+   "corps": "ecaille-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "house-N3__ecaille-femme",
+   "faction": "house",
+   "niveau": 3,
+   "corps": "ecaille-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "house-N3__vif-argent-homme",
+   "faction": "house",
+   "niveau": 3,
+   "corps": "vif-argent-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "house-N3__vif-argent-femme",
+   "faction": "house",
+   "niveau": 3,
+   "corps": "vif-argent-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "house-N3__fils-de-fer-homme",
+   "faction": "house",
+   "niveau": 3,
+   "corps": "fils-de-fer-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "house-N3__fils-de-fer-femme",
+   "faction": "house",
+   "niveau": 3,
+   "corps": "fils-de-fer-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "house-N4__humain-femme",
+   "faction": "house",
+   "niveau": 4,
+   "corps": "humain-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "house-N4__ecaille-homme",
+   "faction": "house",
+   "niveau": 4,
+   "corps": "ecaille-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "house-N4__ecaille-femme",
+   "faction": "house",
+   "niveau": 4,
+   "corps": "ecaille-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "house-N4__vif-argent-homme",
+   "faction": "house",
+   "niveau": 4,
+   "corps": "vif-argent-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "house-N4__vif-argent-femme",
+   "faction": "house",
+   "niveau": 4,
+   "corps": "vif-argent-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "house-N4__fils-de-fer-homme",
+   "faction": "house",
+   "niveau": 4,
+   "corps": "fils-de-fer-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "house-N4__fils-de-fer-femme",
+   "faction": "house",
+   "niveau": 4,
+   "corps": "fils-de-fer-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "river-N1__humaine-femme",
+   "faction": "river",
+   "niveau": 1,
+   "corps": "humaine-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "river-N1__ondin-homme",
+   "faction": "river",
+   "niveau": 1,
+   "corps": "ondin-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "river-N1__ondine-femme",
+   "faction": "river",
+   "niveau": 1,
+   "corps": "ondine-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "river-N1__oreillard-homme",
+   "faction": "river",
+   "niveau": 1,
+   "corps": "oreillard-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "river-N1__oreillarde-femme",
+   "faction": "river",
+   "niveau": 1,
+   "corps": "oreillarde-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "river-N1__ramure-homme",
+   "faction": "river",
+   "niveau": 1,
+   "corps": "ramure-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "river-N1__ramure-femme",
+   "faction": "river",
+   "niveau": 1,
+   "corps": "ramure-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "river-N2__humaine-femme",
+   "faction": "river",
+   "niveau": 2,
+   "corps": "humaine-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "river-N2__ondin-homme",
+   "faction": "river",
+   "niveau": 2,
+   "corps": "ondin-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "river-N2__ondine-femme",
+   "faction": "river",
+   "niveau": 2,
+   "corps": "ondine-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "river-N2__oreillard-homme",
+   "faction": "river",
+   "niveau": 2,
+   "corps": "oreillard-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "river-N2__oreillarde-femme",
+   "faction": "river",
+   "niveau": 2,
+   "corps": "oreillarde-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "river-N2__ramure-homme",
+   "faction": "river",
+   "niveau": 2,
+   "corps": "ramure-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "river-N2__ramure-femme",
+   "faction": "river",
+   "niveau": 2,
+   "corps": "ramure-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "river-N3__humaine-femme",
+   "faction": "river",
+   "niveau": 3,
+   "corps": "humaine-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "river-N3__ondin-homme",
+   "faction": "river",
+   "niveau": 3,
+   "corps": "ondin-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "river-N3__ondine-femme",
+   "faction": "river",
+   "niveau": 3,
+   "corps": "ondine-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "river-N3__oreillard-homme",
+   "faction": "river",
+   "niveau": 3,
+   "corps": "oreillard-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "river-N3__oreillarde-femme",
+   "faction": "river",
+   "niveau": 3,
+   "corps": "oreillarde-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "river-N3__ramure-homme",
+   "faction": "river",
+   "niveau": 3,
+   "corps": "ramure-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "river-N3__ramure-femme",
+   "faction": "river",
+   "niveau": 3,
+   "corps": "ramure-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "river-N4__humaine-femme",
+   "faction": "river",
+   "niveau": 4,
+   "corps": "humaine-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "river-N4__ondin-homme",
+   "faction": "river",
+   "niveau": 4,
+   "corps": "ondin-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "river-N4__ondine-femme",
+   "faction": "river",
+   "niveau": 4,
+   "corps": "ondine-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "river-N4__oreillard-homme",
+   "faction": "river",
+   "niveau": 4,
+   "corps": "oreillard-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "river-N4__oreillarde-femme",
+   "faction": "river",
+   "niveau": 4,
+   "corps": "oreillarde-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "river-N4__ramure-homme",
+   "faction": "river",
+   "niveau": 4,
+   "corps": "ramure-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "river-N4__ramure-femme",
+   "faction": "river",
+   "niveau": 4,
+   "corps": "ramure-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "burned-N1__humaine-femme",
+   "faction": "burned",
+   "niveau": 1,
+   "corps": "humaine-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "burned-N1__escarbille-homme",
+   "faction": "burned",
+   "niveau": 1,
+   "corps": "escarbille-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "burned-N1__escarbille-femme",
+   "faction": "burned",
+   "niveau": 1,
+   "corps": "escarbille-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "burned-N1__fouisseur-homme",
+   "faction": "burned",
+   "niveau": 1,
+   "corps": "fouisseur-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "burned-N1__fouisseur-femme",
+   "faction": "burned",
+   "niveau": 1,
+   "corps": "fouisseur-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "burned-N1__vert-de-gris-homme",
+   "faction": "burned",
+   "niveau": 1,
+   "corps": "vert-de-gris-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "burned-N1__vert-de-gris-femme",
+   "faction": "burned",
+   "niveau": 1,
+   "corps": "vert-de-gris-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "burned-N2__humaine-femme",
+   "faction": "burned",
+   "niveau": 2,
+   "corps": "humaine-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "burned-N2__escarbille-homme",
+   "faction": "burned",
+   "niveau": 2,
+   "corps": "escarbille-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "burned-N2__escarbille-femme",
+   "faction": "burned",
+   "niveau": 2,
+   "corps": "escarbille-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "burned-N2__fouisseur-homme",
+   "faction": "burned",
+   "niveau": 2,
+   "corps": "fouisseur-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "burned-N2__fouisseur-femme",
+   "faction": "burned",
+   "niveau": 2,
+   "corps": "fouisseur-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "burned-N2__vert-de-gris-homme",
+   "faction": "burned",
+   "niveau": 2,
+   "corps": "vert-de-gris-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "burned-N2__vert-de-gris-femme",
+   "faction": "burned",
+   "niveau": 2,
+   "corps": "vert-de-gris-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "burned-N3__humaine-femme",
+   "faction": "burned",
+   "niveau": 3,
+   "corps": "humaine-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "burned-N3__escarbille-homme",
+   "faction": "burned",
+   "niveau": 3,
+   "corps": "escarbille-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "burned-N3__escarbille-femme",
+   "faction": "burned",
+   "niveau": 3,
+   "corps": "escarbille-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "burned-N3__fouisseur-homme",
+   "faction": "burned",
+   "niveau": 3,
+   "corps": "fouisseur-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "burned-N3__fouisseur-femme",
+   "faction": "burned",
+   "niveau": 3,
+   "corps": "fouisseur-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "burned-N3__vert-de-gris-homme",
+   "faction": "burned",
+   "niveau": 3,
+   "corps": "vert-de-gris-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "burned-N3__vert-de-gris-femme",
+   "faction": "burned",
+   "niveau": 3,
+   "corps": "vert-de-gris-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "burned-N4__humaine-femme",
+   "faction": "burned",
+   "niveau": 4,
+   "corps": "humaine-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "burned-N4__escarbille-homme",
+   "faction": "burned",
+   "niveau": 4,
+   "corps": "escarbille-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "burned-N4__escarbille-femme",
+   "faction": "burned",
+   "niveau": 4,
+   "corps": "escarbille-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "burned-N4__fouisseur-homme",
+   "faction": "burned",
+   "niveau": 4,
+   "corps": "fouisseur-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "burned-N4__fouisseur-femme",
+   "faction": "burned",
+   "niveau": 4,
+   "corps": "fouisseur-femme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "burned-N4__vert-de-gris-homme",
+   "faction": "burned",
+   "niveau": 4,
+   "corps": "vert-de-gris-homme",
+   "etat": "a_faire"
+  },
+  {
+   "id": "burned-N4__vert-de-gris-femme",
+   "faction": "burned",
+   "niveau": 4,
+   "corps": "vert-de-gris-femme",
+   "etat": "a_faire"
+  }
  ]
 }
