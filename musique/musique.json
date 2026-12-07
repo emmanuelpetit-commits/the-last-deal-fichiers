@@ -1,0 +1,227 @@
+{
+ "tour": 1,
+ "slots": [
+  {
+   "id": "mus-theme",
+   "faction": "Thème principal",
+   "couleur": "#c8312b",
+   "nom": "Écran titre",
+   "pistes": [
+    {
+     "id": "sunset-rider",
+     "titre": "Sunset Rider",
+     "info": "western épique, guitare et cuivres",
+     "lq": "01KK5EE6KP4KH0EGH22TDYD6WV"
+    },
+    {
+     "id": "looking-for-justice",
+     "titre": "Looking for Justice",
+     "info": "western héroïque, fier",
+     "lq": "01KK39MK8YR5E8H54QKAKH6WQY"
+    },
+    {
+     "id": "the-foreshadowing",
+     "titre": "The Foreshadowing",
+     "info": "western sombre, ouverture de film",
+     "lq": "01KJZHW36QJE9DVD0YY9SYPS5K"
+    },
+    {
+     "id": "whispers-of-the-wasteland",
+     "titre": "Whispers of the Wasteland",
+     "info": "western de cinéma, guitare et cordes",
+     "lq": "01KK2XR87573NK2ZXVFXHE0WMP"
+    }
+   ],
+   "intro": "La musique de l'écran titre : la première chose qu'on entend."
+  },
+  {
+   "id": "mus-h-capitale",
+   "faction": "The House",
+   "couleur": "#2d4f9e",
+   "nom": "Capitale",
+   "pistes": [
+    {
+     "id": "grizzlies",
+     "titre": "Grizzlies",
+     "info": "fanfare héroïque, lente",
+     "lq": "01KJYGFXR0VADA0G9VGBZBAJ1F"
+    },
+    {
+     "id": "the-new-black",
+     "titre": "The New Black",
+     "info": "fanfare militaire, fière",
+     "lq": "01KK18GB644HD84C93H4TAHRXM"
+    }
+   ],
+   "intro": "La ville de The House, l'armée."
+  },
+  {
+   "id": "mus-h-jour",
+   "faction": "The House",
+   "couleur": "#2d4f9e",
+   "nom": "Terres du royaume",
+   "pistes": [
+    {
+     "id": "eyes-on-the-podium",
+     "titre": "Eyes on the Podium",
+     "info": "fanfare militaire épique",
+     "lq": "01KJD9MVT1GB8SRM2ZK4ZX1G19"
+    },
+    {
+     "id": "honor-the-flag",
+     "titre": "Honor the Flag",
+     "info": "militaire noble, solennel, plus posé",
+     "lq": "01KJSBYFQHYGCA1XH7ZD0DNZB8"
+    }
+   ],
+   "intro": "Quand on se promène sur les terres de The House. Une ambiance qui accompagne, en retrait."
+  },
+  {
+   "id": "mus-r-capitale",
+   "faction": "The River",
+   "couleur": "#1f7a72",
+   "nom": "Capitale",
+   "pistes": [
+    {
+     "id": "the-spirit-of-the-west",
+     "titre": "The Spirit of the West",
+     "info": "western calme et rêveur, grands espaces",
+     "lq": "01KK1ZS2ZPEK1JVAJQRVVMW8GG"
+    },
+    {
+     "id": "meditative-moods",
+     "titre": "Meditative Moods",
+     "info": "nappe spirituelle, mystérieuse",
+     "lq": "01KJXVB9ZE79N27SHV3AM836AJ"
+    },
+    {
+     "id": "tumbleweed",
+     "titre": "Tumbleweed",
+     "info": "western nostalgique, posé",
+     "lq": "01KTGVQ3JABXG0BGQWDZZVJ6XQ"
+    }
+   ],
+   "intro": "La ville de The River, la confédération des grandes plaines."
+  },
+  {
+   "id": "mus-r-jour",
+   "faction": "The River",
+   "couleur": "#1f7a72",
+   "nom": "Terres du royaume",
+   "pistes": [
+    {
+     "id": "hunting-in-the-wild",
+     "titre": "Hunting in the Wild",
+     "info": "nature sauvage, percussions de peau, chasse",
+     "lq": "01KK0J70CCNGM7GDGJXXHQCS56"
+    },
+    {
+     "id": "wilderness",
+     "titre": "Wilderness",
+     "info": "western rêveur, nature",
+     "lq": "01KJTYYW3ZJZRM60918JT4AGWG"
+    },
+    {
+     "id": "serenade-of-dusty-trails",
+     "titre": "Serenade of Dusty Trails",
+     "info": "sentiers, très doux, paisible",
+     "lq": "01KJPYA8W8JTTKPAWM8M0X6HCJ"
+    }
+   ],
+   "intro": "Quand on traverse les terres de The River : nature, grands espaces."
+  },
+  {
+   "id": "mus-b-capitale",
+   "faction": "The Burned",
+   "couleur": "#8a3a12",
+   "nom": "Capitale",
+   "pistes": [
+    {
+     "id": "baritone-cowboy",
+     "titre": "Baritone Cowboy",
+     "info": "western mystérieux et tendu",
+     "lq": "01KK2G47F71VPTV978WANRG3G8"
+    },
+    {
+     "id": "pardon-my-gun",
+     "titre": "Pardon My Gun",
+     "info": "western sérieux, menaçant",
+     "lq": "01KK332NCPGCSHPTVZQAT3J7A9"
+    },
+    {
+     "id": "southern-dirt",
+     "titre": "Southern Dirt",
+     "info": "blues lourd et lent",
+     "lq": "01KK3Y41HZAH25B2TER5FJ4HZV"
+    }
+   ],
+   "intro": "La ville de The Burned, les hors-la-loi du rail et de la forge."
+  },
+  {
+   "id": "mus-b-jour",
+   "faction": "The Burned",
+   "couleur": "#8a3a12",
+   "nom": "Terres du royaume",
+   "pistes": [
+    {
+     "id": "wasteland-lullaby",
+     "titre": "A Wasteland Lullaby",
+     "info": "western sombre et triste",
+     "lq": "01KTH28R7AXWJN0NG22T0SKXTV"
+    },
+    {
+     "id": "desert-wind",
+     "titre": "Desert Wind",
+     "info": "traversée du désert, lent, solitaire",
+     "lq": "01KTG9ZHM74GGAPV9NA3PVMCA9"
+    },
+    {
+     "id": "where-daylight-falls-silent",
+     "titre": "Where Daylight Falls Silent",
+     "info": "western, crépuscule, discret",
+     "lq": "01KTG1GMHE9RB8QSE8DG9N094E"
+    },
+    {
+     "id": "dusty-roads",
+     "titre": "Dusty Roads",
+     "info": "route poussiéreuse, sombre et posé",
+     "lq": "01KTFP3R92Q05E06XV7X9QS6JZ"
+    }
+   ],
+   "intro": "Quand on traverse les terres de The Burned : le désert, discret."
+  },
+  {
+   "id": "mus-table",
+   "faction": "Moments du jeu",
+   "couleur": "#9a7a1c",
+   "nom": "Attente à la table des contrats",
+   "pistes": [
+    {
+     "id": "play-loud-march-proud",
+     "titre": "Play Loud March Proud",
+     "info": "fanfare fière, un peu fantasque",
+     "lq": "01KJRK28DQACMK38M9WR6GNX97"
+    }
+   ],
+   "intro": "Quand on attend les autres joueurs à la table des contrats, avant de partir en mission."
+  }
+ ],
+ "choix": [
+  {
+   "qui": "Manu",
+   "quand": "2026-12-07",
+   "choix": {
+    "mus-theme": "sunset-rider",
+    "mus-h-capitale": "grizzlies",
+    "mus-h-jour": "eyes-on-the-podium",
+    "mus-r-capitale": "the-spirit-of-the-west",
+    "mus-r-jour": "hunting-in-the-wild",
+    "mus-b-capitale": "baritone-cowboy",
+    "mus-b-jour": "wasteland-lullaby",
+    "mus-table": "play-loud-march-proud"
+   }
+  }
+ ],
+ "vote": false,
+ "note": "Tour 1 : écoute, choisis une musique par case, et demande d'autres propositions si rien ne te plaît."
+}

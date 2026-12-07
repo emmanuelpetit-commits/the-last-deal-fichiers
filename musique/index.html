@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Last Deal · Choisir les musiques</title>
+<style>
+:root{--fond:#f4ecdf;--papier:#fffaf2;--encre:#2b2118;--doux:#6f5f4e;--trait:#e2d4bf;--or:#9a7a1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.45 Georgia,"Times New Roman",serif;padding-bottom:120px}
+header{padding:22px 16px 8px;max-width:760px;margin:auto}
+h1{font-size:26px;margin:0 0 4px}
+.sous{color:var(--doux);margin:0 0 12px}
+main{max-width:760px;margin:auto;padding:0 12px}
+.boite{background:var(--papier);border:1px solid var(--trait);border-radius:14px;padding:14px;margin:12px 0}
+label.nom{display:block;font-weight:bold;margin-bottom:6px}
+input[type=text],textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--trait);border-radius:10px;background:#fff}
+.btn{font:inherit;border:0;border-radius:12px;padding:12px 14px;background:var(--encre);color:#fff;cursor:pointer;min-height:44px}
+.btn.clair{background:#efe3d0;color:var(--encre)}
+.btn:active{transform:scale(.97)}
+.rang{display:flex;gap:8px;flex-wrap:wrap}
+.fac{margin:22px 0 6px;font-size:20px;display:flex;align-items:center;gap:8px}
+.pastille{width:14px;height:14px;border-radius:50%;display:inline-block}
+.case{background:var(--papier);border:1px solid var(--trait);border-left:6px solid var(--c);border-radius:14px;padding:12px;margin:10px 0}
+.case h3{margin:0;font-size:18px}
+.case .intro{color:var(--doux);font-size:14px;margin:2px 0 8px}
+.piste{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;border:1px solid transparent}
+.piste+.piste{border-top:1px solid var(--trait)}
+.piste.choisie{background:#f3ead9;border-color:var(--c)}
+.jouer{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--c);color:#fff;font-size:18px;cursor:pointer}
+.jouer.en{box-shadow:0 0 0 4px rgba(0,0,0,.12)}
+.txt{flex:1;min-width:0}
+.titre{font-weight:bold}
+.info{font-size:13px;color:var(--doux)}
+.badges{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
+.badge{font:12px/1 system-ui,sans-serif;padding:4px 7px;border-radius:20px;background:#e9dcc6}
+.badge.manu{background:var(--or);color:#fff}
+.prendre{flex:none;font:14px system-ui,sans-serif;border:1px solid var(--c);background:#fff;color:var(--encre);border-radius:20px;padding:8px 10px;cursor:pointer;min-height:40px}
+.choisie .prendre{background:var(--c);color:#fff}
+.autre{margin-top:8px;font-size:14px}
+.autre summary{cursor:pointer;color:var(--doux)}
+.autre textarea{margin-top:6px;min-height:60px}
+#lecteur{position:fixed;left:0;right:0;bottom:0;background:var(--encre);color:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:none;z-index:5}
+#lecteur .l1{display:flex;gap:8px;align-items:center;max-width:760px;margin:auto}
+#lecteur .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+#lecteur button{font:14px system-ui,sans-serif;background:#3d3127;color:#fff;border:0;border-radius:10px;padding:8px 10px;min-height:40px}
+#lecteur input[type=range]{width:100%;max-width:760px;display:block;margin:8px auto 0}
+.temps{font:12px system-ui,sans-serif;color:#cdbfae;text-align:right;max-width:760px;margin:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-bottom:1px solid var(--trait);padding:6px 4px;text-align:left;vertical-align:top}
+#ok{display:none;background:#e3f0dc;border-color:#9cc48a}
+.petit{font-size:13px;color:var(--doux)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Les musiques de The Last Deal</h1>
+  <p class="sous">Western, 1865-1870. Trois royaumes : The House (l'armée), The River (la confédération des plaines), The Burned (les hors-la-loi du rail). Aide-nous à choisir leurs musiques.</p>
+</header>
+<main>
+  <div class="boite">
+    <p id="note" style="margin-top:0"></p>
+    <label class="nom" for="qui">Ton prénom</label>
+    <input type="text" id="qui" placeholder="Par exemple : Lisa" autocomplete="given-name">
+    <p class="petit">Comment ça marche : écoute, appuie sur « Je prends » pour une musique par case. Le badge doré, c'est le choix de Manu. Si rien ne te plaît dans une case, ouvre « Propose-moi autre chose ». À la fin, envoie tes choix : de nouvelles propositions arrivent, puis on revote tous ensemble.</p>
+    <div class="rang"><button class="btn clair" id="tour">▶ Écouter le tour des choix de Manu</button></div>
+  </div>
+  <div id="cases"></div>
+  <div class="boite" id="tableau"></div>
+  <div class="boite">
+    <h3 style="margin-top:0">Envoyer mes choix</h3>
+    <p class="petit" id="resume"></p>
+    <div class="rang">
+      <button class="btn" id="mail">✉️ Envoyer par mail</button>
+      <button class="btn clair" id="copier">📋 Copier pour Discord</button>
+    </div>
+    <p class="petit">Le mail s'ouvre tout prêt, il suffit d'appuyer sur Envoyer. Tes choix restent aussi gardés sur ce téléphone.</p>
+  </div>
+  <div class="boite" id="ok">C'est copié. Colle-le dans le canal Discord « musique et ambiance sonore ».</div>
+  <p class="petit">Les extraits sont des écoutes de travail (Epidemic Sound), pas la version finale du jeu.</p>
+</main>
+<div id="lecteur">
+  <div class="l1"><span class="t" id="lt"></span><button id="m15">−15 s</button><button id="pp">⏸</button><button id="p15">+15 s</button></div>
+  <input type="range" id="rg" min="0" max="1000" value="0">
+  <div class="temps" id="tps">0:00 / 0:00</div>
+</div>
+<audio id="audio" preload="none"></audio>
+<script>
+var CDN="https://audiocdn.epidemicsound.com/lqmp3/";
+var MAIL="emmanuel.petit@liberty-rider.com";
+var D=null, CLE="tld-musique-v1", moi={qui:"",choix:{},autre:{}}, enCours=null, tourIdx=-1, tourListe=[];
+try{var m=JSON.parse(localStorage.getItem(CLE)||"null"); if(m) moi=m;}catch(e){}
+var A=document.getElementById("audio");
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function garder(){localStorage.setItem(CLE,JSON.stringify(moi));resume()}
+function piste(id){for(var i=0;i<D.slots.length;i++)for(var j=0;j<D.slots[i].pistes.length;j++)if(D.slots[i].pistes[j].id==id)return D.slots[i].pistes[j];return null}
+function quiAChoisi(slot,pid){var r=[];(D.choix||[]).forEach(function(c){if(c.choix[slot]==pid)r.push(c.qui)});return r}
+function rendre(){
+  $("note").textContent=D.note||"";
+  $("qui").value=moi.qui||"";
+  var h="",fac="";
+  D.slots.forEach(function(s){
+    if(s.faction!=fac){fac=s.faction;h+='<div class="fac"><span class="pastille" style="background:'+s.couleur+'"></span>'+esc(fac)+'</div>'}
+    var ps=s.pistes;
+    if(D.vote){ps=ps.filter(function(p){return quiAChoisi(s.id,p.id).length})}
+    h+='<div class="case" style="--c:'+s.couleur+'"><h3>'+esc(s.nom)+'</h3><div class="intro">'+esc(s.intro||"")+'</div>';
+    ps.forEach(function(p){
+      var qui=quiAChoisi(s.id,p.id),b="";
+      qui.forEach(function(q){b+='<span class="badge'+(q=="Manu"?" manu":"")+'">Choix de '+esc(q)+'</span>'});
+      var ch=moi.choix[s.id]==p.id;
+      h+='<div class="piste'+(ch?" choisie":"")+'"><button class="jouer" data-p="'+p.id+'" aria-label="Écouter">▶</button><div class="txt"><div class="titre">'+esc(p.titre)+'</div><div class="info">'+esc(p.info)+'</div><div class="badges">'+b+'</div></div><button class="prendre" data-s="'+s.id+'" data-p="'+p.id+'">'+(ch?"✓ Mon choix":"Je prends")+'</button></div>';
+    });
+    h+='<details class="autre"'+(moi.autre[s.id]?" open":"")+'><summary>Rien ne me plaît ici : propose-moi autre chose</summary><textarea data-a="'+s.id+'" placeholder="Dis ce que tu voudrais entendre (ex : plus calme, plus de tambours...)">'+esc(moi.autre[s.id]||"")+'</textarea></details></div>';
+  });
+  $("cases").innerHTML=h;
+  tableau();resume();majBoutons();
+}
+function tableau(){
+  var c=D.choix||[];
+  if(!c.length){$("tableau").style.display="none";return}
+  var h='<h3 style="margin-top:0">Les choix de chacun</h3><div style="overflow-x:auto"><table><tr><th>Case</th>';
+  c.forEach(function(x){h+='<th>'+esc(x.qui)+'</th>'});h+='</tr>';
+  D.slots.forEach(function(s){h+='<tr><td>'+esc(s.faction==s.nom?s.nom:s.faction+" · "+s.nom)+'</td>';c.forEach(function(x){var p=piste(x.choix[s.id]);h+='<td>'+(p?esc(p.titre):"·")+'</td>'});h+='</tr>'});
+  $("tableau").innerHTML=h+'</table></div>';
+}
+function texte(court){
+  var l=["The Last Deal · musiques · tour "+D.tour,"Choix de "+(moi.qui||"(sans prénom)"),""];
+  D.slots.forEach(function(s){var p=piste(moi.choix[s.id]);l.push(s.faction+" · "+s.nom+" : "+(p?p.titre:"pas choisi"));if(moi.autre[s.id])l.push("   Autre chose : "+moi.autre[s.id])});
+  if(!court){l.push("");l.push("CODE:"+btoa(unescape(encodeURIComponent(JSON.stringify({t:D.tour,q:moi.qui,c:moi.choix,a:moi.autre})))))}
+  return l.join("\n");
+}
+function resume(){var n=0;D.slots.forEach(function(s){if(moi.choix[s.id])n++});$("resume").textContent=n+" case(s) choisie(s) sur "+D.slots.length+"."}
+function majBoutons(){document.querySelectorAll(".jouer").forEach(function(b){var on=enCours==b.dataset.p&&!A.paused;b.textContent=on?"⏸":"▶";b.classList.toggle("en",on)})}
+function jouer(pid,debut){
+  var p=piste(pid);if(!p)return;
+  if(enCours==pid&&debut==null){if(A.paused)A.play();else A.pause();return}
+  enCours=pid;A.src=CDN+p.lq+".mp3";
+  A.onloadedmetadata=function(){if(debut)A.currentTime=Math.min(debut,A.duration-25)};
+  A.play();$("lecteur").style.display="block";$("lt").textContent=p.titre;
+}
+A.addEventListener("play",majBoutons);A.addEventListener("pause",majBoutons);
+A.addEventListener("timeupdate",function(){
+  if(A.duration){$("rg").value=Math.round(A.currentTime/A.duration*1000);$("tps").textContent=mm(A.currentTime)+" / "+mm(A.duration)}
+  if(tourIdx>=0&&A.currentTime>A._fin){suivant()}
+  $("pp").textContent=A.paused?"▶":"⏸";
+});
+A.addEventListener("ended",function(){if(tourIdx>=0)suivant()});
+function mm(t){t=Math.floor(t||0);return Math.floor(t/60)+":"+("0"+t%60).slice(-2)}
+$("rg").oninput=function(){if(A.duration)A.currentTime=this.value/1000*A.duration};
+$("m15").onclick=function(){A.currentTime=Math.max(0,A.currentTime-15)};
+$("p15").onclick=function(){A.currentTime=Math.min(A.duration||0,A.currentTime+15)};
+$("pp").onclick=function(){if(A.paused)A.play();else A.pause()};
+function suivant(){tourIdx++;if(tourIdx>=tourListe.length){tourIdx=-1;A.pause();$("tour").textContent="▶ Écouter le tour des choix de Manu";return}
+  A._fin=1e9;jouer(tourListe[tourIdx],25);var fixe=function(){A._fin=A.currentTime+20;A.removeEventListener("playing",fixe)};A.addEventListener("playing",fixe)}
+$("tour").onclick=function(){
+  if(tourIdx>=0){tourIdx=-1;A.pause();this.textContent="▶ Écouter le tour des choix de Manu";return}
+  var manu=(D.choix||[]).filter(function(c){return c.qui=="Manu"})[0];if(!manu)return;
+  tourListe=D.slots.map(function(s){return manu.choix[s.id]}).filter(Boolean);tourIdx=-1;this.textContent="⏹ Arrêter le tour";suivant();
+};
+document.addEventListener("click",function(e){
+  var b=e.target.closest(".jouer");if(b){tourIdx=-1;jouer(b.dataset.p);return}
+  b=e.target.closest(".prendre");if(b){moi.choix[b.dataset.s]=b.dataset.p;garder();rendre()}
+});
+document.addEventListener("input",function(e){
+  if(e.target.id=="qui"){moi.qui=e.target.value.trim();garder()}
+  if(e.target.dataset&&e.target.dataset.a){moi.autre[e.target.dataset.a]=e.target.value;garder()}
+});
+$("mail").onclick=function(){
+  if(!moi.qui){alert("Écris d'abord ton prénom en haut.");$("qui").focus();return}
+  location.href="mailto:"+MAIL+"?subject="+encodeURIComponent("[TLD-MUSIQUE] Choix de "+moi.qui+" (tour "+D.tour+")")+"&body="+encodeURIComponent(texte(false));
+};
+$("copier").onclick=function(){
+  if(!moi.qui){alert("Écris d'abord ton prénom en haut.");$("qui").focus();return}
+  var t=texte(true);
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("ok").style.display="block"},function(){prompt("Copie ce texte :",t)});
+};
+fetch("musique.json?"+Date.now()).then(function(r){return r.json()}).then(function(d){D=d;
+  if(moi.tour!=D.tour){moi.tour=D.tour;if(D.vote){moi.choix={};moi.autre={}}garder()}
+  rendre()});
+</script>
+</body>
+</html>
