@@ -34,7 +34,6 @@ input[type=text],textarea{width:100%;font:inherit;padding:10px;border:1px solid 
 .info{font-size:13px;color:var(--doux)}
 .badges{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
 .badge{font:12px/1 system-ui,sans-serif;padding:4px 7px;border-radius:20px;background:#e9dcc6}
-.badge.manu{background:var(--or);color:#fff}
 .prendre{flex:none;font:14px system-ui,sans-serif;border:1px solid var(--c);background:#fff;color:var(--encre);border-radius:20px;padding:8px 10px;cursor:pointer;min-height:40px}
 .choisie .prendre{background:var(--c);color:#fff}
 .autre{margin-top:8px;font-size:14px}
@@ -57,7 +56,7 @@ td,th{border-bottom:1px solid var(--trait);padding:6px 4px;text-align:left;verti
 </style>
 </head>
 <body>
-<div id="accueil" hidden><div class="boite"><h2>Bienvenue !</h2><p class="petit">The Last Deal · les musiques du jeu</p><label class="nom" for="qui0">Pour commencer, quel est ton prénom ?</label><input type="text" id="qui0" placeholder="Ton prénom" autocomplete="given-name"><p></p><button class="btn" id="entrer" style="width:100%">C'est parti ▶</button></div></div>
+<div id="accueil" hidden><div class="boite"><h2>Bienvenue !</h2><p class="petit">The Last Deal · les musiques du jeu</p><form id="fAccueil"><label class="nom" for="qui0">Pour commencer, quel est ton prénom ?</label><input type="text" id="qui0" placeholder="Ton prénom" autocomplete="given-name" enterkeyhint="go"><p></p><button type="submit" class="btn" id="entrer" style="width:100%">C'est parti ▶</button></form></div></div>
 <header>
   <h1>Les musiques de The Last Deal</h1>
   <p class="sous">Western, 1865-1870. Trois royaumes : The House (l'armée), The River (la confédération des plaines), The Burned (les hors-la-loi du rail). Aide-nous à choisir leurs musiques.</p>
@@ -66,7 +65,8 @@ td,th{border-bottom:1px solid var(--trait);padding:6px 4px;text-align:left;verti
   <div class="boite">
     <p id="note" style="margin-top:0"></p>
     <label class="nom" for="qui">Ton prénom (tu peux le changer)</label>
-    <input type="text" id="qui" placeholder="Par exemple : Lisa" autocomplete="given-name">
+    <input type="text" id="qui" placeholder="Par exemple : Lisa" autocomplete="given-name" enterkeyhint="done">
+    <div class="rang" style="margin-top:10px"><button class="btn clair" id="tour">▶ Écouter mon tour de choix validé</button></div>
     <p class="petit">Comment ça marche : écoute, appuie sur « Je prends » pour une musique par case. Si rien ne te plaît dans une case, ouvre « Propose-moi autre chose ». À la fin, envoie tes choix : de nouvelles propositions arrivent, puis on revote tous ensemble.</p>
     
   </div>
@@ -80,7 +80,7 @@ td,th{border-bottom:1px solid var(--trait);padding:6px 4px;text-align:left;verti
   </div>
   <div class="boite" id="ok">C'est copié. Colle-le dans le canal Discord « musique et ambiance sonore ».</div>
   <p class="petit">Les extraits sont des écoutes de travail (Epidemic Sound), pas la version finale du jeu.</p>
-  <p style="text-align:center;margin-top:30px"><a id="admin" class="petit" href="#" target="_blank" rel="noopener" style="color:var(--doux)">Admin (Manu) : voir tous les choix dans le Google Sheet</a></p>
+  <p style="text-align:center;margin-top:30px"><a id="admin" class="petit" href="#" target="_blank" rel="noopener" style="color:var(--doux)">Admin</a></p>
 </main>
 <div id="lecteur">
   <div class="l1"><span class="t" id="lt"></span><button id="m15">−15 s</button><button id="pp">⏸</button><button id="p15">+15 s</button></div>
@@ -109,7 +109,7 @@ function rendre(){
     h+='<div class="case" style="--c:'+s.couleur+'"><h3>'+esc(s.nom)+'</h3><div class="intro">'+esc(s.intro||"")+'</div>';
     ps.forEach(function(p){
       var qui=quiAChoisi(s.id,p.id),b="";
-      qui.forEach(function(q){b+='<span class="badge'+(q=="Manu"?" manu":"")+'">Choix de '+esc(q)+'</span>'});
+      qui.forEach(function(q){b+='<span class="badge'+""+'">Choix de '+esc(q)+'</span>'});
       var ch=moi.choix[s.id]==p.id;
       h+='<div class="piste'+(ch?" choisie":"")+'"><button class="jouer" data-p="'+p.id+'" aria-label="Écouter">▶</button><div class="txt"><div class="titre">'+esc(p.titre)+'</div><div class="info">'+esc(p.info)+'</div><div class="badges">'+b+'</div></div><button class="prendre" data-s="'+s.id+'" data-p="'+p.id+'">'+(ch?"✓ Mon choix":"Je prends")+'</button></div>';
     });
@@ -153,9 +153,16 @@ $("rg").oninput=function(){if(A.duration)A.currentTime=this.value/1000*A.duratio
 $("m15").onclick=function(){A.currentTime=Math.max(0,A.currentTime-15)};
 $("p15").onclick=function(){A.currentTime=Math.min(A.duration||0,A.currentTime+15)};
 $("pp").onclick=function(){if(A.paused)A.play();else A.pause()};
-function suivant(){tourIdx++;if(tourIdx>=tourListe.length){tourIdx=-1;A.pause();return}
+function suivant(){tourIdx++;if(tourIdx>=tourListe.length){tourIdx=-1;A.pause();$("tour").textContent="▶ Écouter mon tour de choix validé";return}
   A._fin=1e9;jouer(tourListe[tourIdx],25);var fixe=function(){A._fin=A.currentTime+20;A.removeEventListener("playing",fixe)};A.addEventListener("playing",fixe)}
 
+$("tour").onclick=function(){
+  if(tourIdx>=0){tourIdx=-1;A.pause();this.textContent="▶ Écouter mon tour de choix validé";return}
+  tourListe=D.slots.map(function(s){return moi.choix[s.id]}).filter(Boolean);
+  if(!tourListe.length){alert("Choisis d'abord au moins une musique avec « Je prends ».");return}
+  tourIdx=-1;this.textContent="⏹ Arrêter le tour";suivant();
+};
+document.addEventListener("keydown",function(e){if(e.target.id=="qui"&&e.key=="Enter")e.target.blur()});
 document.addEventListener("click",function(e){
   var b=e.target.closest(".jouer");if(b){tourIdx=-1;jouer(b.dataset.p);return}
   b=e.target.closest(".prendre");if(b){moi.choix[b.dataset.s]=b.dataset.p;garder();rendre()}
@@ -182,8 +189,7 @@ $("copier").onclick=function(){
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("ok").style.display="block"},function(){prompt("Copie ce texte :",t)});
 };
 function accueil(){if(moi.qui){return}$("accueil").hidden=false;$("qui0").focus()}
-$("entrer").onclick=function(){var v=$("qui0").value.trim();if(!v){$("qui0").focus();return}moi.qui=v;$("qui").value=v;garder();$("accueil").hidden=true};
-$("qui0").addEventListener("keydown",function(e){if(e.key=="Enter")$("entrer").click()});
+$("fAccueil").onsubmit=function(ev){ev.preventDefault();var v=$("qui0").value.trim();if(!v){$("qui0").focus();return}moi.qui=v;$("qui").value=v;garder();$("accueil").hidden=true};
 fetch("musique.json?"+Date.now()).then(function(r){return r.json()}).then(function(d){D=d;
   if(moi.tour!=D.tour){moi.tour=D.tour;if(D.vote){moi.choix={};moi.autre={}}garder()}
   if(D.admin)$("admin").href=D.admin;else $("admin").style.display="none";
