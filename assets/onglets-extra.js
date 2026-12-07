@@ -29,9 +29,9 @@ window.EXTRA = {
     planche9: "assets/familiers/familiers-un-par-classe.jpg",
     choix: [
       ["Fossoyeur", "Spiritmaster", "The Burned", "Squelette (le chef à cornes au sommet)", "Invoqué", "Validé"],
-      ["Chasseur de primes", "Hunter", "The Burned", "Fennec guerrier", "Invoqué (charme fusionné : meilleur niveau des deux)", "Dessin en choix"],
-      ["Spirite", "Cabalist", "The House", "Brise-marée (1,4 fois un humain, comme le simulacre DAoC)", "Invoqué", "3D en fabrication"],
-      ["Ingénieur", "Theurgist", "The House", "Gnome zouave de l'armée", "Invoqué court, plusieurs", "Couleurs en choix"],
+      ["Chasseur de primes", "Hunter", "The Burned", "Fennec guerrier (bandana, cartouchière)", "Invoqué (charme fusionné : meilleur niveau des deux)", "3D en fabrication"],
+      ["Spirite", "Cabalist", "The House", "Brise-marée (1,4 fois un humain, comme le simulacre DAoC)", "Invoqué", "Validé"],
+      ["Ingénieur", "Theurgist", "The House", "Gnome zouave de l'armée (4 couleurs)", "Invoqué court, plusieurs", "Validé"],
       ["Chimiste", "Sorcerer", "The House", "Rat de laboratoire muté", "Règles du charme permanent", "Validé"],
       ["Clairon", "Minstrel", "The House", "Molosse de guerre", "Règles du charme pulsé", "Validé"],
       ["Guérisseur", "Druid", "The River", "Cerf-mirage", "Invoqué", "Validé"],
@@ -46,7 +46,9 @@ window.EXTRA = {
       ["clairon-molosse", "Clairon", "Minstrel", "The House", "Molosse de guerre", "Règles du charme pulsé"],
       ["guerisseur-cerf-mirage", "Guérisseur", "Druid", "The River", "Cerf-mirage", "Invoqué"],
       ["lanternier-diablotin", "Lanternier", "Enchanter", "The River", "Diablotin à lanterne", "Invoqué"],
-      ["herboriste-loup", "Herboriste", "Mentalist", "The River", "Loup", "Règles du charme pulsé"]
+      ["herboriste-loup", "Herboriste", "Mentalist", "The River", "Loup", "Règles du charme pulsé"],
+      ["spirite-brise-maree", "Spirite", "Cabalist", "The House", "Brise-marée", "Invoqué. Taille en jeu : 1,4 fois un humain (environ 2,45 m), comme le simulacre DAoC qui grandit avec le rang (OpenDAoC npctemplate : size 42 à 50)"],
+      ["ingenieur-gnome", "Ingénieur", "Theurgist", "The House", "Gnome zouave de l'armée", "Invoqué court, plusieurs. Même modèle en 4 couleurs : zouave, terre, glace, air (les 3 élémentaires du Theurgist dans DAoC)", [["terre", "Terre"], ["glace", "Glace"], ["air", "Air"]]]
     ]
   }
 };
@@ -94,7 +96,7 @@ function ficheFamiliers(){
         <img src="${b}dessin.webp" alt="Dessin validé" loading="lazy" style="width:100%;border-radius:var(--r)">
         <img src="${b}3d.webp" alt="Rendu 3D" loading="lazy" style="width:100%;border-radius:var(--r)">
         <video src="${b}tourne.mp4" muted loop autoplay playsinline style="width:100%;border-radius:var(--r)"></video></div>
-      <div class="acts"><button class="btn sm" data-3d="${b}${v[0]}.glb" data-t="${esc(v[4])}">Voir en 3D</button><a class="btn sm pri" href="${b}${v[0]}.glb" download data-pris="${id}">⬇ Télécharger .glb</a></div>
+      <div class="acts"><button class="btn sm" data-3d="${b}${v[0]}.glb" data-t="${esc(v[4])}">Voir en 3D</button><a class="btn sm pri" href="${b}${v[0]}.glb" download data-pris="${id}">⬇ Télécharger .glb</a>${(v[6]||[]).map(c => `<a class="btn sm" href="${b}${v[0]}-${c[0]}.glb" download>⬇ ${esc(c[1])}</a>`).join("")}</div>
       ${pv?`<span class="etat">✓ Téléchargé le ${dateCourte(pv)}</span>`:""}</div>`; }).join("")}</section>
   <section class="bloc"><h2>Le premier choix du 6 déc. (avant les dessins)</h2>
     <img src="${F.planche9}" alt="Les 9 familiers du premier choix" loading="lazy" style="width:100%;border-radius:var(--r)">
