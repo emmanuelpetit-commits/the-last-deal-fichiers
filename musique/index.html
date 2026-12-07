@@ -67,8 +67,8 @@ td,th{border-bottom:1px solid var(--trait);padding:6px 4px;text-align:left;verti
     <p id="note" style="margin-top:0"></p>
     <label class="nom" for="qui">Ton prénom (tu peux le changer)</label>
     <input type="text" id="qui" placeholder="Par exemple : Lisa" autocomplete="given-name">
-    <p class="petit">Comment ça marche : écoute, appuie sur « Je prends » pour une musique par case. Le badge doré, c'est le choix de Manu. Si rien ne te plaît dans une case, ouvre « Propose-moi autre chose ». À la fin, envoie tes choix : de nouvelles propositions arrivent, puis on revote tous ensemble.</p>
-    <div class="rang"><button class="btn clair" id="tour">▶ Écouter le tour des choix de Manu</button></div>
+    <p class="petit">Comment ça marche : écoute, appuie sur « Je prends » pour une musique par case. Si rien ne te plaît dans une case, ouvre « Propose-moi autre chose ». À la fin, envoie tes choix : de nouvelles propositions arrivent, puis on revote tous ensemble.</p>
+    
   </div>
   <div id="cases"></div>
   <div class="boite" id="tableau"></div>
@@ -98,7 +98,7 @@ function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function garder(){localStorage.setItem(CLE,JSON.stringify(moi));resume()}
 function piste(id){for(var i=0;i<D.slots.length;i++)for(var j=0;j<D.slots[i].pistes.length;j++)if(D.slots[i].pistes[j].id==id)return D.slots[i].pistes[j];return null}
-function quiAChoisi(slot,pid){var r=[];(D.choix||[]).forEach(function(c){if(c.choix[slot]==pid)r.push(c.qui)});return r}
+function quiAChoisi(slot,pid){var r=[];if(D.montrer===false&&!D.vote)return r;(D.choix||[]).forEach(function(c){if(c.choix[slot]==pid)r.push(c.qui)});return r}
 function rendre(){
   $("note").textContent=D.note||"";
   $("qui").value=moi.qui||"";
@@ -121,7 +121,7 @@ function rendre(){
 }
 function tableau(){
   var c=D.choix||[];
-  if(!c.length){$("tableau").style.display="none";return}
+  if(!c.length||D.montrer===false){$("tableau").style.display="none";return}
   var h='<h3 style="margin-top:0">Les choix de chacun</h3><div style="overflow-x:auto"><table><tr><th>Case</th>';
   c.forEach(function(x){h+='<th>'+esc(x.qui)+'</th>'});h+='</tr>';
   D.slots.forEach(function(s){h+='<tr><td>'+esc(s.faction==s.nom?s.nom:s.faction+" · "+s.nom)+'</td>';c.forEach(function(x){var p=piste(x.choix[s.id]);h+='<td>'+(p?esc(p.titre):"·")+'</td>'});h+='</tr>'});
@@ -154,13 +154,9 @@ $("rg").oninput=function(){if(A.duration)A.currentTime=this.value/1000*A.duratio
 $("m15").onclick=function(){A.currentTime=Math.max(0,A.currentTime-15)};
 $("p15").onclick=function(){A.currentTime=Math.min(A.duration||0,A.currentTime+15)};
 $("pp").onclick=function(){if(A.paused)A.play();else A.pause()};
-function suivant(){tourIdx++;if(tourIdx>=tourListe.length){tourIdx=-1;A.pause();$("tour").textContent="▶ Écouter le tour des choix de Manu";return}
+function suivant(){tourIdx++;if(tourIdx>=tourListe.length){tourIdx=-1;A.pause();return}
   A._fin=1e9;jouer(tourListe[tourIdx],25);var fixe=function(){A._fin=A.currentTime+20;A.removeEventListener("playing",fixe)};A.addEventListener("playing",fixe)}
-$("tour").onclick=function(){
-  if(tourIdx>=0){tourIdx=-1;A.pause();this.textContent="▶ Écouter le tour des choix de Manu";return}
-  var manu=(D.choix||[]).filter(function(c){return c.qui=="Manu"})[0];if(!manu)return;
-  tourListe=D.slots.map(function(s){return manu.choix[s.id]}).filter(Boolean);tourIdx=-1;this.textContent="⏹ Arrêter le tour";suivant();
-};
+
 document.addEventListener("click",function(e){
   var b=e.target.closest(".jouer");if(b){tourIdx=-1;jouer(b.dataset.p);return}
   b=e.target.closest(".prendre");if(b){moi.choix[b.dataset.s]=b.dataset.p;garder();rendre()}

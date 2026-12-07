@@ -206,22 +206,8 @@
    "intro": "Quand on attend les autres joueurs à la table des contrats, avant de partir en mission."
   }
  ],
- "choix": [
-  {
-   "qui": "Manu",
-   "quand": "2026-12-07",
-   "choix": {
-    "mus-theme": "sunset-rider",
-    "mus-h-capitale": "grizzlies",
-    "mus-h-jour": "eyes-on-the-podium",
-    "mus-r-capitale": "the-spirit-of-the-west",
-    "mus-r-jour": "hunting-in-the-wild",
-    "mus-b-capitale": "baritone-cowboy",
-    "mus-b-jour": "wasteland-lullaby",
-    "mus-table": "play-loud-march-proud"
-   }
-  }
- ],
+ "choix": [],
  "vote": false,
- "note": "Tour 1 : écoute, choisis une musique par case, et demande d'autres propositions si rien ne te plaît."
+ "note": "Tour 1 : écoute, choisis une musique par case, et demande d'autres propositions si rien ne te plaît.",
+ "montrer": false
 }
