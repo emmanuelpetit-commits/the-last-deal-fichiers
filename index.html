@@ -729,7 +729,7 @@ function ficheEtat(){
   h += `</section>`;
   // Familiers
   h += `<section class="bloc" id="et-fam"><h2>Familiers${ETAT?` · ${ETAT.familiers.filter(x => ["valide","chez_aylic"].includes(x.etat)).length} validés sur ${ETAT.familiers.length}`:""}</h2>`;
-  if (ETAT) h += `<div class="liste-etat">${ETAT.familiers.map(x => { const cl = x.id.split("-")[0]; const titre = cl.charAt(0).toUpperCase() + cl.slice(1) + (x.nom ? " · " + x.nom : ""); return puce(x, x.etat === "valide" || x.etat === "chez_aylic", titre); }).join("")}</div><p class="fn">Les familiers validés sont dans l'onglet <a href="#familiers">Familiers</a>.</p>`;
+  if (ETAT) h += `<div class="liste-etat">${ETAT.familiers.map(x => { const cl = x.id.split("-")[0]; const titre = x.titre || (cl.charAt(0).toUpperCase() + cl.slice(1) + (x.nom ? " · " + x.nom : "")); return puce(x, x.etat === "valide" || x.etat === "chez_aylic", titre); }).join("")}</div><p class="fn">Les familiers validés sont dans l'onglet <a href="#familiers">Familiers</a>.</p>`;
   h += `</section>`;
   // Animations
   h += `<section class="bloc" id="et-anims"><h2>Animations · ${D.anims.clips.length} clips sur ${D.anims.total}</h2>${puce({etat: "chez_aylic"}, true, "Fichier " + D.anims.id.split(":")[1])}</section>`;

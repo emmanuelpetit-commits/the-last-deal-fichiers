@@ -820,7 +820,8 @@
    "dessinOk": "2026-12-07T00:00:46.701Z",
    "envoyeLe": "2026-12-07T00:00:46.701Z",
    "nom": "Fennec guerrier (bandana, cartouchière)",
-   "maj": "2026-12-07T00:22:46"
+   "maj": "2026-12-07T00:22:46",
+   "titre": "Chasseur de primes · Fennec guerrier"
   },
   {
    "id": "chimiste",
@@ -829,7 +830,8 @@
    "signe": "2026-12-06T20:29:30Z",
    "dessinOk": "2026-12-06T20:26:50.233Z",
    "valideLe": "2026-12-06T20:40:16.684Z",
-   "maj": "2026-12-06T20:40:16"
+   "maj": "2026-12-06T20:40:16",
+   "titre": "Chimiste · Rat de laboratoire muté"
   },
   {
    "id": "clairon",
@@ -838,7 +840,8 @@
    "signe": "2026-12-06T20:29:30Z",
    "dessinOk": "2026-12-06T20:26:48.684Z",
    "valideLe": "2026-12-06T20:40:30.185Z",
-   "maj": "2026-12-06T20:40:30"
+   "maj": "2026-12-06T20:40:30",
+   "titre": "Clairon · Molosse de guerre"
   },
   {
    "id": "fossoyeur-chef",
@@ -847,7 +850,8 @@
    "signe": "2026-12-06T20:29:30Z",
    "dessinOk": "2026-12-06T20:23:56.315Z",
    "valideLe": "2026-12-06T20:38:35.888Z",
-   "maj": "2026-12-06T20:38:36"
+   "maj": "2026-12-06T20:38:36",
+   "titre": "Fossoyeur · Chef squelette à cornes"
   },
   {
    "id": "fossoyeur-squelette",
@@ -856,7 +860,8 @@
    "signe": "2026-12-06T20:29:30Z",
    "dessinOk": "2026-12-06T20:23:57.029Z",
    "valideLe": "2026-12-06T20:38:24.979Z",
-   "maj": "2026-12-06T20:38:25"
+   "maj": "2026-12-06T20:38:25",
+   "titre": "Fossoyeur · Squelette"
   },
   {
    "id": "guerisseur-loup",
@@ -867,7 +872,8 @@
    "dessinOk": "2026-12-06T20:27:30Z",
    "valideLe": "2026-12-06T20:40:39.394Z",
    "nom": "Cerf-mirage",
-   "maj": "2026-12-06T20:40:39"
+   "maj": "2026-12-06T20:40:39",
+   "titre": "Guérisseur · Cerf-mirage"
   },
   {
    "id": "herboriste-gobelin",
@@ -878,7 +884,8 @@
    "dessinOk": "2026-12-06T20:27:48Z",
    "valideLe": "2026-12-06T20:40:51.558Z",
    "nom": "Loup (ancien loup du Guérisseur)",
-   "maj": "2026-12-06T20:40:51"
+   "maj": "2026-12-06T20:40:51",
+   "titre": "Herboriste · Loup"
   },
   {
    "id": "ingenieur-gnome",
@@ -889,7 +896,8 @@
    "dessinOk": "2026-12-06T20:26:45.733Z",
    "valideLe": "2026-12-07T00:00:58.766Z",
    "envoyeLe": "2026-12-06T20:40:06.570Z",
-   "maj": "2026-12-07T00:00:58"
+   "maj": "2026-12-07T00:00:58",
+   "titre": "Ingénieur · Gnome zouave (4 couleurs)"
   },
   {
    "id": "lanternier-diablotin",
@@ -898,7 +906,8 @@
    "signe": "2026-12-06T20:29:30Z",
    "dessinOk": "2026-12-06T20:26:55.084Z",
    "valideLe": "2026-12-06T20:40:45.747Z",
-   "maj": "2026-12-06T20:40:45"
+   "maj": "2026-12-06T20:40:45",
+   "titre": "Lanternier · Diablotin à lanterne"
   },
   {
    "id": "spirite-brise-maree",
@@ -910,7 +919,8 @@
    "valideLe": "2026-12-07T00:00:59.664Z",
    "envoyeLe": "2026-12-06T20:39:29.169Z",
    "nom": "Brise-marée à l'échelle du simulacre DAoC (1,4 fois un humai",
-   "maj": "2026-12-07T00:00:59"
+   "maj": "2026-12-07T00:00:59",
+   "titre": "Spirite · Brise-marée (1,4 fois un humain)"
   }
  ]
 }
