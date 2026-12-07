@@ -59,30 +59,30 @@ export const SORTS = [
 // Sorts propres aux classes. Mêmes règles que les autres : on teste la logique, pas l'équilibrage final.
 SORTS.push(
   // Tank
-  { id: 'coup_bouclier', b: 'frapper', nom: 'Coup de bouclier', ic: '🛡️', temps: 0, rech: 10, portee: 3.5, cible: 'ennemi', qui: 'un', degats: 10, etourdi: 2,
+  { classe: true, id: 'coup_bouclier', b: 'frapper', nom: 'Coup de bouclier', ic: '🛡️', temps: 0, rech: 10, portee: 3.5, cible: 'ennemi', qui: 'un', degats: 10, etourdi: 2,
     desc: 'Instantané, au corps à corps. Étourdit 2 s et coupe l\'incantation. Recharge 10 s.' },
-  { id: 'provocation', b: 'proteger', nom: 'Provocation', ic: '😤', temps: 0, rech: 6, portee: 18, cible: 'ennemi', qui: 'un', provoque: 6,
+  { classe: true, id: 'provocation', b: 'proteger', nom: 'Provocation', ic: '😤', temps: 0, rech: 6, portee: 18, cible: 'ennemi', qui: 'un', provoque: 6,
     desc: 'Instantané. Ta cible ne frappe plus que toi pendant 6 s. Recharge 6 s.' },
-  { id: 'cri_defi', b: 'proteger', nom: 'Cri de défi', ic: '📣', temps: 0, rech: 20, portee: 0, cible: 'soi', qui: 'zone', rayon: 8, provoque: 5,
+  { classe: true, id: 'cri_defi', b: 'proteger', nom: 'Cri de défi', ic: '📣', temps: 0, rech: 20, portee: 0, cible: 'soi', qui: 'zone', rayon: 8, provoque: 5,
     desc: 'Instantané. Tous les ennemis à 8 m autour de toi ne frappent plus que toi pendant 5 s. Recharge 20 s.' },
-  { id: 'garde', b: 'proteger', nom: 'Garde', ic: '🤝', temps: 0, rech: 12, portee: 15, cible: 'allie', qui: 'un', bulle: 45,
+  { classe: true, id: 'garde', b: 'proteger', nom: 'Garde', ic: '🤝', temps: 0, rech: 12, portee: 15, cible: 'allie', qui: 'un', bulle: 45,
     desc: 'Instantané. Tu couvres un allié : tu absorbes ses 45 prochains dégâts. Recharge 12 s.' },
   // DPS mêlée
-  { id: 'coup_puissant', b: 'frapper', nom: 'Coup puissant', ic: '🪓', temps: 0, rech: 6, portee: 3.5, cible: 'ennemi', qui: 'un', degats: 30,
+  { classe: true, id: 'coup_puissant', b: 'frapper', nom: 'Coup puissant', ic: '🪓', temps: 0, rech: 6, portee: 3.5, cible: 'ennemi', qui: 'un', degats: 30,
     desc: 'Instantané, au corps à corps. Gros dégâts. Recharge 6 s.' },
-  { id: 'tourbillon', b: 'frapper', nom: 'Tourbillon', ic: '🌪️', temps: 0, rech: 8, portee: 0, cible: 'soi', qui: 'zone', rayon: 4, degats: 20,
+  { classe: true, id: 'tourbillon', b: 'frapper', nom: 'Tourbillon', ic: '🌪️', temps: 0, rech: 8, portee: 0, cible: 'soi', qui: 'zone', rayon: 4, degats: 20,
     desc: 'Instantané. Frappe tous les ennemis à 4 m autour de toi. Recharge 8 s.' },
   // DPS distance
-  { id: 'tir_vise', b: 'frapper', nom: 'Tir visé', ic: '🎯', temps: 2, rech: 0, portee: 26, cible: 'ennemi', qui: 'un', degats: 34,
+  { classe: true, id: 'tir_vise', b: 'frapper', nom: 'Tir visé', ic: '🎯', temps: 2, rech: 0, portee: 26, cible: 'ennemi', qui: 'un', degats: 34,
     desc: 'Vise 2 s puis tire fort (26 m). Ne bouge pas pendant la visée.' },
-  { id: 'tir_rapide', b: 'frapper', nom: 'Tir rapide', ic: '💨', temps: 0, rech: 2, portee: 26, cible: 'ennemi', qui: 'un', degats: 12,
+  { classe: true, id: 'tir_rapide', b: 'frapper', nom: 'Tir rapide', ic: '💨', temps: 0, rech: 2, portee: 26, cible: 'ennemi', qui: 'un', degats: 12,
     desc: 'Instantané. Petit tir, utilisable en bougeant. Recharge 2 s.' },
-  { id: 'tir_jambes', b: 'entraver', nom: 'Tir dans les jambes', ic: '🦵', temps: 0, rech: 14, portee: 26, cible: 'ennemi', qui: 'un', degats: 6, etourdi: 3,
+  { classe: true, id: 'tir_jambes', b: 'entraver', nom: 'Tir dans les jambes', ic: '🦵', temps: 0, rech: 14, portee: 26, cible: 'ennemi', qui: 'un', degats: 6, etourdi: 3,
     desc: 'Instantané. Étourdit 3 s et coupe l\'incantation. Recharge 14 s.' },
   // Soutien
-  { id: 'chant_force', b: 'renforcer', nom: 'Chant de force', ic: '💪', temps: 0, rech: 25, portee: 0, cible: 'groupe', qui: 'groupe', renforce: true,
+  { classe: true, id: 'chant_force', b: 'renforcer', nom: 'Chant de force', ic: '💪', temps: 0, rech: 25, portee: 0, cible: 'groupe', qui: 'groupe', renforce: true,
     desc: 'Instantané. Tout le groupe à moins de 20 m frappe 50 % plus fort pendant 20 s. Recharge 25 s.' },
-  { id: 'rempart', b: 'renforcer', nom: 'Rempart', ic: '🧱', temps: 0, rech: 30, portee: 0, cible: 'groupe', qui: 'groupe', bulle: 20,
+  { classe: true, id: 'rempart', b: 'renforcer', nom: 'Rempart', ic: '🧱', temps: 0, rech: 30, portee: 0, cible: 'groupe', qui: 'groupe', bulle: 20,
     desc: 'Instantané. Chaque allié à moins de 20 m absorbe ses 20 prochains dégâts. Recharge 30 s.' },
 );
 

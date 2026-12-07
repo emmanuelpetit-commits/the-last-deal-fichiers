@@ -19,7 +19,7 @@ window.G = G; // pour les tests automatiques (G._lancer, G._oppo plus bas)
 // Classe du joueur : null = tous les sorts du test (missions normales). Sinon, seuls les sorts du rôle choisi.
 const ABSENTS0 = Object.fromEntries(BOUTONS.map((b) => [b.id, !!b.absent]));
 let sortsClasse = null;
-const sortsDe = (b) => sortsDe0(b).filter((s) => !sortsClasse || sortsClasse.has(s.id)).sort((a, c) => (sortsClasse ? sortsClasse.get(a.id) - sortsClasse.get(c.id) : 0));
+const sortsDe = (b) => sortsDe0(b).filter((s) => (sortsClasse ? sortsClasse.has(s.id) : !s.classe)) // missions normales : jamais les sorts propres aux classes du 8 contre 8.sort((a, c) => (sortsClasse ? sortsClasse.get(a.id) - sortsClasse.get(c.id) : 0));
 function favorisParDefaut() { G.favoris = {}; BOUTONS.forEach((b) => { const s = sortsDe(b.id); if (s.length) G.favoris[b.id] = !sortsClasse && b.id === 'frapper' ? 'trait' : s[0].id; }); }
 G.appliquerClasse = (role) => {
   const R = role ? ROLES.find((x) => x.id === role) : null;
@@ -913,7 +913,14 @@ function toucherMonde(x, y) {
   if (G.pause) return;
   const vivants = G.unites.filter((u) => !u.mort && u !== G.joueur).map((u) => u.corps);
   const h = viser(x, y, vivants);
-  if (h && h.object.userData.u) G.cibler(h.object.userData.u, 'monde');
+  if (h && h.object.userData.u) return G.cibler(h.object.userData.u, 'monde');
+  // doigt un peu à côté du corps : on prend l'unité la plus proche à l'écran (corps ou nom), jusqu'à 45 px
+  let best = null, bd = 45;
+  G.unites.forEach((u) => {
+    if (u.mort || u === G.joueur) return;
+    for (const hh of [1.1 * u.taille, 2.35 * u.taille]) { const p = projeter(u.pos, hh); if (!p.devant) continue; const d = Math.hypot(p.x - x, p.y - y); if (d < bd) { bd = d; best = u; } }
+  });
+  if (best) G.cibler(best, 'monde_proche');
   else G.emit('tap_vide', {});
 }
 
@@ -1281,7 +1288,7 @@ if (PARAMS.has('essai')) {
 } else {
   E.ecranAccueil({
     ancien: ancien && !ancien.fin && ancien.profil && ancien.profil.prenom ? ancien.profil.prenom : (ancien && ancien.fin ? ancien.profil.prenom + ' (fini)' : null),
-    envoyerAncien: async () => { T.s = ancien; const ok = await T.mail(); alert(ok ? 'Envoyé, merci !' : 'Pas de réseau : réessaie plus tard.'); },
+    envoyerAncien: () => { T.s = ancien; T.mail(); },
     equipe: espaceEquipe,
     demarrer: () => {
       const d = document.documentElement;
