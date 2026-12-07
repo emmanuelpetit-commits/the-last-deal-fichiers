@@ -79,7 +79,7 @@ function ficheCombat(){
 function ficheFamiliers(){
   const F = EXTRA.familiers, ok = pris[F.id];
   $("#fiche").innerHTML = `<div class="tete"><h1>Familiers</h1>
-    <div class="tags"><span class="tag daoc">D'après DAoC et le code d'OpenDAoC</span><span class="tag">9 classes sur 33</span><span class="tag">${F.valides.length} familiers validés en 3D sur 9</span></div>
+    <div class="tags"><span class="tag daoc">D'après DAoC et le code d'OpenDAoC</span><span class="tag">9 classes sur 33</span><span class="tag">${F.valides.length} familiers validés en 3D, les 9 classes</span></div>
     <ul class="regles"><li><b>Ce qu'il y a</b> : qui a un familier, à quel niveau (88 % du niveau du joueur en général, fixé à l'invocation), sa puissance, les commandes, les règles du charme, et la recette pour ton moteur (partie 4 du document, fichiers et lignes d'OpenDAoC cités).</li>
     <li><b>Dans ta feuille Sorts</b>, tous les sorts d'invocation et de charme sont encore « Pas encore lançable ».</li>
     <li><b>Modèles 3D</b> : ${F.valides.length} validés, téléchargeables plus bas (15 000 triangles environ, texture 2048, un seul matériau). <b>Pas encore d'os ni d'animation</b> : ils arrivent ensuite, même dossier, nouveau fichier.</li></ul></div>
