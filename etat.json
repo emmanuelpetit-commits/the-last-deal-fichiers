@@ -1221,198 +1221,252 @@
    "faction": "river",
    "niveau": 1,
    "corps": "humaine-femme",
-   "etat": "a_valider"
+   "etat": "valide",
+   "zip": "assets/races/river-N1__humaine-femme.zip",
+   "img": "assets/races/river-N1__humaine-femme.webp"
   },
   {
    "id": "river-N1__ondin-homme",
    "faction": "river",
    "niveau": 1,
    "corps": "ondin-homme",
-   "etat": "a_valider"
+   "etat": "en_cours",
+   "quoi": "retours",
+   "signe": "2026-12-07T15:58:00.000Z"
   },
   {
    "id": "river-N1__ondine-femme",
    "faction": "river",
    "niveau": 1,
    "corps": "ondine-femme",
-   "etat": "a_valider"
+   "etat": "en_cours",
+   "quoi": "retours",
+   "signe": "2026-12-07T15:58:00.000Z"
   },
   {
    "id": "river-N1__oreillard-homme",
    "faction": "river",
    "niveau": 1,
    "corps": "oreillard-homme",
-   "etat": "valide",
-   "zip": "assets/races/river-N1__oreillard-homme.zip",
-   "img": "assets/races/river-N1__oreillard-homme.webp"
+   "etat": "en_cours",
+   "quoi": "retours",
+   "signe": "2026-12-07T15:58:00.000Z"
   },
   {
    "id": "river-N1__oreillarde-femme",
    "faction": "river",
    "niveau": 1,
    "corps": "oreillarde-femme",
-   "etat": "a_valider"
+   "etat": "en_cours",
+   "quoi": "retours",
+   "signe": "2026-12-07T15:58:00.000Z"
   },
   {
    "id": "river-N1__ramure-homme",
    "faction": "river",
    "niveau": 1,
    "corps": "ramure-homme",
-   "etat": "a_valider"
+   "etat": "valide",
+   "zip": "assets/races/river-N1__ramure-homme.zip",
+   "img": "assets/races/river-N1__ramure-homme.webp"
   },
   {
    "id": "river-N1__ramure-femme",
    "faction": "river",
    "niveau": 1,
    "corps": "ramure-femme",
-   "etat": "a_valider"
+   "etat": "valide",
+   "zip": "assets/races/river-N1__ramure-femme.zip",
+   "img": "assets/races/river-N1__ramure-femme.webp"
   },
   {
    "id": "river-N2__humaine-femme",
    "faction": "river",
    "niveau": 2,
    "corps": "humaine-femme",
-   "etat": "a_valider"
+   "etat": "valide",
+   "zip": "assets/races/river-N2__humaine-femme.zip",
+   "img": "assets/races/river-N2__humaine-femme.webp"
   },
   {
    "id": "river-N2__ondin-homme",
    "faction": "river",
    "niveau": 2,
    "corps": "ondin-homme",
-   "etat": "a_valider"
+   "etat": "en_cours",
+   "quoi": "retours",
+   "signe": "2026-12-07T15:58:00.000Z"
   },
   {
    "id": "river-N2__ondine-femme",
    "faction": "river",
    "niveau": 2,
    "corps": "ondine-femme",
-   "etat": "a_valider"
+   "etat": "en_cours",
+   "quoi": "retours",
+   "signe": "2026-12-07T15:58:00.000Z"
   },
   {
    "id": "river-N2__oreillard-homme",
    "faction": "river",
    "niveau": 2,
    "corps": "oreillard-homme",
-   "etat": "a_valider"
+   "etat": "en_cours",
+   "quoi": "retours",
+   "signe": "2026-12-07T15:58:00.000Z"
   },
   {
    "id": "river-N2__oreillarde-femme",
    "faction": "river",
    "niveau": 2,
    "corps": "oreillarde-femme",
-   "etat": "a_valider"
+   "etat": "en_cours",
+   "quoi": "retours",
+   "signe": "2026-12-07T15:58:00.000Z"
   },
   {
    "id": "river-N2__ramure-homme",
    "faction": "river",
    "niveau": 2,
    "corps": "ramure-homme",
-   "etat": "a_valider"
+   "etat": "valide",
+   "zip": "assets/races/river-N2__ramure-homme.zip",
+   "img": "assets/races/river-N2__ramure-homme.webp"
   },
   {
    "id": "river-N2__ramure-femme",
    "faction": "river",
    "niveau": 2,
    "corps": "ramure-femme",
-   "etat": "a_valider"
+   "etat": "valide",
+   "zip": "assets/races/river-N2__ramure-femme.zip",
+   "img": "assets/races/river-N2__ramure-femme.webp"
   },
   {
    "id": "river-N3__humaine-femme",
    "faction": "river",
    "niveau": 3,
    "corps": "humaine-femme",
-   "etat": "a_valider"
+   "etat": "valide",
+   "zip": "assets/races/river-N3__humaine-femme.zip",
+   "img": "assets/races/river-N3__humaine-femme.webp"
   },
   {
    "id": "river-N3__ondin-homme",
    "faction": "river",
    "niveau": 3,
    "corps": "ondin-homme",
-   "etat": "a_valider"
+   "etat": "en_cours",
+   "quoi": "retours",
+   "signe": "2026-12-07T15:58:00.000Z"
   },
   {
    "id": "river-N3__ondine-femme",
    "faction": "river",
    "niveau": 3,
    "corps": "ondine-femme",
-   "etat": "a_valider"
+   "etat": "en_cours",
+   "quoi": "retours",
+   "signe": "2026-12-07T15:58:00.000Z"
   },
   {
    "id": "river-N3__oreillard-homme",
    "faction": "river",
    "niveau": 3,
    "corps": "oreillard-homme",
-   "etat": "a_valider"
+   "etat": "en_cours",
+   "quoi": "retours",
+   "signe": "2026-12-07T15:58:00.000Z"
   },
   {
    "id": "river-N3__oreillarde-femme",
    "faction": "river",
    "niveau": 3,
    "corps": "oreillarde-femme",
-   "etat": "a_valider"
+   "etat": "en_cours",
+   "quoi": "retours",
+   "signe": "2026-12-07T15:58:00.000Z"
   },
   {
    "id": "river-N3__ramure-homme",
    "faction": "river",
    "niveau": 3,
    "corps": "ramure-homme",
-   "etat": "a_valider"
+   "etat": "valide",
+   "zip": "assets/races/river-N3__ramure-homme.zip",
+   "img": "assets/races/river-N3__ramure-homme.webp"
   },
   {
    "id": "river-N3__ramure-femme",
    "faction": "river",
    "niveau": 3,
    "corps": "ramure-femme",
-   "etat": "a_valider"
+   "etat": "valide",
+   "zip": "assets/races/river-N3__ramure-femme.zip",
+   "img": "assets/races/river-N3__ramure-femme.webp"
   },
   {
    "id": "river-N4__humaine-femme",
    "faction": "river",
    "niveau": 4,
    "corps": "humaine-femme",
-   "etat": "a_valider"
+   "etat": "valide",
+   "zip": "assets/races/river-N4__humaine-femme.zip",
+   "img": "assets/races/river-N4__humaine-femme.webp"
   },
   {
    "id": "river-N4__ondin-homme",
    "faction": "river",
    "niveau": 4,
    "corps": "ondin-homme",
-   "etat": "a_valider"
+   "etat": "en_cours",
+   "quoi": "retours",
+   "signe": "2026-12-07T15:58:00.000Z"
   },
   {
    "id": "river-N4__ondine-femme",
    "faction": "river",
    "niveau": 4,
    "corps": "ondine-femme",
-   "etat": "a_valider"
+   "etat": "en_cours",
+   "quoi": "retours",
+   "signe": "2026-12-07T15:58:00.000Z"
   },
   {
    "id": "river-N4__oreillard-homme",
    "faction": "river",
    "niveau": 4,
    "corps": "oreillard-homme",
-   "etat": "a_valider"
+   "etat": "en_cours",
+   "quoi": "retours",
+   "signe": "2026-12-07T15:58:00.000Z"
   },
   {
    "id": "river-N4__oreillarde-femme",
    "faction": "river",
    "niveau": 4,
    "corps": "oreillarde-femme",
-   "etat": "a_valider"
+   "etat": "en_cours",
+   "quoi": "retours",
+   "signe": "2026-12-07T15:58:00.000Z"
   },
   {
    "id": "river-N4__ramure-homme",
    "faction": "river",
    "niveau": 4,
    "corps": "ramure-homme",
-   "etat": "a_valider"
+   "etat": "valide",
+   "zip": "assets/races/river-N4__ramure-homme.zip",
+   "img": "assets/races/river-N4__ramure-homme.webp"
   },
   {
    "id": "river-N4__ramure-femme",
    "faction": "river",
    "niveau": 4,
    "corps": "ramure-femme",
-   "etat": "a_valider"
+   "etat": "valide",
+   "zip": "assets/races/river-N4__ramure-femme.zip",
+   "img": "assets/races/river-N4__ramure-femme.webp"
   },
   {
    "id": "burned-N1__humaine-femme",
