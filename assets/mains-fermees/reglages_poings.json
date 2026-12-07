@@ -1,0 +1,379 @@
+{
+ "regle": "Arme à manche en main = cacher la main du corps (masque) et accrocher un poing fermé (objet rigide, sans os) en enfant de hand_r. Avec gants d'armure équipés : cacher aussi la partie main du gant, et prendre le poing de ce gant au lieu du poing de peau.",
+ "repere_des_poings": "Origine = centre du trou du manche ; +Y = axe du manche (vers l'index) ; +X = vers le poignet ; taille 1 (multiplier par echelle_poing du corps).",
+ "accroche": "objet.parent = os hand_r ; objet.position = position ; objet.quaternion = quaternion_xyzw ; objet.scale = (echelle_poing, echelle_poing, echelle_poing).",
+ "main_gauche": "Même objet, miroir (scale.x négatif), en enfant de hand_l, avec position.x et le quaternion en miroir. Pendant les gardes à deux mains (Idle_TwoHand*, Idle_Polearm_Loop) : poing gauche posé sur le manche + IK du bras gauche (voir le Lisez-moi).",
+ "arme": "Le manche de l'arme passe par l'origine du poing, le long de son +Y. L'arme garde l'échelle de race de son .taille.json.",
+ "masques": "masques/masque-main_<corps>.json : mêmes masques que la main-revolver (cacher tout triangle qui touche un sommet listé dans main_r / main_l).",
+ "par_corps": {
+  "humain-homme": {
+   "echelle_poing": 0.28,
+   "poing_de_peau": "poings/poing_humain-homme.glb",
+   "accroche_hand_r": {
+    "peau": {
+     "position": [
+      0.02934,
+      0.11787,
+      0.0485
+     ],
+     "quaternion_xyzw": [
+      -0.60147,
+      0.776,
+      0.10003,
+      0.1614
+     ]
+    },
+    "gant house-N1": {
+     "position": [
+      0.02934,
+      0.11787,
+      0.0485
+     ],
+     "quaternion_xyzw": [
+      -0.60147,
+      0.776,
+      0.10003,
+      0.1614
+     ]
+    },
+    "gant house-N2": {
+     "position": [
+      0.02306,
+      0.09264,
+      0.03812
+     ],
+     "quaternion_xyzw": [
+      -0.60147,
+      0.776,
+      0.10003,
+      0.1614
+     ]
+    },
+    "gant house-N3": {
+     "position": [
+      0.03123,
+      0.12544,
+      0.05162
+     ],
+     "quaternion_xyzw": [
+      -0.60147,
+      0.776,
+      0.10003,
+      0.1614
+     ]
+    },
+    "gant river-N1": {
+     "position": [
+      0.03123,
+      0.12544,
+      0.05162
+     ],
+     "quaternion_xyzw": [
+      -0.60147,
+      0.776,
+      0.10003,
+      0.1614
+     ]
+    },
+    "gant river-N2": {
+     "position": [
+      0.0306,
+      0.12292,
+      0.05058
+     ],
+     "quaternion_xyzw": [
+      -0.60147,
+      0.776,
+      0.10003,
+      0.1614
+     ]
+    },
+    "gant river-N3": {
+     "position": [
+      0.02997,
+      0.1204,
+      0.04954
+     ],
+     "quaternion_xyzw": [
+      -0.60147,
+      0.776,
+      0.10003,
+      0.1614
+     ]
+    },
+    "gant burned-N1": {
+     "position": [
+      0.03123,
+      0.12544,
+      0.05162
+     ],
+     "quaternion_xyzw": [
+      -0.60147,
+      0.776,
+      0.10003,
+      0.1614
+     ]
+    },
+    "gant burned-N2": {
+     "position": [
+      0.02997,
+      0.1204,
+      0.04954
+     ],
+     "quaternion_xyzw": [
+      -0.60147,
+      0.776,
+      0.10003,
+      0.1614
+     ]
+    }
+   }
+  },
+  "ramure-homme": {
+   "echelle_poing": 0.32,
+   "poing_de_peau": "poings/poing_ramure-homme.glb",
+   "accroche_hand_r": {
+    "peau": {
+     "position": [
+      -0.03957,
+      0.14531,
+      -0.03747
+     ],
+     "quaternion_xyzw": [
+      0.47643,
+      -0.47721,
+      -0.38052,
+      0.63285
+     ]
+    },
+    "gant house-N1": {
+     "position": [
+      -0.03957,
+      0.14531,
+      -0.03747
+     ],
+     "quaternion_xyzw": [
+      0.47643,
+      -0.47721,
+      -0.38052,
+      0.63285
+     ]
+    },
+    "gant house-N2": {
+     "position": [
+      -0.03141,
+      0.11535,
+      -0.02974
+     ],
+     "quaternion_xyzw": [
+      0.47643,
+      -0.47721,
+      -0.38052,
+      0.63285
+     ]
+    },
+    "gant house-N3": {
+     "position": [
+      -0.04202,
+      0.1543,
+      -0.03979
+     ],
+     "quaternion_xyzw": [
+      0.47643,
+      -0.47721,
+      -0.38052,
+      0.63285
+     ]
+    },
+    "gant river-N1": {
+     "position": [
+      -0.04202,
+      0.1543,
+      -0.03979
+     ],
+     "quaternion_xyzw": [
+      0.47643,
+      -0.47721,
+      -0.38052,
+      0.63285
+     ]
+    },
+    "gant river-N2": {
+     "position": [
+      -0.0412,
+      0.1513,
+      -0.03901
+     ],
+     "quaternion_xyzw": [
+      0.47643,
+      -0.47721,
+      -0.38052,
+      0.63285
+     ]
+    },
+    "gant river-N3": {
+     "position": [
+      -0.04038,
+      0.14831,
+      -0.03824
+     ],
+     "quaternion_xyzw": [
+      0.47643,
+      -0.47721,
+      -0.38052,
+      0.63285
+     ]
+    },
+    "gant burned-N1": {
+     "position": [
+      -0.04202,
+      0.1543,
+      -0.03979
+     ],
+     "quaternion_xyzw": [
+      0.47643,
+      -0.47721,
+      -0.38052,
+      0.63285
+     ]
+    },
+    "gant burned-N2": {
+     "position": [
+      -0.04038,
+      0.14831,
+      -0.03824
+     ],
+     "quaternion_xyzw": [
+      0.47643,
+      -0.47721,
+      -0.38052,
+      0.63285
+     ]
+    }
+   }
+  },
+  "fouisseur-homme": {
+   "echelle_poing": 0.36,
+   "poing_de_peau": "poings/poing_fouisseur-homme.glb",
+   "accroche_hand_r": {
+    "peau": {
+     "position": [
+      -0.02319,
+      0.09313,
+      -0.0266
+     ],
+     "quaternion_xyzw": [
+      0.49675,
+      -0.50849,
+      -0.35359,
+      0.60801
+     ]
+    },
+    "gant house-N1": {
+     "position": [
+      -0.02319,
+      0.09313,
+      -0.0266
+     ],
+     "quaternion_xyzw": [
+      0.49675,
+      -0.50849,
+      -0.35359,
+      0.60801
+     ]
+    },
+    "gant house-N2": {
+     "position": [
+      -0.01481,
+      0.05947,
+      -0.01698
+     ],
+     "quaternion_xyzw": [
+      0.49675,
+      -0.50849,
+      -0.35359,
+      0.60801
+     ]
+    },
+    "gant house-N3": {
+     "position": [
+      -0.02571,
+      0.10323,
+      -0.02948
+     ],
+     "quaternion_xyzw": [
+      0.49675,
+      -0.50849,
+      -0.35359,
+      0.60801
+     ]
+    },
+    "gant river-N1": {
+     "position": [
+      -0.02571,
+      0.10323,
+      -0.02948
+     ],
+     "quaternion_xyzw": [
+      0.49675,
+      -0.50849,
+      -0.35359,
+      0.60801
+     ]
+    },
+    "gant river-N2": {
+     "position": [
+      -0.02487,
+      0.09987,
+      -0.02852
+     ],
+     "quaternion_xyzw": [
+      0.49675,
+      -0.50849,
+      -0.35359,
+      0.60801
+     ]
+    },
+    "gant river-N3": {
+     "position": [
+      -0.02403,
+      0.0965,
+      -0.02756
+     ],
+     "quaternion_xyzw": [
+      0.49675,
+      -0.50849,
+      -0.35359,
+      0.60801
+     ]
+    },
+    "gant burned-N1": {
+     "position": [
+      -0.02571,
+      0.10323,
+      -0.02948
+     ],
+     "quaternion_xyzw": [
+      0.49675,
+      -0.50849,
+      -0.35359,
+      0.60801
+     ]
+    },
+    "gant burned-N2": {
+     "position": [
+      -0.02403,
+      0.0965,
+      -0.02756
+     ],
+     "quaternion_xyzw": [
+      0.49675,
+      -0.50849,
+      -0.35359,
+      0.60801
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1121,7 +1121,7 @@ window.DONNEES = {
    "dessin": "assets/img/arme_house_02.webp"
   },
   {
-   "id": "objet:house-03",
+   "id": "objet:house-03:manche-fin",
    "faction": "house",
    "num": 3,
    "nom": "Matraque (casse-tête cerclé de laiton)",
@@ -1181,13 +1181,13 @@ window.DONNEES = {
    "tailleDrive": "1zM098zfhmbe3XL43V61aagoZA6pfWAto",
    "fichier": "the-house_03-matraque.glb",
    "glb": "assets/glb/the-house_03-matraque.glb",
-   "drive": "1KSLEcRGz5GCscDj-2xh1J-d3gsc-6gBv",
+   "drive": "1-YEsG2SE9z3YkmY2te68aIdTwpa_LVuO",
    "taille": "2,0 Mo",
    "rendu": "assets/img/3d_arme_house_03.webp",
    "dessin": "assets/img/arme_house_03.webp"
   },
   {
-   "id": "objet:house-05",
+   "id": "objet:house-05:manche-fin",
    "faction": "house",
    "num": 5,
    "nom": "Masse de sapeur à deux mains",
@@ -1239,7 +1239,7 @@ window.DONNEES = {
    "tailleDrive": "1AP7Ww3tCuHPVdbIecblF75h_0W4FVPOi",
    "fichier": "the-house_05-masse-sapeur.glb",
    "glb": "assets/glb/the-house_05-masse-sapeur.glb",
-   "drive": "1mFpjp-Z5w6TLXfxy8WBLUbbTgJRUwKnj",
+   "drive": "16XgzfXCc77sMGPDfkR2UjFYkw_vnoRQx",
    "taille": "2,2 Mo",
    "rendu": "assets/img/3d_arme_house_05.webp",
    "dessin": "assets/img/arme_house_05.webp"
@@ -1299,7 +1299,7 @@ window.DONNEES = {
    "dessin": "assets/img/arme_house_06.webp"
   },
   {
-   "id": "objet:house-07",
+   "id": "objet:house-07:manche-fin",
    "faction": "house",
    "num": 7,
    "nom": "Bâton de mage (aigle et cristal)",
@@ -1363,7 +1363,7 @@ window.DONNEES = {
    "tailleDrive": "13iSowW_fGOjFy1m2CXvRiVffMJdIbvll",
    "fichier": "the-house_07-baton-mage.glb",
    "glb": "assets/glb/the-house_07-baton-mage.glb",
-   "drive": "1owKyA_u2MTgPMlMNZCG-3rU9oy-IHY_r",
+   "drive": "1UWGn0mMlWrWwRo9mIeLqoqH9vEWM0AF5",
    "taille": "3,1 Mo",
    "rendu": "assets/img/3d_arme_house_07.webp",
    "dessin": "assets/img/arme_house_07.webp"
@@ -1857,7 +1857,7 @@ window.DONNEES = {
    "dessin": "assets/img/arme_house_15.webp"
   },
   {
-   "id": "objet:river-01",
+   "id": "objet:river-01:manche-fin",
    "faction": "river",
    "num": 1,
    "nom": "Coutelas forgé",
@@ -1929,7 +1929,7 @@ window.DONNEES = {
    "tailleDrive": "1-QngyZsWHpagFrQtMOPs1D2bEezz8yGg",
    "fichier": "the-river_01-coutelas.glb",
    "glb": "assets/glb/the-river_01-coutelas.glb",
-   "drive": "1y42T-c9tmja_vhVfFG17ScqR0fE8efds",
+   "drive": "14ZftdxOnPv-4kd5vctqQlcljOr_Id4qy",
    "taille": "2,8 Mo",
    "rendu": "assets/img/3d_arme_river_01.webp",
    "dessin": "assets/img/arme_river_01.webp"
@@ -2005,7 +2005,7 @@ window.DONNEES = {
    "dessin": "assets/img/arme_river_02.webp"
   },
   {
-   "id": "objet:river-03",
+   "id": "objet:river-03:manche-fin",
    "faction": "river",
    "num": 3,
    "nom": "Hachette de fer",
@@ -2061,13 +2061,13 @@ window.DONNEES = {
    "tailleDrive": "1ZVVGsY-ez6hHLT4N5Kr2z4igL3hFnmni",
    "fichier": "the-river_03-hachette.glb",
    "glb": "assets/glb/the-river_03-hachette.glb",
-   "drive": "1Laexo25M84X3FY4TKVl7ZebTwpscPzAd",
+   "drive": "1prWt79R2jXruBhr7k2ru8koa9H6UFssC",
    "taille": "2,8 Mo",
    "rendu": "assets/img/3d_arme_river_03.webp",
    "dessin": "assets/img/arme_river_03.webp"
   },
   {
-   "id": "objet:river-04",
+   "id": "objet:river-04:manche-fin",
    "faction": "river",
    "num": 4,
    "nom": "Massue cerclée de fer",
@@ -2135,13 +2135,13 @@ window.DONNEES = {
    "tailleDrive": "12onvCpQOEYfqPmJGzA8oVRc4V4wuurcr",
    "fichier": "the-river_04-massue.glb",
    "glb": "assets/glb/the-river_04-massue.glb",
-   "drive": "1oipFWpfEw1F7fXdKLwWE4g__nHiRvMEh",
+   "drive": "19POfoBG0a2UOOdPLtdm_47a8H5bfHn2I",
    "taille": "2,2 Mo",
    "rendu": "assets/img/3d_arme_river_04.webp",
    "dessin": "assets/img/arme_river_04.webp"
   },
   {
-   "id": "objet:river-05",
+   "id": "objet:river-05:manche-fin",
    "faction": "river",
    "num": 5,
    "nom": "Cognée à deux mains",
@@ -2193,13 +2193,13 @@ window.DONNEES = {
    "tailleDrive": "1lxQiIJH1gzTk-SwhnZyaoQnaVPmamfbG",
    "fichier": "the-river_05-cognee.glb",
    "glb": "assets/glb/the-river_05-cognee.glb",
-   "drive": "1lSvwh_lHoAElAXQrykPQqU7TaDQRCSc4",
+   "drive": "1MpLvQrMoAZUsvrGg14raVG02t8Bi0gn2",
    "taille": "2,8 Mo",
    "rendu": "assets/img/3d_arme_river_05.webp",
    "dessin": "assets/img/arme_river_05.webp"
   },
   {
-   "id": "objet:river-06",
+   "id": "objet:river-06:manche-fin",
    "faction": "river",
    "num": 6,
    "nom": "Grande épée à deux mains",
@@ -2251,13 +2251,13 @@ window.DONNEES = {
    "tailleDrive": "1a3SCXyI3w5kbKoTHq1lbB7k-w6hiGwiO",
    "fichier": "the-river_06-grande-epee.glb",
    "glb": "assets/glb/the-river_06-grande-epee.glb",
-   "drive": "1bOE8zgVfIzXh6-G12zLECsEui_eB7WUo",
+   "drive": "1s_89J0VP2BgwPO7ImMmKZxJen6Uh1LrN",
    "taille": "3,1 Mo",
    "rendu": "assets/img/3d_arme_river_06.webp",
    "dessin": "assets/img/arme_river_06.webp"
   },
   {
-   "id": "objet:river-08",
+   "id": "objet:river-08:manche-fin",
    "faction": "river",
    "num": 8,
    "nom": "Épieu de chasse à lame d'acier",
@@ -2305,13 +2305,13 @@ window.DONNEES = {
    "tailleDrive": "1K8cnJXtF1sOWF7KfqNOvsTH9dwQIDjbg",
    "fichier": "the-river_08-epieu.glb",
    "glb": "assets/glb/the-river_08-epieu.glb",
-   "drive": "1F3DhARyu9TgxRrlT2qwcqAI8fZoCxCyt",
+   "drive": "1ZaWBfmsTy0CiLG8Jsm_d5CJvVtuig2dl",
    "taille": "2,7 Mo",
    "rendu": "assets/img/3d_arme_river_08.webp",
    "dessin": "assets/img/arme_river_08.webp"
   },
   {
-   "id": "objet:river-09",
+   "id": "objet:river-09:manche-fin",
    "faction": "river",
    "num": 9,
    "nom": "Bâton vivant feuillu",
@@ -2367,7 +2367,7 @@ window.DONNEES = {
    "tailleDrive": "1T5oylvMBq9Zsk8DyIye3dCQ_W1ExnF_H",
    "fichier": "the-river_09-baton-feuillu.glb",
    "glb": "assets/glb/the-river_09-baton-feuillu.glb",
-   "drive": "17cSJn5Z1lmfM3EBcQz1fCGKZArPLrOZl",
+   "drive": "1nTWWAJ-ie0TxWdmSxowwK9vhmUZ-82rd",
    "taille": "2,5 Mo",
    "rendu": "assets/img/3d_arme_river_09.webp",
    "dessin": "assets/img/arme_river_09.webp"
@@ -2733,7 +2733,7 @@ window.DONNEES = {
    "dessin": "assets/img/arme_river_17.webp"
   },
   {
-   "id": "objet:burned-01",
+   "id": "objet:burned-01:manche-fin",
    "faction": "burned",
    "num": 1,
    "nom": "Machette",
@@ -2801,13 +2801,13 @@ window.DONNEES = {
    "tailleDrive": "1Sw2TQU10SnXhNp3Tl0t0cX7_iDvO7E0V",
    "fichier": "the-burned_01-machette.glb",
    "glb": "assets/glb/the-burned_01-machette.glb",
-   "drive": "1N7qfRCyOdpDSVgJxOxRJtSgK_yGk3qfk",
+   "drive": "1odh8W-hqmbQMrYM1puoDnpnDerGIwiI3",
    "taille": "2,1 Mo",
    "rendu": "assets/img/3d_arme_burned_01.webp",
    "dessin": "assets/img/arme_burned_01.webp"
   },
   {
-   "id": "objet:burned-02",
+   "id": "objet:burned-02:manche-fin",
    "faction": "burned",
    "num": 2,
    "nom": "Hache",
@@ -2871,13 +2871,13 @@ window.DONNEES = {
    "tailleDrive": "1FlOIcukGr3TLN2NWty9_fq7phntY4DYo",
    "fichier": "the-burned_02-hache.glb",
    "glb": "assets/glb/the-burned_02-hache.glb",
-   "drive": "1O5GzJN7dI7aOIYHW4GjSp6LCY6GIrPSx",
+   "drive": "1GwOBn3Fj7cF8qVAeCIXQyUAYVlITNoOD",
    "taille": "2,3 Mo",
    "rendu": "assets/img/3d_arme_burned_02.webp",
    "dessin": "assets/img/arme_burned_02.webp"
   },
   {
-   "id": "objet:burned-03",
+   "id": "objet:burned-03:manche-fin",
    "faction": "burned",
    "num": 3,
    "nom": "Hachette",
@@ -2929,13 +2929,13 @@ window.DONNEES = {
    "tailleDrive": "1uHHvrwKnF1RF1UA6IRJK8AekPQVHLa2M",
    "fichier": "the-burned_03-hachette.glb",
    "glb": "assets/glb/the-burned_03-hachette.glb",
-   "drive": "1eJcnApCLLBKhKLvbtQqgkDtUs-j1yDQn",
+   "drive": "1IaQu9xSXlqVMIGQp3CIdSyQo4NhCuzTp",
    "taille": "2,2 Mo",
    "rendu": "assets/img/3d_arme_burned_03.webp",
    "dessin": "assets/img/arme_burned_03.webp"
   },
   {
-   "id": "objet:burned-04",
+   "id": "objet:burned-04:manche-fin",
    "faction": "burned",
    "num": 4,
    "nom": "Masse",
@@ -3003,13 +3003,13 @@ window.DONNEES = {
    "tailleDrive": "136IbbiMwo5DDbYIuEe-NlKLxluCpP7Eh",
    "fichier": "the-burned_04-masse.glb",
    "glb": "assets/glb/the-burned_04-masse.glb",
-   "drive": "1m0Je_AfPIpQJtbejOUj-SWFiZkYM8H2q",
+   "drive": "1mYDaqzSqSgA0H7wL8IeUry8CgEspgTPN",
    "taille": "2,5 Mo",
    "rendu": "assets/img/3d_arme_burned_04.webp",
    "dessin": "assets/img/arme_burned_04.webp"
   },
   {
-   "id": "objet:burned-05",
+   "id": "objet:burned-05:manche-fin",
    "faction": "burned",
    "num": 5,
    "nom": "Marteau à boule",
@@ -3061,13 +3061,13 @@ window.DONNEES = {
    "tailleDrive": "1zH79BJRdhFayWICsPhb8l6H7rPcBoRmF",
    "fichier": "the-burned_05-marteau-boule.glb",
    "glb": "assets/glb/the-burned_05-marteau-boule.glb",
-   "drive": "1Asb4y0kT1XoHNhjQWpkQmawaMuP8QElm",
+   "drive": "1mH9P1iCgdgfmppmLYt9xEKQuNMUVazmW",
    "taille": "2,0 Mo",
    "rendu": "assets/img/3d_arme_burned_05.webp",
    "dessin": "assets/img/arme_burned_05.webp"
   },
   {
-   "id": "objet:burned-07",
+   "id": "objet:burned-07:manche-fin",
    "faction": "burned",
    "num": 7,
    "nom": "Grande hache",
@@ -3131,13 +3131,13 @@ window.DONNEES = {
    "tailleDrive": "16J6Uju-07iQexusIP4QRYAoGxJeE_5WQ",
    "fichier": "the-burned_07-grande-hache.glb",
    "glb": "assets/glb/the-burned_07-grande-hache.glb",
-   "drive": "1AILqHZE0rs30AOSQF-b8JFAubjJ2BYVU",
+   "drive": "11nxQP1_tJjjTfACxSFEFUmg_2YZF2HZ7",
    "taille": "2,6 Mo",
    "rendu": "assets/img/3d_arme_burned_07.webp",
    "dessin": "assets/img/arme_burned_07.webp"
   },
   {
-   "id": "objet:burned-08",
+   "id": "objet:burned-08:manche-fin",
    "faction": "burned",
    "num": 8,
    "nom": "Grand marteau",
@@ -3197,13 +3197,13 @@ window.DONNEES = {
    "tailleDrive": "1GW1rdL_3of30hXz7prNhoPtpH-WOCU_l",
    "fichier": "the-burned_08-grand-marteau.glb",
    "glb": "assets/glb/the-burned_08-grand-marteau.glb",
-   "drive": "1QCPynQc9r93DqBOx5s9mAS_N9qQqSK4j",
+   "drive": "1sWm0-WS5uapeCJMSHnmQm3vtF1EaxMDB",
    "taille": "2,5 Mo",
    "rendu": "assets/img/3d_arme_burned_08.webp",
    "dessin": "assets/img/arme_burned_08.webp"
   },
   {
-   "id": "objet:burned-09",
+   "id": "objet:burned-09:manche-fin",
    "faction": "burned",
    "num": 9,
    "nom": "Grande lame en rail",
@@ -3267,13 +3267,13 @@ window.DONNEES = {
    "tailleDrive": "1bJ6jIwjIqbk8EB-DnyoGJHeva0HguefT",
    "fichier": "the-burned_09-grande-lame-rail.glb",
    "glb": "assets/glb/the-burned_09-grande-lame-rail.glb",
-   "drive": "1PMgndDYd9vU1-JdCjJc_jpfhMPzM8BLm",
+   "drive": "1iQVIj3EZKNJ2roD5DABgMRLqdiaa40q3",
    "taille": "2,4 Mo",
    "rendu": "assets/img/3d_arme_burned_09.webp",
    "dessin": "assets/img/arme_burned_09.webp"
   },
   {
-   "id": "objet:burned-10",
+   "id": "objet:burned-10:manche-fin",
    "faction": "burned",
    "num": 10,
    "nom": "Pique",
@@ -3321,13 +3321,13 @@ window.DONNEES = {
    "tailleDrive": "1LJ5W2bWT3bODOo36WmiY-elTisNOfMFG",
    "fichier": "the-burned_10-pique.glb",
    "glb": "assets/glb/the-burned_10-pique.glb",
-   "drive": "1BGz0n8bZMXZcgLOThVDFkudGnhNy5gN_",
+   "drive": "1QDC8HLwwsFoopYT0EK3_74kCPgsMhkva",
    "taille": "2,4 Mo",
    "rendu": "assets/img/3d_arme_burned_10.webp",
    "dessin": "assets/img/arme_burned_10.webp"
   },
   {
-   "id": "objet:burned-11",
+   "id": "objet:burned-11:manche-fin",
    "faction": "burned",
    "num": 11,
    "nom": "Bâton à lanterne",
@@ -3379,7 +3379,7 @@ window.DONNEES = {
    "tailleDrive": "1cPJ3n8LbKKsq2qB9tmuL__IGhFeFoHhR",
    "fichier": "the-burned_11-baton-lanterne.glb",
    "glb": "assets/glb/the-burned_11-baton-lanterne.glb",
-   "drive": "1eAtuzqjMSnawhUUunsto-zcTmiFWqdMr",
+   "drive": "1N8EibOtBhqmNE05jcACksoz12LNumu3v",
    "taille": "2,3 Mo",
    "rendu": "assets/img/3d_arme_burned_11.webp",
    "dessin": "assets/img/arme_burned_11.webp"

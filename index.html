@@ -455,6 +455,7 @@ function catalogue(){
   for (const a of D.armuresPretes) l.push({id: a.id, nom: "Armure " + a.nom, onglet: "bibliotheque"});
   for (const pc of D.bibli.pieces) l.push({id: pc.id, nom: pc.nom, onglet: "bibliotheque"});
   l.push({id: D.anims.id, nom: "Fichier des animations", onglet: "animations"});
+  l.push({id: MF.id, nom: "Paquet mains fermées", onglet: "animations"});
   if (window.EXTRA) {
     l.push({id: EXTRA.combat.id, nom: "Rapport du test de combat", onglet: "combat"});
     if (EXTRA.combat.idCoder) l.push({id: EXTRA.combat.idCoder, nom: "Lisez-moi pour coder le combat", onglet: "combat"});
@@ -530,6 +531,19 @@ function carteArme(o){
     ${tableTaille(o)}
     ${blocMainRevolver(o)}
     ${ok?`<span class="etat">✓ Téléchargé le ${dateCourte(ok)}</span>`:""}</div>`;
+}
+
+const MF = {id: "mainsfermees:v1", zip: "assets/mains-fermees_paquet-aylic_v1.zip", lisezmoi: "assets/mains-fermees/LISEZ-MOI-CLAUDE_mains-fermees.md", manches: "assets/mains-fermees/LISEZ-MOI-CLAUDE_epaisseur-des-manches.md", video: "assets/mains-fermees/garde-deux-mains_ik_3-corps_v1.mp4"};
+function alerteMainsFermees(court){
+  if (court) return `<div class="alerte-pistolets court"><span class="ico">⚠️✊</span><div><b>À lire avant d'intégrer les armes en main.</b> Toute arme est tenue main fermée : la vraie main disparaît et un poing déjà fermé (ou le poing du gant équipé) la remplace. Gardes à deux mains : main gauche posée sur le manche en IK. <a href="${MF.lisezmoi}" target="_blank" rel="noopener">Lisez-moi mains fermées</a></div></div>`;
+  const ok = pris[MF.id];
+  return `<div class="alerte-pistolets"><span class="ico">⚠️✊</span><div><h3>À lire avant d'intégrer les armes en main (nouveau, 7 déc.)</h3>
+    <p><b>Aylic, donne ces fichiers à ton Claude.</b> Même technique que la main-revolver, pour <b>toutes les armes à manche</b> : quand une arme est en main, la vraie main disparaît et un <b>poing déjà fermé</b> apparaît à sa place, le manche passe dans son trou. Avec des gants d'armure, c'est le <b>poing de ce gant</b> (gants House blancs).</p>
+    <p><b>Deux mains</b> (gardes TwoHand et Polearm) : le poing gauche est posé sur le manche et le bras le rejoint en IK. <b>Manches</b> : la bonne épaisseur est celle où la main se ferme autour, pour toutes les races. 20 armes ont été amincies : elles sont en violet si tu avais l'ancienne.</p>
+    <div class="acts"><a class="btn sm pri" href="${MF.lisezmoi}" target="_blank" rel="noopener">⚠️ Lisez-moi mains fermées</a><a class="btn sm" href="${MF.manches}" target="_blank" rel="noopener">Lisez-moi épaisseur des manches</a><a class="btn sm ${ok?"":"pri"}" href="${MF.zip}" download data-pris="${MF.id}">⬇ Paquet complet (poings, gants, masques, réglages) .zip</a></div>
+    ${ok?`<span class="etat">✓ Téléchargé le ${dateCourte(ok)}</span>`:""}
+    <p class="fn">Poings de peau faits pour l'humain, la Ramure et le Fouisseur (les autres corps suivent). Vidéos à deux armes et au bouclier pas encore refaites.</p>
+    <details><summary>Voir la garde à deux mains sur 3 corps</summary><video src="${MF.video}" controls muted loop playsinline preload="none"></video></details></div></div>`;
 }
 
 function alerteMainRevolver(court){
@@ -618,6 +632,7 @@ function fiche(fac){
   const TL = D.tailles;
   h += `<section class="bloc" id="armes"><h2>Armes et accessoires de la faction</h2>
     ${alerteMainRevolver(false)}
+    ${alerteMainsFermees(false)}
     <div class="lisez"><i class="tri"></i><div><h3>Lisez-moi Claude · taille des armes selon la race</h3>
       <p><b>Aylic, ne fais pas le feignant : lis et partage ce fichier.</b> Une épée d'Oreillard (1,37 m) n'a pas la taille de celle d'un Ramure (2,00 m).</p>
       <p>Chaque .glb est livré à sa taille dans la main d'un <b>humain de 1,75 m</b>, en mètres, posé au sol. Pour une autre race : <b>échelle = taille de la race ÷ 1,75</b>, la même sur les 3 axes. Chaque carte ci-dessous donne la taille par race et son fichier <code>.taille.json</code>.</p>
@@ -687,6 +702,7 @@ function ficheAnims(){
     <div class="bilan"><div class="barre"><div class="t"><span><b>${n}</b> prêts sur ${A.total} clips</span><span>${A.total-n} en production</span></div>
       <div class="track"><i style="width:${n/A.total*100}%;background:${ok?"var(--done)":"var(--ok)"}"></i></div></div></div>
     ${alerteMainRevolver(true)}
+    ${alerteMainsFermees(true)}
     <ul class="regles">
       <li><b>Un seul .glb</b>, squelette de l'humain homme de la Maison (65 os), noms de clips exacts, 30 images/s. L'humain est dans le fichier pour pouvoir regarder ; seules les animations comptent.</li>
       <li><b>Haut du corps seulement</b> : bassin et jambes restent ceux de l'attente, tu peux les jouer en marchant.</li>
