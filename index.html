@@ -288,6 +288,33 @@ dialog#v3d::backdrop{background:rgba(10,10,10,.6)}
 .mainrev p{margin:4px 0 6px;font-size:13px}
 .lis-rouge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--warn);text-decoration:none;white-space:nowrap}
 .lis-rouge .pt{width:9px;height:9px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 3px rgba(229,57,53,.2)}
+.tab-etat b{color:var(--accent)}.tab-etat[aria-selected="true"] b{color:#fff}
+.mini.vivant{background:#fff3cd;color:#7a5b00}
+.intro{font-size:14px;margin:6px 0 10px}
+.puce{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:4px;padding:4px 9px;border-radius:10px;font-size:12.5px;margin:2px 4px 2px 0;border:1px solid transparent;line-height:1.3}
+.puce i{font-style:normal}
+.puce small{opacity:.75;font-size:11px;flex-basis:100%}
+.fac-etat{margin:14px 0 4px;font-size:16px}
+.niv-etat{margin:0 0 8px}.niv-etat>b{font-size:13px;display:block;margin-bottom:2px}
+.tab-etat .mini{margin:0 0 2px}
+@media (max-width:700px){.tab-etat{flex-basis:100%}}
+.puce.e-page{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+.puce.e-ok{background:var(--okbg);color:var(--ok)}
+.puce.e-val{background:#fff3cd;color:#7a5b00}
+.puce.e-cours{background:#e7effb;color:#1f4f8f}
+.puce.e-cours.vif i{display:inline-block;animation:tourne 1.6s linear infinite}
+.puce.e-envoye{background:#f3e8fb;color:#6a2f8f}
+.puce.e-afaire{background:transparent;color:var(--prod);border-color:var(--prod);border-style:dashed}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.grille-etat{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.grille-etat .col h3{font-size:15px;margin:4px 0 6px}
+.grille-etat .puce{display:flex;width:fit-content;max-width:100%}
+.liste-etat{display:flex;flex-wrap:wrap;margin:4px 0 10px}
+.table-etat{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:14px}
+.table-etat table{border-collapse:collapse;min-width:640px;width:100%}
+.table-etat th,.table-etat td{text-align:left;padding:4px 6px;font-size:12.5px;vertical-align:top;border-bottom:1px solid var(--line, #e4ddd0)}
+.table-etat td .puce{margin:0}
+@media (prefers-color-scheme: dark){.puce.e-val,.mini.vivant{background:#3a3214;color:#ffd970}.puce.e-cours{background:#1c2a3d;color:#9cc3ff}.puce.e-envoye{background:#2e1f3a;color:#d6a9ff}}
 </style>
 </head>
 <body>
@@ -384,18 +411,18 @@ function bilan(f){
 let etat = {f: "house"};
 
 function lireAdresse(){
-  const f = location.hash.replace("#","").split("/")[0];
+  let f = location.hash.replace("#","").split("/")[0];
   if (f === "armures") f = "bibliotheque";
-  if (factionParId[f] || ["animations","bibliotheque","combat","familiers"].includes(f)) etat.f = f;
+  if (factionParId[f] || ["etat","animations","bibliotheque","combat","familiers"].includes(f)) etat.f = f;
 }
 function aller(f){ history.replaceState(null, "", "#" + f); lireAdresse(); tout(); }
 
 function tout(){
   document.documentElement.dataset.f = etat.f;
   const fac = factionParId[etat.f];
-  $("#tabs").innerHTML = D.factions.map(f => { const n = bilan(f.id).nouveaux.length; return `<button class="tab" role="tab" aria-selected="${f.id===etat.f}" data-f="${f.id}"><b>${esc(f.nom)}${n?` <span class="mini new">${n} à prendre</span>`:""}</b><span>${esc(f.fr)} · DAoC ${esc(f.daoc)}</span></button>`; }).join("") + `<button class="tab" role="tab" aria-selected="${etat.f==="animations"}" data-f="animations"><b>Animations${pris[D.anims.id]?"":' <span class="mini new">nouveau</span>'}</b><span>Combat · pour toutes les factions</span></button>` + (() => { const n = D.armuresPretes.filter(a => !pris[a.id]).length + D.bibli.pieces.filter(x => !pris[x.id]).length; return `<button class="tab" role="tab" aria-selected="${etat.f==="bibliotheque"}" data-f="bibliotheque"><b>Bibliothèque de pièces${n?` <span class="mini new">${n} à prendre</span>`:""}</b><span>${D.bibli.pieces.length} pièces validées · 3 factions</span></button>`; })() + `<button class="tab" role="tab" aria-selected="${etat.f==="combat"}" data-f="combat"><b>Test de combat mobile${pris[EXTRA.combat.id]?"":' <span class="mini new">nouveau</span>'}</b><span>Jouer · rapport · versions</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="familiers"}" data-f="familiers"><b>Familiers${pris[EXTRA.familiers.id]?"":' <span class="mini new">nouveau</span>'}</b><span>9 classes · étude DAoC</span></button>`;
+  $("#tabs").innerHTML = `<button class="tab tab-etat" role="tab" aria-selected="${etat.f==="etat"}" data-f="etat"><b>Où on en est</b><span>${ETAT?`<span class="mini vivant">${resumeEtat()}</span> `:""}Tout, item par item, en direct</span></button>` + D.factions.map(f => { const n = bilan(f.id).nouveaux.length; return `<button class="tab" role="tab" aria-selected="${f.id===etat.f}" data-f="${f.id}"><b>${esc(f.nom)}${n?` <span class="mini new">${n} à prendre</span>`:""}</b><span>${esc(f.fr)} · DAoC ${esc(f.daoc)}</span></button>`; }).join("") + `<button class="tab" role="tab" aria-selected="${etat.f==="animations"}" data-f="animations"><b>Animations${pris[D.anims.id]?"":' <span class="mini new">nouveau</span>'}</b><span>Combat · pour toutes les factions</span></button>` + (() => { const n = D.armuresPretes.filter(a => !pris[a.id]).length + D.bibli.pieces.filter(x => !pris[x.id]).length; return `<button class="tab" role="tab" aria-selected="${etat.f==="bibliotheque"}" data-f="bibliotheque"><b>Bibliothèque de pièces${n?` <span class="mini new">${n} à prendre</span>`:""}</b><span>${D.bibli.pieces.length} pièces validées${ETAT?` · ${ETAT.pieces.length-D.bibli.pieces.length} en production`:""}</span></button>`; })() + `<button class="tab" role="tab" aria-selected="${etat.f==="combat"}" data-f="combat"><b>Test de combat mobile${pris[EXTRA.combat.id]?"":' <span class="mini new">nouveau</span>'}</b><span>Jouer · rapport · versions</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="familiers"}" data-f="familiers"><b>Familiers${pris[EXTRA.familiers.id]?"":' <span class="mini new">nouveau</span>'}</b><span>9 classes · étude DAoC</span></button>`;
   $("#tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { aller(b.dataset.f); window.scrollTo({top:0}); });
-  if (etat.f === "animations") ficheAnims(); else if (etat.f === "bibliotheque") ficheBibli(); else if (etat.f === "combat") ficheCombat(); else if (etat.f === "familiers") ficheFamiliers(); else fiche(fac);
+  if (etat.f === "etat") ficheEtat(); else if (etat.f === "animations") ficheAnims(); else if (etat.f === "bibliotheque") ficheBibli(); else if (etat.f === "combat") ficheCombat(); else if (etat.f === "familiers") ficheFamiliers(); else fiche(fac);
   $("#maj").textContent = "Mis à jour le " + D.maj + ". Ce qui est gris est mémorisé dans ton navigateur.";
   $("#drive").href = D.driveRacine;
 }
@@ -566,11 +593,16 @@ function ficheBibli(){
   for (const fac of D.factions) {
     const pf = P.filter(x => x.faction === fac.id);
     h += `<section class="bloc" id="bib-${fac.id}"><h2>${esc(fac.nom)} · ${pf.length} pièce${pf.length>1?"s":""}</h2>`;
-    for (const e of D.bibli.emplacements) {
-      const l = pf.filter(x => x.emplacement === e.id);
-      h += `<h3 style="margin:14px 0 6px;font-size:15px">${esc(e.nom)}</h3>`;
-      h += l.length ? `<div class="armes">${l.map(cartePiece).join("")}</div>` : `<p class="fn">◌ En cours de production</p>`;
+    const ef = ETAT ? ETAT.pieces.filter(x => x.faction === fac.id) : [];
+    const niveaux = [...new Set(ef.map(x => x.niveau).concat(pf.map(x => x.niveau)))].sort();
+    for (const nv of niveaux) {
+      const a = (fac.armures.find(x => x.niveau === nv) || {}).nom || "";
+      const l = pf.filter(x => x.niveau === nv).sort((a, b) => ORDRE_PARTIES.indexOf(a.partie) - ORDRE_PARTIES.indexOf(b.partie));
+      h += `<h3 style="margin:16px 0 6px;font-size:15px">N${nv} · ${esc(a)} <span class="fn">${l.length} sur 6 sur ta page</span></h3>`;
+      if (ETAT) h += `<div class="liste-etat">${ORDRE_PARTIES.map(p => { const x = ef.find(y => y.niveau === nv && y.partie === p); return x ? puce(x, pieceSurPage(x), PARTIE_NOM[p]) : `<span class="puce e-afaire"><i>○</i><b>${PARTIE_NOM[p]}</b> À faire</span>`; }).join("")}</div>`;
+      if (l.length) h += `<div class="armes">${l.map(cartePiece).join("")}</div>`;
     }
+    if (!niveaux.length) h += `<p class="fn">◌ En cours de production</p>`;
     h += `</section>`;
   }
   $("#fiche").innerHTML = h;
@@ -637,6 +669,79 @@ function ficheAnims(){
 }
 
 function marquer(id){ if (!pris[id]) { pris[id] = new Date().toISOString(); sauver(); } }
+
+// ===== État de production en direct (lu dans etat.json, exporté de l'usine de la page de suivi) =====
+let ETAT = null;
+fetch("etat.json?t=" + Date.now(), {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(j => { if (j) { ETAT = j; tout(); } }).catch(() => {});
+const PARTIE_NOM = {tete: "Coiffe", torse: "Torse", bras: "Bras", gants: "Gants", jambes: "Jambes", bottes: "Bottes"};
+const ORDRE_PARTIES = ["tete", "torse", "bras", "gants", "jambes", "bottes"];
+const ilYa = iso => { if (!iso) return ""; const m = Math.round((Date.now() - new Date(iso)) / 60000); if (m < 1) return "à l'instant"; if (m < 60) return `il y a ${m} min`; const h = Math.floor(m / 60); if (h < 24) return `il y a ${h} h${m%60?` ${String(m%60).padStart(2,"0")}`:""}`; return `le ${dateCourte(iso)}`; };
+function etatItem(x, surPage){
+  const vif = x.signe && (Date.now() - new Date(x.signe)) < 40 * 60000;
+  if (surPage) return {txt: "Sur ta page", cls: "e-page", ico: "✓"};
+  switch (x.etat) {
+    case "chez_aylic": return {txt: "Sur ta page", cls: "e-page", ico: "✓"};
+    case "valide": return {txt: "Validé", cls: "e-ok", ico: "✓"};
+    case "a_valider": return {txt: "3D finie, Emmanuel regarde", cls: "e-val", ico: "👀"};
+    case "en_cours": return {txt: x.quoi === "retours" ? "Reprise d'après les retours d'Emmanuel" : (x.dessinOk ? "3D en cours" : "Dessin en cours"), cls: "e-cours" + (vif ? " vif" : ""), ico: "◐", vif};
+    case "envoye": return {txt: x.quoi === "retours" ? "Retours d'Emmanuel, reprise à lancer" : "Dessin validé, 3D à lancer", cls: "e-envoye", ico: "↻"};
+    default: return {txt: "À faire", cls: "e-afaire", ico: "○"};
+  }
+}
+function puce(x, surPage, titre){
+  const e = etatItem(x, surPage);
+  const quand = x.etat === "en_cours" && x.signe ? ` · dernier signe ${ilYa(x.signe)}` : "";
+  return `<span class="puce ${e.cls}" title="${esc(e.txt + quand)}"><i>${e.ico}</i>${titre?`<b>${esc(titre)}</b> `:""}${esc(e.txt)}${quand?`<small>${esc(quand)}</small>`:""}</span>`;
+}
+function pieceSurPage(x){ return D.bibli.pieces.some(p => p.faction === x.faction && p.slug === `n${x.niveau}-${x.partie}`); }
+function resumeEtat(){
+  const P = ETAT.pieces, enCours = P.filter(x => !["valide","chez_aylic"].includes(x.etat)).length + ETAT.familiers.filter(x => !["valide","chez_aylic"].includes(x.etat)).length;
+  return enCours ? `${enCours} en production` : "tout est prêt";
+}
+
+function ficheEtat(){
+  const lu = ETAT ? ETAT.lu : null;
+  let h = `<div class="tete"><h1>Où on en est</h1>
+    <p class="intro">Chaque item, avec son état du moment : <b>à faire</b>, <b>dessin</b>, <b>3D en cours</b>, <b>Emmanuel regarde</b>, <b>validé</b>, <b>sur ta page</b>. ${lu?`État lu dans l'atelier d'Emmanuel <b>${ilYa(lu)}</b> (relu toutes les heures et après chaque validation).`:"L'état de l'atelier n'a pas pu être lu : seules les infos de la page s'affichent."}</p>
+    <div class="ancres"><a data-go="et-pris">Ce que tu as déjà pris</a><a data-go="et-corps">Corps</a><a data-go="et-armes">Armes</a><a data-go="et-pieces">Pièces d'armure</a><a data-go="et-fam">Familiers</a><a data-go="et-anims">Animations</a></div></div>`;
+  // Déjà pris
+  const tous = D.factions.flatMap(f => fichiersFaction(f.id)).filter(x => x.pret).concat([{id: D.anims.id}, {id: EXTRA.combat.id}, {id: EXTRA.familiers.id}]);
+  const n = tous.filter(x => pris[x.id]).length;
+  h += `<section class="bloc" id="et-pris"><h2>Ce que tu as déjà pris</h2>
+    <div class="bilan"><div class="barre"><div class="t"><span><b>${n}</b> fichiers pris sur ${tous.length} disponibles</span><span>${tous.length - n} à prendre</span></div><div class="track"><i style="width:${tous.length ? n/tous.length*100 : 0}%;background:var(--ok)"></i></div></div></div>
+    <p class="fn">Ce compte est gardé dans le navigateur de celui qui regarde la page : sur le téléphone d'Emmanuel il ne montre pas ce qu'Aylic a pris. Aylic, ce bouton copie ta liste pour l'envoyer à Emmanuel.</p>
+    <div class="acts"><button class="btn sm pri" id="copierListe">Copier ma liste pour Emmanuel</button></div></section>`;
+  // Corps
+  const corps = D.peuples.flatMap(p => p.corps.map(c => ({...c, peuple: p.nom, faction: p.faction})));
+  const cp = corps.filter(c => c.etat === "pret");
+  h += `<section class="bloc" id="et-corps"><h2>Corps · ${cp.length} sur ${corps.length}</h2><div class="grille-etat">${D.factions.map(f => `<div class="col"><h3>${esc(f.nom)}</h3>${corps.filter(c => c.faction === f.id).map(c => puce({etat: c.etat === "pret" ? "chez_aylic" : "en_cours", dessinOk: "1"}, c.etat === "pret", c.peuple + " " + c.sexe)).join("")}</div>`).join("")}</div></section>`;
+  // Armes
+  const ar = D.objets, ap = ar.filter(o => o.etat === "pret");
+  h += `<section class="bloc" id="et-armes"><h2>Armes et accessoires · ${ap.length} sur ${ar.length}</h2><div class="grille-etat">${D.factions.map(f => `<div class="col"><h3>${esc(f.nom)}</h3>${ar.filter(o => o.faction === f.id).map(o => puce({etat: o.etat === "pret" ? "chez_aylic" : "en_cours", dessinOk: o.vue ? "1" : ""}, o.etat === "pret", o.num + ". " + o.nom) + (o.mainRevolver ? puce({etat: "chez_aylic"}, true, "Main gantée + revolver") : "")).join("")}</div>`).join("")}</div></section>`;
+  // Pièces
+  h += `<section class="bloc" id="et-pieces"><h2>Pièces d'armure${ETAT?` · ${D.bibli.pieces.length} sur ta page, ${ETAT.pieces.length} en tout`:""}</h2>`;
+  if (ETAT) for (const f of D.factions) {
+    const pf = ETAT.pieces.filter(x => x.faction === f.id); if (!pf.length) continue;
+    const niveaux = [...new Set(pf.map(x => x.niveau))].sort();
+    h += `<h3 class="fac-etat">${esc(f.nom)}</h3>` + niveaux.map(nv => { const ar = (f.armures.find(x => x.niveau === nv) || {}).nom || ""; return `<div class="niv-etat"><b>N${nv} ${esc(ar)}</b><div class="liste-etat">${ORDRE_PARTIES.map(p => { const x = pf.find(y => y.niveau === nv && y.partie === p); return x ? puce(x, pieceSurPage(x), PARTIE_NOM[p]) : `<span class="puce e-afaire"><i>○</i><b>${PARTIE_NOM[p]}</b> À faire</span>`; }).join("")}</div></div>`; }).join("");
+  }
+  else h += `<p class="fn">Voir l'onglet Bibliothèque de pièces.</p>`;
+  h += `</section>`;
+  // Familiers
+  h += `<section class="bloc" id="et-fam"><h2>Familiers${ETAT?` · ${ETAT.familiers.filter(x => ["valide","chez_aylic"].includes(x.etat)).length} validés sur ${ETAT.familiers.length}`:""}</h2>`;
+  if (ETAT) h += `<div class="liste-etat">${ETAT.familiers.map(x => { const cl = x.id.split("-")[0]; const titre = cl.charAt(0).toUpperCase() + cl.slice(1) + (x.nom ? " · " + x.nom : ""); return puce(x, x.etat === "valide" || x.etat === "chez_aylic", titre); }).join("")}</div><p class="fn">Les familiers validés sont dans l'onglet <a href="#familiers">Familiers</a>.</p>`;
+  h += `</section>`;
+  // Animations
+  h += `<section class="bloc" id="et-anims"><h2>Animations · ${D.anims.clips.length} clips sur ${D.anims.total}</h2>${puce({etat: "chez_aylic"}, true, "Fichier " + D.anims.id.split(":")[1])}</section>`;
+  $("#fiche").innerHTML = h;
+  brancher();
+  const cb = $("#copierListe");
+  if (cb) cb.onclick = async () => {
+    const l = Object.entries(pris).sort((a, b) => a[1] < b[1] ? -1 : 1).map(([id, d]) => `${dateCourte(d)}  ${id}`);
+    const txt = `Fichiers pris par Aylic (${l.length}) :\n` + l.join("\n");
+    try { await navigator.clipboard.writeText(txt); cb.textContent = "Copié : colle-le dans un message à Emmanuel"; } catch(e) { prompt("Copie ce texte :", txt); }
+  };
+}
 
 function brancher(){
   document.querySelectorAll(".seg button").forEach(b => b.onclick = e => {

@@ -3781,16 +3781,16 @@ window.DONNEES = {
     "nom": "Tête"
    },
    {
-    "id": "epaules",
-    "nom": "Épaules"
-   },
-   {
     "id": "torse",
     "nom": "Torse"
    },
    {
+    "id": "bras",
+    "nom": "Bras (épaulières et brassards)"
+   },
+   {
     "id": "mains",
-    "nom": "Mains (gant long avec brassard)"
+    "nom": "Gants"
    },
    {
     "id": "jambes",
@@ -3798,14 +3798,981 @@ window.DONNEES = {
    },
    {
     "id": "pieds",
-    "nom": "Pieds"
+    "nom": "Bottes"
    },
    {
     "id": "autres",
     "nom": "Ceinture, cape et autres"
    }
   ],
-  "pieces": []
+  "pieces": [
+   {
+    "emplacement": "pieds",
+    "slug": "n1-bottes",
+    "nom": "Bottes N1 tissu",
+    "matiere": "N1 · Tissu",
+    "armures": [
+     "N1"
+    ],
+    "niveau": 1,
+    "partie": "bottes",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "house",
+    "id": "piece:house-n1-bottes:t1",
+    "glb": "assets/pieces/house/n1-bottes.glb",
+    "fichier": "n1-bottes.glb",
+    "taille": "1,0 Mo",
+    "rendu": "assets/pieces/house/n1-bottes_rendu.webp",
+    "planche": "assets/pieces/house/n1-bottes_planche.webp",
+    "video": "assets/pieces/house/n1-bottes.mp4"
+   },
+   {
+    "emplacement": "mains",
+    "slug": "n1-gants",
+    "nom": "Gants N1 tissu",
+    "matiere": "N1 · Tissu",
+    "armures": [
+     "N1"
+    ],
+    "niveau": 1,
+    "partie": "gants",
+    "valide": "2026-12-06",
+    "version": "t3",
+    "faction": "house",
+    "id": "piece:house-n1-gants:t3",
+    "glb": "assets/pieces/house/n1-gants.glb",
+    "fichier": "n1-gants.glb",
+    "taille": "1,2 Mo",
+    "rendu": "assets/pieces/house/n1-gants_rendu.webp",
+    "planche": "assets/pieces/house/n1-gants_planche.webp",
+    "video": "assets/pieces/house/n1-gants.mp4"
+   },
+   {
+    "emplacement": "jambes",
+    "slug": "n1-jambes",
+    "nom": "Jambes N1 tissu",
+    "matiere": "N1 · Tissu",
+    "armures": [
+     "N1"
+    ],
+    "niveau": 1,
+    "partie": "jambes",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "house",
+    "id": "piece:house-n1-jambes:t1",
+    "glb": "assets/pieces/house/n1-jambes.glb",
+    "fichier": "n1-jambes.glb",
+    "taille": "1,1 Mo",
+    "rendu": "assets/pieces/house/n1-jambes_rendu.webp",
+    "planche": "assets/pieces/house/n1-jambes_planche.webp",
+    "video": "assets/pieces/house/n1-jambes.mp4"
+   },
+   {
+    "emplacement": "tete",
+    "slug": "n1-tete",
+    "nom": "Coiffe N1 tissu",
+    "matiere": "N1 · Tissu",
+    "armures": [
+     "N1"
+    ],
+    "niveau": 1,
+    "partie": "tete",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "house",
+    "id": "piece:house-n1-tete:t1",
+    "glb": "assets/pieces/house/n1-tete.glb",
+    "fichier": "n1-tete.glb",
+    "taille": "4,2 Mo",
+    "rendu": "assets/pieces/house/n1-tete_rendu.webp",
+    "planche": "assets/pieces/house/n1-tete_planche.webp",
+    "video": "assets/pieces/house/n1-tete.mp4"
+   },
+   {
+    "emplacement": "torse",
+    "slug": "n1-torse",
+    "nom": "Torse N1 tissu",
+    "matiere": "N1 · Tissu",
+    "armures": [
+     "N1"
+    ],
+    "niveau": 1,
+    "partie": "torse",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "house",
+    "id": "piece:house-n1-torse:t1",
+    "glb": "assets/pieces/house/n1-torse.glb",
+    "fichier": "n1-torse.glb",
+    "taille": "1,4 Mo",
+    "rendu": "assets/pieces/house/n1-torse_rendu.webp",
+    "planche": "assets/pieces/house/n1-torse_planche.webp",
+    "video": "assets/pieces/house/n1-torse.mp4"
+   },
+   {
+    "emplacement": "pieds",
+    "slug": "n2-bottes",
+    "nom": "Bottes N2 cuir",
+    "matiere": "N2 · Cuir",
+    "armures": [
+     "N2"
+    ],
+    "niveau": 2,
+    "partie": "bottes",
+    "valide": "2026-12-06",
+    "version": "t2",
+    "faction": "house",
+    "id": "piece:house-n2-bottes:t2",
+    "glb": "assets/pieces/house/n2-bottes.glb",
+    "fichier": "n2-bottes.glb",
+    "taille": "1,0 Mo",
+    "rendu": "assets/pieces/house/n2-bottes_rendu.webp",
+    "planche": "assets/pieces/house/n2-bottes_planche.webp",
+    "video": "assets/pieces/house/n2-bottes.mp4"
+   },
+   {
+    "emplacement": "bras",
+    "slug": "n2-bras",
+    "nom": "Bras N2 cuir",
+    "matiere": "N2 · Cuir",
+    "armures": [
+     "N2"
+    ],
+    "niveau": 2,
+    "partie": "bras",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "house",
+    "id": "piece:house-n2-bras:t1",
+    "glb": "assets/pieces/house/n2-bras.glb",
+    "fichier": "n2-bras.glb",
+    "taille": "1,2 Mo",
+    "rendu": "assets/pieces/house/n2-bras_rendu.webp",
+    "planche": "assets/pieces/house/n2-bras_planche.webp",
+    "video": "assets/pieces/house/n2-bras.mp4"
+   },
+   {
+    "emplacement": "mains",
+    "slug": "n2-gants",
+    "nom": "Gants N2 cuir",
+    "matiere": "N2 · Cuir",
+    "armures": [
+     "N2"
+    ],
+    "niveau": 2,
+    "partie": "gants",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "house",
+    "id": "piece:house-n2-gants:t1",
+    "glb": "assets/pieces/house/n2-gants.glb",
+    "fichier": "n2-gants.glb",
+    "taille": "1,1 Mo",
+    "rendu": "assets/pieces/house/n2-gants_rendu.webp",
+    "planche": "assets/pieces/house/n2-gants_planche.webp",
+    "video": "assets/pieces/house/n2-gants.mp4"
+   },
+   {
+    "emplacement": "jambes",
+    "slug": "n2-jambes",
+    "nom": "Jambes N2 cuir",
+    "matiere": "N2 · Cuir",
+    "armures": [
+     "N2"
+    ],
+    "niveau": 2,
+    "partie": "jambes",
+    "valide": "2026-12-06",
+    "version": "t2",
+    "faction": "house",
+    "id": "piece:house-n2-jambes:t2",
+    "glb": "assets/pieces/house/n2-jambes.glb",
+    "fichier": "n2-jambes.glb",
+    "taille": "1,2 Mo",
+    "rendu": "assets/pieces/house/n2-jambes_rendu.webp",
+    "planche": "assets/pieces/house/n2-jambes_planche.webp",
+    "video": "assets/pieces/house/n2-jambes.mp4"
+   },
+   {
+    "emplacement": "tete",
+    "slug": "n2-tete",
+    "nom": "Coiffe N2 cuir",
+    "matiere": "N2 · Cuir",
+    "armures": [
+     "N2"
+    ],
+    "niveau": 2,
+    "partie": "tete",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "house",
+    "id": "piece:house-n2-tete:t1",
+    "glb": "assets/pieces/house/n2-tete.glb",
+    "fichier": "n2-tete.glb",
+    "taille": "0,2 Mo",
+    "rendu": "assets/pieces/house/n2-tete_rendu.webp",
+    "planche": "assets/pieces/house/n2-tete_planche.webp",
+    "video": "assets/pieces/house/n2-tete.mp4"
+   },
+   {
+    "emplacement": "torse",
+    "slug": "n2-torse",
+    "nom": "Torse N2 cuir",
+    "matiere": "N2 · Cuir",
+    "armures": [
+     "N2"
+    ],
+    "niveau": 2,
+    "partie": "torse",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "house",
+    "id": "piece:house-n2-torse:t1",
+    "glb": "assets/pieces/house/n2-torse.glb",
+    "fichier": "n2-torse.glb",
+    "taille": "1,3 Mo",
+    "rendu": "assets/pieces/house/n2-torse_rendu.webp",
+    "planche": "assets/pieces/house/n2-torse_planche.webp",
+    "video": "assets/pieces/house/n2-torse.mp4"
+   },
+   {
+    "emplacement": "pieds",
+    "slug": "n3-bottes",
+    "nom": "Bottes N3 cuir clouté",
+    "matiere": "N3 · Cuir clouté",
+    "armures": [
+     "N3"
+    ],
+    "niveau": 3,
+    "partie": "bottes",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "house",
+    "id": "piece:house-n3-bottes:t1",
+    "glb": "assets/pieces/house/n3-bottes.glb",
+    "fichier": "n3-bottes.glb",
+    "taille": "1,1 Mo",
+    "rendu": "assets/pieces/house/n3-bottes_rendu.webp",
+    "planche": "assets/pieces/house/n3-bottes_planche.webp",
+    "video": "assets/pieces/house/n3-bottes.mp4"
+   },
+   {
+    "emplacement": "bras",
+    "slug": "n3-bras",
+    "nom": "Bras N3 cuir clouté",
+    "matiere": "N3 · Cuir clouté",
+    "armures": [
+     "N3"
+    ],
+    "niveau": 3,
+    "partie": "bras",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "house",
+    "id": "piece:house-n3-bras:t1",
+    "glb": "assets/pieces/house/n3-bras.glb",
+    "fichier": "n3-bras.glb",
+    "taille": "1,4 Mo",
+    "rendu": "assets/pieces/house/n3-bras_rendu.webp",
+    "planche": "assets/pieces/house/n3-bras_planche.webp",
+    "video": "assets/pieces/house/n3-bras.mp4"
+   },
+   {
+    "emplacement": "mains",
+    "slug": "n3-gants",
+    "nom": "Gants N3 cuir clouté",
+    "matiere": "N3 · Cuir clouté",
+    "armures": [
+     "N3"
+    ],
+    "niveau": 3,
+    "partie": "gants",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "house",
+    "id": "piece:house-n3-gants:t1",
+    "glb": "assets/pieces/house/n3-gants.glb",
+    "fichier": "n3-gants.glb",
+    "taille": "1,2 Mo",
+    "rendu": "assets/pieces/house/n3-gants_rendu.webp",
+    "planche": "assets/pieces/house/n3-gants_planche.webp",
+    "video": "assets/pieces/house/n3-gants.mp4"
+   },
+   {
+    "emplacement": "jambes",
+    "slug": "n3-jambes",
+    "nom": "Jambes N3 cuir clouté",
+    "matiere": "N3 · Cuir clouté",
+    "armures": [
+     "N3"
+    ],
+    "niveau": 3,
+    "partie": "jambes",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "house",
+    "id": "piece:house-n3-jambes:t1",
+    "glb": "assets/pieces/house/n3-jambes.glb",
+    "fichier": "n3-jambes.glb",
+    "taille": "1,1 Mo",
+    "rendu": "assets/pieces/house/n3-jambes_rendu.webp",
+    "planche": "assets/pieces/house/n3-jambes_planche.webp",
+    "video": "assets/pieces/house/n3-jambes.mp4"
+   },
+   {
+    "emplacement": "tete",
+    "slug": "n3-tete",
+    "nom": "Coiffe N3 cuir clouté",
+    "matiere": "N3 · Cuir clouté",
+    "armures": [
+     "N3"
+    ],
+    "niveau": 3,
+    "partie": "tete",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "house",
+    "id": "piece:house-n3-tete:t1",
+    "glb": "assets/pieces/house/n3-tete.glb",
+    "fichier": "n3-tete.glb",
+    "taille": "0,3 Mo",
+    "rendu": "assets/pieces/house/n3-tete_rendu.webp",
+    "planche": "assets/pieces/house/n3-tete_planche.webp",
+    "video": "assets/pieces/house/n3-tete.mp4"
+   },
+   {
+    "emplacement": "torse",
+    "slug": "n3-torse",
+    "nom": "Torse N3 cuir clouté",
+    "matiere": "N3 · Cuir clouté",
+    "armures": [
+     "N3"
+    ],
+    "niveau": 3,
+    "partie": "torse",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "house",
+    "id": "piece:house-n3-torse:t1",
+    "glb": "assets/pieces/house/n3-torse.glb",
+    "fichier": "n3-torse.glb",
+    "taille": "1,4 Mo",
+    "rendu": "assets/pieces/house/n3-torse_rendu.webp",
+    "planche": "assets/pieces/house/n3-torse_planche.webp",
+    "video": "assets/pieces/house/n3-torse.mp4"
+   },
+   {
+    "emplacement": "pieds",
+    "slug": "n1-bottes",
+    "nom": "Bottes N1 tissu",
+    "matiere": "N1 · Tissu",
+    "armures": [
+     "N1"
+    ],
+    "niveau": 1,
+    "partie": "bottes",
+    "valide": "2026-12-06",
+    "version": "t2",
+    "faction": "river",
+    "id": "piece:river-n1-bottes:t2",
+    "glb": "assets/pieces/river/n1-bottes.glb",
+    "fichier": "n1-bottes.glb",
+    "taille": "7,7 Mo",
+    "rendu": "assets/pieces/river/n1-bottes_rendu.webp",
+    "planche": "assets/pieces/river/n1-bottes_planche.webp",
+    "video": "assets/pieces/river/n1-bottes.mp4"
+   },
+   {
+    "emplacement": "bras",
+    "slug": "n1-bras",
+    "nom": "Bras N1 tissu",
+    "matiere": "N1 · Tissu",
+    "armures": [
+     "N1"
+    ],
+    "niveau": 1,
+    "partie": "bras",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "river",
+    "id": "piece:river-n1-bras:t1",
+    "glb": "assets/pieces/river/n1-bras.glb",
+    "fichier": "n1-bras.glb",
+    "taille": "0,6 Mo",
+    "rendu": "assets/pieces/river/n1-bras_rendu.webp",
+    "planche": "assets/pieces/river/n1-bras_planche.webp",
+    "video": "assets/pieces/river/n1-bras.mp4"
+   },
+   {
+    "emplacement": "mains",
+    "slug": "n1-gants",
+    "nom": "Gants N1 tissu",
+    "matiere": "N1 · Tissu",
+    "armures": [
+     "N1"
+    ],
+    "niveau": 1,
+    "partie": "gants",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "river",
+    "id": "piece:river-n1-gants:t1",
+    "glb": "assets/pieces/river/n1-gants.glb",
+    "fichier": "n1-gants.glb",
+    "taille": "0,7 Mo",
+    "rendu": "assets/pieces/river/n1-gants_rendu.webp",
+    "planche": "assets/pieces/river/n1-gants_planche.webp",
+    "video": "assets/pieces/river/n1-gants.mp4"
+   },
+   {
+    "emplacement": "jambes",
+    "slug": "n1-jambes",
+    "nom": "Jambes N1 tissu",
+    "matiere": "N1 · Tissu",
+    "armures": [
+     "N1"
+    ],
+    "niveau": 1,
+    "partie": "jambes",
+    "valide": "2026-12-06",
+    "version": "t2",
+    "faction": "river",
+    "id": "piece:river-n1-jambes:t2",
+    "glb": "assets/pieces/river/n1-jambes.glb",
+    "fichier": "n1-jambes.glb",
+    "taille": "0,8 Mo",
+    "rendu": "assets/pieces/river/n1-jambes_rendu.webp",
+    "planche": "assets/pieces/river/n1-jambes_planche.webp",
+    "video": "assets/pieces/river/n1-jambes.mp4"
+   },
+   {
+    "emplacement": "tete",
+    "slug": "n1-tete",
+    "nom": "Coiffe N1 tissu",
+    "matiere": "N1 · Tissu",
+    "armures": [
+     "N1"
+    ],
+    "niveau": 1,
+    "partie": "tete",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "river",
+    "id": "piece:river-n1-tete:t1",
+    "glb": "assets/pieces/river/n1-tete.glb",
+    "fichier": "n1-tete.glb",
+    "taille": "1,0 Mo",
+    "rendu": "assets/pieces/river/n1-tete_rendu.webp",
+    "planche": "assets/pieces/river/n1-tete_planche.webp",
+    "video": "assets/pieces/river/n1-tete.mp4"
+   },
+   {
+    "emplacement": "torse",
+    "slug": "n1-torse",
+    "nom": "Torse N1 tissu",
+    "matiere": "N1 · Tissu",
+    "armures": [
+     "N1"
+    ],
+    "niveau": 1,
+    "partie": "torse",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "river",
+    "id": "piece:river-n1-torse:t1",
+    "glb": "assets/pieces/river/n1-torse.glb",
+    "fichier": "n1-torse.glb",
+    "taille": "1,5 Mo",
+    "rendu": "assets/pieces/river/n1-torse_rendu.webp",
+    "planche": "assets/pieces/river/n1-torse_planche.webp",
+    "video": "assets/pieces/river/n1-torse.mp4"
+   },
+   {
+    "emplacement": "pieds",
+    "slug": "n2-bottes",
+    "nom": "Bottes N2 cuir",
+    "matiere": "N2 · Cuir",
+    "armures": [
+     "N2"
+    ],
+    "niveau": 2,
+    "partie": "bottes",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "river",
+    "id": "piece:river-n2-bottes:t1",
+    "glb": "assets/pieces/river/n2-bottes.glb",
+    "fichier": "n2-bottes.glb",
+    "taille": "3,5 Mo",
+    "rendu": "assets/pieces/river/n2-bottes_rendu.webp",
+    "planche": "assets/pieces/river/n2-bottes_planche.webp",
+    "video": "assets/pieces/river/n2-bottes.mp4"
+   },
+   {
+    "emplacement": "bras",
+    "slug": "n2-bras",
+    "nom": "Bras N2 cuir",
+    "matiere": "N2 · Cuir",
+    "armures": [
+     "N2"
+    ],
+    "niveau": 2,
+    "partie": "bras",
+    "valide": "2026-12-06",
+    "version": "t2",
+    "faction": "river",
+    "id": "piece:river-n2-bras:t2",
+    "glb": "assets/pieces/river/n2-bras.glb",
+    "fichier": "n2-bras.glb",
+    "taille": "5,6 Mo",
+    "rendu": "assets/pieces/river/n2-bras_rendu.webp",
+    "planche": "assets/pieces/river/n2-bras_planche.webp",
+    "video": "assets/pieces/river/n2-bras.mp4"
+   },
+   {
+    "emplacement": "mains",
+    "slug": "n2-gants",
+    "nom": "Gants N2 cuir",
+    "matiere": "N2 · Cuir",
+    "armures": [
+     "N2"
+    ],
+    "niveau": 2,
+    "partie": "gants",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "river",
+    "id": "piece:river-n2-gants:t1",
+    "glb": "assets/pieces/river/n2-gants.glb",
+    "fichier": "n2-gants.glb",
+    "taille": "0,4 Mo",
+    "rendu": "assets/pieces/river/n2-gants_rendu.webp",
+    "planche": "assets/pieces/river/n2-gants_planche.webp",
+    "video": "assets/pieces/river/n2-gants.mp4"
+   },
+   {
+    "emplacement": "jambes",
+    "slug": "n2-jambes",
+    "nom": "Jambes N2 cuir",
+    "matiere": "N2 · Cuir",
+    "armures": [
+     "N2"
+    ],
+    "niveau": 2,
+    "partie": "jambes",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "river",
+    "id": "piece:river-n2-jambes:t1",
+    "glb": "assets/pieces/river/n2-jambes.glb",
+    "fichier": "n2-jambes.glb",
+    "taille": "10,8 Mo",
+    "rendu": "assets/pieces/river/n2-jambes_rendu.webp",
+    "planche": "assets/pieces/river/n2-jambes_planche.webp",
+    "video": "assets/pieces/river/n2-jambes.mp4"
+   },
+   {
+    "emplacement": "tete",
+    "slug": "n2-tete",
+    "nom": "Coiffe N2 cuir",
+    "matiere": "N2 · Cuir",
+    "armures": [
+     "N2"
+    ],
+    "niveau": 2,
+    "partie": "tete",
+    "valide": "2026-12-06",
+    "version": "t2",
+    "faction": "river",
+    "id": "piece:river-n2-tete:t2",
+    "glb": "assets/pieces/river/n2-tete.glb",
+    "fichier": "n2-tete.glb",
+    "taille": "11,3 Mo",
+    "rendu": "assets/pieces/river/n2-tete_rendu.webp",
+    "planche": "assets/pieces/river/n2-tete_planche.webp",
+    "video": "assets/pieces/river/n2-tete.mp4"
+   },
+   {
+    "emplacement": "torse",
+    "slug": "n2-torse",
+    "nom": "Torse N2 cuir",
+    "matiere": "N2 · Cuir",
+    "armures": [
+     "N2"
+    ],
+    "niveau": 2,
+    "partie": "torse",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "river",
+    "id": "piece:river-n2-torse:t1",
+    "glb": "assets/pieces/river/n2-torse.glb",
+    "fichier": "n2-torse.glb",
+    "taille": "3,8 Mo",
+    "rendu": "assets/pieces/river/n2-torse_rendu.webp",
+    "planche": "assets/pieces/river/n2-torse_planche.webp",
+    "video": "assets/pieces/river/n2-torse.mp4"
+   },
+   {
+    "emplacement": "pieds",
+    "slug": "n3-bottes",
+    "nom": "Bottes N3 cuir renforcé",
+    "matiere": "N3 · Cuir renforcé",
+    "armures": [
+     "N3"
+    ],
+    "niveau": 3,
+    "partie": "bottes",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "river",
+    "id": "piece:river-n3-bottes:t1",
+    "glb": "assets/pieces/river/n3-bottes.glb",
+    "fichier": "n3-bottes.glb",
+    "taille": "3,6 Mo",
+    "rendu": "assets/pieces/river/n3-bottes_rendu.webp",
+    "planche": "assets/pieces/river/n3-bottes_planche.webp",
+    "video": "assets/pieces/river/n3-bottes.mp4"
+   },
+   {
+    "emplacement": "bras",
+    "slug": "n3-bras",
+    "nom": "Bras N3 cuir renforcé",
+    "matiere": "N3 · Cuir renforcé",
+    "armures": [
+     "N3"
+    ],
+    "niveau": 3,
+    "partie": "bras",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "river",
+    "id": "piece:river-n3-bras:t1",
+    "glb": "assets/pieces/river/n3-bras.glb",
+    "fichier": "n3-bras.glb",
+    "taille": "3,5 Mo",
+    "rendu": "assets/pieces/river/n3-bras_rendu.webp",
+    "planche": "assets/pieces/river/n3-bras_planche.webp",
+    "video": "assets/pieces/river/n3-bras.mp4"
+   },
+   {
+    "emplacement": "mains",
+    "slug": "n3-gants",
+    "nom": "Gants N3 cuir renforcé",
+    "matiere": "N3 · Cuir renforcé",
+    "armures": [
+     "N3"
+    ],
+    "niveau": 3,
+    "partie": "gants",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "river",
+    "id": "piece:river-n3-gants:t1",
+    "glb": "assets/pieces/river/n3-gants.glb",
+    "fichier": "n3-gants.glb",
+    "taille": "1,1 Mo",
+    "rendu": "assets/pieces/river/n3-gants_rendu.webp",
+    "planche": "assets/pieces/river/n3-gants_planche.webp",
+    "video": "assets/pieces/river/n3-gants.mp4"
+   },
+   {
+    "emplacement": "jambes",
+    "slug": "n3-jambes",
+    "nom": "Jambes N3 cuir renforcé",
+    "matiere": "N3 · Cuir renforcé",
+    "armures": [
+     "N3"
+    ],
+    "niveau": 3,
+    "partie": "jambes",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "river",
+    "id": "piece:river-n3-jambes:t1",
+    "glb": "assets/pieces/river/n3-jambes.glb",
+    "fichier": "n3-jambes.glb",
+    "taille": "4,7 Mo",
+    "rendu": "assets/pieces/river/n3-jambes_rendu.webp",
+    "planche": "assets/pieces/river/n3-jambes_planche.webp",
+    "video": "assets/pieces/river/n3-jambes.mp4"
+   },
+   {
+    "emplacement": "torse",
+    "slug": "n3-torse",
+    "nom": "Torse N3 cuir renforcé",
+    "matiere": "N3 · Cuir renforcé",
+    "armures": [
+     "N3"
+    ],
+    "niveau": 3,
+    "partie": "torse",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "river",
+    "id": "piece:river-n3-torse:t1",
+    "glb": "assets/pieces/river/n3-torse.glb",
+    "fichier": "n3-torse.glb",
+    "taille": "4,1 Mo",
+    "rendu": "assets/pieces/river/n3-torse_rendu.webp",
+    "planche": "assets/pieces/river/n3-torse_planche.webp",
+    "video": "assets/pieces/river/n3-torse.mp4"
+   },
+   {
+    "emplacement": "pieds",
+    "slug": "n1-bottes",
+    "nom": "Bottes N1 tissu",
+    "matiere": "N1 · Tissu",
+    "armures": [
+     "N1"
+    ],
+    "niveau": 1,
+    "partie": "bottes",
+    "valide": "2026-12-06",
+    "version": "t2",
+    "faction": "burned",
+    "id": "piece:burned-n1-bottes:t2",
+    "glb": "assets/pieces/burned/n1-bottes.glb",
+    "fichier": "n1-bottes.glb",
+    "taille": "1,0 Mo",
+    "rendu": "assets/pieces/burned/n1-bottes_rendu.webp",
+    "planche": "assets/pieces/burned/n1-bottes_planche.webp",
+    "video": "assets/pieces/burned/n1-bottes.mp4"
+   },
+   {
+    "emplacement": "bras",
+    "slug": "n1-bras",
+    "nom": "Bras N1 tissu",
+    "matiere": "N1 · Tissu",
+    "armures": [
+     "N1"
+    ],
+    "niveau": 1,
+    "partie": "bras",
+    "valide": "2026-12-06",
+    "version": "t2",
+    "faction": "burned",
+    "id": "piece:burned-n1-bras:t2",
+    "glb": "assets/pieces/burned/n1-bras.glb",
+    "fichier": "n1-bras.glb",
+    "taille": "0,4 Mo",
+    "rendu": "assets/pieces/burned/n1-bras_rendu.webp",
+    "planche": "assets/pieces/burned/n1-bras_planche.webp",
+    "video": "assets/pieces/burned/n1-bras.mp4"
+   },
+   {
+    "emplacement": "mains",
+    "slug": "n1-gants",
+    "nom": "Gants N1 tissu",
+    "matiere": "N1 · Tissu",
+    "armures": [
+     "N1"
+    ],
+    "niveau": 1,
+    "partie": "gants",
+    "valide": "2026-12-06",
+    "version": "t2",
+    "faction": "burned",
+    "id": "piece:burned-n1-gants:t2",
+    "glb": "assets/pieces/burned/n1-gants.glb",
+    "fichier": "n1-gants.glb",
+    "taille": "0,5 Mo",
+    "rendu": "assets/pieces/burned/n1-gants_rendu.webp",
+    "planche": "assets/pieces/burned/n1-gants_planche.webp",
+    "video": "assets/pieces/burned/n1-gants.mp4"
+   },
+   {
+    "emplacement": "jambes",
+    "slug": "n1-jambes",
+    "nom": "Jambes N1 tissu",
+    "matiere": "N1 · Tissu",
+    "armures": [
+     "N1"
+    ],
+    "niveau": 1,
+    "partie": "jambes",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "burned",
+    "id": "piece:burned-n1-jambes:t1",
+    "glb": "assets/pieces/burned/n1-jambes.glb",
+    "fichier": "n1-jambes.glb",
+    "taille": "0,4 Mo",
+    "rendu": "assets/pieces/burned/n1-jambes_rendu.webp",
+    "planche": "assets/pieces/burned/n1-jambes_planche.webp",
+    "video": "assets/pieces/burned/n1-jambes.mp4"
+   },
+   {
+    "emplacement": "tete",
+    "slug": "n1-tete",
+    "nom": "Coiffe N1 tissu",
+    "matiere": "N1 · Tissu",
+    "armures": [
+     "N1"
+    ],
+    "niveau": 1,
+    "partie": "tete",
+    "valide": "2026-12-06",
+    "version": "t2",
+    "faction": "burned",
+    "id": "piece:burned-n1-tete:t2",
+    "glb": "assets/pieces/burned/n1-tete.glb",
+    "fichier": "n1-tete.glb",
+    "taille": "1,1 Mo",
+    "rendu": "assets/pieces/burned/n1-tete_rendu.webp",
+    "planche": "assets/pieces/burned/n1-tete_planche.webp",
+    "video": "assets/pieces/burned/n1-tete.mp4"
+   },
+   {
+    "emplacement": "torse",
+    "slug": "n1-torse",
+    "nom": "Torse N1 tissu",
+    "matiere": "N1 · Tissu",
+    "armures": [
+     "N1"
+    ],
+    "niveau": 1,
+    "partie": "torse",
+    "valide": "2026-12-06",
+    "version": "t2",
+    "faction": "burned",
+    "id": "piece:burned-n1-torse:t2",
+    "glb": "assets/pieces/burned/n1-torse.glb",
+    "fichier": "n1-torse.glb",
+    "taille": "0,8 Mo",
+    "rendu": "assets/pieces/burned/n1-torse_rendu.webp",
+    "planche": "assets/pieces/burned/n1-torse_planche.webp",
+    "video": "assets/pieces/burned/n1-torse.mp4"
+   },
+   {
+    "emplacement": "pieds",
+    "slug": "n2-bottes",
+    "nom": "Bottes N2 cuir",
+    "matiere": "N2 · Cuir",
+    "armures": [
+     "N2"
+    ],
+    "niveau": 2,
+    "partie": "bottes",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "burned",
+    "id": "piece:burned-n2-bottes:t1",
+    "glb": "assets/pieces/burned/n2-bottes.glb",
+    "fichier": "n2-bottes.glb",
+    "taille": "1,4 Mo",
+    "rendu": "assets/pieces/burned/n2-bottes_rendu.webp",
+    "planche": "assets/pieces/burned/n2-bottes_planche.webp",
+    "video": "assets/pieces/burned/n2-bottes.mp4"
+   },
+   {
+    "emplacement": "bras",
+    "slug": "n2-bras",
+    "nom": "Bras N2 cuir",
+    "matiere": "N2 · Cuir",
+    "armures": [
+     "N2"
+    ],
+    "niveau": 2,
+    "partie": "bras",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "burned",
+    "id": "piece:burned-n2-bras:t1",
+    "glb": "assets/pieces/burned/n2-bras.glb",
+    "fichier": "n2-bras.glb",
+    "taille": "0,3 Mo",
+    "rendu": "assets/pieces/burned/n2-bras_rendu.webp",
+    "planche": "assets/pieces/burned/n2-bras_planche.webp",
+    "video": "assets/pieces/burned/n2-bras.mp4"
+   },
+   {
+    "emplacement": "mains",
+    "slug": "n2-gants",
+    "nom": "Gants N2 cuir",
+    "matiere": "N2 · Cuir",
+    "armures": [
+     "N2"
+    ],
+    "niveau": 2,
+    "partie": "gants",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "burned",
+    "id": "piece:burned-n2-gants:t1",
+    "glb": "assets/pieces/burned/n2-gants.glb",
+    "fichier": "n2-gants.glb",
+    "taille": "0,8 Mo",
+    "rendu": "assets/pieces/burned/n2-gants_rendu.webp",
+    "planche": "assets/pieces/burned/n2-gants_planche.webp",
+    "video": "assets/pieces/burned/n2-gants.mp4"
+   },
+   {
+    "emplacement": "jambes",
+    "slug": "n2-jambes",
+    "nom": "Jambes N2 cuir",
+    "matiere": "N2 · Cuir",
+    "armures": [
+     "N2"
+    ],
+    "niveau": 2,
+    "partie": "jambes",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "burned",
+    "id": "piece:burned-n2-jambes:t1",
+    "glb": "assets/pieces/burned/n2-jambes.glb",
+    "fichier": "n2-jambes.glb",
+    "taille": "1,3 Mo",
+    "rendu": "assets/pieces/burned/n2-jambes_rendu.webp",
+    "planche": "assets/pieces/burned/n2-jambes_planche.webp",
+    "video": "assets/pieces/burned/n2-jambes.mp4"
+   },
+   {
+    "emplacement": "tete",
+    "slug": "n2-tete",
+    "nom": "Coiffe N2 cuir",
+    "matiere": "N2 · Cuir",
+    "armures": [
+     "N2"
+    ],
+    "niveau": 2,
+    "partie": "tete",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "burned",
+    "id": "piece:burned-n2-tete:t1",
+    "glb": "assets/pieces/burned/n2-tete.glb",
+    "fichier": "n2-tete.glb",
+    "taille": "1,0 Mo",
+    "rendu": "assets/pieces/burned/n2-tete_rendu.webp",
+    "planche": "assets/pieces/burned/n2-tete_planche.webp",
+    "video": "assets/pieces/burned/n2-tete.mp4"
+   },
+   {
+    "emplacement": "torse",
+    "slug": "n2-torse",
+    "nom": "Torse N2 cuir",
+    "matiere": "N2 · Cuir",
+    "armures": [
+     "N2"
+    ],
+    "niveau": 2,
+    "partie": "torse",
+    "valide": "2026-12-06",
+    "version": "t1",
+    "faction": "burned",
+    "id": "piece:burned-n2-torse:t1",
+    "glb": "assets/pieces/burned/n2-torse.glb",
+    "fichier": "n2-torse.glb",
+    "taille": "1,7 Mo",
+    "rendu": "assets/pieces/burned/n2-torse_rendu.webp",
+    "planche": "assets/pieces/burned/n2-torse_planche.webp",
+    "video": "assets/pieces/burned/n2-torse.mp4"
+   }
+  ]
  },
  "planches": {
   "house": "assets/img/planche_house.jpg",
