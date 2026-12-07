@@ -73,15 +73,14 @@ td,th{border-bottom:1px solid var(--trait);padding:6px 4px;text-align:left;verti
   <div id="cases"></div>
   <div class="boite" id="tableau"></div>
   <div class="boite">
-    <h3 style="margin-top:0">Envoyer mes choix</h3>
+    <h3 style="margin-top:0">Mes choix</h3>
     <p class="petit" id="resume"></p>
-    <div class="rang">
-      <button class="btn" id="copier">📋 Copier mes choix pour Discord</button>
-    </div>
-    <p class="petit">Appuie sur le bouton, puis colle le texte dans le canal Discord « musique et ambiance sonore ». Tes choix restent aussi gardés sur ce téléphone.</p>
+    <p id="etatEnvoi" class="petit"></p>
+    <div class="rang"><button class="btn" id="enreg">✓ J'ai fini</button><button class="btn clair" id="copier" hidden>📋 Copier mes choix pour Discord</button></div>
   </div>
   <div class="boite" id="ok">C'est copié. Colle-le dans le canal Discord « musique et ambiance sonore ».</div>
   <p class="petit">Les extraits sont des écoutes de travail (Epidemic Sound), pas la version finale du jeu.</p>
+  <p style="text-align:center;margin-top:30px"><a id="admin" class="petit" href="#" target="_blank" rel="noopener" style="color:var(--doux)">Admin (Manu) : voir tous les choix dans le Google Sheet</a></p>
 </main>
 <div id="lecteur">
   <div class="l1"><span class="t" id="lt"></span><button id="m15">−15 s</button><button id="pp">⏸</button><button id="p15">+15 s</button></div>
@@ -96,7 +95,7 @@ try{var m=JSON.parse(localStorage.getItem(CLE)||"null"); if(m) moi=m;}catch(e){}
 var A=document.getElementById("audio");
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function garder(){localStorage.setItem(CLE,JSON.stringify(moi));resume()}
+function garder(){localStorage.setItem(CLE,JSON.stringify(moi));resume();if(D&&D.envoi)plusTard()}
 function piste(id){for(var i=0;i<D.slots.length;i++)for(var j=0;j<D.slots[i].pistes.length;j++)if(D.slots[i].pistes[j].id==id)return D.slots[i].pistes[j];return null}
 function quiAChoisi(slot,pid){var r=[];if(D.montrer===false&&!D.vote)return r;(D.choix||[]).forEach(function(c){if(c.choix[slot]==pid)r.push(c.qui)});return r}
 function rendre(){
@@ -166,6 +165,17 @@ document.addEventListener("input",function(e){
   if(e.target.dataset&&e.target.dataset.a){moi.autre[e.target.dataset.a]=e.target.value;garder()}
 });
 
+var minuteur=null;
+function envoyer(){
+  if(!D.envoi||!moi.qui)return;
+  var col=D.slots.map(function(s){var p=piste(moi.choix[s.id]);return p?p.titre:""});
+  var aut=D.slots.filter(function(s){return moi.autre[s.id]}).map(function(s){return s.faction+" "+s.nom+" : "+moi.autre[s.id]}).join(" | ");
+  $("etatEnvoi").textContent="Enregistrement…";
+  fetch(D.envoi,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({qui:moi.qui,tour:D.tour,colonnes:col,autre:aut})})
+   .then(function(){$("etatEnvoi").textContent="✓ Enregistré automatiquement."},function(){$("etatEnvoi").textContent="Pas de réseau, réessaie avec « J'ai fini »."});
+}
+function plusTard(){clearTimeout(minuteur);minuteur=setTimeout(envoyer,1200)}
+$("enreg").onclick=function(){if(!moi.qui){$("accueil").hidden=false;return}if(D.envoi){envoyer()}else{$("copier").hidden=false;$("copier").click()}};
 $("copier").onclick=function(){
   if(!moi.qui){alert("Écris d'abord ton prénom en haut.");$("qui").focus();return}
   var t=texte(false);
@@ -176,6 +186,8 @@ $("entrer").onclick=function(){var v=$("qui0").value.trim();if(!v){$("qui0").foc
 $("qui0").addEventListener("keydown",function(e){if(e.key=="Enter")$("entrer").click()});
 fetch("musique.json?"+Date.now()).then(function(r){return r.json()}).then(function(d){D=d;
   if(moi.tour!=D.tour){moi.tour=D.tour;if(D.vote){moi.choix={};moi.autre={}}garder()}
+  if(D.admin)$("admin").href=D.admin;else $("admin").style.display="none";
+  if(!D.envoi){$("copier").hidden=false;$("enreg").hidden=true}
   rendre();accueil()});
 </script>
 </body>

@@ -209,5 +209,7 @@
  "choix": [],
  "vote": false,
  "note": "Tour 1 : écoute, choisis une musique par case, et demande d'autres propositions si rien ne te plaît.",
- "montrer": false
+ "montrer": false,
+ "envoi": "",
+ "admin": "https://docs.google.com/spreadsheets/d/17syS_MP27-7Yf-bWn54Qi5TWQ9LSl6AbQcPbVuE0duA/edit"
 }
