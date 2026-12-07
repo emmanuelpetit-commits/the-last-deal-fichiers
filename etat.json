@@ -1,5 +1,5 @@
 {
- "lu": "2026-12-07T02:10:34Z",
+ "lu": "2026-12-07T02:15:00Z",
  "pieces": [
   {
    "id": "burned-n1-bottes",
@@ -759,12 +759,13 @@
    "faction": "river",
    "niveau": 3,
    "partie": "tete",
-   "etat": "a_valider",
+   "etat": "valide",
    "tour": 2,
    "signe": "2026-12-07T01:15:00Z",
    "dessinOk": "2026-12-06T18:18:15.291Z",
    "envoyeLe": "2026-12-06T23:14:23.901Z",
-   "maj": "2026-12-07T01:16:00"
+   "maj": "2026-12-07T02:09:28",
+   "valideLe": "2026-12-07T02:09:28Z"
   },
   {
    "id": "river-n3-torse",
@@ -843,12 +844,12 @@
    "faction": "river",
    "niveau": 4,
    "partie": "torse",
-   "etat": "en_cours",
+   "etat": "a_valider",
    "signe": "2026-12-07T01:15:00Z",
    "dessinOk": "2026-12-06T21:00:00Z",
    "envoyeLe": "2026-12-06T21:00:00Z",
    "maj": "2026-12-07T01:26:00",
-   "tour": 1
+   "tour": 2
   }
  ],
  "familiers": [

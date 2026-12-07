@@ -4627,6 +4627,27 @@ window.DONNEES = {
     "video": "assets/pieces/river/n3-jambes.mp4"
    },
    {
+    "emplacement": "tete",
+    "slug": "n3-tete",
+    "nom": "Coiffe N3 cuir renforcé",
+    "matiere": "N3 · Cuir renforcé",
+    "armures": [
+     "N3"
+    ],
+    "niveau": 3,
+    "partie": "tete",
+    "valide": "2026-12-07",
+    "version": "t2",
+    "faction": "river",
+    "id": "piece:river-n3-tete:t2",
+    "glb": "assets/pieces/river/n3-tete.glb",
+    "fichier": "n3-tete.glb",
+    "taille": "3,9 Mo",
+    "rendu": "assets/pieces/river/n3-tete_rendu.webp",
+    "planche": "assets/pieces/river/n3-tete_planche.webp",
+    "video": "assets/pieces/river/n3-tete.mp4"
+   },
+   {
     "emplacement": "torse",
     "slug": "n3-torse",
     "nom": "Torse N3 cuir renforcé",
