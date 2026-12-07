@@ -1,7 +1,7 @@
 # Annonces Discord de la page d'Aylic (demande d'Emmanuel, 7 déc. 2026)
 # 1) À chaque mise en ligne sur main : annonce dans #annonces.
-# 2) Toutes les 10 min : lit les téléchargements signalés par assets/signal.js (relais ntfy.sh) et les annonce dans le canal lié.
-# Clé nécessaire : secret DISCORD_BOT_TOKEN (Settings > Secrets and variables > Actions). Sans elle, le robot ne fait rien.
+# 2) Toutes les 10 min : lit les téléchargements notés par assets/signal.js (onglet telechargements du tableur caché) et les annonce dans le canal lié.
+# Secrets nécessaires (Settings > Secrets and variables > Actions) : DISCORD_BOT_TOKEN, BACKEND_CODE. Sans eux, le robot ne fait rien.
 name: Annonces Discord
 on:
   push:
@@ -30,6 +30,7 @@ jobs:
       - run: node .github/annonces/annonces.mjs
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          BACKEND_CODE: ${{ secrets.BACKEND_CODE }}
           EVENEMENT: ${{ github.event_name }}
           AVANT: ${{ github.event.before }}
           APRES: ${{ github.sha }}

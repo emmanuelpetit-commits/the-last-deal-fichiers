@@ -6,9 +6,10 @@ import path from "node:path";
 
 const JETON = process.env.DISCORD_BOT_TOKEN;
 const SERVEUR = "1578181516213887048";
-const RELAIS = "https://ntfy.sh/tld-aylic-daaf6771af066999";
+const BACKEND = "https://script.google.com/macros/s/AKfycbyFQ5YPNwOLwYAyQ-OKNrj-G7sPbjjCpOGppbQcjLdenbzUICe6vuV2oW3lbaLjduyd/exec";
+const CODE = process.env.BACKEND_CODE;
 const PAGE = "https://emmanuelpetit-commits.github.io/the-last-deal-fichiers/";
-const CURSEUR = path.join(os.homedir(), "curseur", "ntfy.txt");
+const CURSEUR = path.join(os.homedir(), "curseur", "tableur.txt");
 const API = "https://discord.com/api/v10";
 
 if (!JETON) { console.log("Pas de secret DISCORD_BOT_TOKEN : rien à faire."); process.exit(0); }
@@ -72,31 +73,28 @@ function salonPour(ev) {
   return "annonces";
 }
 async function telechargements() {
-  let depuis = "30m";
-  try { depuis = fs.readFileSync(CURSEUR, "utf8").trim() || depuis; } catch (e) {}
-  const r = await fetch(`${RELAIS}/json?poll=1&since=${encodeURIComponent(depuis)}`);
-  if (!r.ok) return console.log("Relais :", r.status);
-  const msgs = (await r.text()).split("\n").filter(Boolean).map(l => { try { return JSON.parse(l); } catch (e) { return null; } }).filter(m => m && m.event === "message");
+  if (!CODE || !/^https:\/\/script\.google\.com\//.test(BACKEND)) return console.log("Tableur pas branché (URL ou secret BACKEND_CODE manquant).");
+  let depuis = Date.now() - 30 * 60000;
+  try { depuis = Number(fs.readFileSync(CURSEUR, "utf8").trim()) || depuis; } catch (e) {}
+  const r = await fetch(`${BACKEND}?code=${encodeURIComponent(CODE)}&onglet=telechargements`);
+  if (!r.ok) return console.log("Tableur :", r.status);
+  const j = await r.json().catch(() => ({}));
+  const lignes = (j.lignes || []).map(l => ({ ...l, t: Date.parse(l["Reçu le"]) || 0 })).filter(l => l.t > depuis && l.Id).sort((x, y) => x.t - y.t);
   fs.mkdirSync(path.dirname(CURSEUR), { recursive: true });
-  if (!msgs.length) {
-    if (/^\d+m$/.test(depuis)) fs.writeFileSync(CURSEUR, String(Math.floor(Date.now() / 1000) - 60));
-    return console.log("Aucun téléchargement signalé.");
-  }
-  const parSalon = {}, vus = new Set();
-  for (const m of msgs) {
-    let ev; try { ev = JSON.parse(m.message); } catch (e) { continue; }
-    if (!ev || typeof ev.id !== "string" || !ev.id) continue;
-    const qui = propre(ev.qui).slice(0, 30) || "Aylic";
-    const cle = qui + "|" + ev.id; if (vus.has(cle)) continue; vus.add(cle);
-    let nom = propre(ev.nom).slice(0, 140) || propre(ev.id).slice(0, 140);
-    const fac = /(?:^|[\/:-])(house|river|burned)(?:[\/:-]|$)/i.exec((ev.href || "") + " " + ev.id);
-    const FAC = { house: "The House", river: "The River", burned: "The Burned" };
+  if (!lignes.length) { fs.writeFileSync(CURSEUR, String(depuis)); return console.log("Aucun téléchargement nouveau."); }
+  const parSalon = {};
+  const FAC = { house: "The House", river: "The River", burned: "The Burned" };
+  for (const l of lignes) {
+    const ev = { id: String(l.Id), href: String(l.Lien || ""), onglet: String(l.Onglet || "") };
+    const qui = propre(l.Qui).slice(0, 30) || "Aylic";
+    let nom = propre(l.Nom).slice(0, 140) || propre(ev.id).slice(0, 140);
+    const fac = /(?:^|[\/:-])(house|river|burned)(?:[\/:-]|$)/i.exec(ev.href + " " + ev.id);
     if (fac && !/the (house|river|burned)/i.test(nom)) nom = FAC[fac[1].toLowerCase()] + " · " + nom;
     const sal = salonPour(ev);
     (parSalon[sal] = parSalon[sal] || []).push(`⬇️ **${nom}** a été téléchargé par ${qui}`);
   }
   for (const [sal, l] of Object.entries(parSalon)) await poster(sal, l.slice(0, 25).join("\n") + (l.length > 25 ? `\n… et ${l.length - 25} autres` : ""));
-  fs.writeFileSync(CURSEUR, msgs[msgs.length - 1].id);
+  fs.writeFileSync(CURSEUR, String(lignes[lignes.length - 1].t));
 }
 
 await misesEnLigne().catch(e => { console.error(e); process.exitCode = 1; });

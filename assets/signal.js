@@ -1,8 +1,8 @@
-// Signal de téléchargement : au premier téléchargement d'un fichier, envoie {id, nom, qui} au relais ntfy.sh.
-// Le robot GitHub (.github/workflows/annonces.yml) lit ce relais toutes les 10 min et l'annonce sur le Discord du projet.
-// Aucune clé ici : le relais ne fait que recevoir des messages. Laisser le nom vide = rien n'est envoyé.
+// Signal de téléchargement : au premier téléchargement d'un fichier, ajoute une ligne dans l'onglet « telechargements »
+// du tableur caché du projet (script Google, écriture seule). Le robot GitHub (.github/workflows/annonces.yml) le lit
+// toutes les 10 min avec un code secret et l'annonce sur le Discord du projet. Laisser le prénom vide = rien n'est envoyé.
 (function () {
-  const RELAIS = "https://ntfy.sh/tld-aylic-daaf6771af066999";
+  const RELAIS = "https://script.google.com/macros/s/AKfycbyFQ5YPNwOLwYAyQ-OKNrj-G7sPbjjCpOGppbQcjLdenbzUICe6vuV2oW3lbaLjduyd/exec";
   const CLE = "tld-signal-v1";
   let deja = {};
   try { deja = JSON.parse(localStorage.getItem(CLE) || "{}") || {}; } catch (e) { deja = {}; }
@@ -38,12 +38,17 @@
     deja[id] = Date.now();
     try { localStorage.setItem(CLE, JSON.stringify(deja)); } catch (e) {}
     const corps = JSON.stringify({
-      id: id.slice(0, 200),
-      nom: libelle(a).replace(/\s+/g, " ").slice(0, 140),
-      href: (a.getAttribute("href") || "").slice(0, 300),
-      qui: q,
-      onglet: location.hash.slice(1, 40)
+      onglet: "telechargements",
+      cle: ["Id", "Qui"],
+      ligne: {
+        Id: id.slice(0, 200),
+        Nom: libelle(a).replace(/\s+/g, " ").slice(0, 140),
+        Qui: q,
+        Onglet: location.hash.slice(1, 40),
+        Lien: (a.getAttribute("href") || "").slice(0, 300)
+      }
     });
-    try { fetch(RELAIS, { method: "POST", body: corps, keepalive: true, mode: "no-cors" }); } catch (e) {}
+    if (!/^https:\/\/script\.google\.com\//.test(RELAIS)) return;
+    try { fetch(RELAIS, { method: "POST", body: corps, keepalive: true, mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" } }); } catch (e) {}
   }, true);
 })();
