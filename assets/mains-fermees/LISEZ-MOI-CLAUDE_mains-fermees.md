@@ -40,5 +40,5 @@ Décision d'Emmanuel (6 et 7 décembre 2026) : **toute arme est tenue main ferm�
 ## 5. Limites connues (franchise)
 
 - Poings de peau faits pour 3 corps (humain homme, Ramure homme, Fouisseur homme). Les autres corps suivront ; en attendant, prendre le poing du corps le plus proche (même échelle de main).
-- Gants : vus de très près sur le Fouisseur, le manchon du gant dépasse un peu du bras (son poignet est plié dans la garde). Gant River N1 (tricot) : bord rayé à reprendre.
-- Vidéos de contrôle sur la page : gardes deux mains, lances, coups à une main. Les clips à deux armes (`Dual_*`) et au bouclier (`Shield_*`) n'ont pas encore leur nouvelle vidéo.
+- Gants : vus de très près sur le Fouisseur, le manchon du gant dépasse un peu du bras (son poignet est plié dans la garde). Gant River N1 (tricot) refait le 7 décembre (revers rayé propre, fichier `gants/poing_gant-river-N1.glb` remplacé, mêmes réglages).
+- Vidéos de contrôle sur la page : gardes deux mains, lances, coups à une main. Les clips à deux armes (`Dual_*`) et au bouclier (`Shield_*`) ont aussi leur vidéo.

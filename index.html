@@ -533,7 +533,7 @@ function carteArme(o){
     ${ok?`<span class="etat">✓ Téléchargé le ${dateCourte(ok)}</span>`:""}</div>`;
 }
 
-const MF = {id: "mainsfermees:v1", zip: "assets/mains-fermees_paquet-aylic_v1.zip", lisezmoi: "assets/mains-fermees/LISEZ-MOI-CLAUDE_mains-fermees.md", manches: "assets/mains-fermees/LISEZ-MOI-CLAUDE_epaisseur-des-manches.md", video: "assets/mains-fermees/garde-deux-mains_ik_3-corps_v1.mp4"};
+const MF = {id: "mainsfermees:v2", zip: "assets/mains-fermees_paquet-aylic_v2.zip", lisezmoi: "assets/mains-fermees/LISEZ-MOI-CLAUDE_mains-fermees.md", manches: "assets/mains-fermees/LISEZ-MOI-CLAUDE_epaisseur-des-manches.md", video: "assets/mains-fermees/garde-deux-mains_ik_3-corps_v1.mp4"};
 function alerteMainsFermees(court){
   if (court) return `<div class="alerte-pistolets court"><span class="ico">⚠️✊</span><div><b>À lire avant d'intégrer les armes en main.</b> Toute arme est tenue main fermée : la vraie main disparaît et un poing déjà fermé (ou le poing du gant équipé) la remplace. Gardes à deux mains : main gauche posée sur le manche en IK. <a href="${MF.lisezmoi}" target="_blank" rel="noopener">Lisez-moi mains fermées</a></div></div>`;
   const ok = pris[MF.id];
