@@ -14,12 +14,6 @@
      "lq": "01KK5EE6KP4KH0EGH22TDYD6WV"
     },
     {
-     "id": "looking-for-justice",
-     "titre": "Looking for Justice",
-     "info": "western héroïque, fier",
-     "lq": "01KK39MK8YR5E8H54QKAKH6WQY"
-    },
-    {
      "id": "the-foreshadowing",
      "titre": "The Foreshadowing",
      "info": "western sombre, ouverture de film",
@@ -61,6 +55,12 @@
    "couleur": "#2d4f9e",
    "nom": "Terres du royaume",
    "pistes": [
+    {
+     "id": "looking-for-justice",
+     "titre": "Looking for Justice",
+     "info": "western héroïque, fier",
+     "lq": "01KK39MK8YR5E8H54QKAKH6WQY"
+    },
     {
      "id": "eyes-on-the-podium",
      "titre": "Eyes on the Podium",
