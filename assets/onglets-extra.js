@@ -2,7 +2,7 @@
 // Fichier séparé de data.js : construire_donnees.py ne l'écrase pas.
 window.EXTRA = {
   combat: {
-    id: "combat-v12-rapport-1",
+    id: "combat-v13-rapport-3",
     lien: "test-combat/",
     essai: "test-combat/?essai=1",
     rapport: "assets/combat/rapport-test-combat-mobile.pdf",
@@ -11,6 +11,7 @@ window.EXTRA = {
     idCoder: "combat-coder-v1",
     image: "assets/combat/apercu-missions.png",
     versions: [
+      ["v13", "7 déc.", "Toucher à moins de 45 points d'un personnage le cible (une testeuse ratait les corps). Correction : les sorts du 8 contre 8 n'apparaissent plus dans les roues des missions normales. Rapport : 3 testeurs humains (anonymes)."],
       ["v12", "6 déc.", "Bouton 🎯 Cibler dans l'anneau du joystick : ennemi le plus proche, puis le suivant à chaque appui (30 m max). Cadre de cible en bas au milieu, plus gros, bord rouge si ennemi, distance et barre de vie."],
       ["v11", "5 déc.", "8 contre 8 en dernier exercice : 2 tanks, 2 DPS, 2 soutiens, 1 soigneur principal, 1 soigneur-soutien par camp. Le joueur choisit son rôle et ne voit que les sorts de sa classe ; l'IA tient les 7 autres places."],
       ["v10", "5 déc.", "Groupes de 8 (liste en 2 colonnes au-delà de 4). Fenêtre du familier façon DAoC : Attaque, Suis/Reste, Humeur, Viens ici, Va là, Relâcher."],
