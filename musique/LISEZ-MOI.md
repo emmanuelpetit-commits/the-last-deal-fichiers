@@ -4,5 +4,5 @@ Page publique : https://emmanuelpetit-commits.github.io/the-last-deal-fichiers/m
 
 - Les extraits sont lus directement depuis les aperçus Epidemic Sound (aucun fichier audio dans le dépôt).
 - `musique.json` : les cases (slots), les pistes proposées, les choix de chacun (`choix`), le numéro de tour (`tour`) et `vote` (true = on ne montre que les pistes choisies par quelqu'un, pour le revote).
-- Pour ajouter les choix d'une personne : ajouter `{"qui": "Prénom", "choix": {...}}` dans `choix` (le mail contient une ligne CODE: en base64 avec ces données).
+- Pour ajouter les choix d'une personne : ajouter `{"qui": "Prénom", "choix": {...}}` dans `choix` (le texte collé dans Discord contient une ligne CODE: en base64 avec ces données).
 - Pour un nouveau tour : augmenter `tour` (les choix gardés sur les téléphones sont remis à zéro si `vote` est true).

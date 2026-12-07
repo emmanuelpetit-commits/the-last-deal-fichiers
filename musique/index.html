@@ -71,10 +71,9 @@ td,th{border-bottom:1px solid var(--trait);padding:6px 4px;text-align:left;verti
     <h3 style="margin-top:0">Envoyer mes choix</h3>
     <p class="petit" id="resume"></p>
     <div class="rang">
-      <button class="btn" id="mail">✉️ Envoyer par mail</button>
-      <button class="btn clair" id="copier">📋 Copier pour Discord</button>
+      <button class="btn" id="copier">📋 Copier mes choix pour Discord</button>
     </div>
-    <p class="petit">Le mail s'ouvre tout prêt, il suffit d'appuyer sur Envoyer. Tes choix restent aussi gardés sur ce téléphone.</p>
+    <p class="petit">Appuie sur le bouton, puis colle le texte dans le canal Discord « musique et ambiance sonore ». Tes choix restent aussi gardés sur ce téléphone.</p>
   </div>
   <div class="boite" id="ok">C'est copié. Colle-le dans le canal Discord « musique et ambiance sonore ».</div>
   <p class="petit">Les extraits sont des écoutes de travail (Epidemic Sound), pas la version finale du jeu.</p>
@@ -87,7 +86,6 @@ td,th{border-bottom:1px solid var(--trait);padding:6px 4px;text-align:left;verti
 <audio id="audio" preload="none"></audio>
 <script>
 var CDN="https://audiocdn.epidemicsound.com/lqmp3/";
-var MAIL="emmanuel.petit@liberty-rider.com";
 var D=null, CLE="tld-musique-v1", moi={qui:"",choix:{},autre:{}}, enCours=null, tourIdx=-1, tourListe=[];
 try{var m=JSON.parse(localStorage.getItem(CLE)||"null"); if(m) moi=m;}catch(e){}
 var A=document.getElementById("audio");
@@ -166,13 +164,10 @@ document.addEventListener("input",function(e){
   if(e.target.id=="qui"){moi.qui=e.target.value.trim();garder()}
   if(e.target.dataset&&e.target.dataset.a){moi.autre[e.target.dataset.a]=e.target.value;garder()}
 });
-$("mail").onclick=function(){
-  if(!moi.qui){alert("Écris d'abord ton prénom en haut.");$("qui").focus();return}
-  location.href="mailto:"+MAIL+"?subject="+encodeURIComponent("[TLD-MUSIQUE] Choix de "+moi.qui+" (tour "+D.tour+")")+"&body="+encodeURIComponent(texte(false));
-};
+
 $("copier").onclick=function(){
   if(!moi.qui){alert("Écris d'abord ton prénom en haut.");$("qui").focus();return}
-  var t=texte(true);
+  var t=texte(false);
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("ok").style.display="block"},function(){prompt("Copie ce texte :",t)});
 };
 fetch("musique.json?"+Date.now()).then(function(r){return r.json()}).then(function(d){D=d;
