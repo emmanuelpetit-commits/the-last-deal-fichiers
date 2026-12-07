@@ -500,8 +500,8 @@ function tout(){
 function tuileCorps(co, p){
   const nomSexe = co.sexe;
   if (co.etat !== "pret") {
-    const img = co.dessin ? `<img class="dessin" src="${co.dessin}" alt="Dessin ${esc(p.nom)} ${nomSexe}" loading="lazy"><span class="badge-prod">${esc(co.etape||"En cours de production")}</span>` : `<div class="ph-txt"><b>En cours de production</b>Le fichier arrive ici dès qu'il est validé.</div>`;
-    return `<div class="tuile enprod"><div class="vue">${img}<span class="sexe">${nomSexe}</span></div><div class="pied"><span class="fn">${co.code}</span><span class="etat">◌ En cours de production</span></div></div>`;
+    const img = co.dessin ? `<img class="dessin" src="${co.dessin}" alt="Dessin ${esc(p.nom)} ${nomSexe}" loading="lazy"><span class="badge-prod">${esc(co.livre||co.etape||"En cours de production")}</span>` : `<div class="ph-txt"><b>En cours de production</b>Le fichier arrive ici dès qu'il est validé.</div>`;
+    return `<div class="tuile enprod"><div class="vue">${img}<span class="sexe">${nomSexe}</span></div><div class="pied"><span class="fn">${co.code}</span><span class="etat">${co.livre?"✓ Ancienne version chez toi · nouvelle en cours":"◌ En cours de production"}</span></div>${co.livre?`<p class="fn" style="margin:6px 10px">${esc(co.livre)}</p>`:""}</div>`;
   }
   const ok = pris[co.id];
   const seg = co.dessin ? `<div class="seg"><button aria-pressed="false" data-v="dessin">Dessin</button><button aria-pressed="true" data-v="rendu">3D</button></div>` : "";
@@ -652,14 +652,14 @@ function ficheBibli(){
   let h = `<div class="tete"><h1>Bibliothèque de pièces</h1>
     <div class="tags"><span class="tag">${P.length} pièces validées</span><span class="tag">Par faction, puis par emplacement</span></div>
     <div class="planche"><p><b>Une pièce = un objet</b> (chapeau, épaulière, gant long, plastron, veste, pantalon, bottes, ceinture, cape...). Chaque pièce est validée seule par Emmanuel, d'après le dessin validé, puis réutilisée par toutes les armures et toutes les classes qui la portent. Chaque .glb est une pièce seule, skinnée sur le squelette du corps (65 os). Les armures (N1, N2...) qui utilisent la pièce sont indiquées sous son nom. Une pièce apparaît ici dès qu'elle est validée.</p></div>
-    <div class="ancres"><a data-go="gardee">Armure gardée</a>${D.factions.map(f => `<a data-go="bib-${f.id}">${esc(f.nom)}</a>`).join("")}</div>
+    <div class="ancres">${D.armuresPretes.length?'<a data-go="gardee">Armure gardée</a>':""}${D.factions.map(f => `<a data-go="bib-${f.id}">${esc(f.nom)}</a>`).join("")}</div>
   </div>`;
-  h += `<section class="bloc" id="gardee"><h2>Armure gardée telle quelle</h2>`;
+  if (D.armuresPretes.length) h += `<section class="bloc" id="gardee"><h2>Armure gardée telle quelle</h2>`;
   for (const fac of D.factions) {
     const arms = D.armuresPretes.filter(a => a.faction === fac.id).map(a => ({...a, daoc: (fac.armures.find(x => x.niveau === a.niveau) || {}).daoc || ""}));
     if (arms.length) h += `<div class="armures2">${arms.map(a => carteArmure(a, fac)).join("")}</div>`;
   }
-  h += `</section>`;
+  if (D.armuresPretes.length) h += `</section>`;
   for (const fac of D.factions) {
     const pf = P.filter(x => x.faction === fac.id);
     h += `<section class="bloc" id="bib-${fac.id}"><h2>${esc(fac.nom)} · ${pf.length} pièce${pf.length>1?"s":""}</h2>`;
@@ -784,7 +784,7 @@ function ficheEtat(){
   // Corps
   const corps = D.peuples.flatMap(p => p.corps.map(c => ({...c, peuple: p.nom, faction: p.faction})));
   const cp = corps.filter(c => c.etat === "pret");
-  h += `<section class="bloc" id="et-corps"><h2>Corps · ${cp.length} sur ${corps.length}</h2><div class="grille-etat">${D.factions.map(f => `<div class="col"><h3>${esc(f.nom)}</h3>${corps.filter(c => c.faction === f.id).map(c => puce({etat: c.etat === "pret" ? "chez_aylic" : "en_cours", dessinOk: "1"}, c.etat === "pret", c.peuple + " " + c.sexe)).join("")}</div>`).join("")}</div></section>`;
+  h += `<section class="bloc" id="et-corps"><h2>Corps · ${cp.length} sur ${corps.length}</h2><div class="grille-etat">${D.factions.map(f => `<div class="col"><h3>${esc(f.nom)}</h3>${corps.filter(c => c.faction === f.id).map(c => (c.livre ? `<span class="puce e-ok" title="${esc(c.livre)}"><i>✓</i><b>${esc(c.peuple + " " + c.sexe)}</b> Ancienne version chez toi, colosse en cours</span>` : puce({etat: c.etat === "pret" ? "chez_aylic" : "en_cours", dessinOk: "1"}, c.etat === "pret", c.peuple + " " + c.sexe))).join("")}</div>`).join("")}</div></section>`;
   // Armes
   const ar = D.objets, ap = ar.filter(o => o.etat === "pret");
   h += `<section class="bloc" id="et-armes"><h2>Armes et accessoires · ${ap.length} sur ${ar.length}</h2><div class="grille-etat">${D.factions.map(f => `<div class="col"><h3>${esc(f.nom)}</h3>${ar.filter(o => o.faction === f.id).map(o => puce({etat: o.etat === "pret" ? "chez_aylic" : "en_cours", dessinOk: o.vue ? "1" : ""}, o.etat === "pret", o.num + ". " + o.nom) + (o.mainRevolver ? puce({etat: "chez_aylic"}, true, "Main gantée + revolver") : "")).join("")}</div>`).join("")}</div></section>`;

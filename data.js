@@ -453,7 +453,8 @@ window.DONNEES = {
      "id": "corps:B-VDG-M",
      "code": "CORPS-B-VDG-M",
      "sexe": "Homme",
-     "etat": "prod"
+     "etat": "prod",
+     "livre": "Déjà chez toi : version du 4 déc. (avant colosse). Le colosse est en cours."
     },
     {
      "id": "corps:B-VDG-F:colosse",
@@ -3752,28 +3753,7 @@ window.DONNEES = {
    "dessin": "assets/img/arme_burned_17.webp"
   }
  ],
- "armuresPretes": [
-  {
-   "id": "armure:house-5",
-   "faction": "house",
-   "niveau": 5,
-   "nom": "Cuirasse",
-   "palier": 1,
-   "triangles": "23 058",
-   "pieces": "Casque de dragon, cuirasse, canons de bras et cubitières, gantelets d'acier, jambières, solerets. Fichiers gltf séparés avec masques du corps (règle : afficher la pièce, cacher les triangles du masque), sur l'humain homme 10 000 triangles du 1er décembre",
-   "corps": "Humain homme",
-   "glb": "assets/armures/the-house_P1_N5-cuirasse_tout-equipe.glb",
-   "zip": "assets/armures/the-house_P1_N5-cuirasse.zip",
-   "fichier": "the-house_P1_N5-cuirasse.zip",
-   "taille": "11,1 Mo",
-   "tailleGlb": "2,6 Mo",
-   "rendu": "assets/img/3d_armure_house_5.webp",
-   "dessin": "assets/img/armure_house_5.webp",
-   "planche": "assets/img/planche_armure_house_5.webp",
-   "vueNom": "Face et trois quarts",
-   "plancheNom": "Planche : chaque pièce, dessin validé à gauche, 3D à droite"
-  }
- ],
+ "armuresPretes": [],
  "bibli": {
   "emplacements": [
    {
@@ -3826,6 +3806,27 @@ window.DONNEES = {
     "rendu": "assets/pieces/house/n1-bottes_rendu.webp",
     "planche": "assets/pieces/house/n1-bottes_planche.webp",
     "video": "assets/pieces/house/n1-bottes.mp4"
+   },
+   {
+    "emplacement": "bras",
+    "slug": "n1-bras",
+    "nom": "Bras N1 tissu",
+    "matiere": "N1 · Tissu",
+    "armures": [
+     "N1"
+    ],
+    "niveau": 1,
+    "partie": "bras",
+    "valide": "2026-12-07",
+    "version": "t4",
+    "faction": "house",
+    "id": "piece:house-n1-bras:t4",
+    "glb": "assets/pieces/house/n1-bras.glb",
+    "fichier": "n1-bras.glb",
+    "taille": "0,9 Mo",
+    "rendu": "assets/pieces/house/n1-bras_rendu.webp",
+    "planche": "assets/pieces/house/n1-bras_planche.webp",
+    "video": "assets/pieces/house/n1-bras.mp4"
    },
    {
     "emplacement": "mains",
@@ -4522,6 +4523,111 @@ window.DONNEES = {
    },
    {
     "emplacement": "pieds",
+    "slug": "n4-bottes",
+    "nom": "Bottes N4 écailles",
+    "matiere": "N4 · Écailles",
+    "armures": [
+     "N4"
+    ],
+    "niveau": 4,
+    "partie": "bottes",
+    "valide": "2026-12-07",
+    "version": "t1",
+    "faction": "river",
+    "id": "piece:river-n4-bottes:t1",
+    "glb": "assets/pieces/river/n4-bottes.glb",
+    "fichier": "n4-bottes.glb",
+    "taille": "1,3 Mo",
+    "rendu": "assets/pieces/river/n4-bottes_rendu.webp",
+    "planche": "assets/pieces/river/n4-bottes_planche.webp",
+    "video": "assets/pieces/river/n4-bottes.mp4"
+   },
+   {
+    "emplacement": "bras",
+    "slug": "n4-bras",
+    "nom": "Bras N4 écailles",
+    "matiere": "N4 · Écailles",
+    "armures": [
+     "N4"
+    ],
+    "niveau": 4,
+    "partie": "bras",
+    "valide": "2026-12-07",
+    "version": "t1",
+    "faction": "river",
+    "id": "piece:river-n4-bras:t1",
+    "glb": "assets/pieces/river/n4-bras.glb",
+    "fichier": "n4-bras.glb",
+    "taille": "1,1 Mo",
+    "rendu": "assets/pieces/river/n4-bras_rendu.webp",
+    "planche": "assets/pieces/river/n4-bras_planche.webp",
+    "video": "assets/pieces/river/n4-bras.mp4"
+   },
+   {
+    "emplacement": "mains",
+    "slug": "n4-gants",
+    "nom": "Gants N4 écailles",
+    "matiere": "N4 · Écailles",
+    "armures": [
+     "N4"
+    ],
+    "niveau": 4,
+    "partie": "gants",
+    "valide": "2026-12-07",
+    "version": "t1",
+    "faction": "river",
+    "id": "piece:river-n4-gants:t1",
+    "glb": "assets/pieces/river/n4-gants.glb",
+    "fichier": "n4-gants.glb",
+    "taille": "0,6 Mo",
+    "rendu": "assets/pieces/river/n4-gants_rendu.webp",
+    "planche": "assets/pieces/river/n4-gants_planche.webp",
+    "video": "assets/pieces/river/n4-gants.mp4"
+   },
+   {
+    "emplacement": "jambes",
+    "slug": "n4-jambes",
+    "nom": "Jambes N4 écailles",
+    "matiere": "N4 · Écailles",
+    "armures": [
+     "N4"
+    ],
+    "niveau": 4,
+    "partie": "jambes",
+    "valide": "2026-12-07",
+    "version": "t1",
+    "faction": "river",
+    "id": "piece:river-n4-jambes:t1",
+    "glb": "assets/pieces/river/n4-jambes.glb",
+    "fichier": "n4-jambes.glb",
+    "taille": "1,9 Mo",
+    "rendu": "assets/pieces/river/n4-jambes_rendu.webp",
+    "planche": "assets/pieces/river/n4-jambes_planche.webp",
+    "video": "assets/pieces/river/n4-jambes.mp4"
+   },
+   {
+    "emplacement": "tete",
+    "slug": "n4-tete",
+    "nom": "Coiffe N4 écailles",
+    "matiere": "N4 · Écailles",
+    "armures": [
+     "N4"
+    ],
+    "niveau": 4,
+    "partie": "tete",
+    "valide": "2026-12-07",
+    "version": "t1",
+    "faction": "river",
+    "id": "piece:river-n4-tete:t1",
+    "glb": "assets/pieces/river/n4-tete.glb",
+    "fichier": "n4-tete.glb",
+    "taille": "1,1 Mo",
+    "rendu": "assets/pieces/river/n4-tete_rendu.webp",
+    "planche": "assets/pieces/river/n4-tete_planche.webp",
+    "video": "assets/pieces/river/n4-tete.mp4"
+   },
+   {
+    "emplacement": "pieds",
     "slug": "n1-bottes",
     "nom": "Bottes N1 tissu",
     "matiere": "N1 · Tissu",
@@ -4771,6 +4877,132 @@ window.DONNEES = {
     "rendu": "assets/pieces/burned/n2-torse_rendu.webp",
     "planche": "assets/pieces/burned/n2-torse_planche.webp",
     "video": "assets/pieces/burned/n2-torse.mp4"
+   },
+   {
+    "emplacement": "pieds",
+    "slug": "n4-bottes",
+    "nom": "Bottes N4 tôle boulonnée",
+    "matiere": "N4 · Tôle boulonnée",
+    "armures": [
+     "N4"
+    ],
+    "niveau": 4,
+    "partie": "bottes",
+    "valide": "2026-12-07",
+    "version": "t1",
+    "faction": "burned",
+    "id": "piece:burned-n4-bottes:t1",
+    "glb": "assets/pieces/burned/n4-bottes.glb",
+    "fichier": "n4-bottes.glb",
+    "taille": "1,0 Mo",
+    "rendu": "assets/pieces/burned/n4-bottes_rendu.webp",
+    "planche": "assets/pieces/burned/n4-bottes_planche.webp",
+    "video": "assets/pieces/burned/n4-bottes.mp4"
+   },
+   {
+    "emplacement": "bras",
+    "slug": "n4-bras",
+    "nom": "Bras N4 tôle boulonnée",
+    "matiere": "N4 · Tôle boulonnée",
+    "armures": [
+     "N4"
+    ],
+    "niveau": 4,
+    "partie": "bras",
+    "valide": "2026-12-07",
+    "version": "t1",
+    "faction": "burned",
+    "id": "piece:burned-n4-bras:t1",
+    "glb": "assets/pieces/burned/n4-bras.glb",
+    "fichier": "n4-bras.glb",
+    "taille": "1,7 Mo",
+    "rendu": "assets/pieces/burned/n4-bras_rendu.webp",
+    "planche": "assets/pieces/burned/n4-bras_planche.webp",
+    "video": "assets/pieces/burned/n4-bras.mp4"
+   },
+   {
+    "emplacement": "mains",
+    "slug": "n4-gants",
+    "nom": "Gants N4 tôle boulonnée",
+    "matiere": "N4 · Tôle boulonnée",
+    "armures": [
+     "N4"
+    ],
+    "niveau": 4,
+    "partie": "gants",
+    "valide": "2026-12-07",
+    "version": "t1",
+    "faction": "burned",
+    "id": "piece:burned-n4-gants:t1",
+    "glb": "assets/pieces/burned/n4-gants.glb",
+    "fichier": "n4-gants.glb",
+    "taille": "1,4 Mo",
+    "rendu": "assets/pieces/burned/n4-gants_rendu.webp",
+    "planche": "assets/pieces/burned/n4-gants_planche.webp",
+    "video": "assets/pieces/burned/n4-gants.mp4"
+   },
+   {
+    "emplacement": "jambes",
+    "slug": "n4-jambes",
+    "nom": "Jambes N4 tôle boulonnée",
+    "matiere": "N4 · Tôle boulonnée",
+    "armures": [
+     "N4"
+    ],
+    "niveau": 4,
+    "partie": "jambes",
+    "valide": "2026-12-07",
+    "version": "t1",
+    "faction": "burned",
+    "id": "piece:burned-n4-jambes:t1",
+    "glb": "assets/pieces/burned/n4-jambes.glb",
+    "fichier": "n4-jambes.glb",
+    "taille": "1,2 Mo",
+    "rendu": "assets/pieces/burned/n4-jambes_rendu.webp",
+    "planche": "assets/pieces/burned/n4-jambes_planche.webp",
+    "video": "assets/pieces/burned/n4-jambes.mp4"
+   },
+   {
+    "emplacement": "tete",
+    "slug": "n4-tete",
+    "nom": "Coiffe N4 tôle boulonnée",
+    "matiere": "N4 · Tôle boulonnée",
+    "armures": [
+     "N4"
+    ],
+    "niveau": 4,
+    "partie": "tete",
+    "valide": "2026-12-07",
+    "version": "t1",
+    "faction": "burned",
+    "id": "piece:burned-n4-tete:t1",
+    "glb": "assets/pieces/burned/n4-tete.glb",
+    "fichier": "n4-tete.glb",
+    "taille": "0,7 Mo",
+    "rendu": "assets/pieces/burned/n4-tete_rendu.webp",
+    "planche": "assets/pieces/burned/n4-tete_planche.webp",
+    "video": "assets/pieces/burned/n4-tete.mp4"
+   },
+   {
+    "emplacement": "torse",
+    "slug": "n4-torse",
+    "nom": "Torse N4 tôle boulonnée",
+    "matiere": "N4 · Tôle boulonnée",
+    "armures": [
+     "N4"
+    ],
+    "niveau": 4,
+    "partie": "torse",
+    "valide": "2026-12-07",
+    "version": "t1",
+    "faction": "burned",
+    "id": "piece:burned-n4-torse:t1",
+    "glb": "assets/pieces/burned/n4-torse.glb",
+    "fichier": "n4-torse.glb",
+    "taille": "2,1 Mo",
+    "rendu": "assets/pieces/burned/n4-torse_rendu.webp",
+    "planche": "assets/pieces/burned/n4-torse_planche.webp",
+    "video": "assets/pieces/burned/n4-torse.mp4"
    }
   ]
  },
