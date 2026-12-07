@@ -4166,6 +4166,132 @@ window.DONNEES = {
    },
    {
     "emplacement": "pieds",
+    "slug": "n4-bottes",
+    "nom": "Bottes N4 plaques rivetées",
+    "matiere": "N4 · Plaques rivetées",
+    "armures": [
+     "N4"
+    ],
+    "niveau": 4,
+    "partie": "bottes",
+    "valide": "2026-12-07",
+    "version": "t1",
+    "faction": "house",
+    "id": "piece:house-n4-bottes:t1",
+    "glb": "assets/pieces/house/n4-bottes.glb",
+    "fichier": "n4-bottes.glb",
+    "taille": "0,9 Mo",
+    "rendu": "assets/pieces/house/n4-bottes_rendu.webp",
+    "planche": "assets/pieces/house/n4-bottes_planche.webp",
+    "video": "assets/pieces/house/n4-bottes.mp4"
+   },
+   {
+    "emplacement": "bras",
+    "slug": "n4-bras",
+    "nom": "Bras N4 plaques rivetées",
+    "matiere": "N4 · Plaques rivetées",
+    "armures": [
+     "N4"
+    ],
+    "niveau": 4,
+    "partie": "bras",
+    "valide": "2026-12-07",
+    "version": "t1",
+    "faction": "house",
+    "id": "piece:house-n4-bras:t1",
+    "glb": "assets/pieces/house/n4-bras.glb",
+    "fichier": "n4-bras.glb",
+    "taille": "1,2 Mo",
+    "rendu": "assets/pieces/house/n4-bras_rendu.webp",
+    "planche": "assets/pieces/house/n4-bras_planche.webp",
+    "video": "assets/pieces/house/n4-bras.mp4"
+   },
+   {
+    "emplacement": "mains",
+    "slug": "n4-gants",
+    "nom": "Gants N4 plaques rivetées",
+    "matiere": "N4 · Plaques rivetées",
+    "armures": [
+     "N4"
+    ],
+    "niveau": 4,
+    "partie": "gants",
+    "valide": "2026-12-07",
+    "version": "t1",
+    "faction": "house",
+    "id": "piece:house-n4-gants:t1",
+    "glb": "assets/pieces/house/n4-gants.glb",
+    "fichier": "n4-gants.glb",
+    "taille": "0,9 Mo",
+    "rendu": "assets/pieces/house/n4-gants_rendu.webp",
+    "planche": "assets/pieces/house/n4-gants_planche.webp",
+    "video": "assets/pieces/house/n4-gants.mp4"
+   },
+   {
+    "emplacement": "jambes",
+    "slug": "n4-jambes",
+    "nom": "Jambes N4 plaques rivetées",
+    "matiere": "N4 · Plaques rivetées",
+    "armures": [
+     "N4"
+    ],
+    "niveau": 4,
+    "partie": "jambes",
+    "valide": "2026-12-07",
+    "version": "t1",
+    "faction": "house",
+    "id": "piece:house-n4-jambes:t1",
+    "glb": "assets/pieces/house/n4-jambes.glb",
+    "fichier": "n4-jambes.glb",
+    "taille": "1,1 Mo",
+    "rendu": "assets/pieces/house/n4-jambes_rendu.webp",
+    "planche": "assets/pieces/house/n4-jambes_planche.webp",
+    "video": "assets/pieces/house/n4-jambes.mp4"
+   },
+   {
+    "emplacement": "tete",
+    "slug": "n4-tete",
+    "nom": "Coiffe N4 plaques rivetées",
+    "matiere": "N4 · Plaques rivetées",
+    "armures": [
+     "N4"
+    ],
+    "niveau": 4,
+    "partie": "tete",
+    "valide": "2026-12-07",
+    "version": "t1",
+    "faction": "house",
+    "id": "piece:house-n4-tete:t1",
+    "glb": "assets/pieces/house/n4-tete.glb",
+    "fichier": "n4-tete.glb",
+    "taille": "0,3 Mo",
+    "rendu": "assets/pieces/house/n4-tete_rendu.webp",
+    "planche": "assets/pieces/house/n4-tete_planche.webp",
+    "video": "assets/pieces/house/n4-tete.mp4"
+   },
+   {
+    "emplacement": "torse",
+    "slug": "n4-torse",
+    "nom": "Torse N4 plaques rivetées",
+    "matiere": "N4 · Plaques rivetées",
+    "armures": [
+     "N4"
+    ],
+    "niveau": 4,
+    "partie": "torse",
+    "valide": "2026-12-07",
+    "version": "t1",
+    "faction": "house",
+    "id": "piece:house-n4-torse:t1",
+    "glb": "assets/pieces/house/n4-torse.glb",
+    "fichier": "n4-torse.glb",
+    "taille": "1,6 Mo",
+    "rendu": "assets/pieces/house/n4-torse_rendu.webp",
+    "planche": "assets/pieces/house/n4-torse_planche.webp",
+    "video": "assets/pieces/house/n4-torse.mp4"
+   },
+   {
+    "emplacement": "pieds",
     "slug": "n1-bottes",
     "nom": "Bottes N1 tissu",
     "matiere": "N1 · Tissu",
@@ -4877,6 +5003,132 @@ window.DONNEES = {
     "rendu": "assets/pieces/burned/n2-torse_rendu.webp",
     "planche": "assets/pieces/burned/n2-torse_planche.webp",
     "video": "assets/pieces/burned/n2-torse.mp4"
+   },
+   {
+    "emplacement": "pieds",
+    "slug": "n3-bottes",
+    "nom": "Bottes N3 cuir clouté",
+    "matiere": "N3 · Cuir clouté",
+    "armures": [
+     "N3"
+    ],
+    "niveau": 3,
+    "partie": "bottes",
+    "valide": "2026-12-07",
+    "version": "t1",
+    "faction": "burned",
+    "id": "piece:burned-n3-bottes:t1",
+    "glb": "assets/pieces/burned/n3-bottes.glb",
+    "fichier": "n3-bottes.glb",
+    "taille": "0,9 Mo",
+    "rendu": "assets/pieces/burned/n3-bottes_rendu.webp",
+    "planche": "assets/pieces/burned/n3-bottes_planche.webp",
+    "video": "assets/pieces/burned/n3-bottes.mp4"
+   },
+   {
+    "emplacement": "bras",
+    "slug": "n3-bras",
+    "nom": "Bras N3 cuir clouté",
+    "matiere": "N3 · Cuir clouté",
+    "armures": [
+     "N3"
+    ],
+    "niveau": 3,
+    "partie": "bras",
+    "valide": "2026-12-07",
+    "version": "t1",
+    "faction": "burned",
+    "id": "piece:burned-n3-bras:t1",
+    "glb": "assets/pieces/burned/n3-bras.glb",
+    "fichier": "n3-bras.glb",
+    "taille": "1,7 Mo",
+    "rendu": "assets/pieces/burned/n3-bras_rendu.webp",
+    "planche": "assets/pieces/burned/n3-bras_planche.webp",
+    "video": "assets/pieces/burned/n3-bras.mp4"
+   },
+   {
+    "emplacement": "mains",
+    "slug": "n3-gants",
+    "nom": "Gants N3 cuir clouté",
+    "matiere": "N3 · Cuir clouté",
+    "armures": [
+     "N3"
+    ],
+    "niveau": 3,
+    "partie": "gants",
+    "valide": "2026-12-07",
+    "version": "t1",
+    "faction": "burned",
+    "id": "piece:burned-n3-gants:t1",
+    "glb": "assets/pieces/burned/n3-gants.glb",
+    "fichier": "n3-gants.glb",
+    "taille": "0,9 Mo",
+    "rendu": "assets/pieces/burned/n3-gants_rendu.webp",
+    "planche": "assets/pieces/burned/n3-gants_planche.webp",
+    "video": "assets/pieces/burned/n3-gants.mp4"
+   },
+   {
+    "emplacement": "jambes",
+    "slug": "n3-jambes",
+    "nom": "Jambes N3 cuir clouté",
+    "matiere": "N3 · Cuir clouté",
+    "armures": [
+     "N3"
+    ],
+    "niveau": 3,
+    "partie": "jambes",
+    "valide": "2026-12-07",
+    "version": "t1",
+    "faction": "burned",
+    "id": "piece:burned-n3-jambes:t1",
+    "glb": "assets/pieces/burned/n3-jambes.glb",
+    "fichier": "n3-jambes.glb",
+    "taille": "2,9 Mo",
+    "rendu": "assets/pieces/burned/n3-jambes_rendu.webp",
+    "planche": "assets/pieces/burned/n3-jambes_planche.webp",
+    "video": "assets/pieces/burned/n3-jambes.mp4"
+   },
+   {
+    "emplacement": "tete",
+    "slug": "n3-tete",
+    "nom": "Coiffe N3 cuir clouté",
+    "matiere": "N3 · Cuir clouté",
+    "armures": [
+     "N3"
+    ],
+    "niveau": 3,
+    "partie": "tete",
+    "valide": "2026-12-07",
+    "version": "t1",
+    "faction": "burned",
+    "id": "piece:burned-n3-tete:t1",
+    "glb": "assets/pieces/burned/n3-tete.glb",
+    "fichier": "n3-tete.glb",
+    "taille": "0,8 Mo",
+    "rendu": "assets/pieces/burned/n3-tete_rendu.webp",
+    "planche": "assets/pieces/burned/n3-tete_planche.webp",
+    "video": "assets/pieces/burned/n3-tete.mp4"
+   },
+   {
+    "emplacement": "torse",
+    "slug": "n3-torse",
+    "nom": "Torse N3 cuir clouté",
+    "matiere": "N3 · Cuir clouté",
+    "armures": [
+     "N3"
+    ],
+    "niveau": 3,
+    "partie": "torse",
+    "valide": "2026-12-07",
+    "version": "t1",
+    "faction": "burned",
+    "id": "piece:burned-n3-torse:t1",
+    "glb": "assets/pieces/burned/n3-torse.glb",
+    "fichier": "n3-torse.glb",
+    "taille": "2,0 Mo",
+    "rendu": "assets/pieces/burned/n3-torse_rendu.webp",
+    "planche": "assets/pieces/burned/n3-torse_planche.webp",
+    "video": "assets/pieces/burned/n3-torse.mp4"
    },
    {
     "emplacement": "pieds",
