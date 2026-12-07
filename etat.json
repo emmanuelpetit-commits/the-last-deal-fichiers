@@ -1021,147 +1021,147 @@
    "faction": "house",
    "niveau": 2,
    "corps": "humain-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "house-N2__ecaille-homme",
    "faction": "house",
    "niveau": 2,
    "corps": "ecaille-homme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "house-N2__ecaille-femme",
    "faction": "house",
    "niveau": 2,
    "corps": "ecaille-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "house-N2__vif-argent-homme",
    "faction": "house",
    "niveau": 2,
    "corps": "vif-argent-homme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "house-N2__vif-argent-femme",
    "faction": "house",
    "niveau": 2,
    "corps": "vif-argent-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "house-N2__fils-de-fer-homme",
    "faction": "house",
    "niveau": 2,
    "corps": "fils-de-fer-homme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "house-N2__fils-de-fer-femme",
    "faction": "house",
    "niveau": 2,
    "corps": "fils-de-fer-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "house-N3__humain-femme",
    "faction": "house",
    "niveau": 3,
    "corps": "humain-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "house-N3__ecaille-homme",
    "faction": "house",
    "niveau": 3,
    "corps": "ecaille-homme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "house-N3__ecaille-femme",
    "faction": "house",
    "niveau": 3,
    "corps": "ecaille-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "house-N3__vif-argent-homme",
    "faction": "house",
    "niveau": 3,
    "corps": "vif-argent-homme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "house-N3__vif-argent-femme",
    "faction": "house",
    "niveau": 3,
    "corps": "vif-argent-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "house-N3__fils-de-fer-homme",
    "faction": "house",
    "niveau": 3,
    "corps": "fils-de-fer-homme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "house-N3__fils-de-fer-femme",
    "faction": "house",
    "niveau": 3,
    "corps": "fils-de-fer-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "house-N4__humain-femme",
    "faction": "house",
    "niveau": 4,
    "corps": "humain-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "house-N4__ecaille-homme",
    "faction": "house",
    "niveau": 4,
    "corps": "ecaille-homme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "house-N4__ecaille-femme",
    "faction": "house",
    "niveau": 4,
    "corps": "ecaille-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "house-N4__vif-argent-homme",
    "faction": "house",
    "niveau": 4,
    "corps": "vif-argent-homme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "house-N4__vif-argent-femme",
    "faction": "house",
    "niveau": 4,
    "corps": "vif-argent-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "house-N4__fils-de-fer-homme",
    "faction": "house",
    "niveau": 4,
    "corps": "fils-de-fer-homme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "house-N4__fils-de-fer-femme",
    "faction": "house",
    "niveau": 4,
    "corps": "fils-de-fer-femme",
-   "etat": "a_faire"
+   "etat": "a_valider"
   },
   {
    "id": "river-N1__humaine-femme",
