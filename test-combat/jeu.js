@@ -1,9 +1,9 @@
 // Cœur du test : personnages, sorts, roues, joystick, caméra, opportunités, déroulé des missions.
-import { initMonde, majCamera, creerCorps, ZoneSol, LigneSol, RectSol, projeter, viser, rendre, redimensionner, M } from './monde.js?v=13';
-import { BOUTONS, SORT, sortsDe as sortsDe0, ROLES, EQUIPE_8 } from './sorts.js?v=13';
-import { T } from './telemetrie.js?v=13';
-import { MISSIONS, FINAL_FORT, GROUPE_8, HUIT_CONTRE_HUIT, CHANGEMENTS } from './missions.js?v=13';
-import * as E from './ecrans.js?v=13';
+import { initMonde, majCamera, creerCorps, ZoneSol, LigneSol, RectSol, projeter, viser, rendre, redimensionner, M } from './monde.js?v=14';
+import { BOUTONS, SORT, sortsDe as sortsDe0, ROLES, EQUIPE_8 } from './sorts.js?v=14';
+import { T } from './telemetrie.js?v=14';
+import { MISSIONS, FINAL_FORT, GROUPE_8, HUIT_CONTRE_HUIT, CHANGEMENTS } from './missions.js?v=14';
+import * as E from './ecrans.js?v=14';
 
 const $ = (s) => document.querySelector(s);
 const PARAMS = new URLSearchParams(location.search);
@@ -1281,7 +1281,7 @@ if (PARAMS.has('essai')) {
 } else {
   E.ecranAccueil({
     ancien: ancien && !ancien.fin && ancien.profil && ancien.profil.prenom ? ancien.profil.prenom : (ancien && ancien.fin ? ancien.profil.prenom + ' (fini)' : null),
-    envoyerAncien: () => { T.s = ancien; T.mail(); },
+    envoyerAncien: async () => { T.s = ancien; const ok = await T.mail(); alert(ok ? 'Envoyé, merci !' : 'Pas de réseau : réessaie plus tard.'); },
     equipe: espaceEquipe,
     demarrer: () => {
       const d = document.documentElement;

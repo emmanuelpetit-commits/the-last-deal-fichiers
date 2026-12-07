@@ -175,10 +175,11 @@ document.addEventListener("input",function(e){
 var minuteur=null;
 function envoyer(){
   if(!D.envoi||!moi.qui)return;
-  var col=D.slots.map(function(s){var p=piste(moi.choix[s.id]);return p?p.titre:""});
-  var aut=D.slots.filter(function(s){return moi.autre[s.id]}).map(function(s){return s.faction+" "+s.nom+" : "+moi.autre[s.id]}).join(" | ");
+  var ligne={"Prénom":moi.qui,"Tour":D.tour};
+  D.slots.forEach(function(s){var p=piste(moi.choix[s.id]);ligne[s.faction+" · "+s.nom]=p?p.titre:""});
+  ligne["Demandes"]=D.slots.filter(function(s){return moi.autre[s.id]}).map(function(s){return s.faction+" "+s.nom+" : "+moi.autre[s.id]}).join(" | ");
   $("etatEnvoi").textContent="Enregistrement…";
-  fetch(D.envoi,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({qui:moi.qui,tour:D.tour,colonnes:col,autre:aut})})
+  fetch(D.envoi,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({onglet:"musique",cle:["Prénom","Tour"],ligne:ligne})})
    .then(function(){$("etatEnvoi").textContent="✓ Enregistré automatiquement."},function(){$("etatEnvoi").textContent="Pas de réseau, réessaie avec « J'ai fini »."});
 }
 function plusTard(){clearTimeout(minuteur);minuteur=setTimeout(envoyer,1200)}

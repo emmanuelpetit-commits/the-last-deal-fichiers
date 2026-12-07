@@ -1,7 +1,7 @@
 // Enregistre tout ce que fait le testeur : touches (position, durée, zone touchée), actions du jeu, réponses.
 // Tout reste dans le téléphone (localStorage) jusqu'à l'export du fichier à la fin.
 
-import { URL_ENVOI } from './config.js?v=13';
+import { URL_ENVOI } from './config.js?v=14';
 const VERSION = 'test-combat v1 (5 déc. 2026)';
 const CLE_COURANTE = 'tld-test-courant';
 
@@ -158,17 +158,11 @@ export const T = {
     ].filter(Boolean).join('\n');
   },
 
+  // Plus de mail : envoi automatique au backend Google ; sans réseau ou sans backend, on partage le fichier.
   async mail() {
-    const p = this.s.profil;
-    const sujet = `[TLD-TEST-COMBAT] ${p.prenom || 'anonyme'}, ${p.age || '?'} ans, ${p.sexe || ''} · ${p.joueur || ''} · ${p.plateforme || ''} · MMORPG : ${p.mmorpg || ''}`;
-    const debut = `Salut,\n\nVoici mes résultats du test de combat de The Last Deal.\n\n${this.resume()}`;
-    const fin = `\n\nÀ bientôt !\n\n--- Données du test (ne rien modifier sous cette ligne) ---\n`;
-    let code = await this.code(false);
-    if (code.length > 30000) code = await this.code(true); // trop long pour un mail : on garde les touches, pas les glissés
-    const corps = debut + fin + code;
-    window.__dernierMail = `mailto:emmanuel.petit@liberty-rider.com?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`;
-    location.href = window.__dernierMail;
-    return code.length;
+    const ok = await this.envoyer();
+    if (!ok) await this.partager();
+    return ok;
   },
 
   // Envoi automatique au script Google (sans réponse lisible : mode no-cors). Renvoie false si pas configuré ou hors ligne.
