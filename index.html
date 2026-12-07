@@ -820,9 +820,9 @@ function ficheEtat(){
     <div class="fn"><b>Nouveau (7 déc.) : chaque armure validée sur l'humain homme est déclinée sur tous les corps de sa faction.</b> Règles pour ton moteur :
     <ul><li>Quand une pièce de tête est portée (chapeau, casque, casquette), la tête redevient une tête d'humain standard : plus de piques ni de crête. Seules les cornes et les ramures restent et dépassent.</li>
     <li>Quand des bottes sont portées, les pieds non standards redeviennent des pieds standards.</li>
-    <li>Chaque déclinaison validée arrivera dans l'onglet Bibliothèque de pièces, avec ses masques (parties du corps à cacher sous chaque pièce).</li></ul></div>`;
+    <li>Chaque déclinaison validée se télécharge ici (bouton ⬇) : un zip avec les 6 pièces portées par ce corps, <code>masques.json</code> (parties du corps à cacher sous chaque pièce), <code>corps_sous_chapeau.glb</code> quand la tête change sous la coiffe, et un LISEZ-MOI.</li></ul></div>`;
     for (const f of D.factions) { const rf = R.filter(x => x.faction === f.id); if (!rf.length) continue;
-      h += `<h3 class="fac-etat">${esc(f.nom)}</h3>` + [1,2,3,4].map(nv => `<div class="niv-etat"><b>N${nv}</b><div class="liste-etat">${rf.filter(x => x.niveau === nv).map(x => puce({etat: x.etat === "a_faire" ? "a_faire" : x.etat, dessinOk: "1"}, x.etat === "valide", NC(x.corps))).join("")}</div></div>`).join(""); }
+      h += `<h3 class="fac-etat">${esc(f.nom)}</h3>` + [1,2,3,4].map(nv => `<div class="niv-etat"><b>N${nv}</b><div class="liste-etat">${rf.filter(x => x.niveau === nv).map(x => x.zip ? `<a class="puce e-page" href="${x.zip}" download title="Pièces, masques et LISEZ-MOI"><i>⬇</i><b>${esc(NC(x.corps))}</b> Télécharger</a> <a href="${x.img}" target="_blank" rel="noopener" class="fn">voir</a>` : puce({etat: x.etat === "a_faire" ? "a_faire" : x.etat, dessinOk: "1"}, false, NC(x.corps))).join("")}</div></div>`).join(""); }
     h += `</section>`;
   }
   // Familiers
