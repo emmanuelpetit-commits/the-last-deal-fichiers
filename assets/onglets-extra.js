@@ -141,3 +141,43 @@ function ficheLowpoly(){
     ${pris["lowpoly:"+p[0]+":proche:v1"]?`<span class="etat">✓ Téléchargé le ${dateCourte(pris["lowpoly:"+p[0]+":proche:v1"])}</span>`:""}</section>`; }).join("")}`;
   brancher();
 }
+
+// ---- Usine à design (10 déc.) : 4 héros par race + classe, à voter. Vote = ligne dans le tableur caché (onglet usine-design),
+// même format que la page de suivi : {id,titre,quand,action:"vote",design,qui,note}. Le vote d'Aylic est aussi gardé dans son navigateur.
+const UD_RELAIS = "https://script.google.com/macros/s/AKfycbyFQ5YPNwOLwYAyQ-OKNrj-G7sPbjjCpOGppbQcjLdenbzUICe6vuV2oW3lbaLjduyd/exec";
+let udF = {faction:"", race:"", classe:""};
+function udVotes(){ try { return JSON.parse(localStorage.getItem("ud-votes-aylic") || "{}") || {}; } catch(e){ return {}; } }
+function udQui(){
+  let q = null; try { q = localStorage.getItem("tld-qui"); } catch(e){}
+  if (!q) { q = (prompt("Qui vote ? (ton prénom)", "Aylic") || "").trim().slice(0,30); if (q) try { localStorage.setItem("tld-qui", q); } catch(e){} }
+  return q;
+}
+function udTitre(c){ return `${c.race}${c.sexe?" "+c.sexe.toLowerCase():""} · ${c.classe}`; }
+function ficheUsine(){
+  const U = window.USINE || {cartes:[]}, V = udVotes();
+  const val = k => [...new Set(U.cartes.map(c => c[k]))].sort();
+  const sel = (k, lib) => `<label style="display:inline-flex;gap:6px;align-items:center;margin:0 10px 6px 0">${lib} <select data-udf="${k}"><option value="">Toutes</option>${val(k).map(v => `<option${udF[k]===v?" selected":""}>${esc(v)}</option>`).join("")}</select></label>`;
+  const C = U.cartes.filter(c => (!udF.faction||c.faction===udF.faction) && (!udF.race||c.race===udF.race) && (!udF.classe||c.classe===udF.classe));
+  $("#fiche").innerHTML = `<div class="tete"><h1>Usine à design · à voter</h1>
+    <div class="tags"><span class="tag" style="background:#f5b301;color:#222">À voter, pas encore validé</span><span class="tag">${U.cartes.length} carte${U.cartes.length>1?"s":""} sur 89 combinaisons</span><span class="tag">Dessins seulement, pas de 3D</span></div>
+    <ul class="regles"><li><b>Le principe</b> : dans le jeu, le joueur choisit sa classe, puis sa race, puis <b>un des 4 héros</b> (2 hommes et 2 femmes). Chaque héros a son nom, son allure et son caractère (plus tard ses compétences et ses skins).</li>
+    <li><b>Ce qu'on te demande</b> : vote pour ton héros préféré sur chaque carte (un vote par carte, tu peux changer). Rien n'est à intégrer pour l'instant : la 3D sera faite seulement sur les héros retenus.</li>
+    <li>Ton vote part dans le tableur du projet. Pour voir tous les votes et écrire un retour : <a href="${U.suivi}" target="_blank" rel="noopener">page de suivi, onglet Usine à design</a> (choisis « Aylic » en haut).</li></ul></div>
+  <section class="bloc"><h2 style="margin-top:0">Filtres</h2>${sel("faction","Faction")}${sel("race","Race")}${sel("classe","Classe")}</section>
+  ${C.length ? C.map(c => `<section class="bloc"><h2>${esc(udTitre(c))} <span class="mini" style="background:#f5b301;color:#222">à voter</span></h2>
+    <div class="tags"><span class="tag">${esc(c.faction)}</span><span class="tag">${esc(c.lot)}</span></div>
+    ${c.note?`<p class="fn">${esc(c.note)}</p>`:""}
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:8px">${c.designs.map(d => { const moi = V[c.id]===d.id; return `<figure style="margin:0;border:2px solid ${moi?"#2e9d5b":"transparent"};border-radius:var(--r);padding:4px">
+      <a href="assets/usine-design/${c.id}/${d.id}.webp" target="_blank" rel="noopener"><img src="assets/usine-design/${c.id}/${d.id}.webp" alt="${esc(d.heros)} : face et dos" loading="lazy" style="width:100%;border-radius:var(--r);background:#fff"></a>
+      <figcaption><b>${esc(d.heros)}</b>${d.sexe?` <small>(${esc(d.sexe.toLowerCase())})</small>`:""}<br><i>« ${esc(d.phrase)} »</i><br><small>${esc(d.legende)}</small></figcaption>
+      <div class="acts" style="margin-top:6px"><button class="btn sm${moi?"":" pri"}" data-udvote="${esc(c.id)}" data-d="${esc(d.id)}">${moi?"✓ Mon vote":"👍 Je vote pour lui"}</button></div></figure>`; }).join("")}${c.enCours?`<figure style="margin:0;border:2px dashed #999;border-radius:var(--r);padding:16px;display:flex;align-items:center;justify-content:center;text-align:center;min-height:160px"><figcaption>✏️ ${esc(c.enCours)}</figcaption></figure>`:""}</div></section>`).join("") : `<section class="bloc"><p>Aucune carte pour ces filtres.</p></section>`}`;
+  document.querySelectorAll("[data-udf]").forEach(s => s.onchange = () => { udF[s.dataset.udf] = s.value; ficheUsine(); });
+  document.querySelectorAll("[data-udvote]").forEach(b => b.onclick = () => {
+    const c = U.cartes.find(x => x.id === b.dataset.udvote), q = udQui(); if (!c || !q) return;
+    const V2 = udVotes(); V2[c.id] = b.dataset.d; try { localStorage.setItem("ud-votes-aylic", JSON.stringify(V2)); } catch(e){}
+    const quand = new Date().toISOString();
+    try { fetch(UD_RELAIS, {method:"POST", mode:"no-cors", keepalive:true, headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body: JSON.stringify({onglet:"usine-design", cle:["id","quand"], ligne:{id:c.id, titre:udTitre(c), quand, action:"vote", design:b.dataset.d, qui:q, note:"depuis la page d'Aylic"}})}).catch(()=>{}); } catch(e){}
+    ficheUsine();
+  });
+}
