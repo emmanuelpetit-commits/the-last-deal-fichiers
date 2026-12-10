@@ -1,6 +1,17 @@
 // Onglets « Test de combat mobile » et « Familiers » (fil Discord, 6 déc. 2026).
 // Fichier séparé de data.js : construire_donnees.py ne l'écrase pas.
 window.EXTRA = {
+  lowpoly: {
+    id: "lowpoly-10dec",
+    banc: "https://claude.ai/artifact/2z58F85DKBDCcNpzPR6Cru?sk=wx6KiJ3y7NPKYiECfPMlDQ",
+    persos: [
+      // [dossier, nom, triangles proche, triangles loin, id Drive, note]
+      ["ramure-kit", "Ramure, style kit (style retenu pour nos races)", "1 994", "1 000", "1gmgukxE9zHZ3_y6jRY-7lgHaRyJetNK7", "Taillée à la serpe, visage peint à plat. C'est elle qui tourne dans le banc d'essai. Défaut connu : à la mort, les bois passent sous le sol."],
+      ["ecaille-kit", "Écaillé, style kit", "1 995", "1 539", "1Guevo9JKr7NafV4ZkJXwT7F6MzmWCNYV", "Même style que la Ramure kit. Défaut connu : à la mort, les cornes et la queue passent sous le sol."],
+      ["ramure-couteau", "Ramure « Couteau »", "1 994", "1 300", "1VibmU9hvNI7hiTEFwH91UBefJiVSLO9l", "Autre style essayé, validé."],
+      ["ramure-figurine", "Ramure « Figurine »", "1 994", "1 214", "1AFoAgha5xU1HluGx23qAmWa0KbFCaI3B", "Style plus simple, validé."]
+    ]
+  },
   combat: {
     id: "combat-v13-rapport-3",
     lien: "test-combat/",
@@ -108,5 +119,24 @@ function ficheFamiliers(){
       <div class="acts"><a class="btn sm pri" href="${F.doc}" download data-pris="${F.id}">⬇ Étude .md</a><a class="btn sm" href="${F.sorts}" download>⬇ Sorts .tsv</a><a class="btn sm" href="${F.modeles}" download>⬇ Modèles .tsv</a></div>
       ${ok?`<span class="etat">✓ Téléchargé le ${dateCourte(ok)}</span>`:""}</div></section>
   <section class="bloc"><h2>Anciennes bases essayées le 5 déc. (remplacées)</h2><img src="${F.planche}" alt="Bases 3D retenues pour les familiers" loading="lazy" style="width:100%;border-radius:var(--r)"></section>`;
+  brancher();
+}
+
+function ficheLowpoly(){
+  const L = EXTRA.lowpoly;
+  $("#fiche").innerHTML = `<div class="tete"><h1>Persos low poly · foule mobile</h1>
+    <div class="tags"><span class="tag">Validés par Emmanuel le 10 déc.</span><span class="tag">${L.persos.length} personnages</span><span class="tag">Environ 2 000 triangles, 9 animations</span></div>
+    <ul class="regles"><li><b>But</b> : savoir si ton moteur tient 400 personnages à l'écran sur téléphone avec des modèles d'environ 2 000 triangles (une version proche et une version de loin, 9 animations chacun).</li>
+    <li><b>Les fichiers</b> (modèles, animations, images de contrôle, LISEZ-MOI) sont sur le Drive, un dossier par personnage.</li></ul></div>
+  <section class="bloc" style="border:3px solid #e0453a;background:rgba(224,69,58,.08)"><h2>📱 Le banc d'essai : à mesurer sur ton téléphone</h2>
+    <ul class="regles"><li>Il affiche la Ramure style kit, 400 personnages par défaut.</li>
+    <li>Ouvre le lien sur ton téléphone, appuie sur « Mesurer 15 s », puis colle le résultat dans le canal #moteur-et-perfs du Discord.</li></ul>
+    <div class="acts"><a class="btn sm pri" href="${L.banc}" target="_blank" rel="noopener">▶ Ouvrir le banc d'essai</a></div></section>
+  ${L.persos.map(p => { const b = "assets/lowpoly/" + p[0] + "/"; return `<section class="bloc"><h2>${esc(p[1])}</h2>
+    <div class="tags"><span class="tag">Proche : ${esc(p[2])} triangles</span><span class="tag">Loin : ${esc(p[3])} triangles</span><span class="tag">9 animations</span></div>
+    <p class="fn">${esc(p[5])}</p>
+    <img src="${b}vues.webp" alt="${esc(p[1])} : vues de tour" loading="lazy" style="width:100%;border-radius:var(--r);margin:8px 0">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><img src="${b}animations.webp" alt="Animations" loading="lazy" style="width:100%;border-radius:var(--r)"><img src="${b}loin.webp" alt="Version de loin" loading="lazy" style="width:100%;border-radius:var(--r)"></div>
+    <div class="acts" style="margin-top:8px"><a class="btn sm pri" href="https://drive.google.com/drive/folders/${p[4]}" target="_blank" rel="noopener" data-pris="lowpoly:${p[0]}:v1">📁 Dossier Drive</a></div></section>`; }).join("")}`;
   brancher();
 }
