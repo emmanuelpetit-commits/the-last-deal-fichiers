@@ -1,11 +1,9 @@
 {
- "version": 1,
+ "version": 2,
  "date": "2026-12-11",
- "statut": "Noms des maisons, des 12 races et des 33 classes VALIDÉS par Emmanuel le 11 déc. 2026. Visuels des races pas encore validés.",
+ "statut": "Noms des maisons, des 12 races et des 33 classes VALIDÉS par Emmanuel le 11 déc. 2026. Visuels des races pas encore validés. Mise à jour v2 (11 déc. 22:50 Paris) : la classe Veilleur (The River) devient Le Protecteur.",
  "regle_pour_le_code": "Les identifiants (id_code) ne changent pas : ce sont ceux déjà utilisés (page de livraison, fichiers). Seuls les noms affichés changent. Les chiffres de chaque race et de chaque classe ne changent pas.",
- "a_trancher": [
-  "Classe Veilleur (The River, num 23) : même nom que la race Les Veilleurs. Nom provisoire, à trancher par Emmanuel."
- ],
+ "a_trancher": [],
  "maisons": [
   {
    "id_code": "house",
@@ -508,9 +506,9 @@
    "num": 23,
    "maison": "river",
    "ancien_nom": "Veilleur",
-   "nouveau_nom": "Veilleur",
-   "change": false,
-   "a_trancher": true,
+   "nouveau_nom": "Le Protecteur",
+   "change": true,
+   "a_trancher": false,
    "role": "Soutien",
    "races_ok": [
     "R-HUM",

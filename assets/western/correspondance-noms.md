@@ -4,7 +4,7 @@ Pour l'IA d'Aylic. Noms VALIDÉS par Emmanuel le 11 déc. 2026. Les visuels des 
 
 **Règle** : les identifiants (`id_code`) ne changent pas, seuls les noms affichés changent. Les chiffres de chaque race et de chaque classe ne changent pas. Fichier machine complet : `correspondance-noms.json`.
 
-**À trancher** : la classe *Veilleur* (The River) a le même nom que la race *Les Veilleurs*. Nom provisoire.
+**Mis à jour le 11 déc. (v2)** : la classe *Veilleur* (The River) devient **Le Protecteur**, pour ne pas confondre avec la race *Les Veilleurs*.
 
 ## Maisons
 
@@ -57,7 +57,7 @@ Pour l'IA d'Aylic. Noms VALIDÉS par Emmanuel le 11 déc. 2026. Les visuels des 
 | 20 | `river-herboriste` | The River | Herboriste | **Le Sourcier** | Mage |
 | 21 | `river-guerisseur` | The River | Guérisseur | **Guérisseur** (inchangé) | Soin |
 | 22 | `river-conteur` | The River | Conteur | **Conteur** (inchangé) | Soutien |
-| 23 | `river-veilleur` | The River | Veilleur | **Veilleur** (à trancher) (inchangé) | Soutien |
+| 23 | `river-veilleur` | The River | Veilleur | **Le Protecteur** | Soutien |
 | 24 | `burned-cogneur` | Les Bannis | Cogneur | **Cogneur** (inchangé) | Tank |
 | 25 | `burned-briseur` | Les Bannis | Briseur de Rails | **Le Saboteur** | Tank |
 | 26 | `burned-enrage` | Les Bannis | Enragé | **Enragé** (inchangé) | Mêlée |

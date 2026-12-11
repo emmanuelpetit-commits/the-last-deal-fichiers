@@ -1,11 +1,11 @@
 // « Où on en est » : les vraies tâches du Western v2, par personne. Mis à jour à la main à chaque changement.
 // [id, qui, tâche, statut, détail] ; CHOIX[id] = boutons de résolution (sinon bouton « Fait ») ; statut : a_decider | a_faire | en_cours | en_pause | a_tester | fait
 window.ETAT_W = {
-  maj: "2026-12-11T21:45:00Z",
-  badge: "13 tâches ouvertes",
+  maj: "2026-12-11T21:52:00Z",
+  badge: "12 tâches ouvertes",
   qui: {emmanuel: "Emmanuel décide", claude: "Claude fabrique", aylic: "Aylic teste"},
   items: [
-    ["veilleur", "emmanuel", "Trancher le doublon « Veilleur »", "a_decider", "La classe Veilleur (The River) et la race Les Veilleurs ont le même nom. Proposition : la classe devient Le Protecteur."],
+    ["veilleur", "emmanuel", "Trancher le doublon « Veilleur »", "fait", "Tranché le 11 déc. : la classe devient Le Protecteur (partout : noms, correspondances, Discord, Trello)."],
     ["races-figees", "emmanuel", "Figer la liste des races", "a_decider", "Tant qu'elle n'est pas figée, les héros par classe restent en pause."],
     ["armures-visuel", "emmanuel", "Choisir le visuel des armures", "a_decider", "Peinture qui change à chaque palier, ou peinture plus une tenue spéciale au palier épique."],
     ["cornes-bois", "emmanuel", "Cornes pour les Gros-Bras, bois pour les Veilleurs ?", "a_decider", "Oui ou non pour chacun, avant de lancer leur 3D."],
