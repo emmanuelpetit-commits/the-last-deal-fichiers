@@ -25,7 +25,7 @@ window.ETAT_W = {
 // "classes" = liste déroulante des 33 classes (window.CLASSES).
 window.ETAT_W.choix = {
   "veilleur": ["La classe devient Le Protecteur", "Garder Veilleur", "Autre nom (écris-le en commentaire)"],
-  "races-figees": ["Je fige la liste des 12 races", "Pas encore, des races vont changer"],
+  "races-figees": ["Je fige la liste des 12 races", ["Pas encore, des races vont changer", "cours"]],
   "armures-visuel": ["Peinture qui change à chaque palier", "Peinture + tenue spéciale au palier épique"],
   "cornes-bois": ["Cornes ET bois", "Cornes seulement (Gros-Bras)", "Bois seulement (Veilleurs)", "Ni cornes ni bois"],
   "classe-apres-cuirassier": "classes"

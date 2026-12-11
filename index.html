@@ -386,11 +386,11 @@ dialog#v3d::backdrop{background:rgba(10,10,10,.6)}
 
 <script src="data.js"></script>
 <script src="assets/usine-design/cartes.js"></script>
-<script src="assets/western/lore.js?v=2212"></script>
-<script src="assets/western/classes.js?v=2212"></script>
-<script src="assets/western/noms.js?v=2212"></script>
-<script src="assets/western/etat-western.js?v=2212"></script>
-<script src="assets/onglets-extra.js?v=2212"></script>
+<script src="assets/western/lore.js?v=2213"></script>
+<script src="assets/western/classes.js?v=2213"></script>
+<script src="assets/western/noms.js?v=2213"></script>
+<script src="assets/western/etat-western.js?v=2213"></script>
+<script src="assets/onglets-extra.js?v=2213"></script>
 <script src="assets/signal.js"></script>
 <script>
 const D = window.DONNEES;
@@ -817,45 +817,83 @@ function resumeEtat(){
 // et reste affichée dans ce navigateur. Claude la reporte ensuite dans assets/western/etat-western.js.
 const RESOL_RELAIS = "https://script.google.com/macros/s/AKfycbyFQ5YPNwOLwYAyQ-OKNrj-G7sPbjjCpOGppbQcjLdenbzUICe6vuV2oW3lbaLjduyd/exec";
 const RESOL_CLE = "tld-resolutions";
-const LIB_W = {a_decider:["À décider","#c99400"], a_faire:["À faire","#888"], en_cours:["En cours","#2f6fd6"], en_pause:["En pause","#9a7fb8"], a_tester:["À tester","#d2691e"], fait:["Fait","#2e9b57"], tranche:["Tranché","#2e9b57"], marque:["Marqué fait","#2e9b57"], note:["Message envoyé","#2f6fd6"]};
+const LIB_W = {a_decider:["À trancher","#c99400"], a_faire:["À faire","#888"], en_cours:["En cours","#2f6fd6"], en_pause:["En pause","#9a7fb8"], a_tester:["À tester","#d2691e"], fait:["Fait","#2e9b57"]};
+const QUI_W = {emmanuel:["Emmanuel","#8a5a00"], claude:["Claude","#3b5bdb"], aylic:["Aylic","#c2410c"]};
 function resolLues(){ try { return JSON.parse(localStorage.getItem(RESOL_CLE) || "{}") || {}; } catch (e) { return {}; } }
 function quiResol(){ let q = ""; try { q = localStorage.getItem("tld-qui") || ""; } catch (e) {} return q || "Emmanuel"; }
 function quandCourt(iso){ try { return new Date(iso).toLocaleString("fr-FR", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}); } catch (e) { return iso; } }
-function ligneEtatW(it){
-  const [id, q, t, st, d] = it, W = window.ETAT_W, C = (W.choix || {})[id], r = resolLues()[id];
-  const stAff = r ? (r.choix === "Fait" ? "marque" : (r.choix ? "tranche" : "note")) : st;
-  const bt = (lib, pri) => `<button class="btn sm${pri?" pri":""}" data-resol="${esc(id)}" data-choix="${esc(lib)}" style="margin:4px 6px 0 0">${esc(lib)}</button>`;
-  let actes = "";
-  if (st !== "fait") {
-    if (C === "classes") {
-      const cl = Object.values(window.CLASSES || {}).flat().filter(x => !/^Cuirassier/.test(x));
-      actes += `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px"><select id="rs-${esc(id)}" style="font-size:15px;padding:6px;max-width:100%"><option value="">Choisir une classe…</option>${cl.map(x => `<option${r && r.choix === x ? " selected" : ""}>${esc(x)}</option>`).join("")}</select><button class="btn sm pri" data-resol="${esc(id)}" data-choix="@select">Valider</button></div>`;
-    } else if (Array.isArray(C)) actes += `<div>${C.map(x => bt(x, r && r.choix === x)).join("")}</div>`;
-    else actes += `<div>${bt("Fait", r && r.choix === "Fait")}</div>`;
-    actes += `<div style="display:flex;gap:6px;margin-top:6px;align-items:flex-end"><textarea id="rn-${esc(id)}" rows="2" placeholder="Ton commentaire (optionnel, envoyé avec ton choix)" style="flex:1;min-width:0;font:inherit;font-size:15px;padding:6px;border-radius:8px;border:1px solid rgba(0,0,0,.25)"></textarea><button class="btn sm" data-resol="${esc(id)}" data-choix="">Envoyer</button></div>`;
-    if (r) actes += `<div style="font-size:13px;color:#2e9b57;margin-top:4px">✓ Envoyé ${esc(quandCourt(r.quand))}${r.choix ? ` : <b>${esc(r.choix)}</b>` : ""}${r.note ? ` · « ${esc(r.note)} »` : ""}. Tu peux changer d'avis : renvoie simplement.</div>`;
+// Les boutons dépendent de la nature de la tâche. Chaque bouton = [libellé, colonne d'arrivée : "done" ou "cours"].
+function boutonsW(it){
+  const [id, q, t, st] = it, C = (window.ETAT_W.choix || {})[id];
+  if (C === "classes") return "classes";
+  if (Array.isArray(C)) return C.map(x => Array.isArray(x) ? x : [x, "done"]);
+  if (st === "a_tester") return [["Ça marche", "done"], ["Il y a un problème", "cours"]];
+  if (st === "a_valider") return [["Valider", "done"], ["À refaire", "cours"]];
+  if (st === "en_pause") return [["Relancer maintenant", "cours"], ["Abandonner", "done"]];
+  if (st === "a_decider") return [["OK, validé", "done"], ["Non", "done"]];
+  if (st === "en_cours") return [["C'est fait", "done"]];
+  return [["C'est fait", "done"], ["Mettre en pause", "cours"]];
+}
+function colonneW(it){
+  const r = resolLues()[it[0]];
+  if (r && r.col) return r.col;
+  if (it[3] === "fait") return "done";
+  if (["en_cours", "en_pause"].includes(it[3])) return "cours";
+  return "todo";
+}
+function carteW(it){
+  const [id, q, t, st, d] = it, r = resolLues()[id], col = colonneW(it), B = boutonsW(it);
+  const tag = r && r.col ? (col === "done" ? ["Tranché", "#2e9b57"] : ["Repris", "#2f6fd6"]) : LIB_W[st] || ["?", "#888"];
+  const chip = (l, c) => `<span class="mini" style="background:${c};color:#fff;white-space:nowrap">${esc(l)}</span>`;
+  let h = `<div data-ligne-w="${esc(id)}" style="background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:12px;padding:10px 12px;margin:8px 0${col === "done" ? ";opacity:.75" : ""}">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px">${chip(QUI_W[q][0], QUI_W[q][1])}${chip(tag[0], tag[1])}</div>
+    <b>${esc(t)}</b><div style="opacity:.8;font-size:14px;line-height:1.4">${esc(d)}</div>`;
+  if (r) h += `<div style="font-size:13px;color:#2e7d4f;margin-top:4px">✓ ${esc(quandCourt(r.quand))}${r.choix ? ` : <b>${esc(r.choix)}</b>` : ""}${r.note ? ` · « ${esc(r.note)} »` : ""}</div>`;
+  if (col === "done") {
+    if (r && r.col) h += `<button class="btn sm" data-resol="${esc(id)}" data-choix="@annuler" style="margin-top:6px">Annuler</button>`;
+    return h + `</div>`;
   }
-  return `<div data-ligne-w="${esc(id)}" style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.08)${st==="fait"?";opacity:.6":""}"><span class="mini" style="background:${LIB_W[stAff][1]};color:#fff;white-space:nowrap;flex:none">${LIB_W[stAff][0]}</span><div style="flex:1;min-width:0"><b>${esc(t)}</b><div style="opacity:.8;font-size:14px;line-height:1.4">${esc(d)}</div>${actes}</div></div>`;
+  if (B === "classes") {
+    const cl = Object.values(window.CLASSES || {}).flat().filter(x => !/^Cuirassier/.test(x));
+    h += `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px"><select id="rs-${esc(id)}" style="font-size:15px;padding:8px;max-width:100%;border-radius:8px"><option value="">Choisir une classe…</option>${cl.map(x => `<option>${esc(x)}</option>`).join("")}</select><button class="btn sm pri" data-resol="${esc(id)}" data-choix="@select" data-col="done">Trancher</button></div>`;
+  } else h += `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${B.map(([l, c], i) => `<button class="btn sm${i === 0 ? " pri" : ""}" data-resol="${esc(id)}" data-choix="${esc(l)}" data-col="${c}">${esc(l)}</button>`).join("")}</div>`;
+  h += `<div style="display:flex;gap:6px;margin-top:8px;align-items:flex-end"><textarea id="rn-${esc(id)}" rows="1" placeholder="Commentaire (optionnel)" style="flex:1;min-width:0;font:inherit;font-size:15px;padding:6px 8px;border-radius:8px;border:1px solid rgba(0,0,0,.25)"></textarea><button class="btn sm" data-resol="${esc(id)}" data-choix="" data-col="">Envoyer</button></div>`;
+  return h + `</div>`;
 }
-function envoyerResol(id, choix){
+function envoyerResol(id, choix, colCible){
   const W = window.ETAT_W, it = W.items.find(x => x[0] === id); if (!it) return;
-  if (choix === "@select") { const sel = document.getElementById("rs-" + id); choix = sel ? sel.value : ""; if (!choix) { sel && sel.focus(); return; } }
-  const ta = document.getElementById("rn-" + id), note = ta ? ta.value.trim().slice(0, 1000) : "";
-  if (!choix && !note) { ta && ta.focus(); return; }
-  const quand = new Date().toISOString(), qui = quiResol();
-  const r = resolLues(); r[id] = {choix, note, quand}; try { localStorage.setItem(RESOL_CLE, JSON.stringify(r)); } catch (e) {}
-  const corps = JSON.stringify({onglet: "decisions", cle: ["Id", "Quand"], ligne: {Id: id, Tache: it[2], Pour: it[1], Choix: choix, Note: note, Qui: qui, Quand: quand}});
-  try { fetch(RESOL_RELAIS, {method: "POST", body: corps, keepalive: true, mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"}}); } catch (e) {}
-  const el = document.querySelector(`[data-ligne-w="${id}"]`); if (el) el.outerHTML = ligneEtatW(it);
+  const r = resolLues();
+  if (choix === "@annuler") { delete r[id]; choix = "Annulé"; colCible = ""; }
+  else {
+    if (choix === "@select") { const sel = document.getElementById("rs-" + id); choix = sel ? sel.value : ""; if (!choix) { sel && sel.focus(); return; } }
+    const ta = document.getElementById("rn-" + id), note = ta ? ta.value.trim().slice(0, 1000) : "";
+    if (!choix && !note) { ta && ta.focus(); return; }
+    const avant = r[id] || {};
+    r[id] = {choix: choix || avant.choix || "", note, quand: new Date().toISOString(), col: colCible || avant.col || ""};
+    if (!r[id].col && !r[id].choix) r[id].col = "";
+  }
+  try { localStorage.setItem(RESOL_CLE, JSON.stringify(r)); } catch (e) {}
+  const x = r[id] || {};
+  const corps = JSON.stringify({onglet: "decisions", cle: ["Id", "Quand"], ligne: {Id: id, Tache: it[2], Pour: it[1], Choix: choix, Note: x.note || "", Colonne: x.col || "", Qui: quiResol(), Quand: new Date().toISOString()}});
+  try { fetch(RESOL_RELAIS, {method: "POST", body: corps, keepalive: true, mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"}}).catch(() => {}); } catch (e) {}
+  const el = document.getElementById("et-western"); if (el) el.outerHTML = blocEtatWestern();
 }
-document.addEventListener("click", e => { const b = e.target && e.target.closest && e.target.closest("[data-resol]"); if (!b) return; e.preventDefault(); envoyerResol(b.dataset.resol, b.dataset.choix); });
+document.addEventListener("click", e => { const b = e.target && e.target.closest && e.target.closest("[data-resol]"); if (!b) return; e.preventDefault(); envoyerResol(b.dataset.resol, b.dataset.choix, b.dataset.col); });
 
 function blocEtatWestern(){
   const W = window.ETAT_W; if (!W) return "";
-  const ouvert = W.items.filter(x => x[3] !== "fait").length;
-  return `<section class="bloc" id="et-western"><h2>🤠 Western v2 · les tâches en cours</h2>
-    <p class="fn">Mis à jour ${ilYa(W.maj)}. ${ouvert} tâches ouvertes. Tranche directement ici : chaque bouton envoie ta réponse à Claude, qui met tout à jour (page, Discord, Trello).</p>
-    ${Object.keys(W.qui).map(q => { const l = W.items.filter(x => x[1] === q); return l.length ? `<h3 style="margin:14px 0 2px">${esc(W.qui[q])} (${l.filter(x => x[3] !== "fait").length})</h3>${l.map(ligneEtatW).join("")}` : ""; }).join("")}</section>`;
+  const COLS = [["todo", "📋 À faire / à trancher"], ["cours", "⏳ En cours / en pause"], ["done", "✅ Done"]];
+  const ordre = {emmanuel: 0, aylic: 1, claude: 2};
+  const par = {todo: [], cours: [], done: []};
+  W.items.forEach(it => par[colonneW(it)].push(it));
+  Object.values(par).forEach(l => l.sort((a, b) => ordre[a[1]] - ordre[b[1]]));
+  const col = ([k, nom]) => k === "done"
+    ? `<details class="kb-col" style="flex:1;min-width:0"${par.done.length <= 3 ? " open" : ""}><summary style="cursor:pointer"><h3 style="display:inline;margin:0">${nom} (${par.done.length})</h3></summary>${par.done.map(carteW).join("")}</details>`
+    : `<div class="kb-col" style="flex:1;min-width:0"><h3 style="margin:6px 0">${nom} (${par[k].length})</h3>${par[k].map(carteW).join("") || '<p class="fn">Rien ici.</p>'}</div>`;
+  return `<section class="bloc" id="et-western"><h2>🤠 Western v2 · tableau des tâches</h2>
+    <p class="fn">Mis à jour ${ilYa(W.maj)}. Les boutons de chaque carte dépendent de la tâche : un bouton par option pour trancher, « Ça marche / Problème » pour un test, « C'est fait » pour une tâche à faire. Une tâche tranchée ou faite passe tout de suite dans Done, et ta réponse part à Claude, qui met à jour la page, Discord et Trello.</p>
+    <style>.kb{display:flex;gap:14px;align-items:flex-start}@media (max-width:820px){.kb{flex-direction:column;gap:6px}.kb .kb-col{width:100%}}</style>
+    <div class="kb">${COLS.map(col).join("")}</div></section>`;
 }
 
 function ficheEtat(){
