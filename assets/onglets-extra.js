@@ -1,6 +1,15 @@
 // Onglets « Test de combat mobile » et « Familiers » (fil Discord, 6 déc. 2026).
 // Fichier séparé de data.js : construire_donnees.py ne l'écrase pas.
 window.EXTRA = {
+  western: {
+    id: "western-11dec",
+    drive: "14sDrfiaua8T3nFDNQF6FcSe_e76vUhBa",
+    persos: [
+      // {k, nom, tri, drive, glb, note}
+      {k:"sasquatch-trappeur", nom:"Sasquatch trappeur (essai de race)", tri:"2 110", drive:"1-EaL056DlAabi9Qv_MfBCNgbliEbXvdw", glb:"sasquatch_trappeur_jeu.glb",
+       note:"Tenue choisie par Emmanuel parmi 3 (trappeur, hors-la-loi, ranch). Pose en T, une texture, sans squelette ni animation pour l'instant. Le modèle regarde vers +X : tourne-le de -90° autour de Y."}
+    ]
+  },
   lowpoly: {
     id: "lowpoly-10dec",
     banc: "https://claude.ai/artifact/2z58F85DKBDCcNpzPR6Cru?sk=wx6KiJ3y7NPKYiECfPMlDQ",
@@ -119,6 +128,25 @@ function ficheFamiliers(){
       <div class="acts"><a class="btn sm pri" href="${F.doc}" download data-pris="${F.id}">⬇ Étude .md</a><a class="btn sm" href="${F.sorts}" download>⬇ Sorts .tsv</a><a class="btn sm" href="${F.modeles}" download>⬇ Modèles .tsv</a></div>
       ${ok?`<span class="etat">✓ Téléchargé le ${dateCourte(ok)}</span>`:""}</div></section>
   <section class="bloc"><h2>Anciennes bases essayées le 5 déc. (remplacées)</h2><img src="${F.planche}" alt="Bases 3D retenues pour les familiers" loading="lazy" style="width:100%;border-radius:var(--r)"></section>`;
+  brancher();
+}
+
+function ficheWestern(){
+  const W = EXTRA.western;
+  $("#fiche").innerHTML = `<div class="tete"><h1>Western v2 · races en essai</h1>
+    <div class="tags"><span class="tag">Nouvelle direction du 11 déc.</span><span class="tag">Base : packs Synty</span><span class="tag">Races pas encore figées</span></div>
+    <ul class="regles"><li><b>La direction</b> : on reste western. L'apparence des races vient des packs Synty (recoloration et accessoires cowboy). La liste des races n'est pas figée : ce que tu vois ici, ce sont des essais.</li>
+    <li><b>Ce qu'on te demande</b> : est-ce que ce style et ce poids tournent bien dans ton moteur, à côté des persos des packs ? Est-ce qu'il reste lisible de loin, dans une foule ? Mets tes mesures et ton avis dans #races-en-cours-de-choix sur Discord.</li>
+    <li><b>Pour ton IA</b> : chaque perso a un LISEZ-MOI (format, orientation, ce qui manque).</li></ul>
+    <div class="acts"><a class="btn sm" href="https://drive.google.com/drive/folders/${W.drive}" target="_blank" rel="noopener">📁 Dossier Drive Western v2</a></div></div>
+  ${W.persos.map(p => { const b = "assets/western/" + p.k + "/"; const id = "western:" + p.k + ":v1"; return `<section class="bloc"><h2>${esc(p.nom)}</h2>
+    <div class="tags"><span class="tag">${esc(p.tri)} triangles</span><span class="tag">Sans squelette ni animation (à venir)</span><span class="tag">Statut : à tester</span></div>
+    <p class="fn">${esc(p.note)}</p>
+    <img src="${b}rendu.webp" alt="${esc(p.nom)} : face, 3/4, dos, visage" loading="lazy" style="width:100%;border-radius:var(--r);margin:8px 0">
+    <p class="fn">Rendu de la version très détaillée (vitrine, pas pour le jeu). Le fichier à tester est la version jeu ci-dessous.</p>
+    <details><summary>Les 3 tenues essayées</summary><img src="${b}planche.webp" alt="3 tenues essayées" loading="lazy" style="width:100%;border-radius:var(--r);margin-top:8px"></details>
+    <div class="acts" style="margin-top:8px"><a class="btn sm pri" href="${b}${p.glb}" download data-pris="${id}">⬇ Modèle jeu .glb (${esc(p.tri)} tri)</a><a class="btn sm pri" href="${b}LISEZ-MOI-IA_sasquatch-trappeur.md" download>⬇ LISEZ-MOI pour ton IA</a><button class="btn sm" data-3d="${b}${p.glb}" data-t="${esc(p.nom)}">Voir en 3D</button><a class="btn sm" href="https://drive.google.com/drive/folders/${p.drive}" target="_blank" rel="noopener">📁 Dossier Drive</a></div>
+    ${pris[id]?`<span class="etat">✓ Téléchargé le ${dateCourte(pris[id])}</span>`:""}</section>`; }).join("")}`;
   brancher();
 }
 
