@@ -6,8 +6,8 @@ window.EXTRA = {
     drive: "14sDrfiaua8T3nFDNQF6FcSe_e76vUhBa",
     persos: [
       // {k, nom, tri, drive, glb, note}
-      {k:"sasquatch-trappeur", nom:"Sasquatch trappeur (essai de race)", tri:"2 110", drive:"1-EaL056DlAabi9Qv_MfBCNgbliEbXvdw", glb:"sasquatch_trappeur_jeu.glb",
-       note:"Tenue choisie par Emmanuel parmi 3 (trappeur, hors-la-loi, ranch). Pose en T, une texture, sans squelette ni animation pour l'instant. Le modèle regarde vers +X : tourne-le de -90° autour de Y."}
+      {k:"sasquatch-trappeur", nom:"Sasquatch trappeur (essai de race)", tri:"2 110", drive:"1-EaL056DlAabi9Qv_MfBCNgbliEbXvdw", glb:"sasquatch_trappeur_jeu_anime.glb", v:"v2", anim:"8 animations",
+       note:"Tenue choisie par Emmanuel parmi 3 (trappeur, hors-la-loi, ranch). Maintenant animé : squelette de 65 os (noms Mixamo), 8 animations sur place, regarde vers +Z, 1,75 m, prêt pour le moteur. Défauts connus : le tir est un tir à genou façon fusil, l'attente dure 15 s, pas de parade."}
     ]
   },
   lowpoly: {
@@ -139,8 +139,8 @@ function ficheWestern(){
     <li><b>Ce qu'on te demande</b> : est-ce que ce style et ce poids tournent bien dans ton moteur, à côté des persos des packs ? Est-ce qu'il reste lisible de loin, dans une foule ? Mets tes mesures et ton avis dans #races-en-cours-de-choix sur Discord.</li>
     <li><b>Pour ton IA</b> : chaque perso a un LISEZ-MOI (format, orientation, ce qui manque).</li></ul>
     <div class="acts"><a class="btn sm" href="https://drive.google.com/drive/folders/${W.drive}" target="_blank" rel="noopener">📁 Dossier Drive Western v2</a></div></div>
-  ${W.persos.map(p => { const b = "assets/western/" + p.k + "/"; const id = "western:" + p.k + ":v1"; return `<section class="bloc"><h2>${esc(p.nom)}</h2>
-    <div class="tags"><span class="tag">${esc(p.tri)} triangles</span><span class="tag">Sans squelette ni animation (à venir)</span><span class="tag">Statut : à tester</span></div>
+  ${W.persos.map(p => { const b = "assets/western/" + p.k + "/"; const id = "western:" + p.k + ":" + (p.v||"v1"); return `<section class="bloc"><h2>${esc(p.nom)}</h2>
+    <div class="tags"><span class="tag">${esc(p.tri)} triangles</span><span class="tag">${esc(p.anim||"Sans animation")}</span><span class="tag">Statut : à tester</span></div>
     <p class="fn">${esc(p.note)}</p>
     <img src="${b}rendu.webp" alt="${esc(p.nom)} : face, 3/4, dos, visage" loading="lazy" style="width:100%;border-radius:var(--r);margin:8px 0">
     <p class="fn">Rendu de la version très détaillée (vitrine, pas pour le jeu). Le fichier à tester est la version jeu ci-dessous.</p>

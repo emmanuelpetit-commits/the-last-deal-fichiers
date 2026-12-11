@@ -7,13 +7,18 @@ Un ESSAI de race pour la nouvelle direction « Western v2 » : un Sasquatch en t
 La liste des races n'est pas encore figée : ce modèle peut changer ou être abandonné.
 
 ## Ce qu'on te demande de tester
-1. Est-ce que ce style et ce poids (environ 2 100 triangles, une texture) tournent bien dans ton moteur, à côté des persos des packs Synty ?
+1. Est-ce que la version animée charge et s'anime dans ton moteur, et combien d'images/s avec beaucoup de copies, à côté des persos des packs Synty ?
 2. Est-ce qu'il reste lisible de loin, au zoom de la caméra de jeu, au milieu d'une foule ?
 3. Ton avis sur le style : colle-t-il avec les persos des packs ?
 Réponds à Emmanuel avec tes mesures (images/s, appels de dessin, mémoire) et ton avis.
 
 ## Fichiers
-- `sasquatch_trappeur_jeu.glb` : version JEU, 2 110 triangles, 1 maillage, texturée, pose en T.
+- `sasquatch_trappeur_jeu_anime.glb` : LE FICHIER À TESTER (ajouté le 11 déc. vers 17:35, heure de Paris). Version jeu ANIMÉE, 1,3 Mo.
+  - Même maillage : 2 110 triangles, une texture.
+  - Squelette de 65 os nommés `mixamorig:*` (convention Mixamo), 4 influences max.
+  - 8 clips intégrés : Idle_Loop, Walk_Loop, Jog_Fwd_Loop, Pistol_Shoot, Sword_Attack, Hit_Chest, Death01, Spell_Simple_Shoot. Tous sur place (hanche bloquée en X/Z), sauf Death01.
+  - Déjà prêt pour le moteur : regarde vers +Z, pivot au sol, hauteur 1,75 m, pas de compression meshopt (seulement KHR_mesh_quantization).
+- `sasquatch_trappeur_jeu.glb` : ancienne version statique (remplacée par la version animée) : version JEU, 2 110 triangles, 1 maillage, texturée, pose en T.
   - Compression meshopt + quantization (EXT_meshopt_compression, KHR_mesh_quantization, obligatoires).
     Dans three.js : `loader.setMeshoptDecoder(MeshoptDecoder)` (three/examples/jsm/libs/meshopt_decoder.module.js).
   - Le modèle regarde vers +X : tourner de -90° autour de Y pour qu'il regarde vers +Z.
@@ -22,7 +27,9 @@ Réponds à Emmanuel avec tes mesures (images/s, appels de dessin, mémoire) et 
 - `planche_sasquatch_3d.png` : les 3 tenues essayées (trappeur, hors-la-loi, ranch). Seul le trappeur est retenu.
 
 ## Ce qui manque (honnêtement)
-- PAS de squelette, PAS d'animation pour l'instant. Le modèle est statique. Squelette et animations viendront si l'essai est concluant.
+- Pistol_Shoot est un tir à genou façon fusil, pas un vrai tir au revolver.
+- Idle_Loop dure 15 s (long pour une boucle).
+- Pas de clip de parade.
 - Pas d'arme. Le revolver est tenu en main seulement, il n'y a pas de holster.
 - Une version « vitrine » très détaillée existe (environ 5 millions de triangles, textures 4K, 27 Mo). Elle n'est PAS faite pour le jeu. Elle n'est pas dans ce dossier ; demande-la à Emmanuel si elle te sert (écran de sélection, menus).
 
