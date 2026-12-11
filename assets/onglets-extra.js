@@ -6,6 +6,10 @@ window.EXTRA = {
     drive: "14sDrfiaua8T3nFDNQF6FcSe_e76vUhBa",
     persos: [
       // {k, nom, tri, drive, glb, note}
+      {k:"cuirassier-notables", nom:"Cuirassier · Les Notables (La Compagnie) · homme et femme", tri:"≈ 2 120 à 2 190", drive:"1Km0DkwX0nMv958cvVtHlgeo4C395ZjNd", statut:"validé par Emmanuel le 12 déc.", anim:"Sans squelette ni animation",
+       glbs:[["cuirassier-notables-homme.glb","Homme .glb (2 119 tri)",":homme"],["cuirassier-notables-femme.glb","Femme .glb (2 187 tri)",":femme"]], lisez:"LISEZ-MOI-IA_cuirassier-notables.md",
+       renduNote:"", plancheTitre:"Dessins face et dos (homme puis femme)",
+       note:"Les Notables gardent toujours leur haut-de-forme noir, c'est ce qui les distingue des Humains. Livrés SANS arme : l'arme est un objet à part, accroché à l'os de la main, la même pour toutes les races. Pose en T, regarde vers +X, compressé meshopt. Squelette et animations à venir."},
       {k:"cuirassier-gros-bras", nom:"Cuirassier · Les Gros-Bras (La Compagnie) · homme et femme", tri:"≈ 2 080 à 2 240", drive:"1amkmrN9LqhteP8syyUffDXuZiJiQcfy1", statut:"validé par Emmanuel le 12 déc.", anim:"Sans squelette ni animation",
        glbs:[["cuirassier-gros-bras-homme.glb","Homme .glb (2 080 tri)",":homme"],["cuirassier-gros-bras-femme.glb","Femme .glb (2 238 tri)",":femme"]], lisez:"LISEZ-MOI-IA_cuirassier-gros-bras.md",
        renduNote:"", plancheTitre:"Dessins face et dos (homme puis femme)",
