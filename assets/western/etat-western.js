@@ -1,13 +1,13 @@
 // « Où on en est » : les vraies tâches du Western v2, par personne. Mis à jour à la main à chaque changement.
 // [id, qui, tâche, statut, détail] ; CHOIX[id] = boutons de résolution (sinon bouton « Fait ») ; statut : a_decider | a_faire | en_cours | en_pause | a_tester | fait
 window.ETAT_W = {
-  maj: "2026-12-11T21:58:00Z",
+  maj: "2026-12-11T23:07:00Z",
   badge: "8 tâches ouvertes",
   qui: {emmanuel: "Emmanuel décide", claude: "Claude fabrique", aylic: "Aylic teste"},
   items: [
     ["veilleur", "emmanuel", "Trancher le doublon « Veilleur »", "fait", "Tranché le 11 déc. : la classe devient Le Protecteur (partout : noms, correspondances, Discord, Trello)."],
     ["races-figees", "emmanuel", "Figer la liste des races", "a_decider", "Une fois figée, Claude lance la 3D des 11 autres races."],
-    ["cornes-bois", "emmanuel", "Cornes pour les Gros-Bras, bois pour les Veilleurs ?", "fait", "Tranché le 11 déc. : des bois pour Les Veilleurs, pas de cornes pour Les Gros-Bras."],
+    ["cornes-bois", "emmanuel", "Qui porte des cornes ou des bois ?", "fait", "Tranché le 11 déc. (corrigé à minuit) : seule la race Les Cerfs porte des bois. Pas de cornes ni de bois pour Les Gros-Bras ni pour Les Veilleurs."],
     ["synty-fichiers", "emmanuel", "Mettre les 2 gros fichiers du pack Western sur le Drive", "fait", "Le zip (46 Mo) et le unitypackage (131 Mo) sont dans le dossier « Synty POLYGON Western »."],
     ["gueules-noires-nain", "claude", "Refaire Les Gueules-Noires en 3D jeu sur la base du Nain", "a_faire", "Environ 2 000 triangles, squelette et animations, puis contrôle sous 8 angles avant de te le montrer."],
     ["onze-races", "claude", "Faire les 11 autres races avec la même méthode", "a_faire", "Une race à la fois, après la liste figée, chacune validée par Emmanuel avant d\'arriver dans l\'onglet Western v2."],
@@ -23,5 +23,5 @@ window.ETAT_W = {
 window.ETAT_W.choix = {
   "veilleur": ["La classe devient Le Protecteur", "Garder Veilleur", "Autre nom (écris-le en commentaire)"],
   "races-figees": ["Je fige la liste des 12 races", ["Pas encore, des races vont changer", "cours"]],
-  "cornes-bois": ["Cornes ET bois", "Cornes seulement (Gros-Bras)", "Bois seulement (Veilleurs)", "Ni cornes ni bois"]
+  "cornes-bois": ["Cornes ET bois", "Cornes seulement (Gros-Bras)", "Bois seulement (Cerfs)", "Ni cornes ni bois"]
 };
