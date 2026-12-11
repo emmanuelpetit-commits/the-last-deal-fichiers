@@ -1,8 +1,8 @@
 // « Où on en est » : les vraies tâches du Western v2, par personne. Mis à jour à la main à chaque changement.
 // [id, qui, tâche, statut, détail] ; CHOIX[id] = boutons de résolution (sinon bouton « Fait ») ; statut : a_decider | a_faire | en_cours | en_pause | a_tester | fait
 window.ETAT_W = {
-  maj: "2026-12-11T23:07:00Z",
-  badge: "8 tâches ouvertes",
+  maj: "2026-12-11T23:16:00Z",
+  badge: "9 tâches ouvertes",
   qui: {emmanuel: "Emmanuel décide", claude: "Claude fabrique", aylic: "Aylic teste"},
   items: [
     ["veilleur", "emmanuel", "Trancher le doublon « Veilleur »", "fait", "Tranché le 11 déc. : la classe devient Le Protecteur (partout : noms, correspondances, Discord, Trello)."],
@@ -15,6 +15,7 @@ window.ETAT_W = {
     ["planche-races", "claude", "Corriger la planche des races", "a_faire", "L'humaine de The River apparaît en double chez les hommes."],
     ["tailles-races", "claude", "Recaler les tailles des races", "a_faire", "Suivre le tableau validé (Gros-Bras 2,17 m, etc.) dans les modèles et dans les fichiers pour le code."],
     ["decor", "claude", "Lancer le décor western et désert", "a_faire", "À partir des packs Western Frontier et Arid Desert."],
+    ["cuirassier-humains", "aylic", "Récupérer le Cuirassier · Humains (homme et femme)", "a_tester", "Validé par Emmanuel le 11 déc. Onglet Western v2 : 2 modèles sans arme, en pose T, sans squelette. Dis s'ils chargent bien dans ton moteur."],
     ["test-aylic", "aylic", "Tester le modèle animé dans ton moteur", "a_tester", "Est-ce qu'il charge et s'anime ? Combien d'images par seconde sur téléphone avec une grosse foule ? Réponds dans #races-en-cours-de-choix."]
   ]
 };

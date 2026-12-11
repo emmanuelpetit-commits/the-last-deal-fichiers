@@ -6,6 +6,10 @@ window.EXTRA = {
     drive: "14sDrfiaua8T3nFDNQF6FcSe_e76vUhBa",
     persos: [
       // {k, nom, tri, drive, glb, note}
+      {k:"cuirassier-humains", nom:"Cuirassier · Humains (La Compagnie) · homme et femme", tri:"≈ 2 190", drive:"18Ou8G6YRSjBDL6HwIkBxQ9RdEOYsRyLu", statut:"validé par Emmanuel le 11 déc.", anim:"Sans squelette ni animation",
+       glbs:[["cuirassier-humains-homme.glb","Homme .glb (2 192 tri)",":homme"],["cuirassier-humains-femme.glb","Femme .glb (2 186 tri)",":femme"]], lisez:"LISEZ-MOI-IA_cuirassier-humains.md",
+       renduNote:"", plancheTitre:"Dessins face et dos (homme puis femme)",
+       note:"Premier visuel de classe validé. Les corps sont livrés SANS arme : les armes seront des objets à part, accrochés à l'os de la main, et une même arme sert à toutes les races (seule l'échelle change). Pose en T, regarde vers +X, compressé meshopt. Squelette et animations à venir."},
       {k:"sasquatch-trappeur", nom:"Les Gueules-Noires (ex-Sasquatch) · essai trappeur, à refaire sur base Nain", tri:"2 110", drive:"1-EaL056DlAabi9Qv_MfBCNgbliEbXvdw", glb:"sasquatch_trappeur_jeu_anime.glb", v:"v2", anim:"8 animations",
        note:"Nouveau nom validé le 11 déc. : Les Gueules-Noires (Les Bannis). Ce visuel sera refait sur la base du Nain : garde ce modèle seulement pour le test moteur (poids, animations, nombre de copies). Remplace le Fouisseur (la race singe) de l'ancien modèle : même place dans le jeu, mêmes chiffres, seule l'apparence change (proposition pas encore figée). Tenue choisie par Emmanuel parmi 3 (trappeur, hors-la-loi, ranch). Maintenant animé : squelette de 65 os (noms Mixamo), 8 animations sur place, regarde vers +Z, 1,75 m, prêt pour le moteur. Défauts connus : le tir est un tir à genou façon fusil, l'attente dure 15 s, pas de parade."}
     ]
@@ -133,19 +137,19 @@ function ficheFamiliers(){
 
 function ficheWestern(){
   const W = EXTRA.western;
-  $("#fiche").innerHTML = `<div class="tete"><h1>Western v2 · races en essai</h1>
+  $("#fiche").innerHTML = `<div class="tete"><h1>Western v2 · races et classes</h1>
     <div class="tags"><span class="tag">Nouvelle direction du 11 déc.</span><span class="tag">Base : packs Synty</span><span class="tag">Races pas encore figées</span></div>
     <ul class="regles"><li><b>La direction</b> : on reste western. L'apparence des races vient des packs Synty (recoloration et accessoires cowboy). La liste des races n'est pas figée : ce que tu vois ici, ce sont des essais.</li>
     <li><b>Ce qu'on te demande</b> : est-ce que ce style et ce poids tournent bien dans ton moteur, à côté des persos des packs ? Est-ce qu'il reste lisible de loin, dans une foule ? Mets tes mesures et ton avis dans #races-en-cours-de-choix sur Discord.</li>
     <li><b>Pour ton IA</b> : chaque perso a un LISEZ-MOI (format, orientation, ce qui manque).</li></ul>
     <div class="acts"><a class="btn sm" href="https://drive.google.com/drive/folders/${W.drive}" target="_blank" rel="noopener">📁 Dossier Drive Western v2</a></div></div>
-  ${W.persos.map(p => { const b = "assets/western/" + p.k + "/"; const id = "western:" + p.k + ":" + (p.v||"v1"); return `<section class="bloc"><h2>${esc(p.nom)}</h2>
-    <div class="tags"><span class="tag">${esc(p.tri)} triangles</span><span class="tag">${esc(p.anim||"Sans animation")}</span><span class="tag">Statut : à tester</span></div>
+  ${W.persos.map(p => { const b = "assets/western/" + p.k + "/"; const id = "western:" + p.k + ":" + (p.v||"v1"); const glbs = p.glbs || [[p.glb, `Modèle jeu .glb (${p.tri} tri)`, ""]]; return `<section class="bloc"><h2>${esc(p.nom)}</h2>
+    <div class="tags"><span class="tag">${esc(p.tri)} triangles</span><span class="tag">${esc(p.anim||"Sans animation")}</span><span class="tag">Statut : ${esc(p.statut||"à tester")}</span></div>
     <p class="fn">${esc(p.note)}</p>
-    <img src="${b}rendu.webp" alt="${esc(p.nom)} : face, 3/4, dos, visage" loading="lazy" style="width:100%;border-radius:var(--r);margin:8px 0">
-    <p class="fn">Rendu de la version très détaillée (vitrine, pas pour le jeu). Le fichier à tester est la version jeu ci-dessous.</p>
-    <details><summary>Les 3 tenues essayées</summary><img src="${b}planche.webp" alt="3 tenues essayées" loading="lazy" style="width:100%;border-radius:var(--r);margin-top:8px"></details>
-    <div class="acts" style="margin-top:8px"><a class="btn sm pri" href="${b}${p.glb}" download data-pris="${id}">⬇ Modèle jeu .glb (${esc(p.tri)} tri)</a><a class="btn sm pri" href="${b}LISEZ-MOI-IA_sasquatch-trappeur.md" download>⬇ LISEZ-MOI pour ton IA</a><button class="btn sm" data-3d="${b}${p.glb}" data-t="${esc(p.nom)}">Voir en 3D</button><a class="btn sm" href="https://drive.google.com/drive/folders/${p.drive}" target="_blank" rel="noopener">📁 Dossier Drive</a></div>
+    <img src="${b}rendu.webp" alt="${esc(p.nom)}" loading="lazy" style="width:100%;border-radius:var(--r);margin:8px 0">
+    ${p.renduNote===""?"":`<p class="fn">${esc(p.renduNote||"Rendu de la version très détaillée (vitrine, pas pour le jeu). Le fichier à tester est la version jeu ci-dessous.")}</p>`}
+    <details><summary>${esc(p.plancheTitre||"Les 3 tenues essayées")}</summary><img src="${b}planche.webp" alt="${esc(p.plancheTitre||"planche")}" loading="lazy" style="width:100%;border-radius:var(--r);margin-top:8px"></details>
+    <div class="acts" style="margin-top:8px">${glbs.map(([f, lib, suf]) => `<a class="btn sm pri" href="${b}${f}" download data-pris="${id}${suf}">⬇ ${esc(lib)}</a>`).join("")}<a class="btn sm pri" href="${b}${p.lisez||"LISEZ-MOI-IA_sasquatch-trappeur.md"}" download>⬇ LISEZ-MOI pour ton IA</a>${glbs.map(([f, lib]) => `<button class="btn sm" data-3d="${b}${f}" data-t="${esc(p.nom)}">Voir en 3D${glbs.length>1?" · "+esc(lib.split(" ")[0]):""}</button>`).join("")}<a class="btn sm" href="https://drive.google.com/drive/folders/${p.drive}" target="_blank" rel="noopener">📁 Dossier Drive</a></div>
     ${pris[id]?`<span class="etat">✓ Téléchargé le ${dateCourte(pris[id])}</span>`:""}</section>`; }).join("")}
   <section class="bloc"><h2>📜 Lore et nouveaux noms</h2><p>Les noms validés des 3 maisons, 12 races et 33 classes, leur histoire et le tableau ancien nom → nouveau nom pour ton code sont dans l'onglet <a href="#noms" data-aller="noms">Lore et nouveaux noms</a>.</p></section>`;
   brancher();
@@ -161,7 +165,7 @@ function ficheNoms(){
     <div class="tags"><span class="tag">Validés par Emmanuel le 11 déc.</span><span class="tag">3 maisons · 12 races · 33 classes</span><span class="tag">Visuels pas encore validés</span></div>
     <ul class="regles"><li><b>Ce qui change</b> : seulement les noms affichés et l'histoire. Les identifiants de ton code (<code>id_code</code>) et les chiffres de chaque race et classe ne changent pas.</li>
     <li><b>Pour ton IA</b> : télécharge le tableau de correspondance (JSON pour le code, Markdown pour le lire) et le lore.</li>
-    <li><b>À trancher</b> : ${N.a_trancher.map(esc).join(" ")}</li></ul>
+    ${N.a_trancher.length?`<li><b>À trancher</b> : ${N.a_trancher.map(esc).join(" ")}</li>`:""}</ul>
     <div class="acts"><a class="btn sm pri" href="assets/western/correspondance-noms.json" download data-pris="noms:v2">⬇ Correspondances .json (pour le code)</a><a class="btn sm pri" href="assets/western/correspondance-noms.md" download>⬇ Correspondances .md (à lire)</a><a class="btn sm" href="assets/western/lore.js" download>⬇ Lore (.js)</a></div></div>
   <section class="bloc"><h2>🔁 Maisons</h2>${tab(["id_code","Ancien nom","Nouveau nom"], N.maisons.map(m => `<tr>${td(`<code>${esc(m.id_code)}</code>`)}${td(esc(m.ancien_nom))}${td(`<b>${esc(m.nouveau_nom)}</b>`)}</tr>`))}</section>
   <section class="bloc"><h2>🔁 Races (12)</h2>${tab(["id_code","Maison","Ancien nom","Nouveau nom"], N.races.map(r => `<tr>${td(`<code>${esc(r.id_code)}</code>`)}${td(esc(FAC[r.maison]))}${td(esc(r.ancien_nom))}${td(`<b>${esc(r.nouveau_nom)}</b>`)}</tr>`))}</section>
