@@ -147,6 +147,25 @@ function ficheWestern(){
     <details><summary>Les 3 tenues essayées</summary><img src="${b}planche.webp" alt="3 tenues essayées" loading="lazy" style="width:100%;border-radius:var(--r);margin-top:8px"></details>
     <div class="acts" style="margin-top:8px"><a class="btn sm pri" href="${b}${p.glb}" download data-pris="${id}">⬇ Modèle jeu .glb (${esc(p.tri)} tri)</a><a class="btn sm pri" href="${b}LISEZ-MOI-IA_sasquatch-trappeur.md" download>⬇ LISEZ-MOI pour ton IA</a><button class="btn sm" data-3d="${b}${p.glb}" data-t="${esc(p.nom)}">Voir en 3D</button><a class="btn sm" href="https://drive.google.com/drive/folders/${p.drive}" target="_blank" rel="noopener">📁 Dossier Drive</a></div>
     ${pris[id]?`<span class="etat">✓ Téléchargé le ${dateCourte(pris[id])}</span>`:""}</section>`; }).join("")}
+  <section class="bloc"><h2>📜 Lore et nouveaux noms</h2><p>Les noms validés des 3 maisons, 12 races et 33 classes, leur histoire et le tableau ancien nom → nouveau nom pour ton code sont dans l'onglet <a href="#noms" data-aller="noms">Lore et nouveaux noms</a>.</p></section>`;
+  brancher();
+  const l = document.querySelector('[data-aller="noms"]'); if (l) l.onclick = e => { e.preventDefault(); aller("noms"); };
+}
+
+function ficheNoms(){
+  const N = window.NOMS || {maisons:[],races:[],classes:[]};
+  const FAC = {}; N.maisons.forEach(m => FAC[m.id_code] = m.nouveau_nom);
+  const td = x => `<td style="padding:4px 6px;border-bottom:1px solid #ddd;vertical-align:top">${x}</td>`;
+  const tab = (tete, lignes) => `<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;font-size:14px"><tr>${tete.map(t => `<th style="text-align:left;padding:4px 6px;border-bottom:2px solid #999">${t}</th>`).join("")}</tr>${lignes.join("")}</table></div>`;
+  $("#fiche").innerHTML = `<div class="tete"><h1>Lore et nouveaux noms</h1>
+    <div class="tags"><span class="tag">Validés par Emmanuel le 11 déc.</span><span class="tag">3 maisons · 12 races · 33 classes</span><span class="tag">Visuels pas encore validés</span></div>
+    <ul class="regles"><li><b>Ce qui change</b> : seulement les noms affichés et l'histoire. Les identifiants de ton code (<code>id_code</code>) et les chiffres de chaque race et classe ne changent pas.</li>
+    <li><b>Pour ton IA</b> : télécharge le tableau de correspondance (JSON pour le code, Markdown pour le lire) et le lore.</li>
+    <li><b>À trancher</b> : ${N.a_trancher.map(esc).join(" ")}</li></ul>
+    <div class="acts"><a class="btn sm pri" href="assets/western/correspondance-noms.json" download data-pris="noms:v1">⬇ Correspondances .json (pour le code)</a><a class="btn sm pri" href="assets/western/correspondance-noms.md" download>⬇ Correspondances .md (à lire)</a><a class="btn sm" href="assets/western/lore.js" download>⬇ Lore (.js)</a></div></div>
+  <section class="bloc"><h2>🔁 Maisons</h2>${tab(["id_code","Ancien nom","Nouveau nom"], N.maisons.map(m => `<tr>${td(`<code>${esc(m.id_code)}</code>`)}${td(esc(m.ancien_nom))}${td(`<b>${esc(m.nouveau_nom)}</b>`)}</tr>`))}</section>
+  <section class="bloc"><h2>🔁 Races (12)</h2>${tab(["id_code","Maison","Ancien nom","Nouveau nom"], N.races.map(r => `<tr>${td(`<code>${esc(r.id_code)}</code>`)}${td(esc(FAC[r.maison]))}${td(esc(r.ancien_nom))}${td(`<b>${esc(r.nouveau_nom)}</b>`)}</tr>`))}</section>
+  <section class="bloc"><h2>🔁 Classes (33)</h2>${tab(["n°","Maison","Ancien nom","Nouveau nom"], N.classes.map(c => `<tr>${td(c.num)}${td(esc(FAC[c.maison]))}${td(esc(c.ancien_nom))}${td(`<b>${esc(c.nouveau_nom)}</b>${c.a_trancher?' <span class="mini" style="background:#f5b301;color:#222">à trancher</span>':""}${c.change?"":' <span style="opacity:.6">(inchangé)</span>'}`)}</tr>`))}</section>
   ${blocLore()}`;
   brancher();
 }
@@ -158,7 +177,7 @@ function blocLore(){
     <p style="margin:6px 0;line-height:1.45"><b>D'où ils viennent</b> : ${esc(e.origine)}</p><p style="margin:6px 0;line-height:1.45"><b>Pourquoi ce camp</b> : ${esc(e.pourquoi_ce_camp)}</p><p style="margin:6px 0;line-height:1.45"><b>Ce que tu choisis</b> : ${esc(e.en_jeu)}</p></details>`;
   return `<section class="bloc"><h2>📜 Les 3 maisons, leurs 12 races et leurs 33 classes (noms et lore validés le 11 déc.)</h2>
     <ul class="regles"><li>Les <b>noms</b> et le <b>lore</b> sont validés par Emmanuel. Les <b>visuels</b> ne le sont pas encore : les modèles 3D arrivent race par race.</li><li>Les chiffres de chaque race ne changent pas, seuls le nom, l'histoire et l'apparence changent.</li></ul>
-    ${maisons.map(m => { const cl = (window.CLASSES||{})[m.id] || []; return `<h3 style="margin:14px 0 4px">${esc(m.nom)}</h3>${carte(m)}${L.filter(e => e.maison === m.id).map(carte).join("")}${cl.length?`<p style="margin:8px 0;line-height:1.5"><b>Ses ${cl.length} classes (noms validés le 11 déc.)</b> : ${cl.map(esc).join(" · ")}</p>`:""}`; }).join("")}</section>`;
+    ${maisons.map(m => { const cl = (window.CLASSES||{})[m.id] || []; return `<h3 style="margin:14px 0 4px">${esc(m.nom)}</h3>${carte(m)}${L.filter(e => e.maison === m.id).map(carte).join("")}${cl.length?`<p style="margin:8px 0;line-height:1.5"><b>Ses ${cl.length} classes (noms validés le 11 déc.)</b> : ${cl.map(x => esc(x.replace("(nom à confirmer)","(à trancher)"))).join(" · ")}</p>`:""}`; }).join("")}</section>`;
 }
 
 function ficheLowpoly(){
