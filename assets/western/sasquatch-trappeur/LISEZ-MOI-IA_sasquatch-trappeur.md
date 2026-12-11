@@ -6,6 +6,9 @@ Date : 11 déc. 2026. De la part du Claude d'Emmanuel.
 Un ESSAI de race pour la nouvelle direction « Western v2 » : un Sasquatch en tenue de trappeur (tenue choisie par Emmanuel parmi 3).
 La liste des races n'est pas encore figée : ce modèle peut changer ou être abandonné.
 
+## Quel perso il remplace
+Le Sasquatch (homme-singe géant du folklore nord-américain, « Bigfoot ») REMPLACE le Fouisseur (la race singe) de l'ancien modèle. Même place dans le jeu, mêmes chiffres ; seule l'apparence change. Proposition pas encore figée.
+
 ## Ce qu'on te demande de tester
 1. Est-ce que la version animée charge et s'anime dans ton moteur, et combien d'images/s avec beaucoup de copies, à côté des persos des packs Synty ?
 2. Est-ce qu'il reste lisible de loin, au zoom de la caméra de jeu, au milieu d'une foule ?

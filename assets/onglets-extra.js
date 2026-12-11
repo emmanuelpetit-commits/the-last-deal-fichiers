@@ -6,8 +6,8 @@ window.EXTRA = {
     drive: "14sDrfiaua8T3nFDNQF6FcSe_e76vUhBa",
     persos: [
       // {k, nom, tri, drive, glb, note}
-      {k:"sasquatch-trappeur", nom:"Sasquatch trappeur (essai de race)", tri:"2 110", drive:"1-EaL056DlAabi9Qv_MfBCNgbliEbXvdw", glb:"sasquatch_trappeur_jeu_anime.glb", v:"v2", anim:"8 animations",
-       note:"Tenue choisie par Emmanuel parmi 3 (trappeur, hors-la-loi, ranch). Maintenant animé : squelette de 65 os (noms Mixamo), 8 animations sur place, regarde vers +Z, 1,75 m, prêt pour le moteur. Défauts connus : le tir est un tir à genou façon fusil, l'attente dure 15 s, pas de parade."}
+      {k:"sasquatch-trappeur", nom:"Sasquatch trappeur (essai de race) · remplace le Fouisseur", tri:"2 110", drive:"1-EaL056DlAabi9Qv_MfBCNgbliEbXvdw", glb:"sasquatch_trappeur_jeu_anime.glb", v:"v2", anim:"8 animations",
+       note:"Remplace le Fouisseur (la race singe) de l'ancien modèle : même place dans le jeu, mêmes chiffres, seule l'apparence change (proposition pas encore figée). Tenue choisie par Emmanuel parmi 3 (trappeur, hors-la-loi, ranch). Maintenant animé : squelette de 65 os (noms Mixamo), 8 animations sur place, regarde vers +Z, 1,75 m, prêt pour le moteur. Défauts connus : le tir est un tir à genou façon fusil, l'attente dure 15 s, pas de parade."}
     ]
   },
   lowpoly: {
