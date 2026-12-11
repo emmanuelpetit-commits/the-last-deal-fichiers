@@ -815,11 +815,12 @@ function resumeEtat(){
 
 function blocEtatWestern(){
   const W = window.ETAT_W; if (!W) return "";
-  const LIB = {valide:["Validé","var(--ok,#2e9b57)"], en_cours:["En cours","#2f6fd6"], a_refaire:["À refaire","#d2691e"], a_trancher:["À trancher","#c99400"], a_faire:["À faire","#888"], archive:["Archivé","#888"]};
-  const n = k => W.items.filter(x => x[1] === k).length;
-  return `<section class="bloc" id="et-western"><h2>🤠 Western v2 · où on en est</h2>
-    <p class="fn">Mis à jour ${ilYa(W.maj)}. ${n("valide")} validés, ${n("en_cours")} en cours, ${n("a_refaire")} à refaire, ${n("a_trancher")} à trancher, ${n("a_faire")} à faire.</p>
-    ${W.items.map(([t, st, d]) => `<div style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.08)"><span class="mini" style="background:${LIB[st][1]};color:#fff;white-space:nowrap;flex:none">${LIB[st][0]}</span><div><b>${esc(t)}</b><div style="opacity:.8;font-size:14px;line-height:1.4">${esc(d)}</div></div></div>`).join("")}</section>`;
+  const LIB = {a_decider:["À décider","#c99400"], a_faire:["À faire","#888"], en_cours:["En cours","#2f6fd6"], en_pause:["En pause","#9a7fb8"], a_tester:["À tester","#d2691e"], fait:["Fait","#2e9b57"]};
+  const ouvert = W.items.filter(x => x[2] !== "fait").length;
+  const ligne = ([q, t, st, d]) => `<div style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.08)${st==="fait"?";opacity:.6":""}"><span class="mini" style="background:${LIB[st][1]};color:#fff;white-space:nowrap;flex:none">${LIB[st][0]}</span><div><b>${esc(t)}</b><div style="opacity:.8;font-size:14px;line-height:1.4">${esc(d)}</div></div></div>`;
+  return `<section class="bloc" id="et-western"><h2>🤠 Western v2 · les tâches en cours</h2>
+    <p class="fn">Mis à jour ${ilYa(W.maj)}. ${ouvert} tâches ouvertes.</p>
+    ${Object.keys(W.qui).map(q => { const l = W.items.filter(x => x[0] === q); return l.length ? `<h3 style="margin:14px 0 2px">${esc(W.qui[q])} (${l.filter(x => x[2] !== "fait").length})</h3>${l.map(ligne).join("")}` : ""; }).join("")}</section>`;
 }
 
 function ficheEtat(){
