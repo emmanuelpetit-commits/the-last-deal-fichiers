@@ -813,14 +813,49 @@ function resumeEtat(){
   return enCours ? `${enCours} en production` : "tout est prêt";
 }
 
+// Boutons de résolution (11 déc.) : chaque réponse part dans l'onglet « decisions » du tableur caché (même relais que signal.js)
+// et reste affichée dans ce navigateur. Claude la reporte ensuite dans assets/western/etat-western.js.
+const RESOL_RELAIS = "https://script.google.com/macros/s/AKfycbyFQ5YPNwOLwYAyQ-OKNrj-G7sPbjjCpOGppbQcjLdenbzUICe6vuV2oW3lbaLjduyd/exec";
+const RESOL_CLE = "tld-resolutions";
+const LIB_W = {a_decider:["À décider","#c99400"], a_faire:["À faire","#888"], en_cours:["En cours","#2f6fd6"], en_pause:["En pause","#9a7fb8"], a_tester:["À tester","#d2691e"], fait:["Fait","#2e9b57"], tranche:["Tranché","#2e9b57"], marque:["Marqué fait","#2e9b57"], note:["Message envoyé","#2f6fd6"]};
+function resolLues(){ try { return JSON.parse(localStorage.getItem(RESOL_CLE) || "{}") || {}; } catch (e) { return {}; } }
+function quiResol(){ let q = ""; try { q = localStorage.getItem("tld-qui") || ""; } catch (e) {} return q || "Emmanuel"; }
+function quandCourt(iso){ try { return new Date(iso).toLocaleString("fr-FR", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}); } catch (e) { return iso; } }
+function ligneEtatW(it){
+  const [id, q, t, st, d] = it, W = window.ETAT_W, C = (W.choix || {})[id], r = resolLues()[id];
+  const stAff = r ? (r.choix === "Fait" ? "marque" : (r.choix ? "tranche" : "note")) : st;
+  const bt = (lib, pri) => `<button class="btn sm${pri?" pri":""}" data-resol="${esc(id)}" data-choix="${esc(lib)}" style="margin:4px 6px 0 0">${esc(lib)}</button>`;
+  let actes = "";
+  if (st !== "fait") {
+    if (C === "classes") {
+      const cl = Object.values(window.CLASSES || {}).flat().filter(x => !/^Cuirassier/.test(x));
+      actes += `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px"><select id="rs-${esc(id)}" style="font-size:15px;padding:6px;max-width:100%"><option value="">Choisir une classe…</option>${cl.map(x => `<option${r && r.choix === x ? " selected" : ""}>${esc(x)}</option>`).join("")}</select><button class="btn sm pri" data-resol="${esc(id)}" data-choix="@select">Valider</button></div>`;
+    } else if (Array.isArray(C)) actes += `<div>${C.map(x => bt(x, r && r.choix === x)).join("")}</div>`;
+    else actes += `<div>${bt("Fait", r && r.choix === "Fait")}</div>`;
+    actes += `<div style="display:flex;gap:6px;margin-top:6px;align-items:flex-end"><textarea id="rn-${esc(id)}" rows="2" placeholder="Ton commentaire (optionnel, envoyé avec ton choix)" style="flex:1;min-width:0;font:inherit;font-size:15px;padding:6px;border-radius:8px;border:1px solid rgba(0,0,0,.25)"></textarea><button class="btn sm" data-resol="${esc(id)}" data-choix="">Envoyer</button></div>`;
+    if (r) actes += `<div style="font-size:13px;color:#2e9b57;margin-top:4px">✓ Envoyé ${esc(quandCourt(r.quand))}${r.choix ? ` : <b>${esc(r.choix)}</b>` : ""}${r.note ? ` · « ${esc(r.note)} »` : ""}. Tu peux changer d'avis : renvoie simplement.</div>`;
+  }
+  return `<div data-ligne-w="${esc(id)}" style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.08)${st==="fait"?";opacity:.6":""}"><span class="mini" style="background:${LIB_W[stAff][1]};color:#fff;white-space:nowrap;flex:none">${LIB_W[stAff][0]}</span><div style="flex:1;min-width:0"><b>${esc(t)}</b><div style="opacity:.8;font-size:14px;line-height:1.4">${esc(d)}</div>${actes}</div></div>`;
+}
+function envoyerResol(id, choix){
+  const W = window.ETAT_W, it = W.items.find(x => x[0] === id); if (!it) return;
+  if (choix === "@select") { const sel = document.getElementById("rs-" + id); choix = sel ? sel.value : ""; if (!choix) { sel && sel.focus(); return; } }
+  const ta = document.getElementById("rn-" + id), note = ta ? ta.value.trim().slice(0, 1000) : "";
+  if (!choix && !note) { ta && ta.focus(); return; }
+  const quand = new Date().toISOString(), qui = quiResol();
+  const r = resolLues(); r[id] = {choix, note, quand}; try { localStorage.setItem(RESOL_CLE, JSON.stringify(r)); } catch (e) {}
+  const corps = JSON.stringify({onglet: "decisions", cle: ["Id", "Quand"], ligne: {Id: id, Tache: it[2], Pour: it[1], Choix: choix, Note: note, Qui: qui, Quand: quand}});
+  try { fetch(RESOL_RELAIS, {method: "POST", body: corps, keepalive: true, mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"}}); } catch (e) {}
+  const el = document.querySelector(`[data-ligne-w="${id}"]`); if (el) el.outerHTML = ligneEtatW(it);
+}
+document.addEventListener("click", e => { const b = e.target && e.target.closest && e.target.closest("[data-resol]"); if (!b) return; e.preventDefault(); envoyerResol(b.dataset.resol, b.dataset.choix); });
+
 function blocEtatWestern(){
   const W = window.ETAT_W; if (!W) return "";
-  const LIB = {a_decider:["À décider","#c99400"], a_faire:["À faire","#888"], en_cours:["En cours","#2f6fd6"], en_pause:["En pause","#9a7fb8"], a_tester:["À tester","#d2691e"], fait:["Fait","#2e9b57"]};
-  const ouvert = W.items.filter(x => x[2] !== "fait").length;
-  const ligne = ([q, t, st, d]) => `<div style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.08)${st==="fait"?";opacity:.6":""}"><span class="mini" style="background:${LIB[st][1]};color:#fff;white-space:nowrap;flex:none">${LIB[st][0]}</span><div><b>${esc(t)}</b><div style="opacity:.8;font-size:14px;line-height:1.4">${esc(d)}</div></div></div>`;
+  const ouvert = W.items.filter(x => x[3] !== "fait").length;
   return `<section class="bloc" id="et-western"><h2>🤠 Western v2 · les tâches en cours</h2>
-    <p class="fn">Mis à jour ${ilYa(W.maj)}. ${ouvert} tâches ouvertes.</p>
-    ${Object.keys(W.qui).map(q => { const l = W.items.filter(x => x[0] === q); return l.length ? `<h3 style="margin:14px 0 2px">${esc(W.qui[q])} (${l.filter(x => x[2] !== "fait").length})</h3>${l.map(ligne).join("")}` : ""; }).join("")}</section>`;
+    <p class="fn">Mis à jour ${ilYa(W.maj)}. ${ouvert} tâches ouvertes. Tranche directement ici : chaque bouton envoie ta réponse à Claude, qui met tout à jour (page, Discord, Trello).</p>
+    ${Object.keys(W.qui).map(q => { const l = W.items.filter(x => x[1] === q); return l.length ? `<h3 style="margin:14px 0 2px">${esc(W.qui[q])} (${l.filter(x => x[3] !== "fait").length})</h3>${l.map(ligneEtatW).join("")}` : ""; }).join("")}</section>`;
 }
 
 function ficheEtat(){
