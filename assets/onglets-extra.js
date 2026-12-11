@@ -6,8 +6,8 @@ window.EXTRA = {
     drive: "14sDrfiaua8T3nFDNQF6FcSe_e76vUhBa",
     persos: [
       // {k, nom, tri, drive, glb, note}
-      {k:"sasquatch-trappeur", nom:"Sasquatch trappeur (essai de race) · remplace le Fouisseur", tri:"2 110", drive:"1-EaL056DlAabi9Qv_MfBCNgbliEbXvdw", glb:"sasquatch_trappeur_jeu_anime.glb", v:"v2", anim:"8 animations",
-       note:"Remplace le Fouisseur (la race singe) de l'ancien modèle : même place dans le jeu, mêmes chiffres, seule l'apparence change (proposition pas encore figée). Tenue choisie par Emmanuel parmi 3 (trappeur, hors-la-loi, ranch). Maintenant animé : squelette de 65 os (noms Mixamo), 8 animations sur place, regarde vers +Z, 1,75 m, prêt pour le moteur. Défauts connus : le tir est un tir à genou façon fusil, l'attente dure 15 s, pas de parade."}
+      {k:"sasquatch-trappeur", nom:"Les Gueules-Noires (ex-Sasquatch) · essai trappeur, à refaire sur base Nain", tri:"2 110", drive:"1-EaL056DlAabi9Qv_MfBCNgbliEbXvdw", glb:"sasquatch_trappeur_jeu_anime.glb", v:"v2", anim:"8 animations",
+       note:"Nouveau nom validé le 11 déc. : Les Gueules-Noires (Les Bannis). Ce visuel sera refait sur la base du Nain : garde ce modèle seulement pour le test moteur (poids, animations, nombre de copies). Remplace le Fouisseur (la race singe) de l'ancien modèle : même place dans le jeu, mêmes chiffres, seule l'apparence change (proposition pas encore figée). Tenue choisie par Emmanuel parmi 3 (trappeur, hors-la-loi, ranch). Maintenant animé : squelette de 65 os (noms Mixamo), 8 animations sur place, regarde vers +Z, 1,75 m, prêt pour le moteur. Défauts connus : le tir est un tir à genou façon fusil, l'attente dure 15 s, pas de parade."}
     ]
   },
   lowpoly: {
@@ -146,8 +146,19 @@ function ficheWestern(){
     <p class="fn">Rendu de la version très détaillée (vitrine, pas pour le jeu). Le fichier à tester est la version jeu ci-dessous.</p>
     <details><summary>Les 3 tenues essayées</summary><img src="${b}planche.webp" alt="3 tenues essayées" loading="lazy" style="width:100%;border-radius:var(--r);margin-top:8px"></details>
     <div class="acts" style="margin-top:8px"><a class="btn sm pri" href="${b}${p.glb}" download data-pris="${id}">⬇ Modèle jeu .glb (${esc(p.tri)} tri)</a><a class="btn sm pri" href="${b}LISEZ-MOI-IA_sasquatch-trappeur.md" download>⬇ LISEZ-MOI pour ton IA</a><button class="btn sm" data-3d="${b}${p.glb}" data-t="${esc(p.nom)}">Voir en 3D</button><a class="btn sm" href="https://drive.google.com/drive/folders/${p.drive}" target="_blank" rel="noopener">📁 Dossier Drive</a></div>
-    ${pris[id]?`<span class="etat">✓ Téléchargé le ${dateCourte(pris[id])}</span>`:""}</section>`; }).join("")}`;
+    ${pris[id]?`<span class="etat">✓ Téléchargé le ${dateCourte(pris[id])}</span>`:""}</section>`; }).join("")}
+  ${blocLore()}`;
   brancher();
+}
+
+function blocLore(){
+  const L = window.LORE || []; if (!L.length) return "";
+  const maisons = L.filter(e => e.type === "maison");
+  const carte = e => `<details style="border:1px solid var(--bord,#ddd);border-radius:var(--r);padding:8px 10px;margin:6px 0"><summary><b>${esc(e.nom)}</b> · <i>${esc(e.accroche)}</i></summary>
+    <p style="margin:6px 0;line-height:1.45"><b>D'où ils viennent</b> : ${esc(e.origine)}</p><p style="margin:6px 0;line-height:1.45"><b>Pourquoi ce camp</b> : ${esc(e.pourquoi_ce_camp)}</p><p style="margin:6px 0;line-height:1.45"><b>Ce que tu choisis</b> : ${esc(e.en_jeu)}</p></details>`;
+  return `<section class="bloc"><h2>📜 Les 3 maisons et leurs 12 races (noms et lore validés le 11 déc.)</h2>
+    <ul class="regles"><li>Les <b>noms</b> et le <b>lore</b> sont validés par Emmanuel. Les <b>visuels</b> ne le sont pas encore : les modèles 3D arrivent race par race.</li><li>Les chiffres de chaque race ne changent pas, seuls le nom, l'histoire et l'apparence changent.</li></ul>
+    ${maisons.map(m => `<h3 style="margin:14px 0 4px">${esc(m.nom)}</h3>${carte(m)}${L.filter(e => e.maison === m.id).map(carte).join("")}`).join("")}</section>`;
 }
 
 function ficheLowpoly(){
