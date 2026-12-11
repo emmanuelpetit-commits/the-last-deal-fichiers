@@ -156,9 +156,9 @@ function blocLore(){
   const maisons = L.filter(e => e.type === "maison");
   const carte = e => `<details style="border:1px solid var(--bord,#ddd);border-radius:var(--r);padding:8px 10px;margin:6px 0"><summary><b>${esc(e.nom)}</b> · <i>${esc(e.accroche)}</i></summary>
     <p style="margin:6px 0;line-height:1.45"><b>D'où ils viennent</b> : ${esc(e.origine)}</p><p style="margin:6px 0;line-height:1.45"><b>Pourquoi ce camp</b> : ${esc(e.pourquoi_ce_camp)}</p><p style="margin:6px 0;line-height:1.45"><b>Ce que tu choisis</b> : ${esc(e.en_jeu)}</p></details>`;
-  return `<section class="bloc"><h2>📜 Les 3 maisons et leurs 12 races (noms et lore validés le 11 déc.)</h2>
+  return `<section class="bloc"><h2>📜 Les 3 maisons, leurs 12 races et leurs 33 classes (noms et lore validés le 11 déc.)</h2>
     <ul class="regles"><li>Les <b>noms</b> et le <b>lore</b> sont validés par Emmanuel. Les <b>visuels</b> ne le sont pas encore : les modèles 3D arrivent race par race.</li><li>Les chiffres de chaque race ne changent pas, seuls le nom, l'histoire et l'apparence changent.</li></ul>
-    ${maisons.map(m => `<h3 style="margin:14px 0 4px">${esc(m.nom)}</h3>${carte(m)}${L.filter(e => e.maison === m.id).map(carte).join("")}`).join("")}</section>`;
+    ${maisons.map(m => { const cl = (window.CLASSES||{})[m.id] || []; return `<h3 style="margin:14px 0 4px">${esc(m.nom)}</h3>${carte(m)}${L.filter(e => e.maison === m.id).map(carte).join("")}${cl.length?`<p style="margin:8px 0;line-height:1.5"><b>Ses ${cl.length} classes (noms validés le 11 déc.)</b> : ${cl.map(esc).join(" · ")}</p>`:""}`; }).join("")}</section>`;
 }
 
 function ficheLowpoly(){
