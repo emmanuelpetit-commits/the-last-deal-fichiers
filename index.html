@@ -389,6 +389,7 @@ dialog#v3d::backdrop{background:rgba(10,10,10,.6)}
 <script src="assets/western/lore.js"></script>
 <script src="assets/western/classes.js"></script>
 <script src="assets/western/noms.js"></script>
+<script src="assets/western/etat-western.js"></script>
 <script src="assets/onglets-extra.js"></script>
 <script src="assets/signal.js"></script>
 <script>
@@ -428,7 +429,7 @@ function bilan(f){
   return {total: l.length, prets: prets.length, deja: deja.length, nouveaux: prets.filter(x => !pris[x.id])};
 }
 
-let etat = {f: "western"};
+let etat = {f: "etat"};
 
 function lireAdresse(){
   let f = location.hash.replace("#","").split("/")[0];
@@ -498,7 +499,7 @@ function marquerNouvellesVersions(){
 function tout(){
   document.documentElement.dataset.f = etat.f;
   const fac = factionParId[etat.f];
-  $("#tabs").innerHTML = `<button class="tab" role="tab" aria-selected="${etat.f==="western"}" data-f="western"><b>Western v2${Object.keys(pris).some(k => k.startsWith("western:"))?"":' <span class="mini new">nouveau</span>'}</b><span>Races en essai · à tester</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="noms"}" data-f="noms"><b>Lore et nouveaux noms${pris["noms:v1"]?"":' <span class="mini new">nouveau</span>'}</b><span>Maisons, races, classes · correspondances</span></button>`  + `<button class="tab tab-etat" role="tab" aria-selected="${etat.f==="etat"}" data-f="etat"><b>Où on en est</b><span>${ETAT?`<span class="mini vivant">${resumeEtat()}</span> `:""}Tout, item par item, en direct</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="animations"}" data-f="animations"><b>Animations${pris[D.anims.id]?"":(ancienPris(D.anims.id)?' <span class="mini maj">nouvelle version</span>':' <span class="mini new">nouveau</span>')}</b><span>Combat · pour toutes les factions</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="combat"}" data-f="combat"><b>Test de combat mobile${pris[EXTRA.combat.id]?"":' <span class="mini new">nouveau</span>'}</b><span>Jouer · rapport · versions</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="familiers"}" data-f="familiers"><b>Familiers${pris[EXTRA.familiers.id]?"":' <span class="mini new">nouveau</span>'}</b><span>9 classes · étude DAoC</span></button>` + `<details class="archives"${["house","river","burned","bibliotheque","lowpoly","usine"].includes(etat.f)?" open":""}><summary>Archivé · Persos low poly, Usine à design, The House, The River, The Burned, Bibliothèque</summary><div class="tabs"><button class="tab" role="tab" aria-selected="${etat.f==="lowpoly"}" data-f="lowpoly"><b>Persos low poly</b><span>Ancien design · 10 déc.</span></button><button class="tab" role="tab" aria-selected="${etat.f==="usine"}" data-f="usine"><b>Usine à design</b><span>Ancien design · 10 déc.</span></button>` + D.factions.map(f => { const n = bilan(f.id).nouveaux.length; return `<button class="tab" role="tab" aria-selected="${f.id===etat.f}" data-f="${f.id}"><b>${esc(f.nom)}${n?` <span class="mini new">${n} à prendre</span>`:""}</b><span>${esc(f.fr)} · DAoC ${esc(f.daoc)}</span></button>`; }).join("") + (() => { const n = D.armuresPretes.filter(a => !pris[a.id]).length + D.bibli.pieces.filter(x => !pris[x.id]).length; return `<button class="tab" role="tab" aria-selected="${etat.f==="bibliotheque"}" data-f="bibliotheque"><b>Bibliothèque de pièces${n?` <span class="mini new">${n} à prendre</span>`:""}</b><span>${D.bibli.pieces.length} pièces validées${ETAT?` · ${ETAT.pieces.length-D.bibli.pieces.length} en production`:""}</span></button>`; })() + `</div></details>`;
+  $("#tabs").innerHTML = `<button class="tab tab-etat" role="tab" aria-selected="${etat.f==="etat"}" data-f="etat"><b>Où on en est</b><span>${(window.ETAT_W||ETAT)?`<span class="mini" style="background:#f5b301;color:#222;white-space:nowrap">${resumeEtat()}</span> `:""}Western v2 · ancien monde replié</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="western"}" data-f="western"><b>Western v2${Object.keys(pris).some(k => k.startsWith("western:"))?"":' <span class="mini new">nouveau</span>'}</b><span>Races en essai · à tester</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="noms"}" data-f="noms"><b>Lore et nouveaux noms${pris["noms:v1"]?"":' <span class="mini new">nouveau</span>'}</b><span>Maisons, races, classes · correspondances</span></button>`   + `<button class="tab" role="tab" aria-selected="${etat.f==="animations"}" data-f="animations"><b>Animations${pris[D.anims.id]?"":(ancienPris(D.anims.id)?' <span class="mini maj">nouvelle version</span>':' <span class="mini new">nouveau</span>')}</b><span>Combat · pour toutes les factions</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="combat"}" data-f="combat"><b>Test de combat mobile${pris[EXTRA.combat.id]?"":' <span class="mini new">nouveau</span>'}</b><span>Jouer · rapport · versions</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="familiers"}" data-f="familiers"><b>Familiers${pris[EXTRA.familiers.id]?"":' <span class="mini new">nouveau</span>'}</b><span>9 classes · étude DAoC</span></button>` + `<details class="archives"${["house","river","burned","bibliotheque","lowpoly","usine"].includes(etat.f)?" open":""}><summary>Archivé · Persos low poly, Usine à design, The House, The River, The Burned, Bibliothèque</summary><div class="tabs"><button class="tab" role="tab" aria-selected="${etat.f==="lowpoly"}" data-f="lowpoly"><b>Persos low poly</b><span>Ancien design · 10 déc.</span></button><button class="tab" role="tab" aria-selected="${etat.f==="usine"}" data-f="usine"><b>Usine à design</b><span>Ancien design · 10 déc.</span></button>` + D.factions.map(f => { const n = bilan(f.id).nouveaux.length; return `<button class="tab" role="tab" aria-selected="${f.id===etat.f}" data-f="${f.id}"><b>${esc(f.nom)}${n?` <span class="mini new">${n} à prendre</span>`:""}</b><span>${esc(f.fr)} · DAoC ${esc(f.daoc)}</span></button>`; }).join("") + (() => { const n = D.armuresPretes.filter(a => !pris[a.id]).length + D.bibli.pieces.filter(x => !pris[x.id]).length; return `<button class="tab" role="tab" aria-selected="${etat.f==="bibliotheque"}" data-f="bibliotheque"><b>Bibliothèque de pièces${n?` <span class="mini new">${n} à prendre</span>`:""}</b><span>${D.bibli.pieces.length} pièces validées${ETAT?` · ${ETAT.pieces.length-D.bibli.pieces.length} en production`:""}</span></button>`; })() + `</div></details>`;
   document.querySelectorAll(".aide, .legende, details.format").forEach(e => e.style.display = ["house","river","burned"].includes(etat.f) ? "" : "none");
   $("#tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { aller(b.dataset.f); window.scrollTo({top:0}); });
   if (etat.f === "etat") ficheEtat(); else if (etat.f === "animations") ficheAnims(); else if (etat.f === "bibliotheque") ficheBibli(); else if (etat.f === "combat") ficheCombat(); else if (etat.f === "familiers") ficheFamiliers(); else if (etat.f === "lowpoly") ficheLowpoly(); else if (etat.f === "usine") ficheUsine(); else if (etat.f === "western") ficheWestern(); else if (etat.f === "noms") ficheNoms(); else fiche(fac);
@@ -807,15 +808,27 @@ function puce(x, surPage, titre){
 }
 function pieceSurPage(x){ return D.bibli.pieces.some(p => p.faction === x.faction && p.slug === `n${x.niveau}-${x.partie}`); }
 function resumeEtat(){
+  if (window.ETAT_W) return window.ETAT_W.badge;
   const P = ETAT.pieces, enCours = P.filter(x => !["valide","chez_aylic"].includes(x.etat)).length + ETAT.familiers.filter(x => !["valide","chez_aylic"].includes(x.etat)).length;
   return enCours ? `${enCours} en production` : "tout est prêt";
+}
+
+function blocEtatWestern(){
+  const W = window.ETAT_W; if (!W) return "";
+  const LIB = {valide:["Validé","var(--ok,#2e9b57)"], en_cours:["En cours","#2f6fd6"], a_refaire:["À refaire","#d2691e"], a_trancher:["À trancher","#c99400"], a_faire:["À faire","#888"], archive:["Archivé","#888"]};
+  const n = k => W.items.filter(x => x[1] === k).length;
+  return `<section class="bloc" id="et-western"><h2>🤠 Western v2 · où on en est</h2>
+    <p class="fn">Mis à jour ${ilYa(W.maj)}. ${n("valide")} validés, ${n("en_cours")} en cours, ${n("a_refaire")} à refaire, ${n("a_trancher")} à trancher, ${n("a_faire")} à faire.</p>
+    ${W.items.map(([t, st, d]) => `<div style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.08)"><span class="mini" style="background:${LIB[st][1]};color:#fff;white-space:nowrap;flex:none">${LIB[st][0]}</span><div><b>${esc(t)}</b><div style="opacity:.8;font-size:14px;line-height:1.4">${esc(d)}</div></div></div>`).join("")}</section>`;
 }
 
 function ficheEtat(){
   const lu = ETAT ? ETAT.lu : null;
   let h = `<div class="tete"><h1>Où on en est</h1>
-    <p class="intro">Chaque item, avec son état du moment : <b>à faire</b>, <b>dessin</b>, <b>3D en cours</b>, <b>Emmanuel regarde</b>, <b>validé</b>, <b>sur ta page</b>. ${lu?`État lu dans l'atelier d'Emmanuel <b>${ilYa(lu)}</b> (relu toutes les heures et après chaque validation).`:"L'état de l'atelier n'a pas pu être lu : seules les infos de la page s'affichent."}</p>
-    <div class="ancres"><a data-go="et-pris">Ce que tu as déjà pris</a><a data-go="et-corps">Corps</a><a data-go="et-armes">Armes</a><a data-go="et-pieces">Pièces d'armure</a><a data-go="et-fam">Familiers</a><a data-go="et-anims">Animations</a></div></div>`;
+    <p class="intro">En haut, l'état du <b>Western v2</b> (la direction actuelle). En bas, replié, l'état de l'ancien monde. Chaque item de l'ancien monde a son état : <b>à faire</b>, <b>dessin</b>, <b>3D en cours</b>, <b>Emmanuel regarde</b>, <b>validé</b>, <b>sur ta page</b>. ${lu?`État lu dans l'atelier d'Emmanuel <b>${ilYa(lu)}</b> (relu toutes les heures et après chaque validation).`:"L'état de l'atelier n'a pas pu être lu : seules les infos de la page s'affichent."}</p>
+    </div>`;
+  h += blocEtatWestern();
+  h += `<details class="bloc" id="et-ancien"><summary><b>Ancien monde (archivé)</b> · état des fichiers d'avant le 11 déc.</summary><div class="ancres"><a data-go="et-pris">Ce que tu as déjà pris</a><a data-go="et-corps">Corps</a><a data-go="et-armes">Armes</a><a data-go="et-pieces">Pièces d'armure</a><a data-go="et-fam">Familiers</a><a data-go="et-anims">Animations</a></div>`;
   // Déjà pris
   const tous = D.factions.flatMap(f => fichiersFaction(f.id)).filter(x => x.pret).concat([{id: D.anims.id}, {id: EXTRA.combat.id}, {id: EXTRA.familiers.id}]);
   const n = tous.filter(x => pris[x.id]).length;
@@ -857,6 +870,7 @@ function ficheEtat(){
   h += `</section>`;
   // Animations
   h += `<section class="bloc" id="et-anims"><h2>Animations · ${D.anims.clips.length} clips sur ${D.anims.total}</h2>${puce({etat: "chez_aylic"}, true, "Fichier " + D.anims.id.split(":")[1])}</section>`;
+  h += `</details>`;
   $("#fiche").innerHTML = h;
   brancher();
   const cb = $("#copierListe");
