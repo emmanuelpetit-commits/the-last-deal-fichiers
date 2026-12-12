@@ -8,6 +8,12 @@ Tous les écrans d'interface validés sont dans le Paper **« Orderly yew »**, 
 
 Lien du fichier : https://app.paper.design/file/01M9M37CM0HZ4GFHR3TRG15C14
 
+## Maquette cliquable (commence par là)
+
+Ouvre https://emmanuelpetit-commits.github.io/the-last-deal-fichiers/paper-tout/prototype/ : les 59 écrans sont reliés, chaque bouton mène au bon écran (camp, factions, création, fiches classe et peuple, combat, menu ≡ et les 8 menus perso). Coche « montrer ce qui est cliquable » pour voir les zones. Le fichier `prototype/index.html` contient la carte de navigation (objet NAV : pour chaque écran, quel calque mène où). Les noms des calques sont les mêmes que dans Paper, donc tu peux brancher ton routeur directement dessus.
+
+L'écran de combat existe aussi en calques (`html/combat.html`, page 1 de Paper) : le monde du jeu est une seule image à remplacer par ta vraie scène, tout le reste (barres, boutons, groupe, cible, incantation) est en calques séparés.
+
 ## Les pages du fichier Paper
 
 | Page | Contenu | À coder comme |
