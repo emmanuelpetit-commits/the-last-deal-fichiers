@@ -315,3 +315,17 @@ function ficheRoues(){
   ${MA.map(m => `<section class="bloc"><h2>🤠 ${esc(m)}</h2><div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;font-size:14px"><tr><th style="text-align:left;padding:4px 6px">Classe</th><th style="text-align:left;padding:4px 6px">Boutons de la roue</th><th style="text-align:left;padding:4px 6px">Coups d'arme · opportunités</th><th style="text-align:left;padding:4px 6px">Anneau du joystick</th></tr>${R.classes.filter(c => c.m === m).map(c => `<tr>${td("<b>"+esc(c.c)+"</b>")}${td(Object.entries(c.b).map(([k,v]) => esc(k)+" "+v).join(", "))}${td(c.a+" · "+c.o)}${td(c.j.map(esc).join(", "))}</tr>`).join("")}</table></div></section>`).join("")}`;
   brancher();
 }
+
+function ficheEcran(){
+  const pr = pris["ecran:v1"];
+  $("#fiche").innerHTML = `<div class="tete"><h1>Écran de combat de référence</h1>
+    <div class="tags"><span class="tag">Validé par Emmanuel le 12 déc.</span><span class="tag">iPhone SE 667 × 375</span><span class="tag">Barres debout</span></div>
+    <div style="border:3px solid #c62828;background:#ffebee;color:#7f0000;border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600">⚠️ Les dessins des icônes d'action (dans les boutons ronds) vont changer : Emmanuel choisit un jeu d'icônes western. Les couleurs des boutons restent. Code l'icône comme une image qu'on remplace. Le nouveau jeu arrivera ici.</div>
+    <ul class="regles"><li><b>Ce que c'est</b> : l'écran le plus chargé possible (groupe, familier, mes barres, potions, cible, incantation, roue), habillé en papier crème avec des boutons ronds en bois. C'est la cible pour l'interface de combat sur téléphone.</li>
+    <li><b>Pour ton IA</b> : donne-lui le LISEZ-MOI (place de chaque bloc, mesures en % d'écran, règles, légende des états), puis les deux images.</li>
+    <li><b>À retenir</b> : je ne suis pas dans la liste du groupe ; buffs à gauche et debuffs à droite de chaque barre du groupe ; mes vie, mana et endurance en barres debout à gauche, potions collées au bout ; cible en bas au centre (nom ou « Inconnu », états négatifs en gros avec leur temps, pas de portrait) ; tout tient sur 667 × 375.</li></ul>
+    <div class="acts"><a class="btn sm pri" href="assets/ecran/LISEZ-MOI-IA_ecran-combat.md" download data-pris="ecran:v1">⬇ LISEZ-MOI pour ton IA (.md)</a><a class="btn sm" href="assets/ecran/ecran-combat-reference.png" download data-pris="ecran:v1:png">⬇ Écran habillé (.png)</a><a class="btn sm" href="assets/ecran/ecran-combat-gabarit-667x375.png" download data-pris="ecran:v1:gabarit">⬇ Gabarit au pixel (.png)</a></div>
+    ${pr?`<span class="etat">✓ Téléchargé le ${dateCourte(pr)}</span>`:""}</div>
+  <section class="bloc"><h2>L'écran validé</h2><img src="assets/ecran/ecran-combat-reference.webp" alt="Écran de combat de référence" style="width:100%;height:auto;border-radius:8px"></section>`;
+  brancher();
+}
