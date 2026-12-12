@@ -5,21 +5,58 @@ window.EXTRA = {
     id: "western-11dec",
     drive: "14sDrfiaua8T3nFDNQF6FcSe_e76vUhBa",
     persos: [
-      // {k, nom, tri, drive, glb, note}
-      {k:"cuirassier-notables", nom:"Cuirassier · Les Notables (La Compagnie) · homme et femme", tri:"≈ 2 120 à 2 190", drive:"1Km0DkwX0nMv958cvVtHlgeo4C395ZjNd", statut:"validé par Emmanuel le 12 déc.", anim:"Sans squelette ni animation",
-       glbs:[["cuirassier-notables-homme.glb","Homme .glb (2 119 tri)",":homme"],["cuirassier-notables-femme.glb","Femme .glb (2 187 tri)",":femme"]], lisez:"LISEZ-MOI-IA_cuirassier-notables.md",
-       renduNote:"", plancheTitre:"Dessins face et dos (homme puis femme)",
-       note:"Les Notables gardent toujours leur haut-de-forme noir, c'est ce qui les distingue des Humains. Livrés SANS arme : l'arme est un objet à part, accroché à l'os de la main, la même pour toutes les races. Pose en T, regarde vers +X, compressé meshopt. Squelette et animations à venir."},
-      {k:"cuirassier-gros-bras", nom:"Cuirassier · Les Gros-Bras (La Compagnie) · homme et femme", tri:"≈ 2 080 à 2 240", drive:"1amkmrN9LqhteP8syyUffDXuZiJiQcfy1", statut:"validé par Emmanuel le 12 déc.", anim:"Sans squelette ni animation",
-       glbs:[["cuirassier-gros-bras-homme.glb","Homme .glb (2 080 tri)",":homme"],["cuirassier-gros-bras-femme.glb","Femme .glb (2 238 tri)",":femme"]], lisez:"LISEZ-MOI-IA_cuirassier-gros-bras.md",
-       renduNote:"", plancheTitre:"Dessins face et dos (homme puis femme)",
-       note:"Race costaude d'environ 2,17 m, sans cornes. Livrés SANS arme : les armes sont des objets à part, accrochés à l'os de la main, la même arme pour toutes les races (seule l'échelle change). Pose en T, regarde vers +X, compressé meshopt. Squelette et animations à venir."},
+      // {k, nom, tri, drive, glbs, lisez, note} ; {maison} = titre de groupe
+      {maison:"La Compagnie"},
       {k:"cuirassier-humains", nom:"Cuirassier · Humains (La Compagnie) · homme et femme", tri:"≈ 2 190", drive:"18Ou8G6YRSjBDL6HwIkBxQ9RdEOYsRyLu", statut:"validé par Emmanuel le 11 déc.", anim:"Sans squelette ni animation",
        glbs:[["cuirassier-humains-homme.glb","Homme .glb (2 192 tri)",":homme"],["cuirassier-humains-femme.glb","Femme .glb (2 186 tri)",":femme"]], lisez:"LISEZ-MOI-IA_cuirassier-humains.md",
        renduNote:"", plancheTitre:"Dessins face et dos (homme puis femme)",
        note:"Premier visuel de classe validé. Les corps sont livrés SANS arme : les armes seront des objets à part, accrochés à l'os de la main, et une même arme sert à toutes les races (seule l'échelle change). Pose en T, regarde vers +X, compressé meshopt. Squelette et animations à venir."},
-      {k:"sasquatch-trappeur", nom:"Les Gueules-Noires (ex-Sasquatch) · essai trappeur, à refaire sur base Nain", tri:"2 110", drive:"1-EaL056DlAabi9Qv_MfBCNgbliEbXvdw", glb:"sasquatch_trappeur_jeu_anime.glb", v:"v2", anim:"8 animations",
-       note:"Nouveau nom validé le 11 déc. : Les Gueules-Noires (Les Bannis). Ce visuel sera refait sur la base du Nain : garde ce modèle seulement pour le test moteur (poids, animations, nombre de copies). Remplace le Fouisseur (la race singe) de l'ancien modèle : même place dans le jeu, mêmes chiffres, seule l'apparence change (proposition pas encore figée). Tenue choisie par Emmanuel parmi 3 (trappeur, hors-la-loi, ranch). Maintenant animé : squelette de 65 os (noms Mixamo), 8 animations sur place, regarde vers +Z, 1,75 m, prêt pour le moteur. Défauts connus : le tir est un tir à genou façon fusil, l'attente dure 15 s, pas de parade."}
+      {k:"cuirassier-gros-bras", nom:"Cuirassier · Les Gros-Bras (La Compagnie) · homme et femme", tri:"≈ 2 080 à 2 240", drive:"1amkmrN9LqhteP8syyUffDXuZiJiQcfy1", statut:"validé par Emmanuel le 12 déc.", anim:"Sans squelette ni animation",
+       glbs:[["cuirassier-gros-bras-homme.glb","Homme .glb (2 080 tri)",":homme"],["cuirassier-gros-bras-femme.glb","Femme .glb (2 238 tri)",":femme"]], lisez:"LISEZ-MOI-IA_cuirassier-gros-bras.md",
+       renduNote:"", plancheTitre:"Dessins face et dos (homme puis femme)",
+       note:"Race costaude, sans cornes. Livrés SANS arme : les armes sont des objets à part, accrochés à l'os de la main, la même arme pour toutes les races (seule l'échelle change). Pose en T, regarde vers +X, compressé meshopt. Squelette et animations à venir."},
+      {k:"cuirassier-notables", nom:"Cuirassier · Les Notables (La Compagnie) · homme et femme", tri:"≈ 2 120 à 2 190", drive:"1Km0DkwX0nMv958cvVtHlgeo4C395ZjNd", statut:"validé par Emmanuel le 12 déc.", anim:"Sans squelette ni animation",
+       glbs:[["cuirassier-notables-homme.glb","Homme .glb (2 119 tri)",":homme"],["cuirassier-notables-femme.glb","Femme .glb (2 187 tri)",":femme"]], lisez:"LISEZ-MOI-IA_cuirassier-notables.md",
+       renduNote:"", plancheTitre:"Dessins face et dos (homme puis femme)",
+       note:"Les Notables gardent toujours leur haut-de-forme noir, c'est ce qui les distingue des Humains. Livrés SANS arme : l'arme est un objet à part, accroché à l'os de la main, la même pour toutes les races. Pose en T, regarde vers +X, compressé meshopt. Squelette et animations à venir."},
+      {k:"cuirassier-gris", nom:"Cuirassier · Les Gris (La Compagnie) · homme et femme", tri:"≈ 1 930 à 1 960", drive:"1MxuVaMLKy5HdRxGmgxX39R3BI1onqrqP", statut:"validé par Emmanuel le 12 déc.", anim:"Sans squelette ni animation",
+       glbs:[["cuirassier-gris-homme.glb","Homme .glb (1 956 tri)",":homme"],["cuirassier-gris-femme.glb","Femme .glb (1 926 tri)",":femme"]], lisez:"LISEZ-MOI-IA_cuirassier-gris.md",
+       renduNote:"", plancheTitre:"Dessins face et dos (homme puis femme)",
+       note:"Petite race : la taille se règle par l'échelle dans le jeu. Taille de la race : 1,50 m, à régler par l'échelle. Livrés SANS arme : les armes sont des objets à part, accrochés à l'os de la main, la même pour toutes les races. Pose en T, regarde vers +X, compressé meshopt. Squelette et animations à venir."},
+      {k:"porte-etendard-humains", nom:"Porte-Étendard · Humains (La Compagnie) · homme et femme", tri:"≈ 2 160 à 2 220", drive:"1f7hAJkKbYTOa0SiTRFaw5VuRF347N-4t", statut:"validé par Emmanuel le 12 déc.", anim:"Sans squelette ni animation",
+       glbs:[["porte-etendard-humains-homme.glb","Homme .glb (2 217 tri)",":homme"],["porte-etendard-humains-femme.glb","Femme .glb (2 157 tri)",":femme"]], lisez:"LISEZ-MOI-IA_porte-etendard-humains.md",
+       renduNote:"", plancheTitre:"Dessins face et dos (homme puis femme)",
+       note:"Livré sans drapeau : le drapeau est un objet à part, comme les armes. Taille de la race : 1,75 m, à régler par l'échelle. Livrés SANS arme : les armes sont des objets à part, accrochés à l'os de la main, la même pour toutes les races. Pose en T, regarde vers +X, compressé meshopt. Squelette et animations à venir."},
+      {maison:"The River"},
+      {k:"gardien-du-gue-humains", nom:"Gardien du Gué · Humains (The River) · homme et femme", tri:"≈ 1 930 à 2 090", drive:"18PQP0U1PVRDNeY9UzlAK8ftBCFO5C5cr", statut:"validé par Emmanuel le 12 déc.", anim:"Sans squelette ni animation",
+       glbs:[["gardien-du-gue-humains-homme.glb","Homme .glb (1 934 tri)",":homme"],["gardien-du-gue-humains-femme.glb","Femme .glb (2 093 tri)",":femme"]], lisez:"LISEZ-MOI-IA_gardien-du-gue-humains.md",
+       renduNote:"", plancheTitre:"Dessins face et dos (homme puis femme)",
+       note:"Armure en écailles de dragon (règle d'Emmanuel pour toute la classe). Taille de la race : 1,75 m, à régler par l'échelle. Livrés SANS arme : les armes sont des objets à part, accrochés à l'os de la main, la même pour toutes les races. Pose en T, regarde vers +X, compressé meshopt. Squelette et animations à venir."},
+      {k:"gardien-du-gue-ronces", nom:"Gardien du Gué · Les Ronces (The River) · homme et femme", tri:"≈ 1 840 à 2 150", drive:"1NAiM3zjMPAn-0eeW3EPfrEzHbLfCAXdF", statut:"validé par Emmanuel le 12 déc.", anim:"Sans squelette ni animation",
+       glbs:[["gardien-du-gue-ronces-homme.glb","Homme .glb (1 845 tri)",":homme"],["gardien-du-gue-ronces-femme.glb","Femme .glb (2 147 tri)",":femme"]], lisez:"LISEZ-MOI-IA_gardien-du-gue-ronces.md",
+       renduNote:"", plancheTitre:"Dessins face et dos (homme puis femme)",
+       note:"Armure en écailles de dragon. Chapeau River avec feuilles à plat et plume, pas de bois. Taille de la race : 1,37 m, à régler par l'échelle. Livrés SANS arme : les armes sont des objets à part, accrochés à l'os de la main, la même pour toutes les races. Pose en T, regarde vers +X, compressé meshopt. Squelette et animations à venir."},
+      {k:"gardien-du-gue-veilleurs", nom:"Gardien du Gué · Les Veilleurs (The River) · homme et femme", tri:"≈ 2 330 à 2 380", drive:"16f4akCYsAtWbmu1G2gCbut9xuD40PizJ", statut:"validé par Emmanuel le 12 déc.", anim:"Sans squelette ni animation",
+       glbs:[["gardien-du-gue-veilleurs-homme.glb","Homme .glb (2 333 tri)",":homme"],["gardien-du-gue-veilleurs-femme.glb","Femme .glb (2 379 tri)",":femme"]], lisez:"LISEZ-MOI-IA_gardien-du-gue-veilleurs.md",
+       renduNote:"", plancheTitre:"Dessins face et dos (homme puis femme)",
+       note:"Armure en écailles de dragon. Chapeau River, PAS de bois (seuls Les Cerfs en ont). Taille de la race : 2,00 m, à régler par l'échelle. Livrés SANS arme : les armes sont des objets à part, accrochés à l'os de la main, la même pour toutes les races. Pose en T, regarde vers +X, compressé meshopt. Squelette et animations à venir."},
+      {maison:"Les Bannis"},
+      {k:"cogneur-humains", nom:"Cogneur · Humains (Les Bannis) · homme et femme", tri:"≈ 1 980 à 2 000", drive:"1j-qbbNQyrMVwxkRFhy-5RLr0iJw0rQLW", statut:"validé par Emmanuel le 12 déc.", anim:"Sans squelette ni animation",
+       glbs:[["cogneur-humains-homme.glb","Homme .glb (1 982 tri)",":homme"],["cogneur-humains-femme.glb","Femme .glb (2 001 tri)",":femme"]], lisez:"LISEZ-MOI-IA_cogneur-humains.md",
+       renduNote:"", plancheTitre:"Dessins face et dos (homme puis femme)",
+       note:"Taille de la race : 1,75 m, à régler par l'échelle. Livrés SANS arme : les armes sont des objets à part, accrochés à l'os de la main, la même pour toutes les races. Pose en T, regarde vers +X, compressé meshopt. Squelette et animations à venir."},
+      {k:"cogneur-gueules-noires", nom:"Cogneur · Les Gueules-Noires (Les Bannis) · homme et femme", tri:"≈ 2 030 à 2 160", drive:"1EdF4b_CbI2y-LCuSOiD5NM-nKCNsayHR", statut:"validé par Emmanuel le 12 déc.", anim:"Sans squelette ni animation",
+       glbs:[["cogneur-gueules-noires-homme.glb","Homme .glb (2 157 tri)",":homme"],["cogneur-gueules-noires-femme.glb","Femme .glb (2 031 tri)",":femme"]], lisez:"LISEZ-MOI-IA_cogneur-gueules-noires.md",
+       renduNote:"", plancheTitre:"Dessins face et dos (homme puis femme)",
+       note:"Race trapue des mines (base Nain). Taille de la race : 1,60 m, à régler par l'échelle. Livrés SANS arme : les armes sont des objets à part, accrochés à l'os de la main, la même pour toutes les races. Pose en T, regarde vers +X, compressé meshopt. Squelette et animations à venir."},
+      {k:"cogneur-fourneaux", nom:"Cogneur · Les Fourneaux (Les Bannis) · homme et femme", tri:"≈ 2 040 à 2 060", drive:"1tblagWL0KVL0BYLNBfjLo11wvBqt6IWw", statut:"validé par Emmanuel le 12 déc.", anim:"Sans squelette ni animation",
+       glbs:[["cogneur-fourneaux-homme.glb","Homme .glb (2 062 tri)",":homme"],["cogneur-fourneaux-femme.glb","Femme .glb (2 041 tri)",":femme"]], lisez:"LISEZ-MOI-IA_cogneur-fourneaux.md",
+       renduNote:"", plancheTitre:"Dessins face et dos (homme puis femme)",
+       note:"Grande race costaude, SANS cornes (seuls Les Cerfs ont des bois). Taille de la race : 2,00 m, à régler par l'échelle. Livrés SANS arme : les armes sont des objets à part, accrochés à l'os de la main, la même pour toutes les races. Pose en T, regarde vers +X, compressé meshopt. Squelette et animations à venir."},
+      {k:"cogneur-etincelles", nom:"Cogneur · Les Étincelles (Les Bannis) · homme et femme", tri:"≈ 2 100 à 2 130", drive:"1BFjvFQsSGuEVC7c0eTvnr0HqNavvRpDL", statut:"validé par Emmanuel le 12 déc.", anim:"Sans squelette ni animation",
+       glbs:[["cogneur-etincelles-homme.glb","Homme .glb (2 134 tri)",":homme"],["cogneur-etincelles-femme.glb","Femme .glb (2 103 tri)",":femme"]], lisez:"LISEZ-MOI-IA_cogneur-etincelles.md",
+       renduNote:"", plancheTitre:"Dessins face et dos (homme puis femme)",
+       note:"Petite race, SANS cornes (seuls Les Cerfs ont des bois). Taille de la race : 1,40 m, à régler par l'échelle. Livrés SANS arme : les armes sont des objets à part, accrochés à l'os de la main, la même pour toutes les races. Pose en T, regarde vers +X, compressé meshopt. Squelette et animations à venir."}
     ]
   },
   lowpoly: {
@@ -145,19 +182,29 @@ function ficheFamiliers(){
 
 function ficheWestern(){
   const W = EXTRA.western;
-  $("#fiche").innerHTML = `<div class="tete"><h1>Western v2 · races et classes</h1>
-    <div class="tags"><span class="tag">Nouvelle direction du 11 déc.</span><span class="tag">Base : packs Synty</span><span class="tag">Races pas encore figées</span></div>
-    <ul class="regles"><li><b>La direction</b> : on reste western. L'apparence des races vient des packs Synty (recoloration et accessoires cowboy). La liste des races n'est pas figée : ce que tu vois ici, ce sont des essais.</li>
-    <li><b>Ce qu'on te demande</b> : est-ce que ce style et ce poids tournent bien dans ton moteur, à côté des persos des packs ? Est-ce qu'il reste lisible de loin, dans une foule ? Mets tes mesures et ton avis dans #races-en-cours-de-choix sur Discord.</li>
-    <li><b>Pour ton IA</b> : chaque perso a un LISEZ-MOI (format, orientation, ce qui manque).</li></ul>
+  const vis = W.persos.filter(p => p.k);
+  const nomsPris = pris["nomsia:v1"];
+  $("#fiche").innerHTML = `<div class="tete"><h1>Western v2 · visuels de classe</h1>
+    <div class="tags"><span class="tag">${vis.length} visuels validés par Emmanuel</span><span class="tag">Homme et femme, sans arme</span><span class="tag">Base : packs Synty</span></div>
+    <div id="alerteNoms" style="border:3px solid #c62828;background:#fdecea;color:#7f0000;border-radius:var(--r);padding:12px 14px;margin:10px 0">
+      <p style="margin:0 0 6px;font-size:18px"><b>⚠️🔺 À LIRE AVANT DE TÉLÉCHARGER LES NOUVEAUX PERSOS</b></p>
+      <p style="margin:0 0 6px"><b>Les noms des maisons, des races et des classes ont changé.</b> Les fichiers ci-dessous portent les NOUVEAUX noms. Donne d'abord ce LISEZ-MOI à ton IA, sinon elle va se tromper de race ou de classe en les branchant dans ton moteur.</p>
+      <p style="margin:0 0 8px">Dedans : ancien nom → nouveau nom (3 maisons, 12 races, 33 classes), quelle race peut jouer quelle classe, et comment brancher les fichiers. Tes <code>id_code</code> et tes chiffres ne changent pas.</p>
+      <a class="btn sm pri" style="background:#c62828;border-color:#c62828" href="assets/western/LISEZ-MOI-IA_nouveaux-noms.md" download data-pris="nomsia:v1">⬇ LISEZ-MOI des nouveaux noms pour ton IA</a>
+      ${nomsPris?`<span class="etat">✓ Téléchargé le ${dateCourte(nomsPris)}</span>`:""}
+    </div>
+    <ul class="regles"><li><b>Ce que c'est</b> : un visuel par classe, décliné sur chaque race qui peut la jouer. Chaque maison se reconnaît de loin (La Compagnie bleu marine et rouge, The River vert sapin, Les Bannis noir et foulard rouge).</li>
+    <li><b>Ce qu'on te demande</b> : est-ce que ce style et ce poids (environ 2 000 triangles) tournent bien dans ton moteur, en foule ? Mets tes mesures et ton avis dans #classes sur Discord.</li>
+    <li><b>Pas d'arme sur les corps</b> : les armes sont des objets à part, accrochés à l'os de la main. Les revolvers restent l'arme à feu du jeu.</li>
+    <li><b>Pour ton IA</b> : chaque visuel a aussi son LISEZ-MOI (format, orientation, taille de la race).</li></ul>
     <div class="acts"><a class="btn sm" href="https://drive.google.com/drive/folders/${W.drive}" target="_blank" rel="noopener">📁 Dossier Drive Western v2</a></div></div>
-  ${W.persos.map(p => { const b = "assets/western/" + p.k + "/"; const id = "western:" + p.k + ":" + (p.v||"v1"); const glbs = p.glbs || [[p.glb, `Modèle jeu .glb (${p.tri} tri)`, ""]]; return `<section class="bloc"><h2>${esc(p.nom)}</h2>
+  ${W.persos.map(p => { if (!p.k) return `<h2 style="margin:18px 0 4px">🤠 ${esc(p.maison)}</h2>`; const b = "assets/western/" + p.k + "/"; const id = "western:" + p.k + ":" + (p.v||"v1"); const glbs = p.glbs || [[p.glb, `Modèle jeu .glb (${p.tri} tri)`, ""]]; return `<section class="bloc"><h2>${esc(p.nom)}</h2>
     <div class="tags"><span class="tag">${esc(p.tri)} triangles</span><span class="tag">${esc(p.anim||"Sans animation")}</span><span class="tag">Statut : ${esc(p.statut||"à tester")}</span></div>
     <p class="fn">${esc(p.note)}</p>
     <img src="${b}rendu.webp" alt="${esc(p.nom)}" loading="lazy" style="width:100%;border-radius:var(--r);margin:8px 0">
     ${p.renduNote===""?"":`<p class="fn">${esc(p.renduNote||"Rendu de la version très détaillée (vitrine, pas pour le jeu). Le fichier à tester est la version jeu ci-dessous.")}</p>`}
     <details><summary>${esc(p.plancheTitre||"Les 3 tenues essayées")}</summary><img src="${b}planche.webp" alt="${esc(p.plancheTitre||"planche")}" loading="lazy" style="width:100%;border-radius:var(--r);margin-top:8px"></details>
-    <div class="acts" style="margin-top:8px">${glbs.map(([f, lib, suf]) => `<a class="btn sm pri" href="${b}${f}" download data-pris="${id}${suf}">⬇ ${esc(lib)}</a>`).join("")}<a class="btn sm pri" href="${b}${p.lisez||"LISEZ-MOI-IA_sasquatch-trappeur.md"}" download>⬇ LISEZ-MOI pour ton IA</a>${glbs.map(([f, lib]) => `<button class="btn sm" data-3d="${b}${f}" data-t="${esc(p.nom)}">Voir en 3D${glbs.length>1?" · "+esc(lib.split(" ")[0]):""}</button>`).join("")}<a class="btn sm" href="https://drive.google.com/drive/folders/${p.drive}" target="_blank" rel="noopener">📁 Dossier Drive</a></div>
+    <div class="acts" style="margin-top:8px">${glbs.map(([f, lib, suf]) => `<a class="btn sm pri" href="${b}${f}" download data-pris="${id}${suf}">⬇ ${esc(lib)}</a>`).join("")}<a class="btn sm pri" href="${b}${p.lisez}" download>⬇ LISEZ-MOI pour ton IA</a>${glbs.map(([f, lib]) => `<button class="btn sm" data-3d="${b}${f}" data-t="${esc(p.nom)}">Voir en 3D${glbs.length>1?" · "+esc(lib.split(" ")[0]):""}</button>`).join("")}<a class="btn sm" href="https://drive.google.com/drive/folders/${p.drive}" target="_blank" rel="noopener">📁 Dossier Drive</a></div>
     ${pris[id]?`<span class="etat">✓ Téléchargé le ${dateCourte(pris[id])}</span>`:""}</section>`; }).join("")}
   <section class="bloc"><h2>📜 Lore et nouveaux noms</h2><p>Les noms validés des 3 maisons, 12 races et 33 classes, leur histoire et le tableau ancien nom → nouveau nom pour ton code sont dans l'onglet <a href="#noms" data-aller="noms">Lore et nouveaux noms</a>.</p></section>`;
   brancher();
@@ -174,7 +221,7 @@ function ficheNoms(){
     <ul class="regles"><li><b>Ce qui change</b> : seulement les noms affichés et l'histoire. Les identifiants de ton code (<code>id_code</code>) et les chiffres de chaque race et classe ne changent pas.</li>
     <li><b>Pour ton IA</b> : télécharge le tableau de correspondance (JSON pour le code, Markdown pour le lire) et le lore.</li>
     ${N.a_trancher.length?`<li><b>À trancher</b> : ${N.a_trancher.map(esc).join(" ")}</li>`:""}</ul>
-    <div class="acts"><a class="btn sm pri" href="assets/western/correspondance-noms.json" download data-pris="noms:v2">⬇ Correspondances .json (pour le code)</a><a class="btn sm pri" href="assets/western/correspondance-noms.md" download>⬇ Correspondances .md (à lire)</a><a class="btn sm" href="assets/western/lore.js" download>⬇ Lore (.js)</a></div></div>
+    <div class="acts"><a class="btn sm pri" href="assets/western/correspondance-noms.json" download data-pris="noms:v2">⬇ Correspondances .json (pour le code)</a><a class="btn sm pri" href="assets/western/correspondance-noms.md" download>⬇ Correspondances .md (à lire)</a><a class="btn sm pri" style="background:#c62828;border-color:#c62828" href="assets/western/LISEZ-MOI-IA_nouveaux-noms.md" download>⬇ LISEZ-MOI nouveaux noms pour ton IA</a><a class="btn sm" href="assets/western/lore.js" download>⬇ Lore (.js)</a></div></div>
   <section class="bloc"><h2>🔁 Maisons</h2>${tab(["id_code","Ancien nom","Nouveau nom"], N.maisons.map(m => `<tr>${td(`<code>${esc(m.id_code)}</code>`)}${td(esc(m.ancien_nom))}${td(`<b>${esc(m.nouveau_nom)}</b>`)}</tr>`))}</section>
   <section class="bloc"><h2>🔁 Races (12)</h2>${tab(["id_code","Maison","Ancien nom","Nouveau nom"], N.races.map(r => `<tr>${td(`<code>${esc(r.id_code)}</code>`)}${td(esc(FAC[r.maison]))}${td(esc(r.ancien_nom))}${td(`<b>${esc(r.nouveau_nom)}</b>`)}</tr>`))}</section>
   <section class="bloc"><h2>🔁 Classes (33)</h2>${tab(["n°","Maison","Ancien nom","Nouveau nom"], N.classes.map(c => `<tr>${td(c.num)}${td(esc(FAC[c.maison]))}${td(esc(c.ancien_nom))}${td(`<b>${esc(c.nouveau_nom)}</b>${c.a_trancher?' <span class="mini" style="background:#f5b301;color:#222">à trancher</span>':""}${c.change?"":' <span style="opacity:.6">(inchangé)</span>'}`)}</tr>`))}</section>
@@ -228,8 +275,8 @@ function ficheUsine(){
   const val = k => [...new Set(U.cartes.map(c => c[k]))].sort();
   const sel = (k, lib) => `<label style="display:inline-flex;gap:6px;align-items:center;margin:0 10px 6px 0">${lib} <select data-udf="${k}"><option value="">Toutes</option>${val(k).map(v => `<option${udF[k]===v?" selected":""}>${esc(v)}</option>`).join("")}</select></label>`;
   const C = U.cartes.filter(c => (!udF.faction||c.faction===udF.faction) && (!udF.race||c.race===udF.race) && (!udF.classe||c.classe===udF.classe));
-  $("#fiche").innerHTML = `<div class="tete"><h1>Usine à design · à voter</h1>
-    <div class="tags"><span class="tag" style="background:#f5b301;color:#222">À voter, pas encore validé</span><span class="tag">${U.cartes.length?U.cartes.length+" carte"+(U.cartes.length>1?"s":"")+" sur 89 combinaisons":"Premiers héros en cours"}</span><span class="tag">Dessins seulement, pas de 3D</span></div>
+  $("#fiche").innerHTML = `<div class="tete"><h1>Usine à design · ABANDONNÉE</h1>
+    <div class="tags"><span class="tag" style="background:#c62828;color:#fff">Abandonnée par Emmanuel le 11 déc. · rien à voter ni à intégrer</span><span class="tag">${U.cartes.length?U.cartes.length+" carte"+(U.cartes.length>1?"s":"")+" sur 89 combinaisons":"Premiers héros en cours"}</span><span class="tag">Dessins seulement, pas de 3D</span></div>
     <ul class="regles"><li><b>Le principe</b> : dans le jeu, le joueur choisit sa classe, puis sa race, puis <b>un des 4 héros</b> (2 hommes et 2 femmes). Chaque héros a son nom, son allure et son caractère (plus tard ses compétences et ses skins).</li>
     <li><b>Ce qu'on te demande</b> : vote pour ton héros préféré sur chaque carte (un vote par carte, tu peux changer). Rien n'est à intégrer pour l'instant : la 3D sera faite seulement sur les héros retenus.</li>
     <li>Ton vote part dans le tableur du projet. Pour voir tous les votes et écrire un retour : <a href="${U.suivi}" target="_blank" rel="noopener">page de suivi, onglet Usine à design</a> (choisis « Aylic » en haut).</li></ul></div>
