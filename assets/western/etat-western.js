@@ -9,7 +9,7 @@ window.ETAT_W = {
     ["races-figees", "emmanuel", "Figer la liste des races", "a_decider", "Les 12 noms sont validés et les visuels de classe avancent déjà sur ces 12 races. Dis si la liste est définitive."],
     ["cornes-bois", "emmanuel", "Qui porte des cornes ou des bois ?", "fait", "Tranché le 11 déc. (corrigé à minuit) : seule la race Les Cerfs porte des bois. Pas de cornes ni de bois pour Les Gros-Bras ni pour Les Veilleurs."],
     ["synty-fichiers", "emmanuel", "Mettre les 2 gros fichiers du pack Western sur le Drive", "fait", "Le zip (46 Mo) et le unitypackage (131 Mo) sont dans le dossier « Synty POLYGON Western »."],
-    ["gueules-noires-nain", "claude", "Refaire Les Gueules-Noires sur la base du Nain", "fait", "Fait avec le visuel Cogneur · Les Gueules-Noires (validé le 12 déc.). L'ancien essai Sasquatch trappeur est archivé."],
+    ["gueules-noires-nain", "claude", "Refaire Les Gueules-Noires sur la base du Nain", "fait", "Fait avec le visuel Cogneur · Les Gueules-Noires (validé le 12 déc.)."],
     ["onze-races", "claude", "Faire les visuels de classe de toutes les races", "en_cours", "12 visuels validés et livrés (homme et femme, sans arme). Les autres dessins validés passent en 3D dans l'usine des visuels de classe, un par un."],
     ["hommes-ronces-cerfs", "claude", "Dessiner les versions homme des Ronces et des Cerfs", "fait", "Chaque visuel de classe a maintenant un homme et une femme (ex. Gardien du Gué · Les Ronces)."],
     ["planche-races", "claude", "Corriger la planche des races", "a_faire", "L'humaine de The River apparaît en double chez les hommes."],
