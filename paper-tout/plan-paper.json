@@ -1,0 +1,382 @@
+{
+ "fichier_paper": "Orderly yew",
+ "taille_artboard": [
+  667,
+  375
+ ],
+ "ecart": 80,
+ "regle": "Ligne du haut = images de référence (style). Ligne du bas = calques à coder. Ne toucher à aucune autre page.",
+ "pages": [
+  {
+   "page": "0 · LISEZ-MOI Aylic",
+   "lignes": [
+    [
+     {
+      "nom": "LISEZ-MOI",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/_lisez-moi.html"
+     }
+    ]
+   ]
+  },
+  {
+   "page": "1 · Écran de combat",
+   "lignes": [
+    [
+     {
+      "nom": "Référence (image) · Écran de combat",
+      "image": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/img/ref/combat-reference.jpg"
+     },
+     {
+      "nom": "Référence (image) · Garde des tanks",
+      "image": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/img/ref/combat-garde-tank.jpg"
+     }
+    ]
+   ]
+  },
+  {
+   "page": "2 · Choix du camp et factions",
+   "lignes": [
+    [
+     {
+      "nom": "Référence (image) · Choix du camp",
+      "image": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/img/ref/choix-camp.jpg"
+     },
+     {
+      "nom": "Référence (image) · La Compagnie",
+      "image": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/img/ref/faction-la-compagnie.jpg"
+     },
+     {
+      "nom": "Référence (image) · The River",
+      "image": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/img/ref/faction-the-river.jpg"
+     },
+     {
+      "nom": "Référence (image) · Les Bannis",
+      "image": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/img/ref/faction-les-bannis.jpg"
+     }
+    ],
+    [
+     {
+      "nom": "Choix du camp",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/choix-camp.html"
+     },
+     {
+      "nom": "Page faction · La Compagnie",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/faction-la-compagnie.html"
+     },
+     {
+      "nom": "Page faction · The River",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/faction-the-river.html"
+     },
+     {
+      "nom": "Page faction · Les Bannis",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/faction-les-bannis.html"
+     }
+    ]
+   ]
+  },
+  {
+   "page": "3 · Création du perso",
+   "lignes": [
+    [
+     {
+      "nom": "Référence (image) · Création du perso",
+      "image": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/img/ref/creation-perso.jpg"
+     }
+    ],
+    [
+     {
+      "nom": "Création du perso",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/creation-perso.html"
+     }
+    ]
+   ]
+  },
+  {
+   "page": "4 · Fiches de classe (33)",
+   "lignes": [
+    [
+     {
+      "nom": "Référence (image) · Fiche de classe",
+      "image": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/img/ref/fiche-classe.jpg"
+     }
+    ],
+    [
+     {
+      "nom": "Fiche classe · Cuirassier",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-cuirassier.html"
+     },
+     {
+      "nom": "Fiche classe · Porte-Étendard",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-porte-etendard.html"
+     },
+     {
+      "nom": "Fiche classe · Duelliste",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-duelliste.html"
+     },
+     {
+      "nom": "Fiche classe · Fusilier",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-fusilier.html"
+     },
+     {
+      "nom": "Fiche classe · Agent",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-agent.html"
+     },
+     {
+      "nom": "Fiche classe · Artilleur",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-artilleur.html"
+     },
+     {
+      "nom": "Fiche classe · Ingénieur",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-ingenieur.html"
+     },
+     {
+      "nom": "Fiche classe · Alchimiste",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-alchimiste.html"
+     },
+     {
+      "nom": "Fiche classe · Occultiste",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-occultiste.html"
+     },
+     {
+      "nom": "Fiche classe · Chirurgien",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-chirurgien.html"
+     },
+     {
+      "nom": "Fiche classe · Brancardier",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-brancardier.html"
+     },
+     {
+      "nom": "Fiche classe · Crieur",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-crieur.html"
+     }
+    ],
+    [
+     {
+      "nom": "Fiche classe · Gardien du Gué",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-gardien-du-gue.html"
+     },
+     {
+      "nom": "Fiche classe · Lame-Double",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-lame-double.html"
+     },
+     {
+      "nom": "Fiche classe · Bûcheron",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-bucheron.html"
+     },
+     {
+      "nom": "Fiche classe · Pisteur",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-pisteur.html"
+     },
+     {
+      "nom": "Fiche classe · La Nuit",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-la-nuit.html"
+     },
+     {
+      "nom": "Fiche classe · Protecteur",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-protecteur.html"
+     },
+     {
+      "nom": "Fiche classe · Conteur",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-conteur.html"
+     },
+     {
+      "nom": "Fiche classe · Guérisseur",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-guerisseur.html"
+     },
+     {
+      "nom": "Fiche classe · Sourcier",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-sourcier.html"
+     },
+     {
+      "nom": "Fiche classe · Feu-Follet",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-feu-follet.html"
+     },
+     {
+      "nom": "Fiche classe · Cartomancien",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-cartomancien.html"
+     }
+    ],
+    [
+     {
+      "nom": "Fiche classe · Cogneur",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-cogneur.html"
+     },
+     {
+      "nom": "Fiche classe · Enragé",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-enrage.html"
+     },
+     {
+      "nom": "Fiche classe · Coupe-Gorge",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-coupe-gorge.html"
+     },
+     {
+      "nom": "Fiche classe · Chasseur de primes",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-chasseur-de-primes.html"
+     },
+     {
+      "nom": "Fiche classe · Fossoyeur",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-fossoyeur.html"
+     },
+     {
+      "nom": "Fiche classe · Saboteur",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-saboteur.html"
+     },
+     {
+      "nom": "Fiche classe · Gueulard",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-gueulard.html"
+     },
+     {
+      "nom": "Fiche classe · Doc",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-doc.html"
+     },
+     {
+      "nom": "Fiche classe · Contrebandier",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-contrebandier.html"
+     },
+     {
+      "nom": "Fiche classe · Mèche",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/classe-meche.html"
+     }
+    ]
+   ]
+  },
+  {
+   "page": "5 · Fiches de peuple (12)",
+   "lignes": [
+    [
+     {
+      "nom": "Référence (image) · Fiche de peuple",
+      "image": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/img/ref/fiche-peuple.jpg"
+     }
+    ],
+    [
+     {
+      "nom": "Fiche peuple · Humains · La Compagnie",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/peuple-humains-la-compagnie.html"
+     },
+     {
+      "nom": "Fiche peuple · Les Gros-Bras · La Compagnie",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/peuple-les-gros-bras-la-compagnie.html"
+     },
+     {
+      "nom": "Fiche peuple · Les Gris · La Compagnie",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/peuple-les-gris-la-compagnie.html"
+     },
+     {
+      "nom": "Fiche peuple · Les Notables · La Compagnie",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/peuple-les-notables-la-compagnie.html"
+     }
+    ],
+    [
+     {
+      "nom": "Fiche peuple · Humains · The River",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/peuple-humains-the-river.html"
+     },
+     {
+      "nom": "Fiche peuple · Les Veilleurs · The River",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/peuple-les-veilleurs-the-river.html"
+     },
+     {
+      "nom": "Fiche peuple · Les Cerfs · The River",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/peuple-les-cerfs-the-river.html"
+     },
+     {
+      "nom": "Fiche peuple · Les Ronces · The River",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/peuple-les-ronces-the-river.html"
+     }
+    ],
+    [
+     {
+      "nom": "Fiche peuple · Humains · Les Bannis",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/peuple-humains-les-bannis.html"
+     },
+     {
+      "nom": "Fiche peuple · Les Fourneaux · Les Bannis",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/peuple-les-fourneaux-les-bannis.html"
+     },
+     {
+      "nom": "Fiche peuple · Les Gueules-Noires · Les Bannis",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/peuple-les-gueules-noires-les-bannis.html"
+     },
+     {
+      "nom": "Fiche peuple · Les Étincelles · Les Bannis",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/html/peuple-les-etincelles-les-bannis.html"
+     }
+    ]
+   ]
+  },
+  {
+   "page": "6 · Menus perso",
+   "lignes": [
+    [
+     {
+      "nom": "Référence (image) · Menu perso 1 · Menu ≡",
+      "image": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/img/ref/menu-1-hub.jpg"
+     },
+     {
+      "nom": "Référence (image) · Menu perso 2 · Mon perso",
+      "image": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/img/ref/menu-2-mon-perso.jpg"
+     },
+     {
+      "nom": "Référence (image) · Menu perso 3 · Sac et équipement",
+      "image": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/img/ref/menu-3-sac.jpg"
+     },
+     {
+      "nom": "Référence (image) · Menu perso 4 · Montée de niveau",
+      "image": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/img/ref/menu-4-niveau.jpg"
+     },
+     {
+      "nom": "Référence (image) · Menu perso 5 · Spécialités",
+      "image": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/img/ref/menu-5-specialites.jpg"
+     },
+     {
+      "nom": "Référence (image) · Menu perso 6 · Compétences",
+      "image": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/img/ref/menu-6-competences.jpg"
+     },
+     {
+      "nom": "Référence (image) · Menu perso 7 · Raccourcis",
+      "image": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/img/ref/menu-7-raccourcis.jpg"
+     },
+     {
+      "nom": "Référence (image) · Menu perso 8 · Atouts",
+      "image": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-tout/img/ref/menu-8-atouts.jpg"
+     }
+    ],
+    [
+     {
+      "nom": "Menu perso 1 · Menu ≡",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-menus-perso/html/1-menu.html"
+     },
+     {
+      "nom": "Menu perso 2 · Mon perso",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-menus-perso/html/2-mon-perso.html"
+     },
+     {
+      "nom": "Menu perso 3 · Sac et équipement",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-menus-perso/html/3-sac.html"
+     },
+     {
+      "nom": "Menu perso 4 · Montée de niveau",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-menus-perso/html/4-niveau.html"
+     },
+     {
+      "nom": "Menu perso 5 · Spécialités",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-menus-perso/html/5-specialites.html"
+     },
+     {
+      "nom": "Menu perso 6 · Compétences",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-menus-perso/html/6-competences.html"
+     },
+     {
+      "nom": "Menu perso 7 · Raccourcis",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-menus-perso/html/7-raccourcis.html"
+     },
+     {
+      "nom": "Menu perso 8 · Atouts",
+      "html": "https://raw.githubusercontent.com/emmanuelpetit-commits/the-last-deal-fichiers/main/paper-menus-perso/html/8-atouts.html"
+     }
+    ]
+   ]
+  }
+ ]
+}
