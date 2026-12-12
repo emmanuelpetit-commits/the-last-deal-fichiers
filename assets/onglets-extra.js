@@ -298,3 +298,20 @@ function ficheUsine(){
     ficheUsine();
   });
 }
+
+function ficheRoues(){
+  const R = window.ROUES || {regles:[], classes:[]};
+  const MA = ["La Compagnie","The River","Les Bannis"];
+  const td = x => `<td style="padding:4px 6px;border-bottom:1px solid #ddd;vertical-align:top">${x}</td>`;
+  const pr = pris["roues:v1"];
+  $("#fiche").innerHTML = `<div class="tete"><h1>Roues des classes</h1>
+    <div class="tags"><span class="tag">Validées par Emmanuel le 12 déc.</span><span class="tag">33 classes</span><span class="tag">Nouveaux noms des classes</span></div>
+    <ul class="regles"><li><b>Ce que c'est</b> : pour chaque classe, ce qu'il y a dans la roue de combat (boutons, sorts par rang, coups d'arme, opportunités, capacités de royaume avec leurs noms du jeu, animations). C'est la roue du test de combat v13.</li>
+    <li><b>Pour ton IA</b> : donne-lui d'abord le LISEZ-MOI <code>ROUES-DES-CLASSES.md</code> (règles communes + résumé par classe), puis le JSON (tout le détail). Les classes portent les nouveaux noms : si ce n'est pas fait, donne-lui aussi le <a href="assets/western/LISEZ-MOI-IA_nouveaux-noms.md" download>LISEZ-MOI des nouveaux noms</a>.</li>
+    <li><b>Pas encore définitif</b> : les coups d'arme n'ont pas de nom, ils s'appellent « arme n°k » pour l'instant.</li></ul>
+    <div class="acts"><a class="btn sm pri" href="assets/roues/ROUES-DES-CLASSES.md" download data-pris="roues:v1">⬇ LISEZ-MOI des roues pour ton IA (.md)</a><a class="btn sm pri" href="assets/roues/roues-des-classes.json" download data-pris="roues:v1:json">⬇ Tout le détail (.json, 1,4 Mo)</a></div>
+    ${pr?`<span class="etat">✓ Téléchargé le ${dateCourte(pr)}</span>`:""}</div>
+  <section class="bloc"><h2>Règles communes</h2><ul>${R.regles.map(r => `<li>${esc(r)}</li>`).join("")}</ul></section>
+  ${MA.map(m => `<section class="bloc"><h2>🤠 ${esc(m)}</h2><div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;font-size:14px"><tr><th style="text-align:left;padding:4px 6px">Classe</th><th style="text-align:left;padding:4px 6px">Boutons de la roue</th><th style="text-align:left;padding:4px 6px">Coups d'arme · opportunités</th><th style="text-align:left;padding:4px 6px">Anneau du joystick</th></tr>${R.classes.filter(c => c.m === m).map(c => `<tr>${td("<b>"+esc(c.c)+"</b>")}${td(Object.entries(c.b).map(([k,v]) => esc(k)+" "+v).join(", "))}${td(c.a+" · "+c.o)}${td(c.j.map(esc).join(", "))}</tr>`).join("")}</table></div></section>`).join("")}`;
+  brancher();
+}
