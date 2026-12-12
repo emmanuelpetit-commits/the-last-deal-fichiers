@@ -12,13 +12,13 @@ Lien du fichier : https://app.paper.design/file/01M9M37CM0HZ4GFHR3TRG15C14
 
 | Page | Contenu | À coder comme |
 |---|---|---|
-| 0 · LISEZ-MOI Aylic | ce texte | rien |
-| 1 · Écran de combat | référence v2 et garde des tanks (images) | déjà décrit dans la visite guidée (`visite/`) et le test v13 |
-| 2 · Choix du camp et factions | choix du camp + 3 pages de faction | 1 écran + 1 gabarit « faction » rempli 3 fois |
-| 3 · Création du perso | peuple, corps, classe, nom, perso au centre | 1 écran |
-| 4 · Fiches de classe (33) | une ligne par maison | **1 seul gabarit**, rempli avec les données de chaque classe |
-| 5 · Fiches de peuple (12) | une ligne par maison | **1 seul gabarit**, rempli avec les données de chaque peuple |
-| 6 · Menus perso | menu ≡, Mon perso, Sac, Montée de niveau, Spécialités, Compétences, Raccourcis, Atouts | 8 écrans |
+| [0 · LISEZ-MOI Aylic](https://app.paper.design/file/01M9M37CM0HZ4GFHR3TRG15C14/PaA) | ce texte | rien |
+| [1 · Écran de combat](https://app.paper.design/file/01M9M37CM0HZ4GFHR3TRG15C14/Pa5) | référence v2 et garde des tanks (images) | déjà décrit dans la visite guidée (`visite/`) et le test v13 |
+| [2 · Choix du camp et factions](https://app.paper.design/file/01M9M37CM0HZ4GFHR3TRG15C14/Pa6) | choix du camp + 3 pages de faction | 1 écran + 1 gabarit « faction » rempli 3 fois |
+| [3 · Création du perso](https://app.paper.design/file/01M9M37CM0HZ4GFHR3TRG15C14/Pa7) | peuple, corps, classe, nom, perso au centre | 1 écran |
+| [4 · Fiches de classe (33)](https://app.paper.design/file/01M9M37CM0HZ4GFHR3TRG15C14/Pa8) | une ligne par maison | **1 seul gabarit**, rempli avec les données de chaque classe |
+| [5 · Fiches de peuple (12)](https://app.paper.design/file/01M9M37CM0HZ4GFHR3TRG15C14/Pa9) | une ligne par maison | **1 seul gabarit**, rempli avec les données de chaque peuple |
+| [6 · Menus perso](https://app.paper.design/file/01M9M37CM0HZ4GFHR3TRG15C14/Pa4) | menu ≡, Mon perso, Sac, Montée de niveau, Spécialités, Compétences, Raccourcis, Atouts | 8 écrans |
 
 ## Comment le coder vite
 
@@ -30,6 +30,14 @@ Lien du fichier : https://app.paper.design/file/01M9M37CM0HZ4GFHR3TRG15C14
 
    Tu peux aussi demander le code d'un artboard directement à Paper, par exemple avec l'outil `get_jsx` de son serveur MCP si ton IA y est branchée (export JSX ou Tailwind).
 4. **Taille.** Tout est mesuré à 667×375. Sur un plus grand écran, on agrandit à l'échelle et on ne rajoute rien. Les zones à toucher font au moins 20 px à cette taille.
+
+## Défauts connus
+
+- Les icônes en emoji sont provisoires, ainsi que la pastille rouge dessinée sur l'enclume du menu ≡.
+- Sur l'image du perso 3D, une fine bande claire apparaît sous le socle. En jeu, c'est le modèle 3D, donc elle n'y sera pas.
+- Sur quelques illustrations de classe, il reste un bout de jeton de poker en bas à gauche, qui vient de la découpe de la maquette.
+- Dans le Sac et les Raccourcis, il reste quelques `margin` négatifs ou `auto` : en code, remplace-les par du flex et du gap.
+- Les couleurs sont des variables CSS (`var(--rouge)` etc.), sauf trois teintes secondaires : #7A6A55 (texte grisé), #2A1A10 (fond de barre) et #BDB3A0 (carte verrouillée).
 
 ## Jetons de design
 
