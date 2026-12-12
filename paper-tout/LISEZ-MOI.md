@@ -10,7 +10,7 @@ Lien du fichier : https://app.paper.design/file/01M9M37CM0HZ4GFHR3TRG15C14
 
 ## Maquette cliquable (commence par là)
 
-Ouvre https://emmanuelpetit-commits.github.io/the-last-deal-fichiers/paper-tout/prototype/ : les 59 écrans sont reliés, chaque bouton mène au bon écran (camp, factions, création, fiches classe et peuple, combat, menu ≡ et les 8 menus perso). Coche « montrer ce qui est cliquable » pour voir les zones. Le fichier `prototype/index.html` contient la carte de navigation (objet NAV : pour chaque écran, quel calque mène où). Les noms des calques sont les mêmes que dans Paper, donc tu peux brancher ton routeur directement dessus.
+Ouvre https://emmanuelpetit-commits.github.io/the-last-deal-fichiers/paper-tout/prototype/ : les 64 écrans sont reliés, chaque bouton mène au bon écran (camp, factions, création, fiches classe et peuple, combat, menu ≡ et les 8 menus perso). Coche « montrer ce qui est cliquable » pour voir les zones. Le fichier `prototype/index.html` contient la carte de navigation (objet NAV : pour chaque écran, quel calque mène où). Les noms des calques sont les mêmes que dans Paper, donc tu peux brancher ton routeur directement dessus.
 
 L'écran de combat existe aussi en calques (`html/combat.html`, page 1 de Paper) : le monde du jeu est une seule image à remplacer par ta vraie scène, tout le reste (barres, boutons, groupe, cible, incantation) est en calques séparés.
 
@@ -23,6 +23,27 @@ L'interface se pose en surcouche HTML/CSS au-dessus du canvas three.js : un `div
 - **Combat** : dans `html/combat.html`, supprime le calque « Image du monde (à remplacer par le jeu) ». Le canvas three.js prend sa place, et les barres, boutons et cible restent en HTML par-dessus. Il te reste à brancher les valeurs (vie, mana, recharges) sur l'état du jeu.
 - **Couleurs et polices** : ce sont les variables CSS `--papier`, `--rouge`, etc., listées plus bas, avec les polices Rye et Lora. Mets-les une seule fois dans `:root`.
 - **Taille** : tout est mesuré pour 667×375, iPhone SE en paysage. Pour les autres écrans, mets à l'échelle le conteneur `#ui` (`transform: scale(...)`) plutôt que de tout recalculer.
+
+## Chat et Ma Bande (validés le 12 déc.)
+
+Le chat a 3 états, plus les filtres. Calques dans `html/chat/`, page 1 de Paper, et dans la maquette cliquable (bouton bulle de l'écran de combat).
+
+1. **Fermé** (`chat-1-ferme.html`, c'est l'écran de combat lui-même). Un rond bulle à côté du ≡ avec la « Pastille non lus » (nombre de messages pas lus). À côté, le « Bouton Micro (vocal) » : lueur verte quand tu es dans le vocal, barré quand il est coupé. Le vocal est le moyen principal de parler en combat.
+2. **Aperçu** (`chat-2-apercu.html`). Un toucher sur la bulle affiche un bandeau semi-transparent en haut au centre. Il montre les 3 derniers messages des AUTRES joueurs (pas les tiens), avec l'étiquette du canal, et qui parle dans le vocal. En dessous : 3 réponses en un toucher (OK !, Aide-moi, J'arrive), le micro à maintenir pour parler, le clavier et Agrandir. Le combat reste jouable. Règle proposée : le bandeau se referme seul après 6 s sans nouveau message, et se rouvre à chaque nouveau message de Groupe ou de Privé.
+3. **Grand ouvert** (`chat-3-ouvert.html`). Il s'ouvre avec le clavier, Agrandir ou un toucher sur l'aperçu. Le panneau prend la moitié gauche (300 px) et cache le groupe, les barres et le joystick. Les boutons d'action et la cible restent à droite, donc tu peux encore frapper ou soigner pendant que tu écris. On y trouve les onglets Tout, Groupe, Bande, Maison et Privé, la barre vocale, les messages avec l'heure, les réponses rapides, le choix du canal d'envoi, le champ texte, le micro et Envoyer. La croix referme le chat.
+4. **Filtres** (`chat-4-filtres.html`). Un interrupteur par canal, les bulles au-dessus des têtes, le masquage des gros mots, l'option « en combat : seulement groupe et privé » et les joueurs ignorés.
+5. **Onglet Bande** (`chat-5-bande-onglet.html`) : seulement les messages de la Bande.
+
+Couleurs des canaux : Groupe `--bleu`, Bande `--vert`, Maison (ta faction) `--rouge`, Privé `--violet`, Système en gris italique.
+
+**Ma Bande** (`ma-bande.html`), c'est la guilde. Elle s'ouvre par la porte « Bande » du menu ≡ et contient :
+- le blason, le nom, la Maison, le nombre de membres et ton rang ;
+- les membres, avec un point vert pour ceux en ligne et leur rang (Chef, Lieutenant, Membre, Recrue) ;
+- le mot du chef et le prochain événement, avec le bouton « Je viens » ;
+- 6 actions : inviter, chat de la Bande (qui ouvre l'onglet Bande), vocal de la Bande, rangs et droits, coffre, événements ;
+- « Quitter la Bande » en rouge.
+
+Les noms et les messages sont des exemples.
 
 ## Les pages du fichier Paper
 
