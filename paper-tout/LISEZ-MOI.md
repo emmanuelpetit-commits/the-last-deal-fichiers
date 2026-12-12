@@ -14,6 +14,16 @@ Ouvre https://emmanuelpetit-commits.github.io/the-last-deal-fichiers/paper-tout/
 
 L'écran de combat existe aussi en calques (`html/combat.html`, page 1 de Paper) : le monde du jeu est une seule image à remplacer par ta vraie scène, tout le reste (barres, boutons, groupe, cible, incantation) est en calques séparés.
 
+## Brancher dans ton jeu three.js
+
+L'interface se pose en surcouche HTML/CSS au-dessus du canvas three.js : un `div#ui` en `position:absolute; inset:0`, avec `pointer-events:none` sur le conteneur et `pointer-events:auto` sur les boutons, pour que le joystick et la caméra restent jouables derrière. Le canvas affiche le monde, et le HTML affiche tout le reste.
+
+- **Écrans** : reprends le HTML de `html/*.html` (ou « copier en code » dans Paper). Chaque bouton a un `data-name` identique au nom de son calque dans Paper.
+- **Navigation** : l'objet `NAV` de `prototype/index.html` dit, pour chaque écran, quel bouton mène où. Tu peux le reprendre tel quel comme routeur, en affichant une `<section>` à la fois.
+- **Combat** : dans `html/combat.html`, supprime le calque « Image du monde (à remplacer par le jeu) ». Le canvas three.js prend sa place, et les barres, boutons et cible restent en HTML par-dessus. Il te reste à brancher les valeurs (vie, mana, recharges) sur l'état du jeu.
+- **Couleurs et polices** : ce sont les variables CSS `--papier`, `--rouge`, etc., listées plus bas, avec les polices Rye et Lora. Mets-les une seule fois dans `:root`.
+- **Taille** : tout est mesuré pour 667×375, iPhone SE en paysage. Pour les autres écrans, mets à l'échelle le conteneur `#ui` (`transform: scale(...)`) plutôt que de tout recalculer.
+
 ## Les pages du fichier Paper
 
 | Page | Contenu | À coder comme |
