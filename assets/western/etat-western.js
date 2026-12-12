@@ -1,7 +1,7 @@
 // « Où on en est » : les vraies tâches du Western v2, par personne. Mis à jour à la main à chaque changement.
 // [id, qui, tâche, statut, détail] ; CHOIX[id] = boutons de résolution (sinon bouton « Fait ») ; statut : a_decider | a_faire | en_cours | en_pause | a_tester | fait
 window.ETAT_W = {
-  maj: "2026-12-12T03:40:00Z",
+  maj: "2026-12-12T10:15:00Z",
   badge: "10 tâches ouvertes",
   qui: {emmanuel: "Emmanuel décide", claude: "Claude fabrique", aylic: "Aylic teste"},
   items: [
@@ -18,7 +18,7 @@ window.ETAT_W = {
     ["noms-ia", "aylic", "Donner le LISEZ-MOI des nouveaux noms à ton IA", "a_faire", "Avant de brancher les visuels de classe : les noms des maisons, races et classes ont changé. Bouton rouge en haut de l'onglet Western v2."],
     ["roues-classes", "aylic", "Brancher les roues des 33 classes", "a_faire", "Validées par Emmanuel le 12 déc. Onglet « Roues des classes » : donne le LISEZ-MOI à ton IA, puis le JSON (boutons, sorts par rang, coups d'arme, opportunités, capacités de royaume)."],
     ["ecran-combat", "aylic", "Construire l'écran de combat de référence", "a_faire", "Validé par Emmanuel le 12 déc. Version 2 (icônes « avis de recherche », furtif, garde des tanks). Onglet « Écran de combat » : LISEZ-MOI v2 pour ton IA + 2 images. Remplace la v1."],
-    ["cuirassier-humains", "aylic", "Récupérer les 84 visuels de classe (homme et femme)", "a_tester", "Validés par Emmanuel le 11 et le 12 déc. Onglet Western v2, classés par maison : 84 visuels, 168 modèles sans arme, en pose T, sans squelette. Dis s'ils chargent bien dans ton moteur."],
+    ["cuirassier-humains", "aylic", "Récupérer les 89 visuels de classe (homme et femme)", "a_tester", "Validés par Emmanuel le 11 et le 12 déc. Onglet Western v2, classés par maison : 89 visuels, 178 modèles sans arme, en pose T, sans squelette. Dis s'ils chargent bien dans ton moteur."],
     ["test-aylic", "aylic", "Tester le poids en foule dans ton moteur", "a_tester", "Combien d'images par seconde sur téléphone avec une grosse foule de visuels de classe (environ 2 000 triangles chacun) ? Réponds dans #classes."]
   ]
 };
