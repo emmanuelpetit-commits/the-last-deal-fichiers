@@ -64,7 +64,7 @@ CC = dict(CANAUX); CC['Système'] = BOIS_F
 def ligne(canal, qui, txt, heure='', petit=False):
     fs = 8 if petit else 9
     if canal == 'Système':
-        return f'<div data-name="Message système" style="font-size:{fs}px;font-style:italic;color:{GRIS};{TXT}">{txt}<span style="float:right">{heure}</span></div>'
+        return f'<div data-name="Message système" style="display:flex;justify-content:space-between;gap:6px;font-size:{fs}px;font-style:italic;color:{GRIS};{TXT}"><span>{txt}</span><span style="font-size:7px;">{heure}</span></div>'
     return (f'<div data-name="Message {qui}" style="display:flex;gap:4px;align-items:baseline;font-size:{fs}px;{TXT}color:{"white" if petit else ENCRE};">'
             f'<div data-name="Étiquette {canal}" style="background:{CC[canal]};color:white;border-radius:3px;padding:0 3px;font-size:{fs-1}px;font-weight:700;">{canal}</div>'
             f'<div style="flex:1;"><b>{qui} :</b> {txt}</div>' + (f'<div style="font-size:7px;color:{GRIS};">{heure}</div>' if heure else '') + '</div>')
@@ -111,10 +111,10 @@ filtres = A('Fenêtre Filtres', 310, 40, 220, 250, f'background:{PAPIER};border:
 # Ma Bande (ouvert par la porte Bande du menu)
 RANGC = {'Chef': ROUGE, 'Lieutenant': OR, 'Membre': PAPIER_F, 'Recrue': PAPIER}
 def mrow(n, cl, niv, rang, en_ligne=True):
-    return (f'<div data-name="Membre {n}" style="display:flex;align-items:center;gap:5px;background:#fbf4e2;border:1px solid {PAPIER_F};border-radius:5px;padding:2px 5px;font-size:9px;{TXT}">'
+    return (f'<div data-name="Membre {n}" style="display:flex;align-items:center;gap:3px;background:#fbf4e2;border:1px solid {PAPIER_F};border-radius:5px;padding:2px 5px;font-size:9px;{TXT}">'
             f'<div data-name="En ligne" style="width:7px;height:7px;border-radius:50%;background:{VERT if en_ligne else GRIS};"></div><b style="width:62px;">{n}</b>'
             f'<div style="width:66px;color:{GRIS};">{cl}</div><div style="width:34px;">Niv. {niv}</div>'
-            f'<div data-name="Rang" style="background:{RANGC[rang]};color:{"white" if rang in ("Chef",) else ENCRE};border:1px solid {BOIS_F};border-radius:4px;padding:0 5px;font-size:8px;font-weight:700;">{rang}</div></div>')
+            f'<div data-name="Rang" style="background:{RANGC[rang]};color:{"white" if rang in ("Chef",) else ENCRE};border:1px solid {BOIS_F};border-radius:4px;padding:0 3px;font-size:7px;font-weight:700;white-space:nowrap;">{rang}</div></div>')
 def action(t, s):
     return (f'<div data-name="Bouton {t}" style="background:{PAPIER};border:2px solid {BOIS_F};border-radius:7px;padding:3px 7px;display:flex;flex-direction:column;{TXT}">'
             f'<b style="font-size:10px;">{t} ›</b><span style="font-size:7.5px;color:{GRIS};">{s}</span></div>')
