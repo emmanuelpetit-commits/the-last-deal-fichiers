@@ -317,15 +317,15 @@ function ficheRoues(){
 }
 
 function ficheEcran(){
-  const pr = pris["ecran:v1"];
-  $("#fiche").innerHTML = `<div class="tete"><h1>Écran de combat de référence</h1>
-    <div class="tags"><span class="tag">Validé par Emmanuel le 12 déc.</span><span class="tag">iPhone SE 667 × 375</span><span class="tag">Barres debout</span></div>
-    <div style="border:3px solid #c62828;background:#ffebee;color:#7f0000;border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600">⚠️ Les dessins des icônes d'action (dans les boutons ronds) vont changer : Emmanuel choisit un jeu d'icônes western. Les couleurs des boutons restent. Code l'icône comme une image qu'on remplace. Le nouveau jeu arrivera ici.</div>
-    <ul class="regles"><li><b>Ce que c'est</b> : l'écran le plus chargé possible (groupe, familier, mes barres, potions, cible, incantation, roue), habillé en papier crème avec des boutons ronds en bois. C'est la cible pour l'interface de combat sur téléphone.</li>
-    <li><b>Pour ton IA</b> : donne-lui le LISEZ-MOI (place de chaque bloc, mesures en % d'écran, règles, légende des états), puis les deux images.</li>
-    <li><b>À retenir</b> : je ne suis pas dans la liste du groupe ; buffs à gauche et debuffs à droite de chaque barre du groupe ; mes vie, mana et endurance en barres debout à gauche, potions collées au bout ; cible en bas au centre (nom ou « Inconnu », états négatifs en gros avec leur temps, pas de portrait) ; tout tient sur 667 × 375.</li></ul>
-    <div class="acts"><a class="btn sm pri" href="assets/ecran/LISEZ-MOI-IA_ecran-combat.md" download data-pris="ecran:v1">⬇ LISEZ-MOI pour ton IA (.md)</a><a class="btn sm" href="assets/ecran/ecran-combat-reference.png" download data-pris="ecran:v1:png">⬇ Écran habillé (.png)</a><a class="btn sm" href="assets/ecran/ecran-combat-gabarit-667x375.png" download data-pris="ecran:v1:gabarit">⬇ Gabarit au pixel (.png)</a></div>
+  const pr = pris["ecran:v2"];
+  $("#fiche").innerHTML = `<div class="tete"><h1>Écran de combat de référence · v2</h1>
+    <div class="tags"><span class="tag">Validé par Emmanuel le 12 déc.</span><span class="tag">iPhone SE 667 × 375</span><span class="tag">Icônes « avis de recherche »</span></div>
+    <ul class="regles"><li><b>Ce que c'est</b> : l'écran le plus chargé possible, montré en état caché (furtif). C'est la cible pour l'interface de combat sur téléphone. <b>Il remplace la v1.</b></li>
+    <li><b>Pour ton IA</b> : donne-lui le LISEZ-MOI v2 (ce qui change, ce qui reste, mesures, légende des états), puis les deux images.</li>
+    <li><b>Nouveau</b> : icônes « avis de recherche » ; plus de gros bouton familier (petit rond doré sur sa ligne, qui grossit seulement s'il faut relancer) ; Frapper en gros dans le coin et les 4 autres en arc (dans le jeu, plus gros que sur l'image) ; cible sur une ligne fine avec une seule barre de vie ; rôle = petit carré de couleur avec un logo ; Sprint, Se cacher et Cibler au-dessus du joystick ; caché = bords violets, perso transparent, badge FURTIF ; garde des tanks par un petit menu sur la ligne de l'allié.</li></ul>
+    <div class="acts"><a class="btn sm pri" href="assets/ecran/LISEZ-MOI-IA_ecran-combat-v2.md" download data-pris="ecran:v2">⬇ LISEZ-MOI v2 pour ton IA (.md)</a><a class="btn sm" href="assets/ecran/ecran-combat-reference-v2.png" download data-pris="ecran:v2:png">⬇ Écran de référence (.png)</a><a class="btn sm" href="assets/ecran/ecran-combat-garde-tank.png" download data-pris="ecran:v2:garde">⬇ Menu de garde des tanks (.png)</a></div>
     ${pr?`<span class="etat">✓ Téléchargé le ${dateCourte(pr)}</span>`:""}</div>
-  <section class="bloc"><h2>L'écran validé</h2><img src="assets/ecran/ecran-combat-reference.webp" alt="Écran de combat de référence" style="width:100%;height:auto;border-radius:8px"></section>`;
+  <section class="bloc"><h2>L'écran de référence</h2><img src="assets/ecran/ecran-combat-reference-v2.webp" alt="Écran de combat de référence v2" style="width:100%;height:auto;border-radius:8px"></section>
+  <section class="bloc"><h2>Garde des tanks</h2><p>Le tank touche un allié dans la liste du groupe et choisit Garder, Intercepter ou Protéger. Seul ce petit menu compte sur cette image, le reste est l'ancienne disposition.</p><img src="assets/ecran/ecran-combat-garde-tank.webp" alt="Menu de garde des tanks" style="width:100%;height:auto;border-radius:8px"></section>`;
   brancher();
 }
