@@ -624,6 +624,20 @@ function ficheRoues(){
   brancher();
 }
 
+function ficheMenus(){
+  const pr = pris["menus:v1"];
+  $("#fiche").innerHTML = `<div class="tete"><h1>Menus · Choisis ton camp</h1>
+    <div class="tags"><span class="tag">Maquette validée par Emmanuel le 12 déc.</span><span class="tag">Même style que l'écran de combat</span><span class="tag">iPhone SE 667 × 375</span></div>
+    <ul class="regles"><li><b>Ce que c'est</b> : ton écran de choix du camp, refait dans le style de l'écran de combat : une table de poker du saloon, des panneaux en papier crème et un gros bouton rouge en bois. Le titre passe en français : « CHOISIS TON CAMP ».</li>
+    <li><b>Les cartes deviennent des affiches de recrutement</b> : la faction parle au joueur en le montrant du doigt. La Compagnie : « La Compagnie a besoin de toi ! » / « Une solde chaque samedi. » · Les Bannis : « Toi. Oui, toi. » / « Ici, personne ne te jugera. » · The River : « La terre t'appelle. » / « Viens la défendre. »</li>
+    <li><b>Panneau de droite</b> : nom de la maison, accroche (« L'ordre, le progrès et un salaire chaque samedi. », avec un è : l'image a une faute), les peuples, « 12 classes » avec le compte par rôle (2 tanks, 7 dégâts, 2 soins, 1 soutien), puis le bouton « REJOINDRE LA COMPAGNIE ».</li>
+    <li><b>C'est une maquette</b> : l'habillage final sera découpé en pièces et livré plus tard. L'écran de création du perso suivra quand Emmanuel l'aura validé.</li></ul>
+    <div class="acts"><a class="btn sm pri" href="assets/menus/LISEZ-MOI-IA_choix-camp.md" download data-pris="menus:v1">⬇ LISEZ-MOI pour ton IA (.md)</a><a class="btn sm" href="assets/menus/choix-camp-maquette.png" download data-pris="menus:v1:png">⬇ Maquette (.png)</a></div>
+    ${pr?`<span class="etat">✓ Téléchargé le ${dateCourte(pr)}</span>`:""}</div>
+  <section class="bloc"><h2>La maquette validée</h2><img src="assets/menus/choix-camp-maquette.webp" alt="Écran Choisis ton camp, maquette validée" style="width:100%;height:auto;border-radius:8px"></section>
+  <section class="bloc"><h2>Avant : ton écran actuel</h2><img src="assets/menus/choix-camp-avant.jpg" alt="Écran de choix du camp actuel" style="width:100%;height:auto;border-radius:8px"></section>`;
+  brancher();
+}
 function ficheEcran(){
   const pr = pris["ecran:v2"];
   $("#fiche").innerHTML = `<div class="tete"><h1>Écran de combat de référence · v2</h1>
