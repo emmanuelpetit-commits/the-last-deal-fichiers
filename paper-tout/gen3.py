@@ -23,7 +23,7 @@ def rond(nom, x, y, d, coul, ic, badge=''):
 hud = (
     A('Monde 3D (placeholder)', 0, 0, 667, 375, '', img('monde-combat.jpg', 667, 375, 'Image du monde (à remplacer par le jeu)'))
     + A('Bouton menu ≡', 6, 5, 22, 16, CADRE + f'font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;{TXT}', '≡')
-    + A('Groupe (2 colonnes)', 6, 28, 158, 46, CADRE + 'display:flex;gap:4px;padding:2px 3px;',
+    + A('Groupe (2 colonnes)', 6, 28, 186, 58, CADRE + 'display:flex;gap:4px;padding:2px 3px;',
         '<div style="display:flex;flex-direction:column;">' + membre('Ana', 'soin', 80, '💪') + membre('Bob', 'tank', 50, '', '🩸') + membre('Cid', 'degats', 30, '', '💀') + membre('Dor', 'soutien', 85, '🐾') + '</div>'
         '<div style="display:flex;flex-direction:column;">' + membre('Eli', 'soutien', 90) + membre('Fan', 'degats', 20, '', '💀') + membre('Gus', 'tank', 70, '', '⛓') + '</div>')
     + A('Mes barres (debout)', 6, 113, 72, 86, CADRE + 'display:flex;gap:4px;padding:3px;align-items:flex-end;',
