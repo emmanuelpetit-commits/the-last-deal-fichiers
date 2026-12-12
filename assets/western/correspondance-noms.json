@@ -1,7 +1,7 @@
 {
  "version": 2,
  "date": "2026-12-11",
- "statut": "Noms des maisons, des 12 races et des 33 classes VALIDÉS par Emmanuel le 11 déc. 2026. Visuels des races pas encore validés. Mise à jour v2 (11 déc. 22:50 Paris) : la classe Veilleur (The River) devient Le Protecteur.",
+ "statut": "Noms des maisons, des 12 races et des 33 classes VALIDÉS par Emmanuel le 11 déc. 2026. Visuels des races pas encore validés. Mise à jour v2 (11 déc. 22:50 Paris) : la classe Veilleur (The River) devient Le Protecteur. Mise à jour 12 déc. : taille des Gros-Bras 2,17 m (décision d'Emmanuel du 11 déc.).",
  "regle_pour_le_code": "Les identifiants (id_code) ne changent pas : ce sont ceux déjà utilisés (page de livraison, fichiers). Seuls les noms affichés changent. Les chiffres de chaque race et de chaque classe ne changent pas.",
  "a_trancher": [],
  "maisons": [
@@ -45,7 +45,7 @@
    "ancien_nom": "Écaillés",
    "nouveau_nom": "Les Gros-Bras",
    "accroche": "Deux mètres de muscles en uniforme.",
-   "taille": "2,00 m",
+   "taille": "2,17 m",
    "fiche_stats_origine": "Highlander",
    "nom_provisoire_11dec_matin": "Jersey Devil"
   },

@@ -1,7 +1,7 @@
 // « Où on en est » : les vraies tâches du Western v2, par personne. Mis à jour à la main à chaque changement.
 // [id, qui, tâche, statut, détail] ; CHOIX[id] = boutons de résolution (sinon bouton « Fait ») ; statut : a_decider | a_faire | en_cours | en_pause | a_tester | fait
 window.ETAT_W = {
-  maj: "2026-12-12T00:40:00Z",
+  maj: "2026-12-12T00:45:00Z",
   badge: "8 tâches ouvertes",
   qui: {emmanuel: "Emmanuel décide", claude: "Claude fabrique", aylic: "Aylic teste"},
   items: [
@@ -13,7 +13,7 @@ window.ETAT_W = {
     ["onze-races", "claude", "Faire les visuels de classe de toutes les races", "en_cours", "12 visuels validés et livrés (homme et femme, sans arme). Les autres dessins validés passent en 3D dans l'usine des visuels de classe, un par un."],
     ["hommes-ronces-cerfs", "claude", "Dessiner les versions homme des Ronces et des Cerfs", "fait", "Chaque visuel de classe a maintenant un homme et une femme (ex. Gardien du Gué · Les Ronces)."],
     ["planche-races", "claude", "Corriger la planche des races", "a_faire", "L'humaine de The River apparaît en double chez les hommes."],
-    ["tailles-races", "claude", "Recaler les tailles des races", "a_faire", "Les Gros-Bras : 2,17 m dans le tableau de lore, 2,00 m dans le fichier pour le code. Trancher, puis aligner les modèles et les fichiers."],
+    ["tailles-races", "claude", "Recaler les tailles des races", "a_faire", "Tranché : Les Gros-Bras font 2,17 m (fichiers pour le code corrigés le 12 déc.). Reste à vérifier l'échelle des modèles quand les squelettes arriveront."],
     ["decor", "claude", "Lancer le décor western et désert", "a_faire", "À partir des packs Western Frontier et Arid Desert."],
     ["noms-ia", "aylic", "Donner le LISEZ-MOI des nouveaux noms à ton IA", "a_faire", "Avant de brancher les visuels de classe : les noms des maisons, races et classes ont changé. Bouton rouge en haut de l'onglet Western v2."],
     ["cuirassier-humains", "aylic", "Récupérer les 12 visuels de classe (homme et femme)", "a_tester", "Validés par Emmanuel le 11 et le 12 déc. Onglet Western v2 : Cuirassier x4, Porte-Étendard, Gardien du Gué x3, Cogneur x4. 24 modèles sans arme, en pose T, sans squelette. Dis s'ils chargent bien dans ton moteur."],

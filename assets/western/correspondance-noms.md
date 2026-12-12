@@ -19,7 +19,7 @@ Pour l'IA d'Aylic. Noms VALIDÉS par Emmanuel le 11 déc. 2026. Les visuels des 
 | id_code | Maison | Ancien nom | Nouveau nom | Taille |
 |---|---|---|---|---|
 | `H-HUM` | La Compagnie | Humains | **Humains** | 1,75 m |
-| `H-ECA` | La Compagnie | Écaillés | **Les Gros-Bras** | 2,00 m |
+| `H-ECA` | La Compagnie | Écaillés | **Les Gros-Bras** | 2,17 m |
 | `H-VIF` | La Compagnie | Vif-Argent | **Les Gris** | 1,50 m |
 | `H-FDF` | La Compagnie | Fils-de-Fer | **Les Notables** | 2,00 m |
 | `R-HUM` | The River | Humains | **Humains** | 1,75 m |

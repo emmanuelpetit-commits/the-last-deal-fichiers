@@ -14,7 +14,7 @@ window.EXTRA = {
       {k:"cuirassier-gros-bras", nom:"Cuirassier · Les Gros-Bras (La Compagnie) · homme et femme", tri:"≈ 2 080 à 2 240", drive:"1amkmrN9LqhteP8syyUffDXuZiJiQcfy1", statut:"validé par Emmanuel le 12 déc.", anim:"Sans squelette ni animation",
        glbs:[["cuirassier-gros-bras-homme.glb","Homme .glb (2 080 tri)",":homme"],["cuirassier-gros-bras-femme.glb","Femme .glb (2 238 tri)",":femme"]], lisez:"LISEZ-MOI-IA_cuirassier-gros-bras.md",
        renduNote:"", plancheTitre:"Dessins face et dos (homme puis femme)",
-       note:"Race costaude, sans cornes. Livrés SANS arme : les armes sont des objets à part, accrochés à l'os de la main, la même arme pour toutes les races (seule l'échelle change). Pose en T, regarde vers +X, compressé meshopt. Squelette et animations à venir."},
+       note:"Race costaude de 2,17 m, sans cornes. Livrés SANS arme : les armes sont des objets à part, accrochés à l'os de la main, la même arme pour toutes les races (seule l'échelle change). Pose en T, regarde vers +X, compressé meshopt. Squelette et animations à venir."},
       {k:"cuirassier-notables", nom:"Cuirassier · Les Notables (La Compagnie) · homme et femme", tri:"≈ 2 120 à 2 190", drive:"1Km0DkwX0nMv958cvVtHlgeo4C395ZjNd", statut:"validé par Emmanuel le 12 déc.", anim:"Sans squelette ni animation",
        glbs:[["cuirassier-notables-homme.glb","Homme .glb (2 119 tri)",":homme"],["cuirassier-notables-femme.glb","Femme .glb (2 187 tri)",":femme"]], lisez:"LISEZ-MOI-IA_cuirassier-notables.md",
        renduNote:"", plancheTitre:"Dessins face et dos (homme puis femme)",

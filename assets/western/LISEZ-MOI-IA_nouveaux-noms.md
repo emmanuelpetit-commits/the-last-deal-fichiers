@@ -22,7 +22,7 @@ Les noms affichés des maisons, des races et des classes ont changé. Les nouvea
 | Maison | id_code | Ancien nom | Nouveau nom | Taille |
 |---|---|---|---|---|
 | La Compagnie | `H-HUM` | Humains | **Humains** | 1,75 m |
-| La Compagnie | `H-ECA` | Écaillés | **Les Gros-Bras** | 2,00 m |
+| La Compagnie | `H-ECA` | Écaillés | **Les Gros-Bras** | 2,17 m |
 | La Compagnie | `H-VIF` | Vif-Argent | **Les Gris** | 1,50 m |
 | La Compagnie | `H-FDF` | Fils-de-Fer | **Les Notables** | 2,00 m |
 | The River | `R-HUM` | Humains | **Humains** | 1,75 m |
@@ -34,7 +34,6 @@ Les noms affichés des maisons, des races et des classes ont changé. Les nouvea
 | Les Bannis | `B-FOU` | Fouisseurs | **Les Gueules-Noires** | 1,60 m |
 | Les Bannis | `B-ESC` | Escarbilles | **Les Étincelles** | 1,40 m |
 
-Tailles : celles du fichier `correspondance-noms.json`. Une seule reste à recaler : Les Gros-Bras (2,00 m ici, 2,17 m dans le tableau de lore). Claude te préviendra quand c'est tranché.
 
 Attention aux pièges : l'ancienne race « Écaillés » s'appelle maintenant **Les Gros-Bras**, « Ramures » devient **Les Veilleurs** (une RACE), « Ondins » devient **Les Cerfs**. Seuls Les Cerfs ont des bois ; aucune autre race n'a de cornes ni de bois.
 
