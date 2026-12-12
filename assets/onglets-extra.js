@@ -625,18 +625,28 @@ function ficheRoues(){
 }
 
 function ficheMenus(){
-  const pr = pris["menus:v1"];
-  $("#fiche").innerHTML = `<div class="tete"><h1>Menus · Choisis ton camp</h1>
-    <div class="tags"><span class="tag">Maquette validée par Emmanuel le 12 déc.</span><span class="tag">Même style que l'écran de combat</span><span class="tag">iPhone SE 667 × 375</span></div>
-    <ul class="regles"><li><b>Ce que c'est</b> : ton écran de choix du camp, refait dans le style de l'écran de combat : une table de poker du saloon, des panneaux en papier crème et un gros bouton rouge en bois. Le titre passe en français : « CHOISIS TON CAMP ».</li>
-    <li><b>Les cartes deviennent des affiches de recrutement</b> : la faction parle au joueur en le montrant du doigt. La Compagnie : « La Compagnie a besoin de toi ! » / « Une solde chaque samedi. » · Les Bannis : « Toi. Oui, toi. » / « Ici, personne ne te jugera. » · The River : « La terre t'appelle. » / « Viens la défendre. »</li>
-    <li><b>Panneau de droite</b> : nom de la maison, accroche (« L'ordre, le progrès et un salaire chaque samedi. », avec un è : l'image a une faute), les peuples, « 12 classes » avec le compte par rôle (2 tanks, 7 dégâts, 2 soins, 1 soutien), puis le bouton « REJOINDRE LA COMPAGNIE ».</li>
-    <li><b>C'est une maquette</b> : l'habillage final sera découpé en pièces et livré plus tard. L'écran de création du perso suivra quand Emmanuel l'aura validé.</li></ul>
-    <div class="acts"><a class="btn sm pri" href="assets/menus/LISEZ-MOI-IA_choix-camp.md" download data-pris="menus:v1">⬇ LISEZ-MOI pour ton IA (.md)</a><a class="btn sm" href="assets/menus/choix-camp-maquette.png" download data-pris="menus:v1:png">⬇ Maquette (.png)</a></div>
+  const pr = pris["menus:v2"], B = "assets/menus/";
+  const vign = (src, t) => `<a href="${B}${src}" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit"><img loading="lazy" src="${B}${src}" alt="${esc(t)}" style="width:100%;height:auto;border-radius:6px"><span style="font-size:13px">${esc(t)}</span></a>`;
+  const grille = h => `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">${h}</div>`;
+  $("#fiche").innerHTML = `<div class="tete"><h1>Menus du jeu · v2</h1>
+    <div class="tags"><span class="tag">Validé par Emmanuel le 12 déc.</span><span class="tag">Même style que l'écran de combat</span><span class="tag">iPhone SE 667 × 375</span><span class="tag">3 camps · 33 classes · 12 peuples</span></div>
+    <ul class="regles"><li><b>Le parcours</b> : choix du camp (bouton « i » sur chaque affiche) → page de la faction → création du perso (« i » sur le peuple et sur la classe) → fiche de classe ou fiche de peuple. « Retour » ramène toujours à l'écran d'avant.</li>
+    <li><b>Les textes qui font foi sont dans <code>fiches-info.json</code></b>, pas sur les images : ce sont des maquettes, l'IA a parfois raté un accent ou un point de jauge.</li>
+    <li><b>Couleur des rôles, partout</b> : bleu = tank, rouge = dégâts, vert = soin, doré = soutien.</li>
+    <li><b>Pour ton IA</b> : donne-lui le LISEZ-MOI-IA puis le JSON. Le zip contient tout (textes et 50 maquettes). <b>Ça remplace l'ancienne maquette « Choisis ton camp » seule.</b></li></ul>
+    <div class="acts"><a class="btn sm pri" href="${B}menus-v2_tout.zip" download data-pris="menus:v2">⬇ Tout le paquet (.zip, 12 Mo)</a><a class="btn sm" href="${B}LISEZ-MOI-IA_menus.md" download data-pris="menus:v2:ia">⬇ LISEZ-MOI pour ton IA (.md)</a><a class="btn sm" href="${B}fiches-info.json" download data-pris="menus:v2:json">⬇ Textes des fiches (.json)</a><a class="btn sm" href="${B}LISEZ-MOI.md" download data-pris="menus:v2:lisezmoi">⬇ LISEZ-MOI pour toi (.md)</a></div>
     ${pr?`<span class="etat">✓ Téléchargé le ${dateCourte(pr)}</span>`:""}</div>
-  <section class="bloc"><h2>La maquette validée</h2><img src="assets/menus/choix-camp-maquette.webp" alt="Écran Choisis ton camp, maquette validée" style="width:100%;height:auto;border-radius:8px"></section>
-  <section class="bloc"><h2>Avant : ton écran actuel</h2><img src="assets/menus/choix-camp-avant.jpg" alt="Écran de choix du camp actuel" style="width:100%;height:auto;border-radius:8px"></section>`;
+  <section class="bloc"><h2>1 · Choisis ton camp</h2><img src="${B}img/1-choix-camp.webp" alt="Choix du camp" style="width:100%;height:auto;border-radius:8px"></section>
+  <section class="bloc"><h2>2 · Pages des factions (bouton « i »)</h2>${grille(vign("img/2-faction-la-compagnie.webp","La Compagnie")+vign("img/2-faction-the-river.webp","The River")+vign("img/2-faction-les-bannis.webp","Les Bannis"))}</section>
+  <section class="bloc"><h2>3 · Création du perso</h2><img src="${B}img/3-creation-perso.webp" alt="Création du perso" style="width:100%;height:auto;border-radius:8px"></section>
+  <section class="bloc" id="menusClasses"><h2>4 · Fiches de classe (33)</h2><p>Chargement…</p></section>
+  <section class="bloc" id="menusPeuples"><h2>5 · Fiches de peuple (12)</h2><p>Chargement…</p></section>`;
   brancher();
+  fetch(B+"fiches-info.json").then(r=>r.json()).then(d=>{
+    const parMaison = (arr, f) => ["La Compagnie","The River","Les Bannis"].map(m => { const l = arr.filter(x=>x.maison===m); return l.length?`<h3>${esc(m)}</h3>`+grille(l.map(f).join("")):""; }).join("");
+    $("#menusClasses").innerHTML = `<h2>4 · Fiches de classe (${d.classes.length})</h2><p>Touche une fiche pour l'ouvrir en grand.</p>` + parMaison(d.classes, c => vign(c.image, `${c.nom} · ${c.role}`));
+    $("#menusPeuples").innerHTML = `<h2>5 · Fiches de peuple (${d.races.length})</h2>` + parMaison(d.races, r => vign(r.image, `${r.nom} · ${r.taille}`));
+  }).catch(()=>{ $("#menusClasses").innerHTML = "<h2>4 · Fiches de classe</h2><p>Les fiches sont dans le zip.</p>"; $("#menusPeuples").innerHTML = ""; });
 }
 function ficheEcran(){
   const pr = pris["ecran:v2"];
