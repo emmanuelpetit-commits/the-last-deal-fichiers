@@ -1,7 +1,7 @@
 // Vraies classes (v14) : camp, classe, spécialités, roues, puis combat avec les vrais sorts.
 // Intègre les retours d'Aylic du 12 déc. Les données viennent de classes/<id>.json (scripts/construire_classes.py).
 // Ce qui est simplifié est dit dans la carte de chaque sort (ligne « note »).
-import { CLASSES } from './classes/index.js?v=17';
+import { CLASSES } from './classes/index.js?v=18';
 
 const NIVEAU = 50;
 // [FAIT SOURCÉ] points de spécialité : niv. 2 à 5 = L points, puis floor(L × mult), demi-niveaux 40,5 à 49,5.
@@ -197,7 +197,24 @@ export function creerAtelier(G, K) {
   AT.poser = () => {
     BOUTONS.forEach((b) => { const R = AT.roues[b.id]; b.absent = !(R && R.a1.length + R.a2.length); });
     AT.favoris(); G.dernier = {}; G.eclair = false; AT.fen.clear(); AT.verrou = null; AT.chaine = null;
-    G.joueur.vie = G.joueur.vieMax = 1500;
+    G.joueur.vie = G.joueur.vieMax = 1500; G.joueur.role = AT.role();
+  };
+
+  // ------------------------------------------------------------------ habillage Far West : rôle, bouton principal, disposition
+  const nbB = (id) => { const R = AT.roues[id]; return R ? R.a1.length + R.a2.length : 0; };
+  AT.principal = () => (nbB('soigner') > nbB('frapper') ? 'soigner' : nbB('frapper') ? 'frapper' : (BOUTONS.filter((b) => !b.absent).sort((x, y) => nbB(y.id) - nbB(x.id))[0] || {}).id);
+  // rôle du joueur = logo de couleur dans la liste du groupe (déduit des sorts, pas une donnée du jeu)
+  AT.role = () => { const s = nbB('soigner'), f = nbB('frapper') + nbB('tir') + nbB('affaiblir'), p = nbB('proteger'), r = nbB('renforcer') + nbB('entraver');
+    return s >= f && s >= r && s ? 'soin' : p >= 3 && p >= s ? 'tank' : r > f ? 'soutien' : 'degats'; };
+  AT.disposer = (W, H, k) => {
+    const pos = {}, P = AT.principal(), c = { x: W - 20 - 42, y: H - 18 - 42 };
+    const autres = ['soigner', 'frapper', 'entraver', 'proteger', 'renforcer', 'affaiblir', 'familier', 'tir'].filter((id) => id !== P && !BOUTONS.find((b) => b.id === id).absent);
+    BOUTONS.forEach((b) => { pos[b.id] = { x: -200, y: -200 }; });
+    if (P) pos[P] = { x: c.x, y: c.y, gros: true };
+    const arc = (ids, r, a0, a1) => ids.forEach((id, i) => { const a = (a0 + (a1 - a0) * (ids.length > 1 ? i / (ids.length - 1) : 0.5)) * Math.PI / 180; pos[id] = { x: c.x + Math.cos(a) * r, y: c.y + Math.sin(a) * r }; });
+    arc(autres.slice(0, 4), Math.max(98, 106 * k), 176, 274);
+    arc(autres.slice(4), Math.max(160, 172 * k), 186, 264);
+    return pos;
   };
 
   // ------------------------------------------------------------------ opportunités (carte à place fixe)
@@ -310,6 +327,7 @@ export function creerAtelier(G, K) {
     box.innerHTML = `<div id="at-ronds"><div class="at-rond cache" id="at-buff" data-zone="rond-buff">✨<b></b><small>Buffs</small></div><div class="at-rond cache" id="at-fam" data-zone="rond-familier">🐾<b></b><small>Familier</small></div></div>
       <div id="at-oppo" class="cache" data-zone="carte-oppo"><span class="ic"></span><small></small><b></b><em>Opportunité</em></div>
       <div id="at-rez-monde" class="at-rez cache"></div>
+      <div id="at-moi" data-zone="mes-barres"><div class="v"><i></i></div><div class="m"><i style="width:100%"></i></div><div class="e"><i style="width:100%"></i></div></div>
       <div id="at-potions"><div data-zone="potion-1">🧪</div><div data-zone="potion-2">🧪</div></div>`;
     $('#hud').appendChild(box); rezMonde = null;
     const rond = (id, qui) => box.querySelector(id).addEventListener('pointerdown', (e) => {
@@ -394,6 +412,7 @@ export function creerAtelier(G, K) {
       }
       if (l.length) { const f = AT.fen.get(l[0].id); op.style.setProperty('--p', f ? Math.max(0, (f.fin - G.t) / 4 * 100) + '%' : '100%'); }
     }
+    const mv = document.querySelector('#at-moi .v i'); if (mv) mv.style.width = Math.max(0, G.joueur.vie / G.joueur.vieMax * 100) + '%';
     majRezMonde();
     // ronds
     const maj1 = (id, liste, qui) => {
@@ -415,7 +434,7 @@ export function creerAtelier(G, K) {
   };
 
   // ------------------------------------------------------------------ missions d'essai
-  const allie = (nom, coul, x, z, o = {}) => G.ajouter({ nom, coul, camp: 'allie', x, z, vie: 1500, ...o });
+  const allie = (nom, coul, x, z, o = {}) => { const u = G.ajouter({ nom, coul, camp: 'allie', x, z, vie: 1500, ...o }); if (o.role) u.role = o.role; return u; };
   const MANNEQUINS = {
     cle: 'at_mannequins', titre: 'Mannequins',
     briefing: `<p>Terrain calme pour essayer <b>tes roues</b>. Rien ne te tue.</p>
@@ -429,10 +448,10 @@ export function creerAtelier(G, K) {
       man('Mannequin', 0, -7);
       man('Mannequin qui tape', -8, -5, { ia: 'melee', immobile: true, cibleIA: j, degats: 45, cadence: 2, portee: 2.6 });
       man('Groupe 1', 7, -8); man('Groupe 2', 9.5, -7); man('Groupe 3', 8, -10.5);
-      this.blesse = allie('Blessé', '#3a8fd9', -4, 4); this.blesse.vie = 500;
-      this.poison = allie('Poison', '#9a5ad9', 0, 5); G2.etat(this.poison, 'poison', { dps: 12, duree: 9999 });
-      this.dort = allie('Endormi', '#d9a33a', 4, 4); G2.etat(this.dort, 'hebete', { duree: 9999 });
-      this.mort = allie('Mort', '#8a8a8a', 7, 2); G2.degats(this.mort, 99999, null);
+      this.blesse = allie('Blessé', '#3a8fd9', -4, 4, { role: 'tank' }); this.blesse.vie = 500;
+      this.poison = allie('Poison', '#9a5ad9', 0, 5, { role: 'degats' }); G2.etat(this.poison, 'poison', { dps: 12, duree: 9999 });
+      this.dort = allie('Endormi', '#d9a33a', 4, 4, { role: 'soutien' }); G2.etat(this.dort, 'hebete', { duree: 9999 });
+      this.mort = allie('Mort', '#8a8a8a', 7, 2, { role: 'soin' }); G2.degats(this.mort, 99999, null);
       this.etranger = allie('Étranger (hors groupe)', '#777777', 10, 5, { horsGroupe: true }); G2.degats(this.etranger, 99999, null);
       this.t = G2.t + 15;
       G2.cibler(null);
@@ -456,7 +475,7 @@ export function creerAtelier(G, K) {
       <p>Le combat s'arrête si tu meurs. Le bouton <b>Menu</b> en haut à gauche te ramène aux réglages.</p>`,
     installer(G2) {
       const noms = [['Ana', '#3a8fd9'], ['Bob', '#d9a33a'], ['Cid', '#9a5ad9'], ['Dora', '#d95a7a'], ['Elio', '#3ad9a0'], ['Fanny', '#d9d93a'], ['Gus', '#8a8a8a']];
-      this.allies = noms.map(([nom, coul], i) => { const a = allie(nom, coul, -6 + (i % 4) * 4, 2.5 + Math.floor(i / 4) * 2.5); a.ia = 'allie'; a.portee = i < 2 ? 2.2 : 16; a.dps = i < 2 ? 60 : 42; a.vitesse = 3; return a; });
+      this.allies = noms.map(([nom, coul], i) => { const a = allie(nom, coul, -6 + (i % 4) * 4, 2.5 + Math.floor(i / 4) * 2.5); a.ia = 'allie'; a.portee = i < 2 ? 2.2 : 16; a.dps = i < 2 ? 60 : 42; a.vitesse = 3; a.role = ['tank', 'tank', 'degats', 'degats', 'soutien', 'soin', 'soutien'][i]; return a; });
       this.vague = 0; this.prochaine = G2.t + 15; this.effet = G2.t + 20;
       G2.cibler(null);
       G2.objectif('Première vague dans <b>15 s</b>. Buffe ton groupe (rond ✨) : pour l\'instant un appui pose tout.');
@@ -521,7 +540,7 @@ export function creerAtelier(G, K) {
   }
   function charger(id, reprendre, pire) {
     E.montrerEcran('<p>Chargement de la classe...</p>');
-    fetch(`classes/${id}.json?v=17`).then((r) => r.json()).then((C) => {
+    fetch(`classes/${id}.json?v=18`).then((r) => r.json()).then((C) => {
       AT.classe = C; const s = lire();
       if (pire) { AT.spe = {}; AT.roues = {}; AT.fav = {}; AT.fond = true; AT.arme = null; C.lignes.forEach((l) => { AT.spe[l.k] = 50; }); }
       else if (s && s.id === id) { AT.spe = s.spe || {}; AT.arme = s.arme; AT.fond = !!s.fond; AT.court = s.court || 'favori'; AT.roues = s.roues || {}; AT.fav = s.fav || {}; }
@@ -638,6 +657,6 @@ export function creerAtelier(G, K) {
   ];
 
   AT.menu = menu;
-  AT.demarrer = (pire) => { AT.mode = true; if (pire && CLASSES.find((c) => c.id === pire)) charger(pire, true, true); else ecranCamp(); };
+  AT.demarrer = (pire) => { AT.mode = true; document.documentElement.classList.add('fw'); if (pire && CLASSES.find((c) => c.id === pire)) charger(pire, true, true); else ecranCamp(); };
   return AT;
 }

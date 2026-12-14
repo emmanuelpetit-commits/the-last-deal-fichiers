@@ -1,10 +1,10 @@
 // Cœur du test : personnages, sorts, roues, joystick, caméra, opportunités, déroulé des missions.
-import { initMonde, majCamera, creerCorps, ZoneSol, LigneSol, RectSol, projeter, viser, rendre, redimensionner, M } from './monde.js?v=17';
-import { BOUTONS, SORT, sortsDe as sortsDe0, ROLES, EQUIPE_8 } from './sorts.js?v=17';
-import { T } from './telemetrie.js?v=17';
-import { MISSIONS, FINAL_FORT, GROUPE_8, HUIT_CONTRE_HUIT, CHANGEMENTS } from './missions.js?v=17';
-import * as E from './ecrans.js?v=17';
-import { creerAtelier } from './atelier.js?v=17';
+import { initMonde, majCamera, creerCorps, ZoneSol, LigneSol, RectSol, projeter, viser, rendre, redimensionner, M } from './monde.js?v=18';
+import { BOUTONS, SORT, sortsDe as sortsDe0, ROLES, EQUIPE_8 } from './sorts.js?v=18';
+import { T } from './telemetrie.js?v=18';
+import { MISSIONS, FINAL_FORT, GROUPE_8, HUIT_CONTRE_HUIT, CHANGEMENTS } from './missions.js?v=18';
+import * as E from './ecrans.js?v=18';
+import { creerAtelier } from './atelier.js?v=18';
 
 const $ = (s) => document.querySelector(s);
 const PARAMS = new URLSearchParams(location.search);
@@ -651,6 +651,7 @@ function disposerBoutons() {
   // Arc autour du coin bas droit : 3 gros boutons près du pouce, les autres sur un 2e arc.
   const W = innerWidth, H = innerHeight;
   const k = Math.max(0.78, Math.min(1.15, H / 400));
+  if (G.at && G.at.mode) return G.at.disposer(W, H, k); // habillage Far West : le bouton principal en gros dans le coin
   const piv = { x: W - 40, y: H - 50 };
   const pos = {};
   const place = (ids, r, a0, a1) => ids.forEach((id, i) => {
@@ -668,7 +669,7 @@ function construireBoutons() {
   BOUTONS.forEach((b) => {
     if (b.absent) { b.el = null; return; } // familles que la classe n'a pas : retirées (avis des testeurs)
     const el = document.createElement('div');
-    el.className = 'bouton' + (b.absent ? ' absent' : '');
+    el.className = 'bouton' + (b.absent ? ' absent' : '') + (pos[b.id].gros ? ' principal' : '');
     el.dataset.zone = 'btn:' + b.id;
     el.style.background = b.coul;
     el.style.left = pos[b.id].x + 'px'; el.style.top = pos[b.id].y + 'px';
@@ -976,7 +977,7 @@ function construireGroupe() {
   box.classList.toggle('grand', membres.length > 4);
   membres.forEach((u) => {
     const el = document.createElement('div');
-    el.className = 'portrait'; el.dataset.zone = 'portrait:' + u.nom;
+    el.className = 'portrait'; el.dataset.zone = 'portrait:' + u.nom; el.dataset.role = u.role || '';
     el.innerHTML = `<div class="pastille" style="background:${u.coul}"></div><div class="infos"><div class="nom"><span>${u.nom}</span><span class="pc"></span></div><div class="ligne-barre"><span class="bons"></span><div class="barre"><i></i></div><span class="mauvais"></span></div></div>`;
     el.addEventListener('pointerdown', (e) => { e.preventDefault(); if (!G.pause) G.cibler(u, 'portrait'); });
     box.appendChild(el);
@@ -994,6 +995,7 @@ function majGroupe() {
     p.pc.textContent = Math.round(pc) + ' %';
     p.el.classList.toggle('cible', G.cible === u);
     p.el.classList.toggle('mort', u.mort);
+    if (u.role && p.el.dataset.role !== u.role) p.el.dataset.role = u.role;
     if (G.at) G.at.rezPortrait(u, p);
     // effets : positifs à gauche de la barre, négatifs à droite. Juste des icônes, rien à toucher.
     const bons = (u.etats.bulle ? '🛡️' : '') + (u.etats.vitesse ? '👟' : '') + (u.etats.renforce ? '💪' : '') + icBons(u);

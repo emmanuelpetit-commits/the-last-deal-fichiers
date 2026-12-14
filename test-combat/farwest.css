@@ -1,0 +1,177 @@
+/* Habillage Far West (référence validée v6) : actif seulement en mode « Vraies classes » (html.fw).
+   Icônes rondes : ui/*.webp. Polices : Rye (titres), Lora (texte), licence OFL, servies depuis ui/. */
+@font-face { font-family: 'Rye'; src: url('ui/rye.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Lora'; font-weight: 500; src: url('ui/lora-500.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Lora'; font-weight: 700; src: url('ui/lora-700.woff2') format('woff2'); font-display: swap; }
+
+html.fw { --papier: #F3E6C8; --papier2: #E4D2A6; --bois: #6B3A1E; --bois2: #8A5230; --encre: #3B2A1A; --vert: #3D7A3A; --bleu: #2D4F8A; --rouge: #A8322A; --or: #E3B341; --violet: #7A4BB0; --fond-barre: #2a1a10; }
+html.fw body { font-family: 'Lora', Georgia, serif; font-weight: 500; }
+html.fw #hud b, html.fw #hud strong { font-weight: 700; }
+
+/* ---------- panneaux de parchemin ---------- */
+html.fw #groupe, html.fw #cible, html.fw #mission, html.fw #fam, html.fw #carte-sort, html.fw #at-moi, html.fw #at-rez-monde {
+  background: var(--papier); color: var(--encre); border: 2px solid var(--bois); border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,.45); }
+html.fw .barre { background: var(--fond-barre); border-radius: 2px; }
+html.fw .barre i { background: var(--vert); } html.fw .barre i.moyen { background: var(--or); } html.fw .barre i.bas { background: var(--rouge); }
+
+/* groupe : un seul panneau, logo de rôle en couleur, pas de mot */
+html.fw #groupe { padding: 3px 4px; gap: 2px; }
+html.fw #groupe.grand { gap: 1px 6px; grid-template-columns: repeat(2, 100px); }
+html.fw .portrait, html.fw #groupe.grand .portrait { background: transparent; border: 1.5px solid transparent; border-radius: 4px; padding: 1px 3px; gap: 4px; }
+html.fw #groupe.grand .portrait { width: 100px; }
+html.fw .portrait.cible { border-color: var(--bois); background: rgba(227,179,65,.45); }
+html.fw .portrait .pastille, html.fw #groupe.grand .portrait .pastille { width: 16px; height: 16px; border-radius: 50%; background: var(--bois2) center/cover no-repeat !important; flex: none; }
+html.fw #groupe .portrait[data-role="tank"] .pastille { background-image: url('ui/proteger.webp') !important; }
+html.fw #groupe .portrait[data-role="degats"] .pastille { background-image: url('ui/frapper.webp') !important; }
+html.fw #groupe .portrait[data-role="soin"] .pastille { background-image: url('ui/soigner.webp') !important; }
+html.fw #groupe .portrait[data-role="soutien"] .pastille { background-image: url('ui/renforcer.webp') !important; }
+html.fw .portrait .nom { font-weight: 700; color: var(--encre); }
+html.fw .portrait .pc { font-weight: 500; opacity: .75; }
+html.fw .portrait.mort.rez { background: rgba(168,50,42,.22); }
+
+/* mes barres : vie, magie, endurance */
+html.fw #at-moi { position: absolute; left: max(104px, calc(env(safe-area-inset-left) + 96px)); top: 6px; width: 104px; padding: 3px 5px; display: grid; gap: 2px; pointer-events: none; }
+html.fw #at-moi div { height: 6px; background: var(--fond-barre); border-radius: 2px; overflow: hidden; }
+html.fw #at-moi i { display: block; height: 100%; }
+html.fw #at-moi .v i { background: var(--vert); } html.fw #at-moi .m i { background: var(--bleu); } html.fw #at-moi .e i { background: var(--or); }
+html.fw #at-moi div.v { height: 9px; }
+html:not(.fw) #at-moi { display: none; }
+
+/* cible : une seule ligne, barre d'incantation violette au-dessus seulement quand elle incante */
+html.fw #cible { display: flex; align-items: center; gap: 6px; padding: 3px 8px; min-width: 214px; width: auto; }
+html.fw #cible.ami { border-color: var(--vert); } html.fw #cible.ennemi { border-color: var(--rouge); }
+html.fw #cible .nom { margin: 0; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+html.fw #cible .barre { flex: 1; min-width: 96px; height: 12px; }
+html.fw #cible.ennemi .barre i { background: var(--rouge); }
+html.fw #cible .barre span { font-family: 'Lora', serif; font-weight: 700; color: var(--papier); }
+html.fw #cible .etats { font-size: 12px; white-space: nowrap; } html.fw #cible .etats:empty { display: none; }
+html.fw #cible .incant { position: absolute; left: -2px; right: -2px; bottom: 100%; margin: 0 0 3px; height: 12px; background: var(--fond-barre); border: 2px solid var(--bois); border-radius: 4px; }
+html.fw #cible .incant i { background: var(--violet); }
+html.fw #cible .incant span { line-height: 8px; font-weight: 700; color: #fff; }
+html.fw #incant-joueur { background: var(--fond-barre); border: 2px solid var(--bois); border-radius: 5px; height: 16px; box-shadow: 0 2px 5px rgba(0,0,0,.45); }
+html.fw #incant-joueur i { background: var(--or); }
+html.fw #incant-joueur span { line-height: 12px; font-weight: 700; color: #fff; }
+
+/* plaque d'objectif, menu, zoom */
+html.fw #mission { border-left: 2px solid var(--bois); }
+html.fw #mission .titre { font-family: 'Rye', serif; font-weight: 400; color: var(--bois); text-transform: none; letter-spacing: 0; font-size: 12px; }
+html.fw #mission .texte { color: var(--encre); font-size: 12px; }
+html.fw #mission .actions button, html.fw #zoom button, html.fw #b-bloque { background: var(--bois); color: var(--papier); border: 1.5px solid var(--encre); box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+html.fw #b-bloque { border-radius: 6px; font-family: 'Lora', serif; }
+html.fw #mission.flash { animation: fw-flash .6s 2; }
+@keyframes fw-flash { 50% { background: var(--or); } }
+
+/* messages et carte d'un sort */
+html.fw .msg { background: var(--papier); color: var(--encre); border: 1.5px solid var(--bois); font-weight: 700; font-size: 13px; }
+html.fw .msg.erreur { color: var(--rouge); } html.fw .msg.bien { color: #2c5e2a; } html.fw .msg.info { color: var(--bois); }
+html.fw #carte-sort b { font-family: 'Rye', serif; font-weight: 400; font-size: 13px; color: var(--bois); }
+html.fw #carte-sort .ligne { color: #7a6248; } html.fw #carte-sort .alerte { color: var(--rouge); } html.fw #carte-sort .note { color: #9a5a10; }
+
+/* ---------- boutons d'action : icônes rondes, pas de mot ---------- */
+html.fw .bouton { width: 56px; height: 56px; margin: -28px 0 0 -28px; border: 0; background: var(--bois) center/cover no-repeat !important; box-shadow: 0 3px 6px rgba(0,0,0,.55); }
+html.fw .bouton.principal { width: 84px; height: 84px; margin: -42px 0 0 -42px; }
+html.fw .bouton > span, html.fw .bouton > small { display: none; }
+html.fw .bouton[data-zone="btn:frapper"] { background-image: url('ui/frapper.webp') !important; }
+html.fw .bouton[data-zone="btn:soigner"] { background-image: url('ui/soigner.webp') !important; }
+html.fw .bouton[data-zone="btn:proteger"] { background-image: url('ui/proteger.webp') !important; }
+html.fw .bouton[data-zone="btn:renforcer"] { background-image: url('ui/renforcer.webp') !important; }
+html.fw .bouton[data-zone="btn:entraver"] { background-image: url('ui/entraver.webp') !important; }
+html.fw .bouton[data-zone="btn:affaiblir"] { background-image: url('ui/affaiblir.webp') !important; }
+html.fw .bouton[data-zone="btn:familier"] { background-image: url('ui/familier.webp') !important; }
+html.fw .bouton[data-zone="btn:tir"] { background-image: url('ui/tir.webp') !important; }
+html.fw .bouton .fav { top: -7px; right: -7px; width: 25px; height: 25px; font-size: 13px; background: var(--papier); border: 2px solid var(--or); box-shadow: 0 0 0 1.5px var(--encre), 0 1px 3px rgba(0,0,0,.5); }
+html.fw .bouton.principal .fav { top: -4px; right: -4px; width: 30px; height: 30px; font-size: 16px; }
+html.fw .bouton.ouvert { box-shadow: 0 0 0 3px var(--or), 0 3px 6px rgba(0,0,0,.55); }
+
+/* roue : pastilles de parchemin cerclées de la couleur de la famille */
+html.fw .item { background: var(--papier); border-width: 4px; box-shadow: 0 0 0 2px var(--encre), 0 3px 6px rgba(0,0,0,.5); }
+html.fw .item.reserve { background: var(--papier2); border-style: dashed; }
+html.fw .item.survol { box-shadow: 0 0 0 3px var(--or), 0 0 14px var(--or); border-color: var(--bois) !important; }
+html.fw .item .temps { background: var(--encre); color: var(--papier); font-family: 'Lora', serif; }
+html.fw .item .temps.zero { background: var(--or); color: var(--encre); }
+html.fw .item .qui { background: var(--papier); border-color: var(--bois); color: var(--encre); }
+html.fw .item .etoile { color: var(--or); text-shadow: 0 0 2px var(--encre), 0 0 2px var(--encre); }
+html.fw .item .nom-sort { font-family: 'Lora', serif; color: var(--papier); }
+html.fw .item .charge { background: conic-gradient(var(--or) var(--p,0%), transparent 0); }
+html.fw .centre-roue { border: 2px solid var(--papier); background: rgba(59,42,26,.75); color: var(--papier); }
+
+/* joystick et ses petits boutons */
+html.fw #joystick { background: rgba(59,42,26,.38); border: 3px solid var(--bois); box-shadow: inset 0 0 0 1.5px rgba(227,179,65,.55), 0 2px 5px rgba(0,0,0,.4); }
+html.fw #joystick .pouce { background: radial-gradient(circle at 35% 30%, #a8693f, var(--bois) 70%); border: 2px solid var(--encre); box-shadow: inset 0 0 0 1.5px rgba(227,179,65,.5); }
+html.fw .bouton-joy { font-size: 0; border: 0; background: var(--bois) center/cover no-repeat; box-shadow: 0 2px 5px rgba(0,0,0,.5); }
+html.fw .bouton-joy small { display: none; }
+html.fw #joy-sprint { background-image: url('ui/sprint.webp'); }
+html.fw #joy-cibler { background-image: url('ui/cibler.webp'); }
+html.fw #joy-saut { background-image: url('ui/saut.webp'); }
+html.fw #joy-technique { background-image: url('ui/technique.webp'); }
+html.fw .bouton-joy.actif { box-shadow: 0 0 0 3px var(--or), 0 0 10px var(--or); }
+html.fw #joy-cibler.verrou { background-image: url('ui/verrou.webp'); box-shadow: 0 0 0 3px var(--rouge), 0 0 10px #ff5a4a; }
+
+/* ---------- ce qui n'existait pas dans la référence, fait dans le même style ---------- */
+html.fw #at-ronds { left: max(220px, calc(env(safe-area-inset-left) + 212px)); top: 5px; gap: 10px; }
+html.fw .at-rond { width: 32px; height: 32px; font-size: 0; border: 0; background: var(--bois) center/cover no-repeat; opacity: .6; box-shadow: 0 2px 4px rgba(0,0,0,.5); }
+html.fw #at-buff { background-image: url('ui/buffs.webp'); } html.fw #at-fam { background-image: url('ui/loup.webp'); }
+html.fw .at-rond small { display: none; }
+html.fw .at-rond b { background: var(--rouge); border: 1.5px solid var(--papier); font-family: 'Lora', serif; font-size: 10px; }
+html.fw .at-rond.pulse { opacity: 1; background-color: transparent; animation: fw-pulse 1s infinite; }
+html.fw .at-rond.enchaine { opacity: 1; box-shadow: 0 0 0 3px var(--vert), 0 0 10px #6fd96a; }
+@keyframes fw-pulse { 0%, 100% { box-shadow: 0 0 0 2px var(--or), 0 0 4px var(--or); transform: scale(1); } 50% { box-shadow: 0 0 0 4px var(--or), 0 0 14px var(--or); transform: scale(1.18); } }
+
+html.fw #at-oppo { width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; background: var(--papier); border: 5px solid #D9741A; box-shadow: 0 0 0 2px var(--encre), 0 0 16px rgba(227,179,65,.95); color: var(--encre); }
+html.fw #at-oppo::before { inset: -5px; border-radius: 50%; }
+html.fw #at-oppo::after { content: ''; position: absolute; left: -12px; top: -12px; width: 30px; height: 30px; background: url('ui/oppo.webp') center/cover; border-radius: 50%; box-shadow: 0 1px 3px rgba(0,0,0,.5); }
+html.fw #at-oppo .ic { margin-top: 0; font-size: 28px; }
+html.fw #at-oppo em { display: none; }
+html.fw #at-oppo small { bottom: -15px; left: -18px; right: -18px; background: var(--papier); border: 1.5px solid var(--bois); border-radius: 4px; color: var(--encre); font-family: 'Lora', serif; font-size: 9.5px; padding: 0 3px; }
+html.fw #at-oppo b { background: var(--encre); color: var(--papier); border-color: var(--papier); }
+
+html.fw #at-potions div { font-size: 0; border: 0; filter: none; opacity: .6; background: center/cover no-repeat; box-shadow: 0 2px 4px rgba(0,0,0,.5); }
+html.fw #at-potions div:nth-child(1) { background-image: url('ui/potion-vie.webp'); }
+html.fw #at-potions div:nth-child(2) { background-image: url('ui/potion-magie.webp'); }
+
+html.fw .at-rez button { background: var(--vert); border: 2px solid var(--papier); box-shadow: 0 0 0 1.5px var(--encre); color: var(--papier); font-family: 'Lora', serif; }
+html.fw .at-rez button u { background: var(--papier); }
+html.fw #at-rez-monde { padding: 6px 7px 5px; }
+html.fw #at-rez-monde::before { content: ''; top: -19px; width: 30px; height: 30px; background: url('ui/rez.webp') center/cover; border-radius: 50%; box-shadow: 0 1px 3px rgba(0,0,0,.5); }
+
+/* fenêtre du familier */
+html.fw #fam .fam-tete .ic { font-size: 0; width: 18px; height: 18px; border-radius: 50%; background: url('ui/loup.webp') center/cover; flex: none; }
+html.fw #fam.cible { background: #f6dc9a; }
+html.fw #fam .fam-btns button, html.fw #fam .fam-plus button { background: var(--bois); color: var(--papier); border: 1.5px solid var(--encre); }
+html.fw #fam .fam-plus button.rouge { background: var(--rouge); }
+html.fw #fam .fam-btns button:active { background: var(--or); color: var(--encre); }
+
+/* ---------- écrans d'avant combat ---------- */
+html.fw .ecran { background: #E9DAB6 radial-gradient(ellipse at 50% 0%, #F6EBCF, #DCC89B 120%); color: var(--encre); }
+html.fw .ecran h1, html.fw .ecran h2 { font-family: 'Rye', serif; font-weight: 400; color: var(--bois); }
+html.fw .ecran h1 { font-size: 23px; } html.fw .ecran h2 { font-size: 17px; }
+html.fw .ecran p, html.fw .ecran li { color: var(--encre); }
+html.fw .ecran .petit, html.fw .at-l2, html.fw .at-l1 small, html.fw .at-famille h3 small, html.fw .at-txt small, html.fw .at-camp small { color: #7a6248; }
+html.fw .gros { background: var(--bois); color: var(--papier); border: 2px solid var(--encre); border-radius: 8px; font-family: 'Rye', serif; font-weight: 400; box-shadow: 0 3px 0 var(--encre); }
+html.fw .gros.gris { background: var(--papier); color: var(--bois); }
+html.fw .at-camp, html.fw .at-ligne, html.fw .at-famille, html.fw .carte-role, html.fw .at-presets button, html.fw .choix button, html.fw .essai-ligne > button {
+  background: var(--papier); color: var(--encre); border-color: var(--bois); box-shadow: 0 2px 4px rgba(59,42,26,.25); }
+html.fw .at-ligne { border: 1.5px solid var(--bois); }
+html.fw .at-camp { border-width: 3px; } html.fw .at-camp b { font-family: 'Rye', serif; font-weight: 400; font-size: 15px; }
+html.fw .carte-role { border-width: 2px; } html.fw .carte-role b { font-family: 'Rye', serif; font-weight: 400; color: var(--bois); }
+html.fw .cr-tete small, html.fw .cr-desc { color: #5c4630; }
+html.fw .cr-boutons span { background: var(--papier2); color: var(--encre); }
+html.fw .at-l1 .v { color: var(--bois); font-family: 'Rye', serif; font-weight: 400; }
+html.fw .at-ligne input[type=range] { accent-color: var(--bois); }
+html.fw .at-presets button.on, html.fw .choix button.on, html.fw .at-fav.on { background: var(--or); color: var(--encre); border-color: var(--bois); }
+html.fw .at-total, html.fw .essai-tout { background: rgba(227,179,65,.3); border-left-color: var(--bois); color: var(--encre); }
+html.fw .at-famille { border: 1.5px solid var(--bois); border-left-width: 5px; }
+html.fw .at-famille.hors { border-color: #9a8566; }
+html.fw .at-famille h3 { font-family: 'Rye', serif; font-weight: 400; color: var(--bois); font-size: 14px; }
+html.fw .at-famille h3 small { font-family: 'Lora', serif; }
+html.fw .at-sort { border-top-color: rgba(107,58,30,.28); }
+html.fw .at-txt span { color: var(--encre); } html.fw .at-txt small.note { color: #9a5a10; }
+html.fw .at-fav { background: var(--papier2); border-color: var(--bois); color: #a8926c; }
+html.fw .at-rang { background: var(--papier2); border-color: #9a8566; color: #5c4630; }
+html.fw .at-sort.a1 .at-rang { background: var(--vert); border-color: var(--encre); color: var(--papier); }
+html.fw .at-quoi { color: var(--encre); }
+html.fw .nouveau-liste { color: #7a4a10; }
+html.fw .ecran input[type=text], html.fw .ecran input[type=number], html.fw .ecran textarea { background: #fff8e6; color: var(--encre); border-color: var(--bois); }
+html.fw #mission { z-index: 4; }
+html.fw #at-potions { margin-top: -44px; }
+html.fw #at-oppo { margin-top: -84px; }

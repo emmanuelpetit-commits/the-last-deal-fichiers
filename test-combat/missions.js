@@ -411,8 +411,9 @@ export const HUIT_CONTRE_HUIT = {
 
 // Ce qui a changé à chaque version, par mission : affiché dans la version d'essai.
 export const CHANGEMENTS = {
-  version: 'v14 · 14 déc.',
+  version: 'v15 · 14 déc.',
   tout: [
+    '(v15) Vraies classes : habillage Far West validé (parchemin, bois, icônes rondes sans mot). Bouton principal de la classe en gros dans le coin, les autres en arc. Groupe en un panneau avec un logo de couleur par rôle, cible sur une ligne avec barre violette quand elle incante, mes 3 barres en haut. Icônes créées pour ce qui manquait : Affaiblir, Familier, Tir, Saut, Technique, Opportunité, Buffs, Relever, potions, verrou. Les icônes de chaque sort restent des emojis. À voir dans Mannequins avec Le Doc.',
     '(v14c) Vraies classes : les résurrections sortent de la roue. Quand un allié du groupe meurt, un mini-bouton par résurrection apparaît à côté de son nom (plus de barres = plus fort, avec le % de vie rendu). Toucher un corps au sol, même hors groupe, donne le même choix. À voir dans Mannequins avec Le Doc ou le Chirurgien.',
     '(v14b) Vraies classes : raccourci « cas le plus chargé » en haut du premier écran (Le Doc ou le Conteur, toutes les lignes à 50) pour juger les roues dans le pire cas.',
     'NOUVEAU (v14) : mode « Vraies classes » dans l\'espace équipe (ou adresse ?classes=1). Camp, classe, spécialités à points limités, rangement des roues, puis Mannequins ou Combat de groupe avec les vrais sorts des 33 classes. Intègre les retours d\'Aylic du 12 déc. Les 10 missions du test normal ne changent pas.',
