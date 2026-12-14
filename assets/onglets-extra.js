@@ -525,18 +525,19 @@ function ficheWestern(){
 
 function blocPersosBlender1(){
   const d = "assets/western/persos-blender-1/";
-  const P = [["gardien-du-gue-cerfs-homme","Gardien du Gué · Les Cerfs · homme","2 790 tri · 18 couleurs"],["gardien-du-gue-cerfs-femme","Gardien du Gué · Les Cerfs · femme","2 430 tri · 18 couleurs"],["duelliste-gros-bras-homme","Le Duelliste · Les Gros-Bras · homme","2 730 tri · 14 couleurs"],["duelliste-gros-bras-femme","Le Duelliste · Les Gros-Bras · femme","2 394 tri · 14 couleurs"],["duelliste-humains-homme","Le Duelliste · Humains · homme (bonus)","2 716 tri · 14 couleurs"],["duelliste-humains-femme","Le Duelliste · Humains · femme (bonus)","2 344 tri · 14 couleurs"]];
+  const P = [["gardien-du-gue-cerfs-homme","Gardien du Gué · Les Cerfs · homme","2 792 tri · 17 couleurs"],["gardien-du-gue-cerfs-femme","Gardien du Gué · Les Cerfs · femme","2 430 tri · 18 couleurs"],["duelliste-gros-bras-homme","Le Duelliste · Les Gros-Bras · homme","2 706 tri · 13 couleurs"],["duelliste-gros-bras-femme","Le Duelliste · Les Gros-Bras · femme","2 370 tri · 14 couleurs"],["duelliste-humains-homme","Le Duelliste · Humains · homme (bonus)","2 692 tri · 13 couleurs"],["duelliste-humains-femme","Le Duelliste · Humains · femme (bonus)","2 320 tri · 14 couleurs"]];
   return `<section class="bloc" id="persosBlender1" style="border:3px solid #2e7d32">
     <h2>🧪 À tester dans le jeu : persos construits dans Blender, essai 1 (14 déc.)</h2>
-    <div class="tags"><span class="tag" style="background:#2e7d32;color:#fff">À tester dans le jeu</span><span class="tag">Ta méthode du 14 déc.</span><span class="tag">6 persos · 2 344 à 2 790 tri</span><span class="tag">1 matériau · nuancier du kit · une case par face</span></div>
+    <div class="tags"><span class="tag" style="background:#2e7d32;color:#fff">À tester dans le jeu</span><span class="tag">Ta méthode du 14 déc.</span><span class="tag">6 persos · 2 320 à 2 792 tri</span><span class="tag">1 matériau · nuancier du kit · une case par face</span></div>
     <p class="fn">Construits pièce par pièce par des scripts Blender à partir des corps du kit POLYGON Western, sans générateur 3D. Contrôles passés sur chaque fichier : 1 maillage, 1 matériau, 1 image, une case du nuancier par face, moins de 3 000 triangles, pieds à zéro, envergure 2,05 m, ni squelette, ni animation, ni arme.</p>
     <p style="background:#fff3e0;border-left:4px solid #ef6c00;padding:8px 10px;border-radius:6px;margin:6px 0"><b>🔒 Les .glb ne sont pas sur cette page</b> : ils dérivent du kit acheté, donc ils sont dans un dossier Drive privé (toi seul y as accès) et dans le canal Discord #livraisons. Ici, seulement les images.</p>
     <div class="acts"><a class="btn sm pri" href="https://drive.google.com/drive/folders/1pv-uiXYafdVJw3S1MIWyGgvr8KAeob5G" target="_blank" rel="noopener">🔒 Dossier Drive privé (zip + LISEZ-MOI)</a></div>
     <ul class="regles"><li><b>Tête à 1,79 ou 1,80 m</b> (1,76 pour les Gros-Bras), pas 1,75 : c'est la hauteur des corps du kit, non écrasée. Tu préfères 1,75 ou la valeur du kit ?</li>
-    <li><b>Hommes entre 2 716 et 2 790 triangles</b> : sous ta limite de 3 000, au-dessus de la cible de 2 500.</li>
+    <li><b>Hommes entre 2 692 et 2 792 triangles</b> : sous ta limite de 3 000, au-dessus de la cible de 2 500.</li>
     <li><b>Gardien du Gué pour Les Cerfs</b> : ce couple n'est pas dans le tableau races x classes, Emmanuel l'a voulu pour tester une race difficile.</li>
     <li><b>Têtes du kit</b> (avec nez), pas la tête en boîte. Tête et chapeau des hommes autour de 17 à 18 % des triangles, sous ta fourchette de 20 à 28 %.</li>
     <li><b>Les Bannis</b> : la dominante rouge est refusée par Emmanuel. Ce sera noir et gris foncé, rouge en accent.</li>
+    <li><b>Duelliste homme à 13 couleurs</b>, une sous ta fourchette de 14 à 18.</li>
     <li><b>Quand le squelette est attaché</b>, envoie tes captures, surtout des épaules des Gros-Bras et de la jupe de plaques du Gardien.</li></ul>
     ${P.map(([k, t, n]) => `<details><summary>${esc(t)} · ${esc(n)}</summary><img src="${d}${k}.webp" alt="${esc(t)}" loading="lazy" style="width:100%;border-radius:var(--r);margin-top:8px"></details>`).join("")}
   </section>`;
