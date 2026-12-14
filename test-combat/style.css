@@ -279,3 +279,22 @@ html.paysage-force .ecran { touch-action: none; }
 .at-rang { flex: none; width: 82px; padding: 8px 2px; border-radius: 8px; border: 2px dashed #556; background: #222837; color: #aaa; font: inherit; font-size: 11.5px; font-weight: 700; }
 .at-sort.a1 .at-rang { border-style: solid; border-color: #2e9e4f; background: #2e9e4f; color: #fff; }
 .at-quoi { margin-top: 14px; font-size: 13px; color: #ccc; } .at-quoi summary { font-weight: 700; padding: 6px 0; }
+/* résurrections : mini-boutons sur l'allié mort */
+.portrait.mort.rez { opacity: 1; filter: none; background: rgba(60,20,20,.85); }
+.portrait.rez .ligne-barre, .portrait.rez .pc { display: none; }
+.at-rez { display: flex; gap: 3px; align-items: flex-end; flex: none; }
+.at-rez button { position: relative; width: calc(24px + 8px * var(--k)); height: calc(24px + 8px * var(--k)); padding: 0; border-radius: 7px; border: 2px solid #fff; color: #fff; font: inherit;
+  background: color-mix(in srgb, #6b7a4f, #17b34a calc(var(--k) * 100%)); display: grid; place-items: end center; pointer-events: auto; }
+.at-rez button i { position: absolute; top: 2px; left: 0; right: 0; display: flex; gap: 1px; justify-content: center; align-items: flex-end; height: 9px; }
+.at-rez button u { width: 3px; background: #fff; border-radius: 1px; }
+.at-rez button u:nth-child(1) { height: 3px; } .at-rez button u:nth-child(2) { height: 5px; } .at-rez button u:nth-child(3) { height: 7px; } .at-rez button u:nth-child(4) { height: 9px; }
+.at-rez button b { font-size: 9.5px; line-height: 11px; font-weight: 800; }
+.portrait.rez .nom .pc { display: none; }
+.portrait .at-rez { margin-top: 2px; gap: 2px; }
+.portrait .at-rez button { flex: 1; width: auto; height: calc(21px + 5px * var(--k)); border-width: 1.5px; border-radius: 5px; }
+.portrait .at-rez button i { top: 1px; height: 8px; } .portrait .at-rez button u { width: 2px; }
+.portrait .at-rez button b { font-size: 8.5px; line-height: 10px; }
+#at-rez-monde { position: absolute; transform: translate(-50%, -100%); background: rgba(15,18,24,.85); border: 2px solid #17b34a; border-radius: 10px; padding: 5px 6px; gap: 6px; }
+#at-rez-monde::before { content: '🕊️ Relever'; position: absolute; top: -15px; left: 50%; transform: translateX(-50%); font-size: 10px; font-weight: 800; white-space: nowrap; text-shadow: 0 0 3px #000; }
+#at-rez-monde button { width: calc(38px + 10px * var(--k)); height: calc(38px + 10px * var(--k)); }
+#at-rez-monde button b { font-size: 12px; line-height: 15px; } #at-rez-monde button i { top: 5px; height: 12px; } 

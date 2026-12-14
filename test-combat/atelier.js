@@ -1,7 +1,7 @@
 // Vraies classes (v14) : camp, classe, spécialités, roues, puis combat avec les vrais sorts.
 // Intègre les retours d'Aylic du 12 déc. Les données viennent de classes/<id>.json (scripts/construire_classes.py).
 // Ce qui est simplifié est dit dans la carte de chaque sort (ligne « note »).
-import { CLASSES } from './classes/index.js?v=16';
+import { CLASSES } from './classes/index.js?v=17';
 
 const NIVEAU = 50;
 // [FAIT SOURCÉ] points de spécialité : niv. 2 à 5 = L points, puis floor(L × mult), demi-niveaux 40,5 à 49,5.
@@ -37,7 +37,7 @@ function icone(e, val) {
 
 export function creerAtelier(G, K) {
   const { BOUTONS, SORT, E, M, MISSIONS, $, ami, devant, derriere, flash } = K;
-  const AT = { mode: false, classe: null, spe: {}, arme: null, fond: false, court: 'favori', roues: {}, fav: {}, sorts: [], longs: [], fams: [], coups: [], tech: [], fen: new Map(), verrou: null, chaine: null };
+  const AT = { mode: false, classe: null, spe: {}, arme: null, fond: false, court: 'favori', roues: {}, fav: {}, sorts: [], longs: [], fams: [], coups: [], tech: [], fen: new Map(), verrou: null, chaine: null, rez: [] };
   const bouton = (id) => BOUTONS.find((b) => b.id === id);
   const esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 
@@ -82,7 +82,7 @@ export function creerAtelier(G, K) {
     else if (e === 'Amnesia') o.fx = (c) => { c.cibleIA = null; c.provoque = null; K.couperIncant(c, 'amnesie'); G.chiffre(c, 'Oublie sa cible', 'info'); };
     else if (DEBUFF.test(e)) { o.fx = etat('affaibli'); o.note = SIMPLE + ' Ici : l\'ennemi frappe 20 % moins fort.'; }
     else if (e === 'Taunt') o.provoque = 6;
-    else if (e === 'Resurrect') o.fx = (c) => K.relever(c, val > 0 && val <= 100 ? val : 50);
+    else if (e === 'Resurrect') { o.rez = true; }
     else if (e === 'CureMezz') o.enleve = 'hebete';
     else if (e === 'CurePoison') o.enleve = 'poison';
     else if (/^Cure/.test(e)) o.fx = (c) => { delete c.etats.affaibli; delete c.etats.lent; G.chiffre(c, 'Guéri', 'info'); };
@@ -111,6 +111,10 @@ export function creerAtelier(G, K) {
       if (o.invoque) { o.cible = 'soi'; o.qui = 'soi'; o.portee = 0; }
       if (o.cible === 'familier' && !o.note) o.note = SIMPLE;
       if (o.cible === 'familier' && FORCE.test(s.e)) { delete o.fx; o.renforce = true; }
+      if (o.rez) { // [INFÉRENCE] la force vient du niveau du sort ; les pourcentages sont provisoires
+        const pct = rn <= 12 ? 10 : rn <= 20 ? 25 : rn <= 30 ? 50 : 100;
+        o.pct = pct; o.hors = true; o.fx = (c) => K.relever(c, pct); o.desc = `Relève un allié mort avec ${pct} % de sa vie.`; o.note = 'Pourcentage provisoire, déduit du niveau du sort.';
+      }
       o.long = s.a === 'groupe'; o.fam = s.a === 'familier';
       if (o.long) { const fx = o.fx, id = o.id, d = +dur || 600; o.hors = true; o.fx = (c, j, sp) => { if (fx) fx(c, j, sp); c.etats['b_' + id] = { fin: G.t + d }; }; if (o.vitesse) o.vitesse = d; }
       if (o.fam) o.hors = true;
@@ -168,6 +172,7 @@ export function creerAtelier(G, K) {
     AT.sorts = tous.filter((s) => !s.hors);
     AT.longs = tous.filter((s) => s.long);
     AT.fams = tous.filter((s) => s.fam);
+    AT.rez = tous.filter((s) => s.rez).sort((a, b) => a.pct - b.pct || a.niv - b.niv);
     // Roues : ce qui est déjà rangé reste rangé, le reste se place tout seul (les plus récents d'abord, la résurrection toujours gardée).
     for (const b of FAMILLES) {
       const dispo = AT.sorts.filter((s) => s.b === b).sort((x, y) => (y.e === 'Resurrect') - (x.e === 'Resurrect') || y.niv - x.niv);
@@ -275,6 +280,28 @@ export function creerAtelier(G, K) {
     G.msg(n ? `${n} buff${n > 1 ? 's' : ''} posé${n > 1 ? 's' : ''} d'un coup (hors zone de combat).` : 'Tout est déjà en place.', n ? 'bien' : 'info');
   }
 
+  // ------------------------------------------------------------------ résurrections : mini-boutons sur l'allié mort (règle d'Emmanuel du 14 déc.)
+  // Du plus faible au plus fort, de gauche à droite : plus de barres, plus grand, et le % de vie rendu écrit dessus.
+  function boutonsRez(box, u) {
+    const n = AT.rez.length;
+    box.innerHTML = AT.rez.map((s, i) => `<button data-i="${i}" style="--k:${n > 1 ? i / (n - 1) : 1}"><i>${'<u></u>'.repeat(i + 1)}</i><b>${s.pct}%</b></button>`).join('');
+    box.querySelectorAll('button').forEach((b) => b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); if (!G.pause) K.lancer(AT.rez[+b.dataset.i], 'rez', u); }));
+  }
+  AT.rezPortrait = (u, p) => {
+    const faut = u.mort && AT.rez.length > 0;
+    if (faut === !!p.rez) return;
+    if (!faut) { p.rez.remove(); p.rez = null; p.el.classList.remove('rez'); return; }
+    p.rez = document.createElement('div'); p.rez.className = 'at-rez'; boutonsRez(p.rez, u);
+    p.el.querySelector('.infos').appendChild(p.rez); p.el.classList.add('rez');
+  };
+  let rezMonde = null;
+  function majRezMonde() {
+    const box = document.getElementById('at-rez-monde'); if (!box) return;
+    const c = G.cible && G.cible.mort && ami(G.cible) && AT.rez.length ? G.cible : null;
+    if (c !== rezMonde) { rezMonde = c; box.classList.toggle('cache', !c); if (c) boutonsRez(box, c); }
+    if (c) { const p = K.projeter(c.pos, 1.3); const l = 30 + AT.rez.length * 27; box.style.left = Math.max(l, Math.min(innerWidth - l, p.x)) + 'px'; box.style.top = Math.max(40, p.y) + 'px'; }
+  }
+
   // ------------------------------------------------------------------ interface ajoutée pendant le combat
   function hud() {
     let box = document.getElementById('at-hud');
@@ -282,8 +309,9 @@ export function creerAtelier(G, K) {
     box = document.createElement('div'); box.id = 'at-hud';
     box.innerHTML = `<div id="at-ronds"><div class="at-rond cache" id="at-buff" data-zone="rond-buff">✨<b></b><small>Buffs</small></div><div class="at-rond cache" id="at-fam" data-zone="rond-familier">🐾<b></b><small>Familier</small></div></div>
       <div id="at-oppo" class="cache" data-zone="carte-oppo"><span class="ic"></span><small></small><b></b><em>Opportunité</em></div>
+      <div id="at-rez-monde" class="at-rez cache"></div>
       <div id="at-potions"><div data-zone="potion-1">🧪</div><div data-zone="potion-2">🧪</div></div>`;
-    $('#hud').appendChild(box);
+    $('#hud').appendChild(box); rezMonde = null;
     const rond = (id, qui) => box.querySelector(id).addEventListener('pointerdown', (e) => {
       e.preventDefault(); e.stopPropagation(); if (G.pause) return;
       if (!G.mission || !G.mission.rvr) return toutDUnCoup(qui); // hors zone de combat : tout part d'un coup
@@ -366,6 +394,7 @@ export function creerAtelier(G, K) {
       }
       if (l.length) { const f = AT.fen.get(l[0].id); op.style.setProperty('--p', f ? Math.max(0, (f.fin - G.t) / 4 * 100) + '%' : '100%'); }
     }
+    majRezMonde();
     // ronds
     const maj1 = (id, liste, qui) => {
       const el = document.getElementById(id); if (!el) return;
@@ -393,7 +422,7 @@ export function creerAtelier(G, K) {
       <p>🎯 Un mannequin immobile : tourne autour pour ouvrir les coups <b>de dos</b> et <b>de flanc</b> (la carte orange « Opportunité » apparaît).<br>
       👊 Un mannequin qui tape : reste collé à lui pour <b>parer, bloquer, esquiver</b> et voir les coups qui s'ouvrent après.<br>
       👥 Trois mannequins serrés pour les sorts de zone.<br>
-      🩹 Des alliés à soigner, à guérir, à relever et à buffer.<br>✨ Ici on est <b>hors zone de combat</b> : le rond Buffs pose tout d'un seul appui.</p>`,
+      🩹 Des alliés à soigner, à guérir, à relever et à buffer. Pour relever : les petits boutons 🕊️ à côté du nom du mort, ou touche son corps (seul moyen pour l'étranger hors groupe).<br>✨ Ici on est <b>hors zone de combat</b> : le rond Buffs pose tout d'un seul appui.</p>`,
     installer(G2) {
       const j = G2.joueur; j.regen = true; j.regenV = 80;
       const man = (nom, x, z, o = {}) => G2.ajouter({ nom, camp: 'ennemi', forme: 'mannequin', coul: '#b08a50', x, z, vie: 20000, vieMax: 20000, regen: true, regenV: 120, ...o });
@@ -404,6 +433,7 @@ export function creerAtelier(G, K) {
       this.poison = allie('Poison', '#9a5ad9', 0, 5); G2.etat(this.poison, 'poison', { dps: 12, duree: 9999 });
       this.dort = allie('Endormi', '#d9a33a', 4, 4); G2.etat(this.dort, 'hebete', { duree: 9999 });
       this.mort = allie('Mort', '#8a8a8a', 7, 2); G2.degats(this.mort, 99999, null);
+      this.etranger = allie('Étranger (hors groupe)', '#777777', 10, 5, { horsGroupe: true }); G2.degats(this.etranger, 99999, null);
       this.t = G2.t + 15;
       G2.cibler(null);
       G2.objectif('Essaie <b>chaque bouton</b>. Garde le doigt sur un bouton pour voir tous ses sorts, la <b>réserve</b> est sur le 2e anneau.');
@@ -415,6 +445,7 @@ export function creerAtelier(G, K) {
         if (!this.blesse.mort && this.blesse.vie > 1300) { this.blesse.vie = 500; G2.chiffre(this.blesse, 'Blessé de nouveau', 'info'); }
         if (!this.poison.mort && !this.poison.etats.poison) G2.etat(this.poison, 'poison', { dps: 12, duree: 9999 });
         if (!this.dort.mort && !this.dort.etats.hebete) G2.etat(this.dort, 'hebete', { duree: 9999 });
+        [this.mort, this.etranger].forEach((u) => { if (!u.mort) { u.depuis = u.depuis || G2.t; if (G2.t - u.depuis > 20) { u.depuis = 0; G2.degats(u, 99999, null); } } });
       }
     },
   };
@@ -490,7 +521,7 @@ export function creerAtelier(G, K) {
   }
   function charger(id, reprendre, pire) {
     E.montrerEcran('<p>Chargement de la classe...</p>');
-    fetch(`classes/${id}.json?v=16`).then((r) => r.json()).then((C) => {
+    fetch(`classes/${id}.json?v=17`).then((r) => r.json()).then((C) => {
       AT.classe = C; const s = lire();
       if (pire) { AT.spe = {}; AT.roues = {}; AT.fav = {}; AT.fond = true; AT.arme = null; C.lignes.forEach((l) => { AT.spe[l.k] = 50; }); }
       else if (s && s.id === id) { AT.spe = s.spe || {}; AT.arme = s.arme; AT.fond = !!s.fond; AT.court = s.court || 'favori'; AT.roues = s.roues || {}; AT.fav = s.fav || {}; }
@@ -553,6 +584,7 @@ export function creerAtelier(G, K) {
       <p>Un bouton par sort du jeu, toujours au <b>meilleur rang</b> que tu as appris. Le <b>1er anneau</b> a 5 places au plus, le reste va en <b>réserve</b> (2e anneau, jouable aussi en combat). Touche « 1er anneau / Réserve » pour déplacer, ★ pour le favori (appui court sur le bouton).</p>
       ${FAMILLES.map(bloc).join('')}
       ${hors('⚡ Opportunités', AT.coups, 'coups qui s\'ouvrent seulement au bon moment, sur la carte orange')}
+      ${hors('🕊️ Résurrections', AT.rez, 'hors de la roue : petits boutons à côté du nom d\'un allié mort, ou en touchant son corps')}
       ${hors('✨ Buffs longs', AT.longs, 'hors de la roue : rond à côté de la liste du groupe')}
       ${hors('🐾 Familier', AT.fams, 'hors de la roue : rond à côté de la liste du groupe')}
       ${hors('🤺 Techniques', AT.tech, 'sur l\'anneau du joystick')}
@@ -593,6 +625,7 @@ export function creerAtelier(G, K) {
     'Un bouton par sort du jeu. Seuls les rangs d\'un même sort se remplacent (retour d\'Aylic n°1).',
     'Réserve sur un 2e anneau du même éventail, jouable en combat (n°2).',
     'Points de spécialité limités, ou tout à 50 pour comparer (n°3).',
+    'Résurrections hors de la roue (règle d\'Emmanuel) : un mini-bouton par résurrection à côté du nom de l\'allié mort, du plus faible au plus fort ; toucher un corps au sol donne le même choix.',
     'Places vides réservées aux 2 potions, pas de capacités de royaume (n°4).',
     'Ronds Buffs et Familier. Hors zone de combat (Mannequins) : un appui pose tout. En zone de combat (Combat de groupe) : les buffs partent un par un avec leur incantation, bouger arrête (n°5, avec la règle d\'Emmanuel).',
     '7 familles de boutons, plus Tir pour les classes de tir (n°6 et n°9).',

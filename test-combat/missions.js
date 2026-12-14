@@ -413,6 +413,7 @@ export const HUIT_CONTRE_HUIT = {
 export const CHANGEMENTS = {
   version: 'v14 · 14 déc.',
   tout: [
+    '(v14c) Vraies classes : les résurrections sortent de la roue. Quand un allié du groupe meurt, un mini-bouton par résurrection apparaît à côté de son nom (plus de barres = plus fort, avec le % de vie rendu). Toucher un corps au sol, même hors groupe, donne le même choix. À voir dans Mannequins avec Le Doc ou le Chirurgien.',
     '(v14b) Vraies classes : raccourci « cas le plus chargé » en haut du premier écran (Le Doc ou le Conteur, toutes les lignes à 50) pour juger les roues dans le pire cas.',
     'NOUVEAU (v14) : mode « Vraies classes » dans l\'espace équipe (ou adresse ?classes=1). Camp, classe, spécialités à points limités, rangement des roues, puis Mannequins ou Combat de groupe avec les vrais sorts des 33 classes. Intègre les retours d\'Aylic du 12 déc. Les 10 missions du test normal ne changent pas.',
     'Correction : depuis la v11, les roues des missions normales montraient aussi les sorts des classes du 8 contre 8 (Tourbillon, Tir visé, Provocation...). Retirés : chaque roue retrouve ses 1 à 5 sorts.',

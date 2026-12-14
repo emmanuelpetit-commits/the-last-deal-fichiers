@@ -1,10 +1,10 @@
 // Cœur du test : personnages, sorts, roues, joystick, caméra, opportunités, déroulé des missions.
-import { initMonde, majCamera, creerCorps, ZoneSol, LigneSol, RectSol, projeter, viser, rendre, redimensionner, M } from './monde.js?v=16';
-import { BOUTONS, SORT, sortsDe as sortsDe0, ROLES, EQUIPE_8 } from './sorts.js?v=16';
-import { T } from './telemetrie.js?v=16';
-import { MISSIONS, FINAL_FORT, GROUPE_8, HUIT_CONTRE_HUIT, CHANGEMENTS } from './missions.js?v=16';
-import * as E from './ecrans.js?v=16';
-import { creerAtelier } from './atelier.js?v=16';
+import { initMonde, majCamera, creerCorps, ZoneSol, LigneSol, RectSol, projeter, viser, rendre, redimensionner, M } from './monde.js?v=17';
+import { BOUTONS, SORT, sortsDe as sortsDe0, ROLES, EQUIPE_8 } from './sorts.js?v=17';
+import { T } from './telemetrie.js?v=17';
+import { MISSIONS, FINAL_FORT, GROUPE_8, HUIT_CONTRE_HUIT, CHANGEMENTS } from './missions.js?v=17';
+import * as E from './ecrans.js?v=17';
+import { creerAtelier } from './atelier.js?v=17';
 
 const $ = (s) => document.querySelector(s);
 const PARAMS = new URLSearchParams(location.search);
@@ -953,6 +953,9 @@ function toucherMonde(x, y) {
     if (u.mort || u === G.joueur) return;
     for (const hh of [1.1 * u.taille, 2.35 * u.taille]) { const p = projeter(u.pos, hh); if (!p.devant) continue; const d = Math.hypot(p.x - x, p.y - y); if (d < bd) { bd = d; best = u; } }
   });
+  if (!best && G.at) { // un corps au sol : on peut le toucher pour le relever
+    G.unites.forEach((u) => { if (!u.mort || !ami(u)) return; const p = projeter(u.pos, 0.4); if (!p.devant) return; const d = Math.hypot(p.x - x, p.y - y); if (d < 55 && d < bd + 10) { bd = d; best = u; } });
+  }
   if (best) G.cibler(best, 'monde_proche');
   else G.emit('tap_vide', {});
 }
@@ -965,7 +968,7 @@ G.cibler = (u, par = 'jeu') => {
 // ====================================================================== liste du groupe et cadre de cible
 let groupeCle = '';
 function construireGroupe() {
-  const membres = G.unites.filter((u) => ami(u) && u.camp !== 'familier');
+  const membres = G.unites.filter((u) => ami(u) && u.camp !== 'familier' && !u.horsGroupe);
   const cle = membres.map((u) => u.nom).join(',');
   if (cle === groupeCle) return;
   groupeCle = cle;
@@ -991,6 +994,7 @@ function majGroupe() {
     p.pc.textContent = Math.round(pc) + ' %';
     p.el.classList.toggle('cible', G.cible === u);
     p.el.classList.toggle('mort', u.mort);
+    if (G.at) G.at.rezPortrait(u, p);
     // effets : positifs à gauche de la barre, négatifs à droite. Juste des icônes, rien à toucher.
     const bons = (u.etats.bulle ? '🛡️' : '') + (u.etats.vitesse ? '👟' : '') + (u.etats.renforce ? '💪' : '') + icBons(u);
     const mauvais = (u.etats.poison ? '☠️' : '') + (u.etats.hebete ? '💤' : '') + (u.etats.etourdi ? '💫' : '') + icPlus(u);
@@ -1294,7 +1298,7 @@ function relever(u, pct) {
   u.mort = false; u.vie = u.vieMax * pct / 100; u.corps.rotation.x = 0; u.pos.y = 0; u.etats = {};
   G.chiffre(u, 'Relevé !', 'soin'); flash(u.pos, '#3fd46b', 1.4); G.emit('releve', { nom: u.nom });
 }
-const AT = creerAtelier(G, { BOUTONS, SORT, E, M, MISSIONS, $, ami, devant, derriere, flash, relever, couperIncant, lancer: (...a) => lancer(...a), ouvrirRoue: (...a) => ouvrirRoue(...a), ciblerSuivant: () => ciblerSuivant(), lancerMission: (...a) => lancerMission(...a), menuEssai: () => menuEssai(), PORTEE_CIBLER });
+const AT = creerAtelier(G, { projeter, BOUTONS, SORT, E, M, MISSIONS, $, ami, devant, derriere, flash, relever, couperIncant, lancer: (...a) => lancer(...a), ouvrirRoue: (...a) => ouvrirRoue(...a), ciblerSuivant: () => ciblerSuivant(), lancerMission: (...a) => lancerMission(...a), menuEssai: () => menuEssai(), PORTEE_CIBLER });
 G._lancer = (id, cible) => lancer(SORT[id], "test", cible); G._oppo = (i) => prendreOppo(i);
 initJoystick();
 initCamera();
