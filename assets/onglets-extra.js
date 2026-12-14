@@ -3,7 +3,7 @@
 window.EXTRA = {
   western: {
     id: "western-11dec",
-    drive: "14sDrfiaua8T3nFDNQF6FcSe_e76vUhBa",
+    drive: "14sDrfiaua8T3nFDNQF6FcSe_e76vUhBa", driveV7: "1IWTCtSW_vGWdk5Zf2ZvG6wSxFsrLIMEd",
     persos: [
       // {k, nom, tri, drive, glbs, lisez, note} ; {maison} = titre de groupe
       {maison:"La Compagnie"},
@@ -493,7 +493,7 @@ function ficheWestern(){
   const vis = W.persos.filter(p => p.k);
   const nomsPris = pris["nomsia:v1"];
   $("#fiche").innerHTML = `<div class="tete"><h1>Western v2 · visuels de classe</h1>
-    <div class="tags"><span class="tag">${vis.length} visuels validés par Emmanuel</span><span class="tag">Homme et femme, sans arme</span><span class="tag">Base : packs Synty</span></div>
+    <div class="tags"><span class="tag" style="background:#2e7d32;color:#fff">🧪 Nouveau : Gardien du Gué v7 à tester</span><span class="tag">${vis.length} visuels du 12 déc. (ancienne direction)</span><span class="tag">Homme et femme, sans arme</span><span class="tag">Base : packs Synty</span></div>
     <div id="alerteNoms" style="border:3px solid #c62828;background:#fdecea;color:#7f0000;border-radius:var(--r);padding:12px 14px;margin:10px 0">
       <p style="margin:0 0 6px;font-size:18px"><b>⚠️🔺 À LIRE AVANT DE TÉLÉCHARGER LES NOUVEAUX PERSOS</b></p>
       <p style="margin:0 0 6px"><b>Les noms des maisons, des races et des classes ont changé.</b> Les fichiers ci-dessous portent les NOUVEAUX noms. Donne d'abord ce LISEZ-MOI à ton IA, sinon elle va se tromper de race ou de classe en les branchant dans ton moteur.</p>
@@ -501,8 +501,11 @@ function ficheWestern(){
       <a class="btn sm pri" style="background:#c62828;border-color:#c62828" href="assets/western/LISEZ-MOI-IA_nouveaux-noms.md" download data-pris="nomsia:v1">⬇ LISEZ-MOI des nouveaux noms pour ton IA</a>
       ${nomsPris?`<span class="etat">✓ Téléchargé le ${dateCourte(nomsPris)}</span>`:""}
     </div>
+    ${blocGardienV7()}
+    <h2 style="margin:22px 0 4px">🗄️ Visuels de classe du 12 déc. (ancienne direction)</h2>
+    <p style="background:#fff3e0;border-left:4px solid #ef6c00;padding:8px 10px;border-radius:6px;margin:6px 0"><b>Ces ${vis.length} visuels ne sont plus la référence finale.</b> Ils restent téléchargeables pour tes tests de foule et de moteur, mais les tenues vont changer avec la nouvelle direction ci-dessus.</p>
     <ul class="regles"><li><b>Ce que c'est</b> : un visuel par classe, décliné sur chaque race qui peut la jouer. Chaque maison se reconnaît de loin (La Compagnie bleu marine et rouge, The River vert sapin, Les Bannis noir et foulard rouge).</li>
-    <li><b>Ce qu'on te demande</b> : est-ce que ce style et ce poids (environ 2 000 triangles) tournent bien dans ton moteur, en foule ? Mets tes mesures et ton avis dans #classes sur Discord.</li>
+    <li><b>Ce qu'on te demande</b> : est-ce que ce poids (environ 2 000 triangles) tourne bien dans ton moteur, en foule ? Mets tes mesures et ton avis dans #classes sur Discord.</li>
     <li><b>Pas d'arme sur les corps</b> : les armes sont des objets à part, accrochés à l'os de la main. Les revolvers restent l'arme à feu du jeu.</li>
     <li><b>Pour ton IA</b> : chaque visuel a aussi son LISEZ-MOI (format, orientation, taille de la race).</li></ul>
     <div class="acts"><a class="btn sm" href="https://drive.google.com/drive/folders/${W.drive}" target="_blank" rel="noopener">📁 Dossier Drive Western v2</a></div></div>
@@ -517,6 +520,28 @@ function ficheWestern(){
   <section class="bloc"><h2>📜 Lore et nouveaux noms</h2><p>Les noms validés des 3 maisons, 12 races et 33 classes, leur histoire et le tableau ancien nom → nouveau nom pour ton code sont dans l'onglet <a href="#noms" data-aller="noms">Lore et nouveaux noms</a>.</p></section>`;
   brancher();
   const l = document.querySelector('[data-aller="noms"]'); if (l) l.onclick = e => { e.preventDefault(); aller("noms"); };
+}
+
+function blocGardienV7(){
+  const b = "assets/western/gardien-v7/", id = "gardien:v7", d = "assets/western/direction-14dec/";
+  return `<section class="bloc" id="gardienV7" style="border:3px solid #2e7d32">
+    <h2>🧪 À tester dans le jeu : Gardien du Gué v7 (14 déc.)</h2>
+    <div class="tags"><span class="tag" style="background:#2e7d32;color:#fff">À tester dans le jeu</span><span class="tag">The River · tank · Humains homme</span><span class="tag">2 000 triangles</span><span class="tag">Sans arme, sans squelette</span></div>
+    <p class="fn">Premier modèle 3D de la nouvelle direction des maisons, validé par Emmanuel le 14 déc. 1,95 m avec le chapeau, envergure 2,05 m, bras 1,36 m, pieds écartés de 34 cm, entrejambe 0,81 m (ton guide : 0,85). Un seul matériau, couleurs dans une petite image réduite à 17 teintes à plat.</p>
+    <img src="${b}planche.webp" alt="Gardien du Gué v7" loading="lazy" style="width:100%;border-radius:var(--r);margin:8px 0">
+    <ul class="regles"><li><b>Limites connues</b> : couleurs dans une image et pas une par face, écailles peintes et pas en relief, mains en poings, ni squelette ni animation.</li>
+    <li><b>Ce qu'on te demande</b> : 1) est-ce qu'il se charge et tourne bien, en foule ? 2) est-ce que le rendu te va ? 3) qu'est-ce qu'il te faut pour l'animer ?</li>
+    <li style="color:#7f0000"><b>❓ Question ouverte</b> : l'outil 3D tient les tailles mais ne sait pas faire « une couleur par face » sans abîmer le visage et les écailles. Ton moteur peut-il accepter une petite image de couleurs à plat au lieu d'une couleur par face, et environ 5 000 triangles au lieu de 2 000 si besoin ?</li></ul>
+    <div class="acts" style="margin-top:8px"><a class="btn sm pri" href="${b}gardien-du-gue_humains_v7_2000tri.glb" download data-pris="${id}">⬇ Modèle .glb (2 000 tri)</a><a class="btn sm pri" href="${b}LISEZ-MOI.md" download>⬇ LISEZ-MOI</a><a class="btn sm pri" href="${b}LISEZ-MOI-IA_gardien-v7.md" download>⬇ LISEZ-MOI pour ton IA</a><button class="btn sm" data-3d="${b}gardien-du-gue_humains_v7_2000tri.glb" data-t="Gardien du Gué v7">Voir en 3D</button>${EXTRA.western.driveV7?`<a class="btn sm" href="https://drive.google.com/drive/folders/${EXTRA.western.driveV7}" target="_blank" rel="noopener">📁 Dossier Drive</a>`:""}</div>
+    ${pris[id]?`<span class="etat">✓ Téléchargé le ${dateCourte(pris[id])}</span>`:""}
+    <h3 style="margin:16px 0 4px">🧭 La nouvelle direction des maisons (dessins, pas encore en 3D)</h3>
+    <ul class="regles"><li><b>La Compagnie</b> : cavalerie de l'armée, années 1870.</li>
+    <li><b>The River</b> : une alliance de peuples de la rivière, une culture par classe, liée par le vert forêt, les perles turquoise et un pendentif en pierre.</li>
+    <li><b>Les Bannis</b> : un mélange de mineur, bagnards (rayures gris foncé et noir), médecins, une coupeuse de télégraphe, une bagarreuse de saloon et un chef bandit au sombrero doré.</li>
+    <li>Même code de rôle dans les 3 maisons : tank le plus large, soin en blanc, soutien en cape or, mage en long manteau violet, furtif le plus sombre et visage couvert, combat avec une écharpe rouge. Pas de torse nu.</li></ul>
+    <details><summary>The River : planche de direction (11 classes)</summary><img src="${d}river-mixte.webp" alt="The River, nouvelle direction" loading="lazy" style="width:100%;border-radius:var(--r);margin-top:8px"><p class="fn">1 Gardien du Gué · 2 Protecteur · 3 Bûcheron · 4 Lame-Double · 5 Pisteur · 6 La Nuit · 7 Conteur · 8 Guérisseur · 9 Sourcier · 10 Feu-Follet · 11 Cartomancien</p></details>
+    <details><summary>Les Bannis : planche de direction (10 classes)</summary><img src="${d}bannis-final.webp" alt="Les Bannis, nouvelle direction" loading="lazy" style="width:100%;border-radius:var(--r);margin-top:8px"><p class="fn">1 Cogneur · 2 Saboteur · 3 Enragé · 4 Chasseur de primes · 5 Coupe-Gorge · 6 Gueulard · 7 Le Doc · 8 Contrebandier · 9 Fossoyeur · 10 La Mèche</p></details>
+  </section>`;
 }
 
 function ficheNoms(){
