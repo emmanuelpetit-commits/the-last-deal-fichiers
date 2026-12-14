@@ -1,7 +1,7 @@
 // Vraies classes (v14) : camp, classe, spécialités, roues, puis combat avec les vrais sorts.
 // Intègre les retours d'Aylic du 12 déc. Les données viennent de classes/<id>.json (scripts/construire_classes.py).
 // Ce qui est simplifié est dit dans la carte de chaque sort (ligne « note »).
-import { CLASSES } from './classes/index.js?v=15';
+import { CLASSES } from './classes/index.js?v=16';
 
 const NIVEAU = 50;
 // [FAIT SOURCÉ] points de spécialité : niv. 2 à 5 = L points, puis floor(L × mult), demi-niveaux 40,5 à 49,5.
@@ -468,11 +468,14 @@ export function creerAtelier(G, K) {
     const s = lire(); const c = s && CLASSES.find((x) => x.id === s.id);
     const e = E.montrerEcran(`<h2>🎡 Vraies classes · avec les retours d'Aylic</h2>
       <p>Choisis ton camp, ta classe, tes spécialités, range tes roues, puis joue avec les <b>vrais sorts</b>. Rien n'est enregistré ni envoyé.</p>
+      <div class="essai-tout"><b>🔥 Le cas le plus chargé, en un appui</b> (toutes les lignes à 50, donc le maximum de sorts à l'écran) :
+        <div class="at-presets"><button data-pire="le-doc">Le Doc · 33 sorts, dont 19 dans Soigner</button><button data-pire="conteur">Conteur · 38 sorts sur 6 boutons</button></div></div>
       ${c ? `<button class="gros" id="rep">▶ Reprendre : ${esc(c.nom)}</button>` : ''}
       <div class="at-camps">${MAISONS.map(([n, ic, coul], i) => `<button class="at-camp" data-i="${i}" style="border-color:${coul}"><span>${ic}</span><b>${n}</b><small>${CLASSES.filter((x) => x.maison === n).length} classes</small></button>`).join('')}</div>
       <button class="gros gris" id="ret">Retour à l'accueil</button>`);
     e.querySelectorAll('.at-camp').forEach((b) => { b.onclick = () => ecranClasse(MAISONS[+b.dataset.i][0]); });
     if (c) e.querySelector('#rep').onclick = () => charger(c.id, true);
+    e.querySelectorAll('[data-pire]').forEach((b) => { b.onclick = () => charger(b.dataset.pire, true, true); });
     e.querySelector('#ret').onclick = () => { location.href = location.pathname; };
   }
   function ecranClasse(maison) {
@@ -485,11 +488,12 @@ export function creerAtelier(G, K) {
     e.querySelectorAll('.carte-role').forEach((b) => { b.onclick = () => charger(b.dataset.id, false); });
     e.querySelector('#ret').onclick = ecranCamp;
   }
-  function charger(id, reprendre) {
+  function charger(id, reprendre, pire) {
     E.montrerEcran('<p>Chargement de la classe...</p>');
-    fetch(`classes/${id}.json?v=15`).then((r) => r.json()).then((C) => {
+    fetch(`classes/${id}.json?v=16`).then((r) => r.json()).then((C) => {
       AT.classe = C; const s = lire();
-      if (s && s.id === id) { AT.spe = s.spe || {}; AT.arme = s.arme; AT.fond = !!s.fond; AT.court = s.court || 'favori'; AT.roues = s.roues || {}; AT.fav = s.fav || {}; }
+      if (pire) { AT.spe = {}; AT.roues = {}; AT.fav = {}; AT.fond = true; AT.arme = null; C.lignes.forEach((l) => { AT.spe[l.k] = 50; }); }
+      else if (s && s.id === id) { AT.spe = s.spe || {}; AT.arme = s.arme; AT.fond = !!s.fond; AT.court = s.court || 'favori'; AT.roues = s.roues || {}; AT.fav = s.fav || {}; }
       else { AT.spe = {}; AT.roues = {}; AT.fav = {}; AT.fond = false; AT.arme = null; C.lignes.forEach((l) => { AT.spe[l.k] = 1; }); preset(1); }
       const armes = C.lignes.filter((l) => l.t === 'arme');
       if (!armes.find((l) => l.k === AT.arme)) AT.arme = armes.length ? armes.slice().sort((a, b) => (AT.spe[b.k] || 1) - (AT.spe[a.k] || 1))[0].k : null;
@@ -601,6 +605,6 @@ export function creerAtelier(G, K) {
   ];
 
   AT.menu = menu;
-  AT.demarrer = () => { AT.mode = true; ecranCamp(); };
+  AT.demarrer = (pire) => { AT.mode = true; if (pire && CLASSES.find((c) => c.id === pire)) charger(pire, true, true); else ecranCamp(); };
   return AT;
 }

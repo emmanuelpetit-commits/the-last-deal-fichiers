@@ -1,10 +1,10 @@
 // Cœur du test : personnages, sorts, roues, joystick, caméra, opportunités, déroulé des missions.
-import { initMonde, majCamera, creerCorps, ZoneSol, LigneSol, RectSol, projeter, viser, rendre, redimensionner, M } from './monde.js?v=15';
-import { BOUTONS, SORT, sortsDe as sortsDe0, ROLES, EQUIPE_8 } from './sorts.js?v=15';
-import { T } from './telemetrie.js?v=15';
-import { MISSIONS, FINAL_FORT, GROUPE_8, HUIT_CONTRE_HUIT, CHANGEMENTS } from './missions.js?v=15';
-import * as E from './ecrans.js?v=15';
-import { creerAtelier } from './atelier.js?v=15';
+import { initMonde, majCamera, creerCorps, ZoneSol, LigneSol, RectSol, projeter, viser, rendre, redimensionner, M } from './monde.js?v=16';
+import { BOUTONS, SORT, sortsDe as sortsDe0, ROLES, EQUIPE_8 } from './sorts.js?v=16';
+import { T } from './telemetrie.js?v=16';
+import { MISSIONS, FINAL_FORT, GROUPE_8, HUIT_CONTRE_HUIT, CHANGEMENTS } from './missions.js?v=16';
+import * as E from './ecrans.js?v=16';
+import { creerAtelier } from './atelier.js?v=16';
 
 const $ = (s) => document.querySelector(s);
 const PARAMS = new URLSearchParams(location.search);
@@ -1324,7 +1324,7 @@ requestAnimationFrame(boucle);
 
 const ancien = T.reprendre();
 if (PARAMS.has('classes')) {
-  const go = () => { demarrerEssai(); AT.demarrer(); };
+  const go = () => { demarrerEssai(); AT.demarrer(PARAMS.get('pire')); };
   if (equipeOuverte()) go();
   else E.ecranCode(() => { localStorage.setItem('tld-equipe', 'ok'); go(); }, () => { location.href = location.pathname; });
 } else if (PARAMS.has('essai')) {
