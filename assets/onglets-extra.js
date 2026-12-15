@@ -148,16 +148,15 @@ function ficheWestern(){
   const nomsPris = pris["nomsia:v1"];
   $("#fiche").innerHTML = `<div class="tete"><h1>Western v2 · persos à tester</h1>
     <div class="tags"><span class="tag" style="background:#2e7d32;color:#fff">🧪 Nouvelles versions de test</span><span class="tag">Tes règles de création du 14 déc.</span><span class="tag">Sans arme, sans squelette</span></div>
-    <p style="background:#e8f5e9;border-left:4px solid #2e7d32;padding:8px 10px;border-radius:6px;margin:8px 0"><b>Remise à zéro le 14 déc.</b> Tous les anciens persos (les visuels de classe du 12 déc., le Gardien du Gué généré, les anciens essais) sont retirés : ils ne suivaient pas tes règles. Il ne reste que les versions construites dans Blender avec ta méthode. Si tu avais téléchargé les anciens, tu peux les jeter.</p>
+    <p style="background:#e8f5e9;border-left:4px solid #2e7d32;padding:8px 10px;border-radius:6px;margin:8px 0"><b>Mis à jour le 15 déc. : seuls les derniers persos sont ici.</b> Tous les anciens persos (visuels de classe du 12 déc., Gardien du Gué généré, essai 1 du 14 déc. avec le Cerf et le Duelliste) sont retirés. Si tu les avais téléchargés, tu peux les jeter : seuls ceux de cette page comptent.</p>
     <div id="alerteNoms" style="border:3px solid #c62828;background:#fdecea;color:#7f0000;border-radius:var(--r);padding:12px 14px;margin:10px 0">
       <p style="margin:0 0 6px"><b>⚠️ Les noms des maisons, des races et des classes ont changé.</b> Donne d'abord ce LISEZ-MOI à ton IA : ancien nom → nouveau nom, quelle race joue quelle classe. Tes <code>id_code</code> et tes chiffres ne changent pas.</p>
       <a class="btn sm pri" style="background:#c62828;border-color:#c62828" href="assets/western/LISEZ-MOI-IA_nouveaux-noms.md" download data-pris="nomsia:v1">⬇ LISEZ-MOI des nouveaux noms pour ton IA</a>
       ${nomsPris?`<span class="etat">✓ Téléchargé le ${dateCourte(nomsPris)}</span>`:""}
     </div></div>
   ${blocPersosBlender2()}
-  ${blocPersosBlender1()}
   <section class="bloc"><h2>📜 Lore et nouveaux noms</h2><p>Les noms validés des 3 maisons, 12 races et 33 classes et leur histoire sont dans l'onglet <a href="#noms" data-aller="noms">Lore et nouveaux noms</a>.</p></section>`;
-  brancher();
+  brancher(); brancher360();
   const l = document.querySelector('[data-aller="noms"]'); if (l) l.onclick = e => { e.preventDefault(); aller("noms"); };
 }
 
@@ -165,38 +164,36 @@ function blocPersosBlender2(){
   const d = "assets/western/persos-blender-2/";
   const P = [["saboteur-humains-homme","Le Saboteur · Humains · homme","2 819 tri · 15 couleurs"],["saboteur-humains-femme","Le Saboteur · Humains · femme","2 603 tri · 16 couleurs"],["saboteur-fourneaux-homme","Le Saboteur · Les Fourneaux · homme","2 906 tri · 17 couleurs"],["saboteur-fourneaux-femme","Le Saboteur · Les Fourneaux · femme","2 675 tri · 17 couleurs"],["saboteur-gueules-noires-homme","Le Saboteur · Les Gueules-Noires · homme","2 877 tri · 15 couleurs"],["saboteur-gueules-noires-femme","Le Saboteur · Les Gueules-Noires · femme","2 620 tri · 16 couleurs"],["cogneur-etincelles-femme","Cogneur · Les Étincelles · femme","2 695 tri · 16 couleurs"]];
   return `<section class="bloc" id="persosBlender2" style="border:3px solid #2e7d32">
-    <h2>🧪 Nouveau, à tester dans le jeu : Le Saboteur et le Cogneur (15 déc.)</h2>
+    <h2>🧪 À tester dans le jeu : Le Saboteur et le Cogneur (15 déc.)</h2>
     <div class="tags"><span class="tag" style="background:#2e7d32;color:#fff">À tester dans le jeu</span><span class="tag">Validés en 3D par Emmanuel le 15 déc.</span><span class="tag">7 persos · 2 603 à 2 906 tri</span><span class="tag">Les Bannis</span></div>
-    <p class="fn">Même méthode que l'essai 1 (scripts Blender, corps du kit, nuancier, une case par face). Le Saboteur : chapeau melon à lunettes, cercles de cuivre, sur Humains, Fourneaux et Gueules-Noires. Le Cogneur : seule la femme des Étincelles est validée pour l'instant, les autres Cogneur suivront.</p>
-    <p style="background:#fff3e0;border-left:4px solid #ef6c00;padding:8px 10px;border-radius:6px;margin:6px 0"><b>🔒 Les .glb sont dans le dossier Drive privé</b> (sous-dossier « Essai 2 ») et dans le canal Discord #📦-livraisons. Ici, seulement les images.</p>
-    <div class="acts"><a class="btn sm pri" href="https://drive.google.com/drive/folders/15OzGs_sm0XSzeMSu16Y4yioWQTDLS0HH" target="_blank" rel="noopener">🔒 Dossier Drive privé de l'essai 2 (zip + LISEZ-MOI)</a></div>
-    <ul class="regles"><li><b>Mêmes écarts qu'à l'essai 1</b> : crâne à 1,78 à 1,80 m (cote du kit), yeux et sourcils du kit sous 4 cm, visages du kit avec nez.</li>
+    <p class="fn">Construits pièce par pièce par des scripts Blender à partir des corps du kit POLYGON Western, avec ta méthode du 14 déc. (nuancier du kit, une case par face, sans générateur 3D). Le Saboteur : chapeau melon à lunettes, cercles de cuivre, sur Humains, Fourneaux et Gueules-Noires. Le Cogneur : seule la femme des Étincelles est validée pour l'instant, les autres Cogneur suivront.</p>
+    <p style="background:#fff3e0;border-left:4px solid #ef6c00;padding:8px 10px;border-radius:6px;margin:6px 0"><b>🔒 Les .glb sont dans le dossier Drive privé</b> et dans le canal Discord #📦-livraisons. Ici, seulement les images.</p>
+    <div class="acts"><a class="btn sm pri" href="https://drive.google.com/drive/folders/15OzGs_sm0XSzeMSu16Y4yioWQTDLS0HH" target="_blank" rel="noopener">🔒 Dossier Drive privé (zip + LISEZ-MOI)</a></div>
+    <ul class="regles"><li><b>Tête à 1,78 à 1,80 m</b> (cote du kit), pas 1,75 : tu préfères laquelle ? Yeux et sourcils du kit sous 4 cm, visages du kit avec nez.</li>
     <li><b>Hommes entre 2 819 et 2 906 triangles</b> : sous 3 000, au-dessus de la cible de 2 500.</li>
     <li><b>Les Fourneaux</b> : cornes courtes à cause du plafond de 1,95 m, elles traversent un peu le bord du chapeau.</li>
     <li><b>Les Étincelles</b> : corps humain bleu aux oreilles pointues, la taille de 1,40 m est appliquée par le jeu.</li>
     <li><b>Les Bannis</b> : noir et gris foncé, le rouge seulement en accent.</li></ul>
-    ${P.map(([k, t, n]) => `<details><summary>${esc(t)} · ${esc(n)}</summary><img src="${d}${k}.webp" alt="${esc(t)}" loading="lazy" style="width:100%;border-radius:var(--r);margin-top:8px"></details>`).join("")}
+    <p class="fn">👆 Fais tourner chaque perso au doigt (ou à la souris). Il tourne tout seul tant que tu n'y touches pas.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">
+    ${P.map(([k, t, n]) => `<figure style="margin:0;background:#dfe3e8;border-radius:var(--r);overflow:hidden"><div class="tour360" data-n="8" data-src="${d}360/${k}.webp" role="img" aria-label="${esc(t)}, vue à 360°" style="aspect-ratio:1;background-repeat:no-repeat;background-size:800% 100%;background-position:0 0;touch-action:pan-y;cursor:grab"></div><figcaption style="padding:6px 8px;font-size:13px"><b>${esc(t)}</b><br><span class="fn">${esc(n)}</span></figcaption></figure>`).join("")}
+    </div>
+    ${P.map(([k, t, n]) => `<details><summary>Planche face, profil, dos · ${esc(t)}</summary><img src="${d}${k}.webp" alt="${esc(t)}" loading="lazy" style="width:100%;border-radius:var(--r);margin-top:8px"></details>`).join("")}
   </section>`;
 }
 
-function blocPersosBlender1(){
-  const d = "assets/western/persos-blender-1/";
-  const P = [["gardien-du-gue-cerfs-homme","Gardien du Gué · Les Cerfs · homme","2 792 tri · 17 couleurs"],["gardien-du-gue-cerfs-femme","Gardien du Gué · Les Cerfs · femme","2 430 tri · 18 couleurs"],["duelliste-gros-bras-homme","Le Duelliste · Les Gros-Bras · homme","2 706 tri · 13 couleurs"],["duelliste-gros-bras-femme","Le Duelliste · Les Gros-Bras · femme","2 370 tri · 14 couleurs"],["duelliste-humains-homme","Le Duelliste · Humains · homme (bonus)","2 692 tri · 13 couleurs"],["duelliste-humains-femme","Le Duelliste · Humains · femme (bonus)","2 320 tri · 14 couleurs"]];
-  return `<section class="bloc" id="persosBlender1" style="border:3px solid #2e7d32">
-    <h2>🧪 Essai 1, à tester dans le jeu : Le Cerf et le Duelliste, construits dans Blender (14 déc.)</h2>
-    <div class="tags"><span class="tag" style="background:#2e7d32;color:#fff">À tester dans le jeu</span><span class="tag">Ta méthode du 14 déc.</span><span class="tag">6 persos · 2 320 à 2 792 tri</span><span class="tag">1 matériau · nuancier du kit · une case par face</span></div>
-    <p class="fn">Construits pièce par pièce par des scripts Blender à partir des corps du kit POLYGON Western, sans générateur 3D. Contrôles passés sur chaque fichier : 1 maillage, 1 matériau, 1 image, une case du nuancier par face, moins de 3 000 triangles, pieds à zéro, envergure 2,05 m, ni squelette, ni animation, ni arme.</p>
-    <p style="background:#fff3e0;border-left:4px solid #ef6c00;padding:8px 10px;border-radius:6px;margin:6px 0"><b>🔒 Les .glb ne sont pas sur cette page</b> : ils dérivent du kit acheté, donc ils sont dans un dossier Drive privé (toi seul y as accès) et dans le canal Discord #livraisons. Ici, seulement les images.</p>
-    <div class="acts"><a class="btn sm pri" href="https://drive.google.com/drive/folders/1pv-uiXYafdVJw3S1MIWyGgvr8KAeob5G" target="_blank" rel="noopener">🔒 Dossier Drive privé (zip + LISEZ-MOI)</a></div>
-    <ul class="regles"><li><b>Tête à 1,79 ou 1,80 m</b> (1,76 pour les Gros-Bras), pas 1,75 : c'est la hauteur des corps du kit, non écrasée. Tu préfères 1,75 ou la valeur du kit ?</li>
-    <li><b>Hommes entre 2 692 et 2 792 triangles</b> : sous ta limite de 3 000, au-dessus de la cible de 2 500.</li>
-    <li><b>Gardien du Gué pour Les Cerfs</b> : ce couple n'est pas dans le tableau races x classes, Emmanuel l'a voulu pour tester une race difficile.</li>
-    <li><b>Têtes du kit</b> (avec nez), pas la tête en boîte. Tête et chapeau des hommes autour de 17 à 18 % des triangles, sous ta fourchette de 20 à 28 %.</li>
-    <li><b>Les Bannis</b> : la dominante rouge est refusée par Emmanuel. Ce sera noir et gris foncé, rouge en accent.</li>
-    <li><b>Duelliste homme à 13 couleurs</b>, une sous ta fourchette de 14 à 18.</li>
-    <li><b>Quand le squelette est attaché</b>, envoie tes captures, surtout des épaules des Gros-Bras et de la jupe de plaques du Gardien.</li></ul>
-    ${P.map(([k, t, n]) => `<details><summary>${esc(t)} · ${esc(n)}</summary><img src="${d}${k}.webp" alt="${esc(t)}" loading="lazy" style="width:100%;border-radius:var(--r);margin-top:8px"></details>`).join("")}
-  </section>`;
+function brancher360(){
+  document.querySelectorAll(".tour360").forEach(el => {
+    if (el.dataset.ok) return; el.dataset.ok = 1;
+    const n = +el.dataset.n || 8; let f = 0, auto = true, x0 = null, f0 = 0;
+    const img = new Image(); img.onload = () => { el.style.backgroundImage = `url("${el.dataset.src}")`; }; img.src = el.dataset.src;
+    const pose = i => { f = ((i % n) + n) % n; el.style.backgroundPosition = (n > 1 ? f / (n - 1) * 100 : 0) + "% 0"; };
+    const t = setInterval(() => { if (!document.body.contains(el)) return clearInterval(t); if (auto) pose(f + 1); }, 700);
+    el.addEventListener("pointerdown", e => { auto = false; x0 = e.clientX; f0 = f; el.setPointerCapture(e.pointerId); el.style.cursor = "grabbing"; });
+    el.addEventListener("pointermove", e => { if (x0 === null) return; pose(f0 - Math.round((e.clientX - x0) / 25)); });
+    const fin = () => { x0 = null; el.style.cursor = "grab"; };
+    el.addEventListener("pointerup", fin); el.addEventListener("pointercancel", fin);
+  });
 }
 
 function ficheNoms(){

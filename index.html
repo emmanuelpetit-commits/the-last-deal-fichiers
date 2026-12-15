@@ -256,8 +256,10 @@ dialog#v3d::backdrop{background:rgba(10,10,10,.6)}
   .tcl .r.th{display:none}
   .acts .btn{padding:7px 8px;font-size:12.5px}
   .logo{font-size:19px}
-  .tabs{margin-left:0;width:100%}
-  .tab{flex:1}
+  .tabs{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;max-width:170px;border-radius:14px}
+  header.top{position:static}
 }
 .anim-dl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card, transparent);margin:6px 0 14px}
 .anim-dl.pris-ok{opacity:.55}
@@ -386,12 +388,12 @@ dialog#v3d::backdrop{background:rgba(10,10,10,.6)}
 
 <script src="data.js"></script>
 
-<script src="assets/western/lore.js?v=2241"></script>
-<script src="assets/western/classes.js?v=2241"></script>
-<script src="assets/western/noms.js?v=2241"></script>
-<script src="assets/western/etat-western.js?v=2241"></script>
-<script src="assets/roues/roues.js?v=2241"></script>
-<script src="assets/onglets-extra.js?v=2241"></script>
+<script src="assets/western/lore.js?v=2242"></script>
+<script src="assets/western/classes.js?v=2242"></script>
+<script src="assets/western/noms.js?v=2242"></script>
+<script src="assets/western/etat-western.js?v=2242"></script>
+<script src="assets/roues/roues.js?v=2242"></script>
+<script src="assets/onglets-extra.js?v=2242"></script>
 <script src="assets/signal.js"></script>
 <script>
 const D = window.DONNEES;
@@ -476,7 +478,7 @@ function catalogue(){
   const autres = {bibliotheque: "Bibliothèque de pièces", animations: "Animations", combat: "Test de combat", familiers: "Familiers"};
   return l.map(x => ({...x, ou: fn[x.onglet] || autres[x.onglet] || ""}));
 }
-function aRetelecharger(){ return catalogue().map(x => ({...x, ancien: ancienPris(x.id)})).filter(x => x.ancien); }
+function aRetelecharger(){ const ok = ["western","musique","noms","roues","ecran","menus","paper"]; return catalogue().filter(x => ok.includes(x.onglet)).map(x => ({...x, ancien: ancienPris(x.id)})).filter(x => x.ancien); }
 function marquerNouvellesVersions(){
   const l = aRetelecharger();
   const box = $("#alerteMaj");
