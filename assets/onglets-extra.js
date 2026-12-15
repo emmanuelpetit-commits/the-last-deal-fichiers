@@ -156,39 +156,87 @@ function ficheWestern(){
     </div></div>
   ${blocPersosBlender2()}
   <section class="bloc"><h2>📜 Lore et nouveaux noms</h2><p>Les noms validés des 3 maisons, 12 races et 33 classes et leur histoire sont dans l'onglet <a href="#noms" data-aller="noms">Lore et nouveaux noms</a>.</p></section>`;
-  brancher(); brancher360();
+  brancher(); brancher360(); brancherPersos2();
   const l = document.querySelector('[data-aller="noms"]'); if (l) l.onclick = e => { e.preventDefault(); aller("noms"); };
 }
 
 function blocPersosBlender2(){
   const d = "assets/western/persos-blender-2/";
-  const P = [["saboteur-humains-homme","Le Saboteur · Humains · homme","2 819 tri · 15 couleurs"],["saboteur-humains-femme","Le Saboteur · Humains · femme","2 603 tri · 16 couleurs"],["saboteur-fourneaux-homme","Le Saboteur · Les Fourneaux · homme","2 906 tri · 17 couleurs"],["saboteur-fourneaux-femme","Le Saboteur · Les Fourneaux · femme","2 675 tri · 17 couleurs"],["saboteur-gueules-noires-homme","Le Saboteur · Les Gueules-Noires · homme","2 877 tri · 15 couleurs"],["saboteur-gueules-noires-femme","Le Saboteur · Les Gueules-Noires · femme","2 620 tri · 16 couleurs"],["cogneur-etincelles-femme","Cogneur · Les Étincelles · femme","2 695 tri · 16 couleurs"]];
-  return `<section class="bloc" id="persosBlender2" style="border:3px solid #2e7d32">
+  // [clé, classe, race, genre, triangles · couleurs, id du .glb dans le Drive privé]
+  const P = [
+    ["saboteur-humains-homme","Le Saboteur","Humains","homme","2 819 tri · 15 couleurs","1GqQqBXNp7SZ6dNvKy6ONIhOysHLTqDVi"],
+    ["saboteur-humains-femme","Le Saboteur","Humains","femme","2 603 tri · 16 couleurs","16yzu4_M8mP-0jJYQATEQCEdwqRT6g7fz"],
+    ["saboteur-fourneaux-homme","Le Saboteur","Les Fourneaux","homme","2 906 tri · 17 couleurs","12U-dXQ7hYxvJxw9byxNczTtqI3IpjZOe"],
+    ["saboteur-fourneaux-femme","Le Saboteur","Les Fourneaux","femme","2 675 tri · 17 couleurs","1VBC-Rv1w0t0gpwn89uH7K4JZTxdAdsyh"],
+    ["saboteur-gueules-noires-homme","Le Saboteur","Les Gueules-Noires","homme","2 877 tri · 15 couleurs","1JewHZdZR_vYmHrWCiXOIOK3zfyjoKcOM"],
+    ["saboteur-gueules-noires-femme","Le Saboteur","Les Gueules-Noires","femme","2 620 tri · 16 couleurs","1p25ofXahd6VhvFk6Q231o9FYWvMp1aEm"],
+    ["cogneur-etincelles-femme","Le Cogneur","Les Étincelles","femme","2 695 tri · 16 couleurs","1Hqg6F3fVD6J5R6fclwsIWIRqJv4OSpy1"]];
+  const idp = k => "perso2:" + k + ":v1";
+  const faits = P.filter(x => pris[idp(x[0])]).length;
+  const vign = (src, t) => `<a class="pc-mini" href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(t)}" loading="lazy"><span>${esc(t)}</span></a>`;
+  const carte = ([k, cl, ra, ge, n, gid]) => {
+    const id = idp(k), ok = pris[id], c = k.split("-")[0], t = `${cl} · ${ra} · ${ge}`;
+    const E = [[`${d}etapes/inspiration-${c}.webp`,"1 · Inspiration","Le dessin choisi par Emmanuel qui a lancé la classe",150],[`${d}etapes/classe-${c}.webp`,"2 · La classe sur toutes les races","Planche validée le 15 déc., à la taille de chaque race",520],[`${d}etapes/${k}-dessin.webp`,"3 · Dessin validé","Aplats, sans arme, peu de détails",180],[`${d}etapes/${k}-enT.webp`,"4 · Dessin en T","Face, dos, profil : le plan pour la 3D",380],[`${d}${k}.webp`,"5 · 3D Blender","Face, profil, dos du modèle final",380]];
+    return `<article class="pc${ok ? " pc-ok" : ""}" data-perso="${esc(id)}">
+      <div class="pc-vue"><div class="tour360" data-n="24" data-src="${d}360/${k}.webp" role="img" aria-label="${esc(t)}, vue à 360°" style="aspect-ratio:1;background-repeat:no-repeat;background-size:2400% 100%;background-position:0 0;touch-action:pan-y;cursor:grab"></div>
+        <span class="pc-badge">✓ Téléchargé${ok ? " le " + dateCourte(ok) : ""}</span><span class="pc-360">↻ 360°</span></div>
+      <div class="pc-corps"><div class="pc-titre"><b>${esc(cl)}</b><span>${esc(ra)} · ${esc(ge)}</span></div><div class="pc-n">${esc(n)}</div>
+        <div class="pc-minis">${vign(`${d}etapes/inspiration-${c}.webp`,"Inspiration")}${vign(`${d}etapes/${k}-dessin.webp`,"Dessin")}${vign(`${d}etapes/${k}-enT.webp`,"En T")}</div>
+        <a class="btn pri pc-dl" href="https://drive.google.com/uc?export=download&id=${gid}" target="_blank" rel="noopener" data-pris="${esc(id)}">⬇ Télécharger le .glb</a>
+        <label class="pc-coche"><input type="checkbox" data-coche="${esc(id)}"${ok ? " checked" : ""}> J'ai téléchargé ce perso</label>
+        <details class="pc-etapes"><summary>🎨 Voir les 5 étapes, du dessin à la 3D</summary><div class="etapes">${E.map(([src, ti, tx, w]) => `<figure style="width:${w}px"><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(t)} : ${esc(ti)}" loading="lazy"></a><figcaption><b>${esc(ti)}</b><br><span>${esc(tx)}</span></figcaption></figure>`).join('<div class="fl">→</div>')}</div></details>
+      </div></article>`;
+  };
+  return `<style>
+  #persosBlender2 .pc-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:10px}
+  #persosBlender2 .pc{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:opacity .2s}
+  #persosBlender2 .pc-vue{position:relative;background:#dfe3e8}
+  #persosBlender2 .pc-badge{position:absolute;top:8px;left:8px;background:var(--ok);color:#fff;font-size:12px;font-weight:600;border-radius:8px;padding:4px 9px;display:none}
+  #persosBlender2 .pc-360{position:absolute;bottom:8px;right:8px;background:rgba(255,255,255,.88);color:#1e1c19;font-size:11px;font-weight:600;border-radius:8px;padding:3px 8px}
+  #persosBlender2 .pc-corps{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px}
+  #persosBlender2 .pc-titre b{font-size:16px;display:block}#persosBlender2 .pc-titre span{font-size:14px}
+  #persosBlender2 .pc-n{font-size:12px;color:var(--mute)}
+  #persosBlender2 .pc-minis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  #persosBlender2 .pc-mini{display:block;text-decoration:none;color:var(--mute);font-size:11px;text-align:center}
+  #persosBlender2 .pc-mini img{width:100%;height:78px;object-fit:contain;background:#dfe3e8;border-radius:8px;display:block;margin-bottom:2px}
+  #persosBlender2 .pc-dl{justify-content:center;text-align:center}
+  #persosBlender2 .pc-coche{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;padding:4px 0}
+  #persosBlender2 .pc-coche input{width:20px;height:20px;accent-color:var(--ok)}
+  #persosBlender2 .pc-etapes summary{cursor:pointer;font-size:13px;font-weight:600}
+  #persosBlender2 .etapes{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;padding:8px 0;-webkit-overflow-scrolling:touch}
+  #persosBlender2 .etapes figure{margin:0;flex:0 0 auto;max-width:80vw}#persosBlender2 .etapes img{width:100%;height:auto;border-radius:6px;background:#dfe3e8}
+  #persosBlender2 .etapes figcaption{font-size:12px;line-height:1.3;margin-top:4px}#persosBlender2 .etapes figcaption span{opacity:.75}
+  #persosBlender2 .fl{flex:0 0 auto;align-self:center;font-size:20px;opacity:.5;margin-top:-30px}
+  #persosBlender2 .pc-ok .tour360,#persosBlender2 .pc-ok .pc-minis{filter:grayscale(1);opacity:.55}
+  #persosBlender2 .pc-ok .pc-badge{display:block}
+  #persosBlender2 .pc-ok .pc-dl{background:var(--panel);color:var(--mute);border-color:var(--line2)}
+  #persosBlender2 .pc-compte{font-weight:600}
+  </style>
+  <section class="bloc" id="persosBlender2" style="border:3px solid #2e7d32">
     <h2>🧪 À tester dans le jeu : Le Saboteur et le Cogneur (15 déc.)</h2>
     <div class="tags"><span class="tag" style="background:#2e7d32;color:#fff">À tester dans le jeu</span><span class="tag">Validés en 3D par Emmanuel le 15 déc.</span><span class="tag">7 persos · 2 603 à 2 906 tri</span><span class="tag">Les Bannis</span></div>
-    <p class="fn">Construits pièce par pièce par des scripts Blender à partir des corps du kit POLYGON Western, avec ta méthode du 14 déc. (nuancier du kit, une case par face, sans générateur 3D). Le Saboteur : chapeau melon à lunettes, cercles de cuivre, sur Humains, Fourneaux et Gueules-Noires. Le Cogneur : seule la femme des Étincelles est validée pour l'instant, les autres Cogneur suivront.</p>
-    <p style="background:#fff3e0;border-left:4px solid #ef6c00;padding:8px 10px;border-radius:6px;margin:6px 0"><b>🔒 Les .glb sont dans le dossier Drive privé</b> et dans le canal Discord #📦-livraisons. Ici, seulement les images.</p>
-    <div class="acts"><a class="btn sm pri" href="https://drive.google.com/drive/folders/15OzGs_sm0XSzeMSu16Y4yioWQTDLS0HH" target="_blank" rel="noopener">🔒 Dossier Drive privé (zip + LISEZ-MOI)</a></div>
+    <p>Un perso par carte. Fais-le tourner au doigt, regarde d'où il vient (inspiration, dessin, dessin en T), télécharge son .glb, puis coche <b>« J'ai téléchargé »</b> : la carte se grise et le reste quand tu reviens sur la page (sur ce téléphone ou cet ordinateur).</p>
+    <p class="pc-compte">📦 <span id="pcCompte">${faits}</span> / ${P.length} persos téléchargés</p>
+    <p style="background:#fff3e0;border-left:4px solid #ef6c00;padding:8px 10px;border-radius:6px;margin:6px 0">🔒 Les .glb sont dans le <b>dossier Drive privé</b> (ils viennent du kit acheté). Le bouton ouvre le fichier dans le Drive : il faut être connecté avec ton compte Google qui a accès. <a href="https://drive.google.com/drive/folders/15OzGs_sm0XSzeMSu16Y4yioWQTDLS0HH" target="_blank" rel="noopener">Tout le dossier (zip + LISEZ-MOI)</a>.</p>
+    <div class="pc-grille">${P.map(carte).join("")}</div>
+    <details style="margin-top:12px"><summary><b>❓ Comment ils sont faits, et 5 questions pour toi</b></summary>
+    <p class="fn" style="word-break:normal">Construits pièce par pièce par des scripts Blender à partir des corps du kit POLYGON Western, avec ta méthode du 14 déc. (nuancier du kit, une case par face, sans générateur 3D). Le Saboteur : chapeau melon à lunettes, cercles de cuivre. Le Cogneur : seule la femme des Étincelles est validée pour l'instant, les autres suivront.</p>
     <ul class="regles"><li><b>Tête à 1,78 à 1,80 m</b> (cote du kit), pas 1,75 : tu préfères laquelle ? Yeux et sourcils du kit sous 4 cm, visages du kit avec nez.</li>
     <li><b>Hommes entre 2 819 et 2 906 triangles</b> : sous 3 000, au-dessus de la cible de 2 500.</li>
     <li><b>Les Fourneaux</b> : cornes courtes à cause du plafond de 1,95 m, elles traversent un peu le bord du chapeau.</li>
     <li><b>Les Étincelles</b> : corps humain bleu aux oreilles pointues, la taille de 1,40 m est appliquée par le jeu.</li>
-    <li><b>Les Bannis</b> : noir et gris foncé, le rouge seulement en accent.</li></ul>
-    <p class="fn">👆 Fais tourner chaque perso au doigt (ou à la souris). Il tourne tout seul tant que tu n'y touches pas.</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">
-    ${P.map(([k, t, n]) => `<figure style="margin:0;background:#dfe3e8;border-radius:var(--r);overflow:hidden"><div class="tour360" data-n="24" data-src="${d}360/${k}.webp" role="img" aria-label="${esc(t)}, vue à 360°" style="aspect-ratio:1;background-repeat:no-repeat;background-size:2400% 100%;background-position:0 0;touch-action:pan-y;cursor:grab"></div><figcaption style="padding:6px 8px;font-size:13px"><b>${esc(t)}</b><br><span class="fn">${esc(n)}</span></figcaption></figure>`).join("")}
-    </div>
-    <h3 style="margin:16px 0 4px">🎨 Comment chaque perso a été fait, du dessin à la 3D</h3>
-    <p class="fn">Pour chaque perso, les 5 étapes dans l'ordre : le dessin d'inspiration choisi par Emmanuel, la planche de la classe sur toutes les races, le dessin validé du perso, le dessin en T (face, dos, profil) qui sert de plan, puis la 3D Blender. Fais défiler les étapes de gauche à droite.</p>
-    ${P.map(([k, t, n], i) => { const cl = k.split("-")[0]; const E = [
-      [`${d}etapes/inspiration-${cl}.webp`, "1 · Inspiration", "Le dessin choisi par Emmanuel qui a lancé la classe", 150],
-      [`${d}etapes/classe-${cl}.webp`, "2 · La classe sur toutes les races", "Planche validée par Emmanuel le 15 déc., à la taille de chaque race", 560],
-      [`${d}etapes/${k}-dessin.webp`, "3 · Dessin validé du perso", "Règles d'Aylic : aplats, sans arme, peu de détails", 180],
-      [`${d}etapes/${k}-enT.webp`, "4 · Dessin en T", "Face, dos, profil : le plan pour la 3D", 400],
-      [`${d}${k}.webp`, "5 · 3D Blender", "Face, profil, dos du modèle final (" + n + ")", 400]];
-      return `<details${i === 0 ? " open" : ""} style="border:1px solid var(--bord,#ddd);border-radius:var(--r);padding:8px 10px;margin:6px 0"><summary><b>${esc(t)}</b> · 5 étapes</summary>
-      <div class="etapes" style="display:flex;align-items:flex-start;gap:10px;overflow-x:auto;padding:8px 0;-webkit-overflow-scrolling:touch">${E.map(([src, ti, tx, w]) => `<figure style="margin:0;flex:0 0 auto;width:${w}px;max-width:85vw"><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(t)} : ${esc(ti)}" loading="lazy" style="width:100%;height:auto;border-radius:6px;background:#dfe3e8"></a><figcaption style="font-size:12px;line-height:1.3;margin-top:4px"><b>${esc(ti)}</b><br><span style="opacity:.75">${esc(tx)}</span></figcaption></figure>`).join('<div style="flex:0 0 auto;align-self:center;margin-top:-30px;font-size:20px;opacity:.5">→</div>')}</div></details>`; }).join("")}
+    <li><b>Les Bannis</b> : noir et gris foncé, le rouge seulement en accent.</li></ul></details>
   </section>`;
+}
+
+function brancherPersos2(){
+  const maj = () => { const c = document.getElementById("pcCompte"); if (c) c.textContent = document.querySelectorAll("#persosBlender2 .pc-ok").length; };
+  const etat = (id, on) => { const el = document.querySelector(`#persosBlender2 [data-perso="${CSS.escape(id)}"]`); if (!el) return;
+    el.classList.toggle("pc-ok", on); const b = el.querySelector(".pc-badge"); if (b) b.textContent = "✓ Téléchargé" + (on && pris[id] ? " le " + dateCourte(pris[id]) : "");
+    const cb = el.querySelector("[data-coche]"); if (cb) cb.checked = on; maj(); };
+  document.querySelectorAll("#persosBlender2 [data-coche]").forEach(cb => cb.onchange = () => {
+    const id = cb.dataset.coche; if (cb.checked) { if (!pris[id]) pris[id] = new Date().toISOString(); } else delete pris[id]; sauver(); etat(id, cb.checked); });
+  document.querySelectorAll("#persosBlender2 .pc-dl").forEach(a => a.addEventListener("click", () => { const id = a.dataset.pris; setTimeout(() => { if (!pris[id]) { pris[id] = new Date().toISOString(); sauver(); } etat(id, true); }, 0); }, true));
 }
 
 function brancher360(){
