@@ -162,29 +162,52 @@ function ficheWestern(){
 
 function blocPersosBlender2(){
   const d = "assets/western/persos-blender-2/";
-  // [clé, classe, race, genre, triangles · couleurs, id du .glb dans le Drive privé]
+  // [clé, classe, race, genre, triangles · couleurs, id du .glb dans le Drive privé, images du tour 360° (0 = pas encore, image de face)]
   const P = [
-    ["saboteur-humains-homme","Le Saboteur","Humains","homme","2 819 tri · 15 couleurs","1GqQqBXNp7SZ6dNvKy6ONIhOysHLTqDVi"],
-    ["saboteur-humains-femme","Le Saboteur","Humains","femme","2 603 tri · 16 couleurs","16yzu4_M8mP-0jJYQATEQCEdwqRT6g7fz"],
-    ["saboteur-fourneaux-homme","Le Saboteur","Les Fourneaux","homme","2 906 tri · 17 couleurs","12U-dXQ7hYxvJxw9byxNczTtqI3IpjZOe"],
-    ["saboteur-fourneaux-femme","Le Saboteur","Les Fourneaux","femme","2 675 tri · 17 couleurs","1VBC-Rv1w0t0gpwn89uH7K4JZTxdAdsyh"],
-    ["saboteur-gueules-noires-homme","Le Saboteur","Les Gueules-Noires","homme","2 877 tri · 15 couleurs","1JewHZdZR_vYmHrWCiXOIOK3zfyjoKcOM"],
-    ["saboteur-gueules-noires-femme","Le Saboteur","Les Gueules-Noires","femme","2 620 tri · 16 couleurs","1p25ofXahd6VhvFk6Q231o9FYWvMp1aEm"],
-    ["cogneur-etincelles-femme","Le Cogneur","Les Étincelles","femme","2 695 tri · 16 couleurs","1Hqg6F3fVD6J5R6fclwsIWIRqJv4OSpy1"]];
+    ["cogneur-humains-homme","Le Cogneur","Humains","homme","2 827 tri · 15 couleurs","1hcNrN9vPt5sgjrsQjtjHSby67x4jy01t",24],
+    ["cogneur-humains-femme","Le Cogneur","Humains","femme","2 657 tri · 16 couleurs","1j7kRtVAM6QOVV4TLk1x4M-XwIxkuY6AV",24],
+    ["cogneur-fourneaux-homme","Le Cogneur","Les Fourneaux","homme","2 969 tri · 17 couleurs","1FPNkFUX-aW0bRGBb0asal6kk5dDfU1Zx",24],
+    ["cogneur-fourneaux-femme","Le Cogneur","Les Fourneaux","femme","2 730 tri · 17 couleurs","12G17DxMLu-XhZiR5t1EQ_gr9jfqWUibm",24],
+    ["cogneur-gueules-noires-homme","Le Cogneur","Les Gueules-Noires","homme","2 901 tri · 15 couleurs","1WMec3Xf5zf5pdrzYwlFLFmEnSNu6p4zw",24],
+    ["cogneur-gueules-noires-femme","Le Cogneur","Les Gueules-Noires","femme","2 707 tri · 16 couleurs","1n7Kqnf9VJa1iuuPJximnXGkQ0CWnFycJ",24],
+    ["cogneur-etincelles-homme","Le Cogneur","Les Étincelles","homme","2 819 tri · 15 couleurs","1A_6CgYGJtoIL2IlFxK52rxNXmX-hCxKH",24],
+    ["cogneur-etincelles-femme","Le Cogneur","Les Étincelles","femme","2 695 tri · 16 couleurs","1Hqg6F3fVD6J5R6fclwsIWIRqJv4OSpy1",24],
+    ["saboteur-humains-homme","Le Saboteur","Humains","homme","2 819 tri · 15 couleurs","1GqQqBXNp7SZ6dNvKy6ONIhOysHLTqDVi",24],
+    ["saboteur-humains-femme","Le Saboteur","Humains","femme","2 603 tri · 16 couleurs","16yzu4_M8mP-0jJYQATEQCEdwqRT6g7fz",24],
+    ["saboteur-fourneaux-homme","Le Saboteur","Les Fourneaux","homme","2 906 tri · 17 couleurs","12U-dXQ7hYxvJxw9byxNczTtqI3IpjZOe",24],
+    ["saboteur-fourneaux-femme","Le Saboteur","Les Fourneaux","femme","2 675 tri · 17 couleurs","1VBC-Rv1w0t0gpwn89uH7K4JZTxdAdsyh",24],
+    ["saboteur-gueules-noires-homme","Le Saboteur","Les Gueules-Noires","homme","2 877 tri · 15 couleurs","1JewHZdZR_vYmHrWCiXOIOK3zfyjoKcOM",24],
+    ["saboteur-gueules-noires-femme","Le Saboteur","Les Gueules-Noires","femme","2 620 tri · 16 couleurs","1p25ofXahd6VhvFk6Q231o9FYWvMp1aEm",24],
+    ["duelliste-notables-homme","Le Duelliste","Les Notables","homme","2 937 tri · 14 couleurs","1ZY8jYhElcX24-pRx6mBRuu2hrT3upu--",24],
+    ["duelliste-notables-femme","Le Duelliste","Les Notables","femme","2 656 tri · 15 couleurs","1NADU1TPUfhrQN-z3dlsNGotNzgFKQ6ML",24],
+    ["duelliste-gris-homme","Le Duelliste","Les Gris","homme","2 977 tri · 13 couleurs","1uRELgGzIntlnW5Nre9gNU83b_exW9nDB",24],
+    ["duelliste-gris-femme","Le Duelliste","Les Gris","femme","2 706 tri · 14 couleurs","1mfuDGwiw4fS3JTIQO33AKmIBeGy6tqKj",24]];
+  const CLS = {cogneur:["Le Cogneur","Les Bannis","Fer clouté, chapeau de cow-boy, sangles croisées"], saboteur:["Le Saboteur","Les Bannis","Chapeau melon à lunettes, cercles de cuivre"], duelliste:["Le Duelliste","La Compagnie","Cotte de mailles, ceinture rouge, Notables en haut-de-forme"]};
+  const etapesDe = (k, c) => c === "duelliste" ? [
+      [`${d}etapes/classe-duelliste.webp`,"1 · Inspiration de la classe","Planche validée par Emmanuel le 15 déc., toutes les races",520],
+      [`${d}etapes/${k}-dessin.webp`,"2 · Dessin validé","Armure de la classe d'origine (mailles)",180],
+      [`${d}etapes/${k}-enT.webp`,"3 · Dessin en T","Face, dos, profil : le plan pour la 3D",380],
+      [`${d}${k}.webp`,"4 · 3D Blender","Face, trois quarts, profil, dos du modèle final",380]] : [
+      [`${d}etapes/inspiration-${c}.webp`,"1 · Inspiration","Le dessin choisi par Emmanuel qui a lancé la classe",150],
+      [`${d}etapes/classe-${c}.webp`,"2 · La classe sur toutes les races","Planche validée le 15 déc., à la taille de chaque race",520],
+      [`${d}etapes/${k}-dessin.webp`,"3 · Dessin validé","Aplats, sans arme, peu de détails",180],
+      [`${d}etapes/${k}-enT.webp`,"4 · Dessin en T","Face, dos, profil : le plan pour la 3D",380],
+      [`${d}${k}.webp`,"5 · 3D Blender","Le modèle final, vu de plusieurs côtés",380]];
+  const inspiDe = (k, c) => c === "duelliste" ? `${d}etapes/inspiration-duelliste-${k.split("-")[1]}.webp` : `${d}etapes/inspiration-${c}.webp`;
   const idp = k => "perso2:" + k + ":v1";
   const faits = P.filter(x => pris[idp(x[0])]).length;
   const vign = (src, t) => `<a class="pc-mini" href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(t)}" loading="lazy"><span>${esc(t)}</span></a>`;
-  const carte = ([k, cl, ra, ge, n, gid]) => {
-    const id = idp(k), ok = pris[id], c = k.split("-")[0], t = `${cl} · ${ra} · ${ge}`;
-    const E = [[`${d}etapes/inspiration-${c}.webp`,"1 · Inspiration","Le dessin choisi par Emmanuel qui a lancé la classe",150],[`${d}etapes/classe-${c}.webp`,"2 · La classe sur toutes les races","Planche validée le 15 déc., à la taille de chaque race",520],[`${d}etapes/${k}-dessin.webp`,"3 · Dessin validé","Aplats, sans arme, peu de détails",180],[`${d}etapes/${k}-enT.webp`,"4 · Dessin en T","Face, dos, profil : le plan pour la 3D",380],[`${d}${k}.webp`,"5 · 3D Blender","Face, profil, dos du modèle final",380]];
+  const carte = ([k, cl, ra, ge, n, gid, n360]) => {
+    const id = idp(k), ok = pris[id], c = k.split("-")[0], t = `${cl} · ${ra} · ${ge}`, E = etapesDe(k, c);
+    const vue = n360 ? `<div class="tour360" data-n="${n360}" data-src="${d}360/${k}.webp" role="img" aria-label="${esc(t)}, vue à 360°" style="aspect-ratio:1;background-repeat:no-repeat;background-size:${n360 * 100}% 100%;background-position:0 0;touch-action:pan-y;cursor:grab"></div><span class="pc-360">↻ 360°</span>`
+      : `<img class="pc-face" src="${d}face/${k}.webp" alt="${esc(t)}, de face" loading="lazy" style="aspect-ratio:1;width:100%;display:block"><span class="pc-360">360° bientôt</span>`;
     return `<article class="pc${ok ? " pc-ok" : ""}" data-perso="${esc(id)}">
-      <div class="pc-vue"><div class="tour360" data-n="24" data-src="${d}360/${k}.webp" role="img" aria-label="${esc(t)}, vue à 360°" style="aspect-ratio:1;background-repeat:no-repeat;background-size:2400% 100%;background-position:0 0;touch-action:pan-y;cursor:grab"></div>
-        <span class="pc-badge">✓ Téléchargé${ok ? " le " + dateCourte(ok) : ""}</span><span class="pc-360">↻ 360°</span></div>
+      <div class="pc-vue">${vue}<span class="pc-badge">✓ Téléchargé${ok ? " le " + dateCourte(ok) : ""}</span></div>
       <div class="pc-corps"><div class="pc-titre"><b>${esc(cl)}</b><span>${esc(ra)} · ${esc(ge)}</span></div><div class="pc-n">${esc(n)}</div>
-        <div class="pc-minis">${vign(`${d}etapes/inspiration-${c}.webp`,"Inspiration")}${vign(`${d}etapes/${k}-dessin.webp`,"Dessin")}${vign(`${d}etapes/${k}-enT.webp`,"En T")}</div>
+        <div class="pc-minis">${vign(inspiDe(k, c),"Inspiration")}${vign(`${d}etapes/${k}-dessin.webp`,"Dessin")}${vign(`${d}etapes/${k}-enT.webp`,"En T")}</div>
         <a class="btn pri pc-dl" href="https://drive.google.com/uc?export=download&id=${gid}" target="_blank" rel="noopener" data-pris="${esc(id)}">⬇ Télécharger le .glb</a>
         <label class="pc-coche"><input type="checkbox" data-coche="${esc(id)}"${ok ? " checked" : ""}> J'ai téléchargé ce perso</label>
-        <details class="pc-etapes"><summary>🎨 Voir les 5 étapes, du dessin à la 3D</summary><div class="etapes">${E.map(([src, ti, tx, w]) => `<figure style="width:${w}px"><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(t)} : ${esc(ti)}" loading="lazy"></a><figcaption><b>${esc(ti)}</b><br><span>${esc(tx)}</span></figcaption></figure>`).join('<div class="fl">→</div>')}</div></details>
+        <details class="pc-etapes"><summary>🎨 Voir les ${E.length} étapes, du dessin à la 3D</summary><div class="etapes">${E.map(([src, ti, tx, w]) => `<figure style="width:${w}px"><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(t)} : ${esc(ti)}" loading="lazy"></a><figcaption><b>${esc(ti)}</b><br><span>${esc(tx)}</span></figcaption></figure>`).join('<div class="fl">→</div>')}</div></details>
       </div></article>`;
   };
   return `<style>
@@ -207,25 +230,27 @@ function blocPersosBlender2(){
   #persosBlender2 .etapes figure{margin:0;flex:0 0 auto;max-width:80vw}#persosBlender2 .etapes img{width:100%;height:auto;border-radius:6px;background:#dfe3e8}
   #persosBlender2 .etapes figcaption{font-size:12px;line-height:1.3;margin-top:4px}#persosBlender2 .etapes figcaption span{opacity:.75}
   #persosBlender2 .fl{flex:0 0 auto;align-self:center;font-size:20px;opacity:.5;margin-top:-30px}
-  #persosBlender2 .pc-ok .tour360,#persosBlender2 .pc-ok .pc-minis{filter:grayscale(1);opacity:.55}
+  #persosBlender2 .pc-ok .tour360,#persosBlender2 .pc-ok .pc-face,#persosBlender2 .pc-ok .pc-minis{filter:grayscale(1);opacity:.55}
   #persosBlender2 .pc-ok .pc-badge{display:block}
   #persosBlender2 .pc-ok .pc-dl{background:var(--panel);color:var(--mute);border-color:var(--line2)}
   #persosBlender2 .pc-compte{font-weight:600}
+  #persosBlender2 .pc-classe{margin:18px 0 0;font-size:18px}#persosBlender2 .pc-classe span{font-size:13px;font-weight:400;color:var(--mute)}
   </style>
   <section class="bloc" id="persosBlender2" style="border:3px solid #2e7d32">
-    <h2>🧪 À tester dans le jeu : Le Saboteur et le Cogneur (15 déc.)</h2>
-    <div class="tags"><span class="tag" style="background:#2e7d32;color:#fff">À tester dans le jeu</span><span class="tag">Validés en 3D par Emmanuel le 15 déc.</span><span class="tag">7 persos · 2 603 à 2 906 tri</span><span class="tag">Les Bannis</span></div>
+    <h2>🧪 À tester dans le jeu : 18 persos (15 déc.)</h2>
+    <div class="tags"><span class="tag" style="background:#2e7d32;color:#fff">À tester dans le jeu</span><span class="tag">Validés en 3D par Emmanuel le 15 déc.</span><span class="tag">18 persos · 2 603 à 2 977 tri</span><span class="tag">Le Cogneur · Le Saboteur · Le Duelliste</span></div>
     <p>Un perso par carte. Fais-le tourner au doigt, regarde d'où il vient (inspiration, dessin, dessin en T), télécharge son .glb, puis coche <b>« J'ai téléchargé »</b> : la carte se grise et le reste quand tu reviens sur la page (sur ce téléphone ou cet ordinateur).</p>
     <p class="pc-compte">📦 <span id="pcCompte">${faits}</span> / ${P.length} persos téléchargés</p>
-    <p style="background:#fff3e0;border-left:4px solid #ef6c00;padding:8px 10px;border-radius:6px;margin:6px 0">🔒 Les .glb sont dans le <b>dossier Drive privé</b> (ils viennent du kit acheté). Le bouton ouvre le fichier dans le Drive : il faut être connecté avec ton compte Google qui a accès. <a href="https://drive.google.com/drive/folders/15OzGs_sm0XSzeMSu16Y4yioWQTDLS0HH" target="_blank" rel="noopener">Tout le dossier (zip + LISEZ-MOI)</a>.</p>
-    <div class="pc-grille">${P.map(carte).join("")}</div>
-    <details style="margin-top:12px"><summary><b>❓ Comment ils sont faits, et 5 questions pour toi</b></summary>
-    <p class="fn" style="word-break:normal">Construits pièce par pièce par des scripts Blender à partir des corps du kit POLYGON Western, avec ta méthode du 14 déc. (nuancier du kit, une case par face, sans générateur 3D). Le Saboteur : chapeau melon à lunettes, cercles de cuivre. Le Cogneur : seule la femme des Étincelles est validée pour l'instant, les autres suivront.</p>
+    <p style="background:#fff3e0;border-left:4px solid #ef6c00;padding:8px 10px;border-radius:6px;margin:6px 0">🔒 Les .glb sont dans le <b>dossier Drive privé</b> (ils viennent du kit acheté). Le bouton ouvre le fichier dans le Drive : il faut être connecté avec ton compte Google qui a accès. Dossiers : <a href="https://drive.google.com/drive/folders/15OzGs_sm0XSzeMSu16Y4yioWQTDLS0HH" target="_blank" rel="noopener">Cogneur et Saboteur</a> · <a href="https://drive.google.com/drive/folders/17RBQfJ1Pf0XUBwjOnAShp0wSBx8WpfTh" target="_blank" rel="noopener">Duelliste</a> (avec LISEZ-MOI).</p>
+    ${Object.keys(CLS).map(c => { const L = P.filter(x => x[0].startsWith(c + "-")); return `<h3 class="pc-classe">${esc(CLS[c][0])} <span>${esc(CLS[c][1])} · ${L.length} persos · ${esc(CLS[c][2])}</span></h3><div class="pc-grille">${L.map(carte).join("")}</div>`; }).join("")}
+    <details style="margin-top:12px"><summary><b>❓ Comment ils sont faits, et ce qu'il faut savoir</b></summary>
+    <p class="fn" style="word-break:normal">Construits pièce par pièce par des scripts Blender à partir des corps du kit POLYGON Western, avec ta méthode du 14 déc. (nuancier du kit, une case par face, sans générateur 3D). Le Saboteur : chapeau melon à lunettes, cercles de cuivre. Le Cogneur : fer clouté, chapeau de cow-boy. Le Duelliste : cotte de mailles, Notables en haut-de-forme.</p>
     <ul class="regles"><li><b>Tête à 1,78 à 1,80 m</b> (cote du kit), pas 1,75 : tu préfères laquelle ? Yeux et sourcils du kit sous 4 cm, visages du kit avec nez.</li>
     <li><b>Hommes entre 2 819 et 2 906 triangles</b> : sous 3 000, au-dessus de la cible de 2 500.</li>
     <li><b>Les Fourneaux</b> : cornes courtes à cause du plafond de 1,95 m, elles traversent un peu le bord du chapeau.</li>
     <li><b>Les Étincelles</b> : corps humain bleu aux oreilles pointues, la taille de 1,40 m est appliquée par le jeu.</li>
-    <li><b>Les Bannis</b> : noir et gris foncé, le rouge seulement en accent.</li></ul></details>
+    <li><b>Les Bannis</b> : noir et gris foncé, le rouge seulement en accent.</li>
+    <li><b>Le Duelliste</b> : mailles en bandes de deux gris (un anneau passerait sous 4 cm), ceinture rouge sans le pan du dessin (il se lisait comme un étui), haut-de-forme des Notables raccourci pour rester sous 1,95 m, peau des Gris plus bleue que mauve.</li></ul></details>
   </section>`;
 }
 
