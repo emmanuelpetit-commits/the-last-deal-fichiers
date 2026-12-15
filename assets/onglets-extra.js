@@ -128,6 +128,22 @@ function ficheFamiliers(){
   brancher();
 }
 
+function ficheMusique(){
+  const fd = id => "https://drive.google.com/file/d/" + id + "/view";
+  const PRINC = [["Écran titre (page d'accueil)","Sunset Rider","1NjRJfGH1N6AhWzZntFjC8WI8XXX-L2WG"],["La Compagnie","Grizzlies","1XoMu_CHN08zFn8eU3u1JBaQO85GZSXKf"],["The River","The Spirit of the West","13rurtSGXFPB022lsi9NKeIUswKh_S9zZ"],["Les Bannis","Baritone Cowboy","1UmLjzB8pMsVjc0mice0zjNdexduBAhyB"]];
+  const AUTRES = [["Terres de La Compagnie","Looking for Justice","1Jck2CSyYSZRzAt7KmJJ-wUiefyJkhxFB"],["Terres de The River","Hunting in the Wild","1jOnU2qbauZ2pB4Jws9UgNruJcpmNnQWV"],["Terres des Bannis","A Wasteland Lullaby","1nfpNVBQmsneisUMwDTXlL6DvaIipvWLQ"],["Table des contrats","Play Loud March Proud","1s8xJDVzT2-fsvEI6m_Z9yGbfjaq3N-wr"]];
+  const ligne = ([q, t, id], i) => `<div class="anim-dl"><span class="fn"><b>${esc(q)}</b> : « ${esc(t)} »</span><div class="acts"><a class="btn sm ${i<4?"pri":""}" href="${fd(id)}" target="_blank" rel="noopener" data-pris="musique:v1">🎵 Écouter et télécharger (Drive)</a></div></div>`;
+  $("#fiche").innerHTML = `<div class="tete"><h1>Musiques du jeu</h1>
+    <div class="tags"><span class="tag" style="background:#2e7d32;color:#fff">Validées par Emmanuel le 15 déc.</span><span class="tag">8 musiques · MP3</span><span class="tag">Epidemic Sound</span></div>
+    <p style="background:#fff3e0;border-left:4px solid #ef6c00;padding:8px 10px;border-radius:6px;margin:8px 0"><b>Licence Epidemic Sound</b> (abonnement d'Emmanuel) : on peut les mettre dans le jeu, mais pas les publier en téléchargement libre. Les fichiers sont donc dans le Drive, pas sur cette page.</p></div>
+  <section class="bloc" style="border:3px solid #2e7d32"><h2>⭐ En priorité : le son principal de chaque maison</h2>
+    <p class="fn">Pour la page d'accueil du jeu : la musique de l'écran titre, puis celle de chaque maison (quand le joueur choisit son camp).</p>
+    ${PRINC.map(ligne).join("")}</section>
+  <section class="bloc"><h2>Les autres musiques</h2>${AUTRES.map((x, i) => ligne(x, i + 4)).join("")}</section>
+  <section class="bloc"><h2>Tout le dossier</h2><div class="acts"><a class="btn sm pri" href="https://drive.google.com/drive/folders/1Rvcjqf5j4ELte864n3j5DL7nBoMz8Tqd" target="_blank" rel="noopener">📁 Dossier Drive des 8 musiques</a><a class="btn sm" href="${fd("1-Xlc2sfuGe0DBlSjyv8WtH5-femUctPw")}" target="_blank" rel="noopener">📄 LISEZ-MOI des musiques</a></div></section>`;
+  brancher();
+}
+
 function ficheWestern(){
   const nomsPris = pris["nomsia:v1"];
   $("#fiche").innerHTML = `<div class="tete"><h1>Western v2 · persos à tester</h1>
