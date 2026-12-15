@@ -176,21 +176,30 @@ function blocPersosBlender2(){
     <li><b>Les Bannis</b> : noir et gris foncé, le rouge seulement en accent.</li></ul>
     <p class="fn">👆 Fais tourner chaque perso au doigt (ou à la souris). Il tourne tout seul tant que tu n'y touches pas.</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">
-    ${P.map(([k, t, n]) => `<figure style="margin:0;background:#dfe3e8;border-radius:var(--r);overflow:hidden"><div class="tour360" data-n="8" data-src="${d}360/${k}.webp" role="img" aria-label="${esc(t)}, vue à 360°" style="aspect-ratio:1;background-repeat:no-repeat;background-size:800% 100%;background-position:0 0;touch-action:pan-y;cursor:grab"></div><figcaption style="padding:6px 8px;font-size:13px"><b>${esc(t)}</b><br><span class="fn">${esc(n)}</span></figcaption></figure>`).join("")}
+    ${P.map(([k, t, n]) => `<figure style="margin:0;background:#dfe3e8;border-radius:var(--r);overflow:hidden"><div class="tour360" data-n="24" data-src="${d}360/${k}.webp" role="img" aria-label="${esc(t)}, vue à 360°" style="aspect-ratio:1;background-repeat:no-repeat;background-size:2400% 100%;background-position:0 0;touch-action:pan-y;cursor:grab"></div><figcaption style="padding:6px 8px;font-size:13px"><b>${esc(t)}</b><br><span class="fn">${esc(n)}</span></figcaption></figure>`).join("")}
     </div>
-    ${P.map(([k, t, n]) => `<details><summary>Planche face, profil, dos · ${esc(t)}</summary><img src="${d}${k}.webp" alt="${esc(t)}" loading="lazy" style="width:100%;border-radius:var(--r);margin-top:8px"></details>`).join("")}
+    <h3 style="margin:16px 0 4px">🎨 Comment chaque perso a été fait, du dessin à la 3D</h3>
+    <p class="fn">Pour chaque perso, les 5 étapes dans l'ordre : le dessin d'inspiration choisi par Emmanuel, la planche de la classe sur toutes les races, le dessin validé du perso, le dessin en T (face, dos, profil) qui sert de plan, puis la 3D Blender. Fais défiler les étapes de gauche à droite.</p>
+    ${P.map(([k, t, n], i) => { const cl = k.split("-")[0]; const E = [
+      [`${d}etapes/inspiration-${cl}.webp`, "1 · Inspiration", "Le dessin choisi par Emmanuel qui a lancé la classe", 150],
+      [`${d}etapes/classe-${cl}.webp`, "2 · La classe sur toutes les races", "Planche validée par Emmanuel le 15 déc., à la taille de chaque race", 560],
+      [`${d}etapes/${k}-dessin.webp`, "3 · Dessin validé du perso", "Règles d'Aylic : aplats, sans arme, peu de détails", 180],
+      [`${d}etapes/${k}-enT.webp`, "4 · Dessin en T", "Face, dos, profil : le plan pour la 3D", 400],
+      [`${d}${k}.webp`, "5 · 3D Blender", "Face, profil, dos du modèle final (" + n + ")", 400]];
+      return `<details${i === 0 ? " open" : ""} style="border:1px solid var(--bord,#ddd);border-radius:var(--r);padding:8px 10px;margin:6px 0"><summary><b>${esc(t)}</b> · 5 étapes</summary>
+      <div class="etapes" style="display:flex;align-items:flex-start;gap:10px;overflow-x:auto;padding:8px 0;-webkit-overflow-scrolling:touch">${E.map(([src, ti, tx, w]) => `<figure style="margin:0;flex:0 0 auto;width:${w}px;max-width:85vw"><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(t)} : ${esc(ti)}" loading="lazy" style="width:100%;height:auto;border-radius:6px;background:#dfe3e8"></a><figcaption style="font-size:12px;line-height:1.3;margin-top:4px"><b>${esc(ti)}</b><br><span style="opacity:.75">${esc(tx)}</span></figcaption></figure>`).join('<div style="flex:0 0 auto;align-self:center;margin-top:-30px;font-size:20px;opacity:.5">→</div>')}</div></details>`; }).join("")}
   </section>`;
 }
 
 function brancher360(){
   document.querySelectorAll(".tour360").forEach(el => {
     if (el.dataset.ok) return; el.dataset.ok = 1;
-    const n = +el.dataset.n || 8; let f = 0, auto = true, x0 = null, f0 = 0;
+    const n = +el.dataset.n || 8; const pas = n > 12 ? 12 : 25; let f = 0, auto = true, x0 = null, f0 = 0;
     const img = new Image(); img.onload = () => { el.style.backgroundImage = `url("${el.dataset.src}")`; }; img.src = el.dataset.src;
     const pose = i => { f = ((i % n) + n) % n; el.style.backgroundPosition = (n > 1 ? f / (n - 1) * 100 : 0) + "% 0"; };
-    const t = setInterval(() => { if (!document.body.contains(el)) return clearInterval(t); if (auto) pose(f + 1); }, 700);
+    const t = setInterval(() => { if (!document.body.contains(el)) return clearInterval(t); if (auto) pose(f + 1); }, n > 12 ? 180 : 700);
     el.addEventListener("pointerdown", e => { auto = false; x0 = e.clientX; f0 = f; el.setPointerCapture(e.pointerId); el.style.cursor = "grabbing"; });
-    el.addEventListener("pointermove", e => { if (x0 === null) return; pose(f0 - Math.round((e.clientX - x0) / 25)); });
+    el.addEventListener("pointermove", e => { if (x0 === null) return; pose(f0 - Math.round((e.clientX - x0) / pas)); });
     const fin = () => { x0 = null; el.style.cursor = "grab"; };
     el.addEventListener("pointerup", fin); el.addEventListener("pointercancel", fin);
   });
