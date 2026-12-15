@@ -138,17 +138,36 @@ function ficheWestern(){
       <a class="btn sm pri" style="background:#c62828;border-color:#c62828" href="assets/western/LISEZ-MOI-IA_nouveaux-noms.md" download data-pris="nomsia:v1">⬇ LISEZ-MOI des nouveaux noms pour ton IA</a>
       ${nomsPris?`<span class="etat">✓ Téléchargé le ${dateCourte(nomsPris)}</span>`:""}
     </div></div>
+  ${blocPersosBlender2()}
   ${blocPersosBlender1()}
   <section class="bloc"><h2>📜 Lore et nouveaux noms</h2><p>Les noms validés des 3 maisons, 12 races et 33 classes et leur histoire sont dans l'onglet <a href="#noms" data-aller="noms">Lore et nouveaux noms</a>.</p></section>`;
   brancher();
   const l = document.querySelector('[data-aller="noms"]'); if (l) l.onclick = e => { e.preventDefault(); aller("noms"); };
 }
 
+function blocPersosBlender2(){
+  const d = "assets/western/persos-blender-2/";
+  const P = [["saboteur-humains-homme","Le Saboteur · Humains · homme","2 819 tri · 15 couleurs"],["saboteur-humains-femme","Le Saboteur · Humains · femme","2 603 tri · 16 couleurs"],["saboteur-fourneaux-homme","Le Saboteur · Les Fourneaux · homme","2 906 tri · 17 couleurs"],["saboteur-fourneaux-femme","Le Saboteur · Les Fourneaux · femme","2 675 tri · 17 couleurs"],["saboteur-gueules-noires-homme","Le Saboteur · Les Gueules-Noires · homme","2 877 tri · 15 couleurs"],["saboteur-gueules-noires-femme","Le Saboteur · Les Gueules-Noires · femme","2 620 tri · 16 couleurs"],["cogneur-etincelles-femme","Cogneur · Les Étincelles · femme","2 695 tri · 16 couleurs"]];
+  return `<section class="bloc" id="persosBlender2" style="border:3px solid #2e7d32">
+    <h2>🧪 Nouveau, à tester dans le jeu : Le Saboteur et le Cogneur (15 déc.)</h2>
+    <div class="tags"><span class="tag" style="background:#2e7d32;color:#fff">À tester dans le jeu</span><span class="tag">Validés en 3D par Emmanuel le 15 déc.</span><span class="tag">7 persos · 2 603 à 2 906 tri</span><span class="tag">Les Bannis</span></div>
+    <p class="fn">Même méthode que l'essai 1 (scripts Blender, corps du kit, nuancier, une case par face). Le Saboteur : chapeau melon à lunettes, cercles de cuivre, sur Humains, Fourneaux et Gueules-Noires. Le Cogneur : seule la femme des Étincelles est validée pour l'instant, les autres Cogneur suivront.</p>
+    <p style="background:#fff3e0;border-left:4px solid #ef6c00;padding:8px 10px;border-radius:6px;margin:6px 0"><b>🔒 Les .glb sont dans le dossier Drive privé</b> (sous-dossier « Essai 2 ») et dans le canal Discord #📦-livraisons. Ici, seulement les images.</p>
+    <div class="acts"><a class="btn sm pri" href="https://drive.google.com/drive/folders/15OzGs_sm0XSzeMSu16Y4yioWQTDLS0HH" target="_blank" rel="noopener">🔒 Dossier Drive privé de l'essai 2 (zip + LISEZ-MOI)</a></div>
+    <ul class="regles"><li><b>Mêmes écarts qu'à l'essai 1</b> : crâne à 1,78 à 1,80 m (cote du kit), yeux et sourcils du kit sous 4 cm, visages du kit avec nez.</li>
+    <li><b>Hommes entre 2 819 et 2 906 triangles</b> : sous 3 000, au-dessus de la cible de 2 500.</li>
+    <li><b>Les Fourneaux</b> : cornes courtes à cause du plafond de 1,95 m, elles traversent un peu le bord du chapeau.</li>
+    <li><b>Les Étincelles</b> : corps humain bleu aux oreilles pointues, la taille de 1,40 m est appliquée par le jeu.</li>
+    <li><b>Les Bannis</b> : noir et gris foncé, le rouge seulement en accent.</li></ul>
+    ${P.map(([k, t, n]) => `<details><summary>${esc(t)} · ${esc(n)}</summary><img src="${d}${k}.webp" alt="${esc(t)}" loading="lazy" style="width:100%;border-radius:var(--r);margin-top:8px"></details>`).join("")}
+  </section>`;
+}
+
 function blocPersosBlender1(){
   const d = "assets/western/persos-blender-1/";
   const P = [["gardien-du-gue-cerfs-homme","Gardien du Gué · Les Cerfs · homme","2 792 tri · 17 couleurs"],["gardien-du-gue-cerfs-femme","Gardien du Gué · Les Cerfs · femme","2 430 tri · 18 couleurs"],["duelliste-gros-bras-homme","Le Duelliste · Les Gros-Bras · homme","2 706 tri · 13 couleurs"],["duelliste-gros-bras-femme","Le Duelliste · Les Gros-Bras · femme","2 370 tri · 14 couleurs"],["duelliste-humains-homme","Le Duelliste · Humains · homme (bonus)","2 692 tri · 13 couleurs"],["duelliste-humains-femme","Le Duelliste · Humains · femme (bonus)","2 320 tri · 14 couleurs"]];
   return `<section class="bloc" id="persosBlender1" style="border:3px solid #2e7d32">
-    <h2>🧪 À tester dans le jeu : Le Cerf et le Duelliste, construits dans Blender (14 déc.)</h2>
+    <h2>🧪 Essai 1, à tester dans le jeu : Le Cerf et le Duelliste, construits dans Blender (14 déc.)</h2>
     <div class="tags"><span class="tag" style="background:#2e7d32;color:#fff">À tester dans le jeu</span><span class="tag">Ta méthode du 14 déc.</span><span class="tag">6 persos · 2 320 à 2 792 tri</span><span class="tag">1 matériau · nuancier du kit · une case par face</span></div>
     <p class="fn">Construits pièce par pièce par des scripts Blender à partir des corps du kit POLYGON Western, sans générateur 3D. Contrôles passés sur chaque fichier : 1 maillage, 1 matériau, 1 image, une case du nuancier par face, moins de 3 000 triangles, pieds à zéro, envergure 2,05 m, ni squelette, ni animation, ni arme.</p>
     <p style="background:#fff3e0;border-left:4px solid #ef6c00;padding:8px 10px;border-radius:6px;margin:6px 0"><b>🔒 Les .glb ne sont pas sur cette page</b> : ils dérivent du kit acheté, donc ils sont dans un dossier Drive privé (toi seul y as accès) et dans le canal Discord #livraisons. Ici, seulement les images.</p>
