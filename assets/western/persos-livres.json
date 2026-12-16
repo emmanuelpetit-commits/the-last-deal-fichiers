@@ -819,8 +819,8 @@
 "ra": "Les Notables",
 "ge": "homme",
 "mai": "La Compagnie",
-"n": "2 937 tri · 14 couleurs",
-"gid": "1ZY8jYhElcX24-pRx6mBRuu2hrT3upu--",
+"n": "2 871 tri · 14 couleurs",
+"gid": "1S1jpyXZQzFcfr5a88zkm0RivY0FKlxHi",
 "n360": 24,
 "lot": "15 déc.",
 "E": [
@@ -862,7 +862,9 @@
 "assets/western/persos-blender-2/etapes/duelliste-notables-homme-enT.webp",
 "En T"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version sans bandes (16 déc.)"
 },
 {
 "k": "duelliste-notables-femme",
@@ -871,8 +873,8 @@
 "ra": "Les Notables",
 "ge": "femme",
 "mai": "La Compagnie",
-"n": "2 656 tri · 15 couleurs",
-"gid": "1NADU1TPUfhrQN-z3dlsNGotNzgFKQ6ML",
+"n": "2 591 tri · 15 couleurs",
+"gid": "1RlwCjRUz8FDn2bOdOMr5I4qF2YIku5Bu",
 "n360": 24,
 "lot": "15 déc.",
 "E": [
@@ -914,7 +916,9 @@
 "assets/western/persos-blender-2/etapes/duelliste-notables-femme-enT.webp",
 "En T"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version sans bandes (16 déc.)"
 },
 {
 "k": "duelliste-gris-homme",
@@ -923,8 +927,8 @@
 "ra": "Les Gris",
 "ge": "homme",
 "mai": "La Compagnie",
-"n": "2 977 tri · 13 couleurs",
-"gid": "1uRELgGzIntlnW5Nre9gNU83b_exW9nDB",
+"n": "2 916 tri · 13 couleurs",
+"gid": "1LKns_lME3KSZOJUTkOIineX20dSC9Ezr",
 "n360": 24,
 "lot": "15 déc.",
 "E": [
@@ -966,7 +970,9 @@
 "assets/western/persos-blender-2/etapes/duelliste-gris-homme-enT.webp",
 "En T"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version sans bandes (16 déc.)"
 },
 {
 "k": "duelliste-gris-femme",
@@ -975,8 +981,8 @@
 "ra": "Les Gris",
 "ge": "femme",
 "mai": "La Compagnie",
-"n": "2 706 tri · 14 couleurs",
-"gid": "1mfuDGwiw4fS3JTIQO33AKmIBeGy6tqKj",
+"n": "2 632 tri · 14 couleurs",
+"gid": "1h-It2uIVEo934O9rHkRPC8npSYeG5gH8",
 "n360": 24,
 "lot": "15 déc.",
 "E": [
@@ -1018,7 +1024,9 @@
 "assets/western/persos-blender-2/etapes/duelliste-gris-femme-enT.webp",
 "En T"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version sans bandes (16 déc.)"
 },
 {
 "k": "cuirassier-gris-femme",
@@ -1441,8 +1449,8 @@
 "ra": "Les Gris",
 "ge": "homme",
 "mai": "La Compagnie",
-"n": "2 964 tri · 9 couleurs",
-"gid": "1Ldvv00-KvyDD4YVYnx0pwm76KmlgU1ZO",
+"n": "2 905 tri · 9 couleurs",
+"gid": "1mvd8Ond1PraMi9sBHMsTydaGNs--yiG4",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -1478,7 +1486,9 @@
 "assets/western/persos-blender-2/agent-gris-homme.webp",
 "3D"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version sans bandes (16 déc.)"
 },
 {
 "k": "agent-humains-femme",
@@ -1487,8 +1497,8 @@
 "ra": "Humains",
 "ge": "femme",
 "mai": "La Compagnie",
-"n": "2 674 tri · 10 couleurs",
-"gid": "16hwA3aCcHEfzoJfX5Mb3D1bWWVZsXD2t",
+"n": "2 639 tri · 10 couleurs",
+"gid": "11YMmVbKJZsovsuE7B1PCFyK_wQFsILk3",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -1524,7 +1534,9 @@
 "assets/western/persos-blender-2/agent-humains-femme.webp",
 "3D"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version sans bandes (16 déc.)"
 },
 {
 "k": "agent-humains-homme",
@@ -1533,8 +1545,8 @@
 "ra": "Humains",
 "ge": "homme",
 "mai": "La Compagnie",
-"n": "2 931 tri · 9 couleurs",
-"gid": "1m1FHdDAseayya15WyBAaDvaAzfLL3hoq",
+"n": "2 883 tri · 9 couleurs",
+"gid": "1mAZigmR5FXlRbNFScZjTdzFN1kFI3u-F",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -1570,7 +1582,9 @@
 "assets/western/persos-blender-2/agent-humains-homme.webp",
 "3D"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version sans bandes (16 déc.)"
 },
 {
 "k": "fusilier-gris-femme",

@@ -162,14 +162,15 @@ function ficheWestern(){
 
 function blocPersosBlender2(){
   const PL = (window.PERSOS_LIVRES || {persos: [], lots: []}), P = PL.persos, dernier = PL.lots[PL.lots.length - 1];
-  const idp = k => "perso2:" + k + ":v1";
+  const VV = {}; P.forEach(x => { VV[x.k] = x.v || 1; });
+  const idp = k => "perso2:" + k + ":v" + (VV[k] || 1);
   const faits = P.filter(x => pris[idp(x.k)]).length;
   const vign = (src, t) => `<a class="pc-mini" href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(t)}" loading="lazy"><span>${esc(t)}</span></a>`;
   const carte = x => {
     const id = idp(x.k), ok = pris[id], t = `${x.cl} · ${x.ra} · ${x.ge}`, E = x.E, d = "assets/western/persos-blender-2/";
     return `<article class="pc${ok ? " pc-ok" : ""}" data-perso="${esc(id)}">
       <div class="pc-vue"><div class="tour360" data-n="${x.n360}" data-src="${d}360/${x.k}.webp" role="img" aria-label="${esc(t)}, vue à 360°" style="aspect-ratio:1;background-repeat:no-repeat;background-size:${x.n360 * 100}% 100%;background-position:0 0;touch-action:pan-y;cursor:grab"></div><span class="pc-360">↻ 360°</span><span class="pc-badge">✓ Téléchargé${ok ? " le " + dateCourte(ok) : ""}</span></div>
-      <div class="pc-corps"><div class="pc-titre"><b>${esc(x.cl)}</b><span>${esc(x.ra)} · ${esc(x.ge)}</span></div><div class="pc-n">${esc(x.n)} · livré le ${esc(x.lot)}</div>
+      <div class="pc-corps"><div class="pc-titre"><b>${esc(x.cl)}</b><span>${esc(x.ra)} · ${esc(x.ge)}</span></div><div class="pc-n">${esc(x.n)} · livré le ${esc(x.lot)}${x.maj ? ` · <b style="color:#7b3fb3">🔄 ${esc(x.maj)}, re-télécharge-le</b>` : ""}</div>
         <div class="pc-minis">${x.M.map(([src, l]) => vign(src, l)).join("")}</div>
         <a class="btn pri pc-dl" href="https://drive.google.com/uc?export=download&id=${x.gid}" target="_blank" rel="noopener" data-pris="${esc(id)}">⬇ Télécharger le .glb</a>
         <label class="pc-coche"><input type="checkbox" data-coche="${esc(id)}"${ok ? " checked" : ""}> J'ai téléchargé ce perso</label>
