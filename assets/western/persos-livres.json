@@ -3595,6 +3595,1432 @@
 "3D"
 ]
 ]
+},
+{
+"k": "cartomancien-cerfs-femme",
+"c": "cartomancien",
+"cl": "Cartomancien",
+"ra": "Les Cerfs",
+"ge": "femme",
+"mai": "The River",
+"n": "2 076 tri · 13 couleurs",
+"gid": "1s8_ykcA8hE9C9Hc5cq1x-kbzS3_EJyol",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-cartomancien.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/cartomancien-cerfs-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/cartomancien-cerfs-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-cartomancien.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/cartomancien-cerfs-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/cartomancien-cerfs-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "cartomancien-cerfs-homme",
+"c": "cartomancien",
+"cl": "Cartomancien",
+"ra": "Les Cerfs",
+"ge": "homme",
+"mai": "The River",
+"n": "2 421 tri · 12 couleurs",
+"gid": "1mmXQK_Nr8dSmDMYMwnxh5es5F4DUMo6i",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-cartomancien.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/cartomancien-cerfs-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/cartomancien-cerfs-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-cartomancien.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/cartomancien-cerfs-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/cartomancien-cerfs-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "cartomancien-ronces-femme",
+"c": "cartomancien",
+"cl": "Cartomancien",
+"ra": "Les Ronces",
+"ge": "femme",
+"mai": "The River",
+"n": "2 100 tri · 11 couleurs",
+"gid": "1RA4XCFsX4n3QV8ldgRQ1CWni-aXJ-ltP",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-cartomancien.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/cartomancien-ronces-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/cartomancien-ronces-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-cartomancien.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/cartomancien-ronces-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/cartomancien-ronces-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "cartomancien-ronces-homme",
+"c": "cartomancien",
+"cl": "Cartomancien",
+"ra": "Les Ronces",
+"ge": "homme",
+"mai": "The River",
+"n": "2 405 tri · 10 couleurs",
+"gid": "1YqJg5wfP69GV5uIvcFQtVmijWeH0aEoi",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-cartomancien.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/cartomancien-ronces-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/cartomancien-ronces-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-cartomancien.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/cartomancien-ronces-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/cartomancien-ronces-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "chasseur-de-primes-etincelles-femme",
+"c": "chasseur-de-primes",
+"cl": "Chasseur de primes",
+"ra": "Les Étincelles",
+"ge": "femme",
+"mai": "Les Bannis",
+"n": "2 585 tri · 9 couleurs",
+"gid": "1CgA5hSc6aqLPRQmCCqaj5FpIUKoi36pU",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-chasseur-de-primes.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/chasseur-de-primes-etincelles-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/chasseur-de-primes-etincelles-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-chasseur-de-primes.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/chasseur-de-primes-etincelles-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/chasseur-de-primes-etincelles-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "chasseur-de-primes-etincelles-homme",
+"c": "chasseur-de-primes",
+"cl": "Chasseur de primes",
+"ra": "Les Étincelles",
+"ge": "homme",
+"mai": "Les Bannis",
+"n": "2 849 tri · 8 couleurs",
+"gid": "136R1qNo99yNWlo8vosKFaKLB0S935Fkh",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-chasseur-de-primes.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/chasseur-de-primes-etincelles-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/chasseur-de-primes-etincelles-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-chasseur-de-primes.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/chasseur-de-primes-etincelles-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/chasseur-de-primes-etincelles-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "chasseur-de-primes-gueules-noires-femme",
+"c": "chasseur-de-primes",
+"cl": "Chasseur de primes",
+"ra": "Les Gueules-Noires",
+"ge": "femme",
+"mai": "Les Bannis",
+"n": "2 566 tri · 9 couleurs",
+"gid": "1HTAKSc9ar9iXY4yKdkoxxeCSSHPyzNMC",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-chasseur-de-primes.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/chasseur-de-primes-gueules-noires-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/chasseur-de-primes-gueules-noires-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-chasseur-de-primes.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/chasseur-de-primes-gueules-noires-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/chasseur-de-primes-gueules-noires-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "chasseur-de-primes-gueules-noires-homme",
+"c": "chasseur-de-primes",
+"cl": "Chasseur de primes",
+"ra": "Les Gueules-Noires",
+"ge": "homme",
+"mai": "Les Bannis",
+"n": "2 885 tri · 8 couleurs",
+"gid": "1bNd7QO3krErsy76y42Hr60KO4xex6N2q",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-chasseur-de-primes.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/chasseur-de-primes-gueules-noires-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/chasseur-de-primes-gueules-noires-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-chasseur-de-primes.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/chasseur-de-primes-gueules-noires-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/chasseur-de-primes-gueules-noires-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "chasseur-de-primes-humains-femme",
+"c": "chasseur-de-primes",
+"cl": "Chasseur de primes",
+"ra": "Humains",
+"ge": "femme",
+"mai": "Les Bannis",
+"n": "2 546 tri · 9 couleurs",
+"gid": "1kRjneiGEmWVewl_IBiomcdRrj0srKcXX",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-chasseur-de-primes.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/chasseur-de-primes-humains-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/chasseur-de-primes-humains-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-chasseur-de-primes.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/chasseur-de-primes-humains-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/chasseur-de-primes-humains-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "chasseur-de-primes-humains-homme",
+"c": "chasseur-de-primes",
+"cl": "Chasseur de primes",
+"ra": "Humains",
+"ge": "homme",
+"mai": "Les Bannis",
+"n": "2 823 tri · 8 couleurs",
+"gid": "12nxwgB6LkMXQ20Z3BIZQrjCEEgjj-WgB",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-chasseur-de-primes.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/chasseur-de-primes-humains-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/chasseur-de-primes-humains-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-chasseur-de-primes.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/chasseur-de-primes-humains-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/chasseur-de-primes-humains-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "feu-follet-cerfs-femme",
+"c": "feu-follet",
+"cl": "Le Feu-Follet",
+"ra": "Les Cerfs",
+"ge": "femme",
+"mai": "The River",
+"n": "2 077 tri · 14 couleurs",
+"gid": "1Cwt1WIwtIhKYpvFUhFRvvPGfRFqctnM8",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-feu-follet.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/feu-follet-cerfs-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/feu-follet-cerfs-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-feu-follet.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/feu-follet-cerfs-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/feu-follet-cerfs-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "feu-follet-cerfs-homme",
+"c": "feu-follet",
+"cl": "Le Feu-Follet",
+"ra": "Les Cerfs",
+"ge": "homme",
+"mai": "The River",
+"n": "2 413 tri · 13 couleurs",
+"gid": "1HGqC524xTYFX67gUiO6QbYl3bpxC-wEK",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-feu-follet.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/feu-follet-cerfs-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/feu-follet-cerfs-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-feu-follet.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/feu-follet-cerfs-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/feu-follet-cerfs-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "feu-follet-ronces-femme",
+"c": "feu-follet",
+"cl": "Le Feu-Follet",
+"ra": "Les Ronces",
+"ge": "femme",
+"mai": "The River",
+"n": "2 057 tri · 13 couleurs",
+"gid": "1MktAmn94kB5SrkJ4bbiSQ8y2qBuZrQaQ",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-feu-follet.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/feu-follet-ronces-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/feu-follet-ronces-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-feu-follet.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/feu-follet-ronces-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/feu-follet-ronces-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "feu-follet-ronces-homme",
+"c": "feu-follet",
+"cl": "Le Feu-Follet",
+"ra": "Les Ronces",
+"ge": "homme",
+"mai": "The River",
+"n": "2 373 tri · 12 couleurs",
+"gid": "1Vs5LXgvEB75K4gcRKA8msXqxsO33sBwj",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-feu-follet.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/feu-follet-ronces-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/feu-follet-ronces-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-feu-follet.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/feu-follet-ronces-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/feu-follet-ronces-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "fossoyeur-etincelles-femme",
+"c": "fossoyeur",
+"cl": "Fossoyeur",
+"ra": "Les Étincelles",
+"ge": "femme",
+"mai": "Les Bannis",
+"n": "2 121 tri · 11 couleurs",
+"gid": "1i8PEZynL7IdQhubR4FBmZorzs4GVscD7",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-fossoyeur.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/fossoyeur-etincelles-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/fossoyeur-etincelles-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-fossoyeur.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/fossoyeur-etincelles-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/fossoyeur-etincelles-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "fossoyeur-etincelles-homme",
+"c": "fossoyeur",
+"cl": "Fossoyeur",
+"ra": "Les Étincelles",
+"ge": "homme",
+"mai": "Les Bannis",
+"n": "2 452 tri · 10 couleurs",
+"gid": "1GaoCdARoFY74sD_mctUHQvS0RzKxAoM9",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-fossoyeur.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/fossoyeur-etincelles-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/fossoyeur-etincelles-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-fossoyeur.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/fossoyeur-etincelles-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/fossoyeur-etincelles-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "fossoyeur-humains-femme",
+"c": "fossoyeur",
+"cl": "Fossoyeur",
+"ra": "Humains",
+"ge": "femme",
+"mai": "Les Bannis",
+"n": "2 110 tri · 11 couleurs",
+"gid": "1wueFXn8esWD8LFtRItr2qK2whBMZb514",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-fossoyeur.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/fossoyeur-humains-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/fossoyeur-humains-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-fossoyeur.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/fossoyeur-humains-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/fossoyeur-humains-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "fossoyeur-humains-homme",
+"c": "fossoyeur",
+"cl": "Fossoyeur",
+"ra": "Humains",
+"ge": "homme",
+"mai": "Les Bannis",
+"n": "2 442 tri · 10 couleurs",
+"gid": "1GX9ZD_-GrGT-l_76XtkPNCsR8OwQCePu",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-fossoyeur.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/fossoyeur-humains-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/fossoyeur-humains-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-fossoyeur.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/fossoyeur-humains-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/fossoyeur-humains-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "meche-etincelles-femme",
+"c": "meche",
+"cl": "La Mèche",
+"ra": "Les Étincelles",
+"ge": "femme",
+"mai": "Les Bannis",
+"n": "2 053 tri · 13 couleurs",
+"gid": "15pkQIShdHOJNcUmeq3bSyH9jhB3qRQfE",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-meche.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/meche-etincelles-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/meche-etincelles-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-meche.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/meche-etincelles-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/meche-etincelles-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "meche-etincelles-homme",
+"c": "meche",
+"cl": "La Mèche",
+"ra": "Les Étincelles",
+"ge": "homme",
+"mai": "Les Bannis",
+"n": "2 399 tri · 12 couleurs",
+"gid": "1jOnmK85pISXnD1i8I3vZavTSIODaEmzv",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-meche.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/meche-etincelles-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/meche-etincelles-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-meche.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/meche-etincelles-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/meche-etincelles-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "meche-gueules-noires-femme",
+"c": "meche",
+"cl": "La Mèche",
+"ra": "Les Gueules-Noires",
+"ge": "femme",
+"mai": "Les Bannis",
+"n": "2 056 tri · 13 couleurs",
+"gid": "1w9FzYrocw6dBDnExAPt-iUyfbBlQp7H0",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-meche.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/meche-gueules-noires-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/meche-gueules-noires-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-meche.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/meche-gueules-noires-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/meche-gueules-noires-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "meche-gueules-noires-homme",
+"c": "meche",
+"cl": "La Mèche",
+"ra": "Les Gueules-Noires",
+"ge": "homme",
+"mai": "Les Bannis",
+"n": "2 431 tri · 12 couleurs",
+"gid": "1Cr8LtVhqLZ5ClCbu1ClmVhgJnfWfc1o7",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-meche.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/meche-gueules-noires-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/meche-gueules-noires-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-meche.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/meche-gueules-noires-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/meche-gueules-noires-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "meche-humains-femme",
+"c": "meche",
+"cl": "La Mèche",
+"ra": "Humains",
+"ge": "femme",
+"mai": "Les Bannis",
+"n": "2 041 tri · 13 couleurs",
+"gid": "18R0Q_Ur3pLxlHKnSLqj1l3_WeYg6SX6L",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-meche.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/meche-humains-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/meche-humains-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-meche.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/meche-humains-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/meche-humains-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "meche-humains-homme",
+"c": "meche",
+"cl": "La Mèche",
+"ra": "Humains",
+"ge": "homme",
+"mai": "Les Bannis",
+"n": "2 375 tri · 12 couleurs",
+"gid": "1li5cSgk2h-f8cIx7JUscYHHQMiJv2O70",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-meche.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/meche-humains-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/meche-humains-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-meche.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/meche-humains-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/meche-humains-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "porte-etendard-gros-bras-femme",
+"c": "porte-etendard",
+"cl": "Porte-Étendard",
+"ra": "Les Gros-Bras",
+"ge": "femme",
+"mai": "La Compagnie",
+"n": "2 343 tri · 13 couleurs",
+"gid": "1Al2OJQG5gV_684WpW5Iu85pt25xbr_5i",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-porte-etendard.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/porte-etendard-gros-bras-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/porte-etendard-gros-bras-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-porte-etendard.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/porte-etendard-gros-bras-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/porte-etendard-gros-bras-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "sourcier-cerfs-femme",
+"c": "sourcier",
+"cl": "Le Sourcier",
+"ra": "Les Cerfs",
+"ge": "femme",
+"mai": "The River",
+"n": "2 158 tri · 13 couleurs",
+"gid": "16GjyMZt4oDsNksA384O5FOvK_9jZk3iQ",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-sourcier.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/sourcier-cerfs-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/sourcier-cerfs-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-sourcier.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/sourcier-cerfs-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/sourcier-cerfs-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "sourcier-cerfs-homme",
+"c": "sourcier",
+"cl": "Le Sourcier",
+"ra": "Les Cerfs",
+"ge": "homme",
+"mai": "The River",
+"n": "2 475 tri · 12 couleurs",
+"gid": "1Z8QveseyYMhembA1D1Eid2AJhK1x3Ynz",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-sourcier.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/sourcier-cerfs-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/sourcier-cerfs-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-sourcier.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/sourcier-cerfs-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/sourcier-cerfs-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "sourcier-humains-femme",
+"c": "sourcier",
+"cl": "Le Sourcier",
+"ra": "Humains",
+"ge": "femme",
+"mai": "The River",
+"n": "2 182 tri · 12 couleurs",
+"gid": "1t5oKqHl7JlZmM4V5UFlhfDnJpk3mi7q3",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-sourcier.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/sourcier-humains-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/sourcier-humains-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-sourcier.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/sourcier-humains-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/sourcier-humains-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "sourcier-humains-homme",
+"c": "sourcier",
+"cl": "Le Sourcier",
+"ra": "Humains",
+"ge": "homme",
+"mai": "The River",
+"n": "2 457 tri · 11 couleurs",
+"gid": "19hiE2Zg2lw8sv6XUWUnR9En3ptyyK4rQ",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-sourcier.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/sourcier-humains-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/sourcier-humains-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-sourcier.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/sourcier-humains-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/sourcier-humains-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "sourcier-ronces-femme",
+"c": "sourcier",
+"cl": "Le Sourcier",
+"ra": "Les Ronces",
+"ge": "femme",
+"mai": "The River",
+"n": "2 216 tri · 12 couleurs",
+"gid": "1LtW1rikdP70bYatm7rbJ0zxGe8loHjTz",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-sourcier.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/sourcier-ronces-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/sourcier-ronces-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-sourcier.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/sourcier-ronces-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/sourcier-ronces-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "sourcier-ronces-homme",
+"c": "sourcier",
+"cl": "Le Sourcier",
+"ra": "Les Ronces",
+"ge": "homme",
+"mai": "The River",
+"n": "2 493 tri · 11 couleurs",
+"gid": "12SYX1KWi7uq8qzo2u1_o4zQs1W4JwvJJ",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-sourcier.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/sourcier-ronces-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/sourcier-ronces-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-sourcier.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/sourcier-ronces-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/sourcier-ronces-homme.webp",
+"3D"
+]
+]
 }
 ],
 "lots": [
