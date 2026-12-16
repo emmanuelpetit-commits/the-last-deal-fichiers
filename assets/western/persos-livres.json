@@ -2031,6 +2031,1386 @@
 "3D"
 ]
 ]
+},
+{
+"k": "alchimiste-gris-femme",
+"c": "alchimiste",
+"cl": "L'Alchimiste",
+"ra": "Les Gris",
+"ge": "femme",
+"mai": "La Compagnie",
+"n": "2 048 tri · 10 couleurs",
+"gid": "17mJhq3uCx94U5xblDxKVeZ_q9zkPdB-m",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-alchimiste.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/alchimiste-gris-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/alchimiste-gris-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-alchimiste.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/alchimiste-gris-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/alchimiste-gris-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "alchimiste-gris-homme",
+"c": "alchimiste",
+"cl": "L'Alchimiste",
+"ra": "Les Gris",
+"ge": "homme",
+"mai": "La Compagnie",
+"n": "2 403 tri · 9 couleurs",
+"gid": "12tR8JAzoTOEbRaCIxw9GeVgBvUt_tk1e",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-alchimiste.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/alchimiste-gris-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/alchimiste-gris-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-alchimiste.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/alchimiste-gris-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/alchimiste-gris-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "alchimiste-humains-femme",
+"c": "alchimiste",
+"cl": "L'Alchimiste",
+"ra": "Humains",
+"ge": "femme",
+"mai": "La Compagnie",
+"n": "2 043 tri · 11 couleurs",
+"gid": "1gC5sfMLJBIW95owaSGAGOml7EDfhrimj",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-alchimiste.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/alchimiste-humains-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/alchimiste-humains-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-alchimiste.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/alchimiste-humains-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/alchimiste-humains-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "alchimiste-humains-homme",
+"c": "alchimiste",
+"cl": "L'Alchimiste",
+"ra": "Humains",
+"ge": "homme",
+"mai": "La Compagnie",
+"n": "2 377 tri · 10 couleurs",
+"gid": "1bjfAJiEIJPDJmzLzlWXUASyhn-8WFyGw",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-alchimiste.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/alchimiste-humains-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/alchimiste-humains-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-alchimiste.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/alchimiste-humains-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/alchimiste-humains-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "alchimiste-notables-femme",
+"c": "alchimiste",
+"cl": "L'Alchimiste",
+"ra": "Les Notables",
+"ge": "femme",
+"mai": "La Compagnie",
+"n": "2 082 tri · 12 couleurs",
+"gid": "188cGNf6IWVOeadRXx-XygX1w7biX7T_N",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-alchimiste.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/alchimiste-notables-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/alchimiste-notables-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-alchimiste.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/alchimiste-notables-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/alchimiste-notables-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "alchimiste-notables-homme",
+"c": "alchimiste",
+"cl": "L'Alchimiste",
+"ra": "Les Notables",
+"ge": "homme",
+"mai": "La Compagnie",
+"n": "2 419 tri · 11 couleurs",
+"gid": "1IG3qh5v1lvUM9UEsGDNTTxBm4P4hMfiJ",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-alchimiste.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/alchimiste-notables-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/alchimiste-notables-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-alchimiste.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/alchimiste-notables-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/alchimiste-notables-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "artilleur-humains-homme",
+"c": "artilleur",
+"cl": "Artilleur",
+"ra": "Humains",
+"ge": "homme",
+"mai": "La Compagnie",
+"n": "2 431 tri · 11 couleurs",
+"gid": "1bDwTZD9jrS-cW8yIhT87lofjxKD2IZzS",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-artilleur.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/artilleur-humains-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/artilleur-humains-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-artilleur.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/artilleur-humains-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/artilleur-humains-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "brancardier-humains-femme",
+"c": "brancardier",
+"cl": "Brancardier",
+"ra": "Humains",
+"ge": "femme",
+"mai": "La Compagnie",
+"n": "2 619 tri · 13 couleurs",
+"gid": "1a6DUQfvrImctWyC625G6qLFuNHRs2jCZ",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-brancardier.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/brancardier-humains-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/brancardier-humains-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-brancardier.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/brancardier-humains-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/brancardier-humains-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "brancardier-humains-homme",
+"c": "brancardier",
+"cl": "Brancardier",
+"ra": "Humains",
+"ge": "homme",
+"mai": "La Compagnie",
+"n": "2 893 tri · 12 couleurs",
+"gid": "13SXEf1V7t-_qFjUSgGrnVkWrkqUDBS0w",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-brancardier.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/brancardier-humains-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/brancardier-humains-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-brancardier.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/brancardier-humains-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/brancardier-humains-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "chirurgien-gros-bras-femme",
+"c": "chirurgien",
+"cl": "Chirurgien",
+"ra": "Les Gros-Bras",
+"ge": "femme",
+"mai": "La Compagnie",
+"n": "2 642 tri · 13 couleurs",
+"gid": "1IrIB2YguT_15bsLaPET0nLQEWu4AV_Vh",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-chirurgien.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/chirurgien-gros-bras-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/chirurgien-gros-bras-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-chirurgien.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/chirurgien-gros-bras-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/chirurgien-gros-bras-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "chirurgien-gros-bras-homme",
+"c": "chirurgien",
+"cl": "Chirurgien",
+"ra": "Les Gros-Bras",
+"ge": "homme",
+"mai": "La Compagnie",
+"n": "2 938 tri · 12 couleurs",
+"gid": "1GRR9qj_g1wXSsShMwbP-A4fcD3w2er9p",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-chirurgien.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/chirurgien-gros-bras-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/chirurgien-gros-bras-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-chirurgien.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/chirurgien-gros-bras-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/chirurgien-gros-bras-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "chirurgien-humains-femme",
+"c": "chirurgien",
+"cl": "Chirurgien",
+"ra": "Humains",
+"ge": "femme",
+"mai": "La Compagnie",
+"n": "2 651 tri · 13 couleurs",
+"gid": "1yab7vMyCsGQ_V34F02AKgte-9tiS3Ts-",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-chirurgien.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/chirurgien-humains-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/chirurgien-humains-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-chirurgien.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/chirurgien-humains-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/chirurgien-humains-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "chirurgien-humains-homme",
+"c": "chirurgien",
+"cl": "Chirurgien",
+"ra": "Humains",
+"ge": "homme",
+"mai": "La Compagnie",
+"n": "2 895 tri · 12 couleurs",
+"gid": "1p4ETQ8vHRSYYSdoXs_bgz_o8wl3ouoLK",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-chirurgien.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/chirurgien-humains-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/chirurgien-humains-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-chirurgien.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/chirurgien-humains-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/chirurgien-humains-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "chirurgien-notables-femme",
+"c": "chirurgien",
+"cl": "Chirurgien",
+"ra": "Les Notables",
+"ge": "femme",
+"mai": "La Compagnie",
+"n": "2 697 tri · 13 couleurs",
+"gid": "1h6cmCxjRLKWBoyT28AfWqjvMmNYEwDhk",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-chirurgien.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/chirurgien-notables-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/chirurgien-notables-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-chirurgien.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/chirurgien-notables-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/chirurgien-notables-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "chirurgien-notables-homme",
+"c": "chirurgien",
+"cl": "Chirurgien",
+"ra": "Les Notables",
+"ge": "homme",
+"mai": "La Compagnie",
+"n": "2 937 tri · 12 couleurs",
+"gid": "1Ko8_pPzvmetETQcWH6I_ZRF1XOJW2arG",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-chirurgien.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/chirurgien-notables-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/chirurgien-notables-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-chirurgien.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/chirurgien-notables-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/chirurgien-notables-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "crieur-gris-homme",
+"c": "crieur",
+"cl": "Le Crieur",
+"ra": "Les Gris",
+"ge": "homme",
+"mai": "La Compagnie",
+"n": "2 819 tri · 11 couleurs",
+"gid": "1iez1ae-r66uZt5PuND0yx1rDoA4_5kYC",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-crieur.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/crieur-gris-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/crieur-gris-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-crieur.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/crieur-gris-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/crieur-gris-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "crieur-gros-bras-femme",
+"c": "crieur",
+"cl": "Le Crieur",
+"ra": "Les Gros-Bras",
+"ge": "femme",
+"mai": "La Compagnie",
+"n": "2 628 tri · 13 couleurs",
+"gid": "1PTheyAcA3CyyEaxmMVc_Pd81eDDd6ZGM",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-crieur.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/crieur-gros-bras-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/crieur-gros-bras-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-crieur.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/crieur-gros-bras-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/crieur-gros-bras-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "crieur-gros-bras-homme",
+"c": "crieur",
+"cl": "Le Crieur",
+"ra": "Les Gros-Bras",
+"ge": "homme",
+"mai": "La Compagnie",
+"n": "2 831 tri · 12 couleurs",
+"gid": "1UW19hd3O98a9cVAikVekmwmczK3LDr1f",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-crieur.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/crieur-gros-bras-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/crieur-gros-bras-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-crieur.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/crieur-gros-bras-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/crieur-gros-bras-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "crieur-humains-femme",
+"c": "crieur",
+"cl": "Le Crieur",
+"ra": "Humains",
+"ge": "femme",
+"mai": "La Compagnie",
+"n": "2 724 tri · 13 couleurs",
+"gid": "1hMGm3H2fmuhr1AbUVtiFgqHYdbA79WDC",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-crieur.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/crieur-humains-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/crieur-humains-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-crieur.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/crieur-humains-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/crieur-humains-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "crieur-humains-homme",
+"c": "crieur",
+"cl": "Le Crieur",
+"ra": "Humains",
+"ge": "homme",
+"mai": "La Compagnie",
+"n": "2 814 tri · 12 couleurs",
+"gid": "1xJDfej_V80Cr4CqGnbQpe96CZ9G1Sz-i",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-crieur.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/crieur-humains-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/crieur-humains-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-crieur.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/crieur-humains-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/crieur-humains-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "ingenieur-humains-femme",
+"c": "ingenieur",
+"cl": "Ingénieur",
+"ra": "Humains",
+"ge": "femme",
+"mai": "La Compagnie",
+"n": "2 034 tri · 10 couleurs",
+"gid": "1e532H1b6-Gdlo13wUeR6huaVLi4sN4TM",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-ingenieur.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/ingenieur-humains-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/ingenieur-humains-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-ingenieur.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/ingenieur-humains-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/ingenieur-humains-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "ingenieur-humains-homme",
+"c": "ingenieur",
+"cl": "Ingénieur",
+"ra": "Humains",
+"ge": "homme",
+"mai": "La Compagnie",
+"n": "2 367 tri · 9 couleurs",
+"gid": "1RDh07o7Uj74qzfvhJzIhgX2H5eoID2gj",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-ingenieur.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/ingenieur-humains-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/ingenieur-humains-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-ingenieur.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/ingenieur-humains-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/ingenieur-humains-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "ingenieur-notables-femme",
+"c": "ingenieur",
+"cl": "Ingénieur",
+"ra": "Les Notables",
+"ge": "femme",
+"mai": "La Compagnie",
+"n": "2 070 tri · 11 couleurs",
+"gid": "1b_bDOk75oM2sU5_8YggXDvMCalToGJ02",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-ingenieur.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/ingenieur-notables-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/ingenieur-notables-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-ingenieur.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/ingenieur-notables-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/ingenieur-notables-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "ingenieur-notables-homme",
+"c": "ingenieur",
+"cl": "Ingénieur",
+"ra": "Les Notables",
+"ge": "homme",
+"mai": "La Compagnie",
+"n": "2 407 tri · 10 couleurs",
+"gid": "1C5aa6XeGE8Yqd_9etnZsC5GdI0o-Ba5m",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-ingenieur.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/ingenieur-notables-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/ingenieur-notables-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-ingenieur.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/ingenieur-notables-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/ingenieur-notables-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "occultiste-gris-femme",
+"c": "occultiste",
+"cl": "L'Occultiste",
+"ra": "Les Gris",
+"ge": "femme",
+"mai": "La Compagnie",
+"n": "2 083 tri · 10 couleurs",
+"gid": "1Lmsrd8KPzT8DnN40gsV-P-dBy_P9lJi1",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-occultiste.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/occultiste-gris-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/occultiste-gris-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-occultiste.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/occultiste-gris-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/occultiste-gris-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "occultiste-gris-homme",
+"c": "occultiste",
+"cl": "L'Occultiste",
+"ra": "Les Gris",
+"ge": "homme",
+"mai": "La Compagnie",
+"n": "2 423 tri · 9 couleurs",
+"gid": "1yAxg8T1cH05iOP1BxxLwWYKTiFiRJ30h",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-occultiste.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/occultiste-gris-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/occultiste-gris-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-occultiste.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/occultiste-gris-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/occultiste-gris-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "occultiste-humains-femme",
+"c": "occultiste",
+"cl": "L'Occultiste",
+"ra": "Humains",
+"ge": "femme",
+"mai": "La Compagnie",
+"n": "2 079 tri · 11 couleurs",
+"gid": "1OwelS2JvmboOmW2iFnxjbTz9-wNPvfny",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-occultiste.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/occultiste-humains-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/occultiste-humains-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-occultiste.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/occultiste-humains-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/occultiste-humains-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "occultiste-humains-homme",
+"c": "occultiste",
+"cl": "L'Occultiste",
+"ra": "Humains",
+"ge": "homme",
+"mai": "La Compagnie",
+"n": "2 399 tri · 10 couleurs",
+"gid": "1zseXasK5vFTZy0w5H7E-blzxqr3iznZ4",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-occultiste.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/occultiste-humains-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/occultiste-humains-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-occultiste.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/occultiste-humains-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/occultiste-humains-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "occultiste-notables-femme",
+"c": "occultiste",
+"cl": "L'Occultiste",
+"ra": "Les Notables",
+"ge": "femme",
+"mai": "La Compagnie",
+"n": "2 121 tri · 12 couleurs",
+"gid": "1Dvp74YrRj9jWPUAz_tbJuPFZE3RkNNgc",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-occultiste.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/occultiste-notables-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/occultiste-notables-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-occultiste.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/occultiste-notables-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/occultiste-notables-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "occultiste-notables-homme",
+"c": "occultiste",
+"cl": "L'Occultiste",
+"ra": "Les Notables",
+"ge": "homme",
+"mai": "La Compagnie",
+"n": "2 439 tri · 11 couleurs",
+"gid": "18u8Y-9tRHhGkWDT3bSXxTY_JP35-LVUG",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-occultiste.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/occultiste-notables-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/occultiste-notables-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-occultiste.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/occultiste-notables-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/occultiste-notables-homme.webp",
+"3D"
+]
+]
 }
 ],
 "lots": [
