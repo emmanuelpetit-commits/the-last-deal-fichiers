@@ -3411,6 +3411,52 @@
 "3D"
 ]
 ]
+},
+{
+"k": "artilleur-humains-femme",
+"c": "artilleur",
+"cl": "Artilleur",
+"ra": "Humains",
+"ge": "femme",
+"mai": "La Compagnie",
+"n": "2 121 tri · 12 couleurs",
+"gid": "1E6JOGjr3sZaxXFrTGI3Gh_sNAweBfY4S",
+"n360": 24,
+"lot": "16 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-artilleur.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/artilleur-humains-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/artilleur-humains-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-artilleur.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/artilleur-humains-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/artilleur-humains-femme.webp",
+"3D"
+]
+]
 }
 ],
 "lots": [
