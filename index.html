@@ -388,13 +388,14 @@ dialog#v3d::backdrop{background:rgba(10,10,10,.6)}
 
 <script src="data.js"></script>
 
-<script src="assets/western/lore.js?v=2251"></script>
-<script src="assets/western/classes.js?v=2251"></script>
-<script src="assets/western/noms.js?v=2251"></script>
-<script src="assets/western/etat-western.js?v=2251"></script>
-<script src="assets/western/persos-livres.js?v=2251"></script>
-<script src="assets/roues/roues.js?v=2251"></script>
-<script src="assets/onglets-extra.js?v=2251"></script>
+<script src="assets/western/lore.js?v=2252"></script>
+<script src="assets/western/classes.js?v=2252"></script>
+<script src="assets/western/noms.js?v=2252"></script>
+<script src="assets/western/etat-western.js?v=2252"></script>
+<script src="assets/western/persos-livres.js?v=2252"></script>
+<script src="assets/carte-albion/data.js?v=2252"></script>
+<script src="assets/roues/roues.js?v=2252"></script>
+<script src="assets/onglets-extra.js?v=2252"></script>
 <script src="assets/signal.js"></script>
 <script>
 const D = window.DONNEES;
@@ -438,7 +439,7 @@ let etat = {f: "etat"};
 function lireAdresse(){
   let f = location.hash.replace("#","").split("/")[0];
   if (f === "armures") f = "bibliotheque";
-  etat.f = ["etat","western","musique","noms","roues","ecran","menus","paper"].includes(f) ? f : "etat";
+  etat.f = ["etat","western","carte","musique","noms","roues","ecran","menus","paper"].includes(f) ? f : "etat";
 }
 function aller(f){ history.replaceState(null, "", "#" + f); lireAdresse(); tout(); }
 
@@ -479,7 +480,7 @@ function catalogue(){
   const autres = {bibliotheque: "Bibliothèque de pièces", animations: "Animations", combat: "Test de combat", familiers: "Familiers"};
   return l.map(x => ({...x, ou: fn[x.onglet] || autres[x.onglet] || ""}));
 }
-function aRetelecharger(){ const ok = ["western","musique","noms","roues","ecran","menus","paper"]; return catalogue().filter(x => ok.includes(x.onglet)).map(x => ({...x, ancien: ancienPris(x.id)})).filter(x => x.ancien); }
+function aRetelecharger(){ const ok = ["western","carte","musique","noms","roues","ecran","menus","paper"]; return catalogue().filter(x => ok.includes(x.onglet)).map(x => ({...x, ancien: ancienPris(x.id)})).filter(x => x.ancien); }
 function marquerNouvellesVersions(){
   const l = aRetelecharger();
   const box = $("#alerteMaj");
@@ -503,10 +504,10 @@ function marquerNouvellesVersions(){
 function tout(){
   document.documentElement.dataset.f = etat.f;
   const fac = factionParId[etat.f];
-  $("#tabs").innerHTML = `<button class="tab tab-etat" role="tab" aria-selected="${etat.f==="etat"}" data-f="etat"><b>Où on en est</b><span>${(window.ETAT_W||ETAT)?`<span class="mini" style="background:#f5b301;color:#222;white-space:nowrap">${resumeEtat()}</span> `:""}Western v2</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="western"}" data-f="western"><b>Western v2</b><span>🧪 ${(window.PERSOS_LIVRES||{persos:[]}).persos.length} persos à tester, une carte chacun</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="musique"}" data-f="musique"><b>Musiques${pris["musique:v1"]?"":' <span class="mini new">nouveau</span>'}</b><span>🎵 Sons principaux des 3 maisons · validés le 15 déc.</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="noms"}" data-f="noms"><b>Lore et nouveaux noms${pris["noms:v2"]?"":' <span class="mini new">nouveau</span>'}</b><span>Maisons, races, classes · correspondances</span></button>`   + `<button class="tab" role="tab" aria-selected="${etat.f==="roues"}" data-f="roues"><b>Roues des classes${pris["roues:v1"]?"":' <span class="mini new">nouveau</span>'}</b><span>33 roues de combat · validées le 12 déc.</span></button>`   + `<button class="tab" role="tab" aria-selected="${etat.f==="ecran"}" data-f="ecran"><b>Écran de combat${pris["ecran:v2"]?"":(pris["ecran:v1"]?' <span class="mini maj">nouvelle version</span>':' <span class="mini new">nouveau</span>')}</b><span>Interface de référence v2 · validée le 12 déc.</span></button>`   + `<button class="tab" role="tab" aria-selected="${etat.f==="menus"}" data-f="menus"><b>Menus${pris["menus:v2"]?"":(pris["menus:v1"]?' <span class="mini maj">nouvelle version</span>':' <span class="mini new">nouveau</span>')}</b><span>Camp, création du perso, 45 fiches · validé le 12 déc.</span></button>`   + `<button class="tab" role="tab" aria-selected="${etat.f==="paper"}" data-f="paper"><b>Interface dans Paper${pris["ui-paper:v1"]?"":' <span class="mini new">nouveau</span>'}</b><span>Tous les écrans en calques · menus perso · chat et Ma Bande</span></button>`   ;
+  $("#tabs").innerHTML = `<button class="tab tab-etat" role="tab" aria-selected="${etat.f==="etat"}" data-f="etat"><b>Où on en est</b><span>${(window.ETAT_W||ETAT)?`<span class="mini" style="background:#f5b301;color:#222;white-space:nowrap">${resumeEtat()}</span> `:""}Western v2</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="western"}" data-f="western"><b>Western v2</b><span>🧪 ${(window.PERSOS_LIVRES||{persos:[]}).persos.length} persos à tester, une carte chacun</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="carte"}" data-f="carte"><b>Carte${pris["carte-albion:v1"]?"":' <span class="mini new">nouveau</span>'}</b><span>🗺️ ${(window.CARTE_ALBION||{items:[]}).items.length} éléments en far west · validés le 16 déc.</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="musique"}" data-f="musique"><b>Musiques${pris["musique:v1"]?"":' <span class="mini new">nouveau</span>'}</b><span>🎵 Sons principaux des 3 maisons · validés le 15 déc.</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="noms"}" data-f="noms"><b>Lore et nouveaux noms${pris["noms:v2"]?"":' <span class="mini new">nouveau</span>'}</b><span>Maisons, races, classes · correspondances</span></button>`   + `<button class="tab" role="tab" aria-selected="${etat.f==="roues"}" data-f="roues"><b>Roues des classes${pris["roues:v1"]?"":' <span class="mini new">nouveau</span>'}</b><span>33 roues de combat · validées le 12 déc.</span></button>`   + `<button class="tab" role="tab" aria-selected="${etat.f==="ecran"}" data-f="ecran"><b>Écran de combat${pris["ecran:v2"]?"":(pris["ecran:v1"]?' <span class="mini maj">nouvelle version</span>':' <span class="mini new">nouveau</span>')}</b><span>Interface de référence v2 · validée le 12 déc.</span></button>`   + `<button class="tab" role="tab" aria-selected="${etat.f==="menus"}" data-f="menus"><b>Menus${pris["menus:v2"]?"":(pris["menus:v1"]?' <span class="mini maj">nouvelle version</span>':' <span class="mini new">nouveau</span>')}</b><span>Camp, création du perso, 45 fiches · validé le 12 déc.</span></button>`   + `<button class="tab" role="tab" aria-selected="${etat.f==="paper"}" data-f="paper"><b>Interface dans Paper${pris["ui-paper:v1"]?"":' <span class="mini new">nouveau</span>'}</b><span>Tous les écrans en calques · menus perso · chat et Ma Bande</span></button>`   ;
   document.querySelectorAll(".aide, .legende, details.format").forEach(e => e.style.display = ["house","river","burned"].includes(etat.f) ? "" : "none");
   $("#tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { aller(b.dataset.f); window.scrollTo({top:0}); });
-  if (etat.f === "western") ficheWestern(); else if (etat.f === "musique") ficheMusique(); else if (etat.f === "noms") ficheNoms(); else if (etat.f === "roues") ficheRoues(); else if (etat.f === "ecran") ficheEcran(); else if (etat.f === "menus") ficheMenus(); else if (etat.f === "paper") fichePaper(); else ficheEtat();
+  if (etat.f === "western") ficheWestern(); else if (etat.f === "carte") ficheCarte(); else if (etat.f === "musique") ficheMusique(); else if (etat.f === "noms") ficheNoms(); else if (etat.f === "roues") ficheRoues(); else if (etat.f === "ecran") ficheEcran(); else if (etat.f === "menus") ficheMenus(); else if (etat.f === "paper") fichePaper(); else ficheEtat();
   $("#maj").textContent = "Mis à jour le " + D.maj + ". Ce qui est gris est mémorisé dans ton navigateur.";
   $("#drive").href = D.driveRacine;
   marquerNouvellesVersions();

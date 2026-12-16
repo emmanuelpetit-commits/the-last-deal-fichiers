@@ -415,3 +415,22 @@ function ficheEcran(){
   <section class="bloc"><h2>Garde des tanks</h2><p>Le tank touche un allié dans la liste du groupe et choisit Garder, Intercepter ou Protéger. Seul ce petit menu compte sur cette image, le reste est l'ancienne disposition.</p><img src="assets/ecran/ecran-combat-garde-tank.webp" alt="Menu de garde des tanks" style="width:100%;height:auto;border-radius:8px"></section>`;
   brancher();
 }
+
+function ficheCarte(){
+  const C = window.CARTE_ALBION || {items: []}, A = "assets/carte-albion/";
+  const CAT = [["fort","🏰 Forts"],["camp","⛺ Camps"],["village","🏘️ Villages"],["lieu","📍 Lieux"],["ruines","🏚️ Ruines"],["sommet","⛰️ Sommets"],["creux","🕳️ Creux"],["nature","🌲 Nature"],["biome","🗺️ Biomes"],["routes","🛤️ Routes"],["passages","🌉 Passages"],["objet","📦 Objets"]];
+  const carte = x => `<div class="ca"><a href="${x.img}" target="_blank" rel="noopener"><img loading="lazy" src="${x.img}" alt="${esc(x.k)}"></a><div class="ca-t"><b>${esc(x.k)}</b><p>${esc(x.t)}</p><details><summary>${x.p.length} pièces des packs</summary><ul>${x.p.map(p => `<li><code>${esc(p)}</code></li>`).join("")}</ul></details></div></div>`;
+  const grp = CAT.map(([c, n]) => { const l = C.items.filter(x => x.k.split("-")[0] === c); return l.length ? `<details class="ca-g" ${c==="fort"?"open":""}><summary><b>${n}</b> · ${l.length}</summary><div class="ca-l">${l.map(carte).join("")}</div></details>` : ""; }).join("");
+  const p = pris["carte-albion:v1"];
+  $("#fiche").innerHTML = `<div class="tete"><h1>Carte · première frontière en far west</h1>
+    <div class="tags"><span class="tag" style="background:#2e7d32;color:#fff">Validée par Emmanuel le 16 déc.</span><span class="tag">${C.items.length} éléments remplacés</span><span class="tag">Packs Synty Western + Western Frontier</span></div>
+    <p style="background:#e8f5e9;border-left:4px solid #2e7d32;padding:8px 10px;border-radius:6px;margin:8px 0">Chaque élément de la carte d'origine (fort, camp, forêt, falaise…) est remplacé par un assemblage de pièces des packs Synty que tu as déjà. Les images sont des rendus de ces assemblages. <b>Aucun fichier des packs ici</b> : tu assembles avec les noms de pièces et les positions du fichier JSON.</p></div>
+  <style>.ca-g{margin:10px 0;border:1px solid var(--bord,#ddd);border-radius:8px;padding:6px 10px}.ca-g>summary{cursor:pointer;padding:4px 0}.ca-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:8px}.ca{border:1px solid var(--bord,#ddd);border-radius:8px;overflow:hidden;background:#fff}.ca img{width:100%;display:block;aspect-ratio:3/2;object-fit:cover}.ca-t{padding:8px 10px}.ca-t p{margin:4px 0;font-size:.9em}.ca-t ul{margin:4px 0;padding-left:18px;font-size:.8em;word-break:break-all}</style>
+  <section class="bloc" style="border:3px solid #2e7d32"><h2>⬇ Les fichiers</h2>
+    <div class="acts"><a class="btn sm pri" href="${A}LIVRAISON-AYLIC-16dec.md" download data-pris="carte-albion:v1">⬇ Fiche de livraison (une fiche par élément)</a><a class="btn sm" href="${A}positions-compo.json" download data-pris="carte-albion:v1:json">⬇ Positions exactes (JSON : pièce, x, y, rotation, échelle)</a><a class="btn sm" href="https://drive.google.com/drive/folders/${window.CARTE_DRIVE||""}" target="_blank" rel="noopener">📁 Dans le Drive</a></div>
+    ${p?`<p class="etat">✓ Téléchargé le ${dateCourte(p)}</p>`:""}
+    <ul class="fn"><li>Les maisons du pack Western sont modulaires : la coque (SM_Bld_Large_01, Double_01, Single_01) seule n'a ni toit ni devanture. Pose avec elle Front, Roof, Facade, Deck et Balcony (même origine).</li><li>Le drapeau de SM_Prop_FlagPole_01 pointe une zone noire de la texture : donne-lui la couleur du camp.</li><li><b>Question d'Emmanuel</b> (forteresse de montagne) : pourra-t-on entrer dans les bâtiments ? Les bâtiments du pack sont creux avec un plancher, donc c'est possible avec des collisions et des portes ouvertes.</li><li>Pas encore faits : les 25 éléments de faune (aucun animal dans les packs).</li></ul></section>
+  <section class="bloc"><h2>Vue d'ensemble</h2><a href="${A}planche-59-remplacants.webp" target="_blank" rel="noopener"><img loading="lazy" src="${A}planche-59-remplacants.webp" style="width:100%;border-radius:8px" alt="Planche des remplaçants"></a></section>
+  <section class="bloc"><h2>Élément par élément</h2>${grp}</section>`;
+  brancher();
+}

@@ -1,0 +1,7802 @@
+{
+"mf-albion-fort-hibernia-portal-keep": {
+"texte": "Fort de garnison en rondins (palissade 5×5, tours d'angle, portail), avec le grand mât à drapeau et les chariots du convoi : c'est la porte d'entrée vers la frontière Hibernia.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": 12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": -12.5,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 12.5,
+"y": -10.0,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -12.5,
+"y": -10.0,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -5.0,
+"y": 12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -5.0,
+"y": -12.5,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 12.5,
+"y": -5.0,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -12.5,
+"y": -5.0,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 0.0,
+"y": 12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Entrance_01",
+"x": 0.0,
+"y": -12.5,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 12.5,
+"y": 0.0,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -12.5,
+"y": 0.0,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 5.0,
+"y": 12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 5.0,
+"y": -12.5,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 12.5,
+"y": 5.0,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -12.5,
+"y": 5.0,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": 12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": -12.5,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 12.5,
+"y": 10.0,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -12.5,
+"y": 10.0,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": -12.5,
+"y": -12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": -12.5,
+"y": 12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": 12.5,
+"y": -12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": 12.5,
+"y": 12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_TowerCorner_01",
+"x": 0,
+"y": 4,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_FlagPole_01",
+"x": -6,
+"y": -4,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Veh_Wagon_Travel_01",
+"x": 6,
+"y": -6,
+"r": 30,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Veh_Wagon_Jail_01",
+"x": -4,
+"y": -18,
+"r": 10,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Stairs_01",
+"x": 8,
+"y": 8,
+"r": 0,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.36,
+0.42,
+0.22,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-fort-midgard-portal-keep": {
+"texte": "Fort de garnison en rondins (palissade 5×5, tours d'angle, portail), avec le grand mât à drapeau et les chariots du convoi : c'est la porte d'entrée vers la frontière Midgard.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": 12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": -12.5,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 12.5,
+"y": -10.0,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -12.5,
+"y": -10.0,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -5.0,
+"y": 12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -5.0,
+"y": -12.5,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 12.5,
+"y": -5.0,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -12.5,
+"y": -5.0,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 0.0,
+"y": 12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Entrance_01",
+"x": 0.0,
+"y": -12.5,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 12.5,
+"y": 0.0,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -12.5,
+"y": 0.0,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 5.0,
+"y": 12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 5.0,
+"y": -12.5,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 12.5,
+"y": 5.0,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -12.5,
+"y": 5.0,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": 12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": -12.5,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 12.5,
+"y": 10.0,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -12.5,
+"y": 10.0,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": -12.5,
+"y": -12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": -12.5,
+"y": 12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": 12.5,
+"y": -12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": 12.5,
+"y": 12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_TowerCorner_01",
+"x": 0,
+"y": 4,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_FlagPole_01",
+"x": -6,
+"y": -4,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Veh_Wagon_Travel_01",
+"x": 6,
+"y": -6,
+"r": 30,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Veh_Wagon_Jail_01",
+"x": -4,
+"y": -18,
+"r": 10,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Stairs_01",
+"x": 8,
+"y": 8,
+"r": 0,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.36,
+0.42,
+0.22,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-fort-caer-benowyc": {
+"texte": "Fort de cavalerie en rondins (palissade 4×4, 4 tours de guet, portail), bâtiment principal au centre (Barn), mât à drapeau.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -7.5,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -7.5,
+"y": -10.0,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": -7.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": -7.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -2.5,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -2.5,
+"y": -10.0,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": -2.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": -2.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 2.5,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Entrance_01",
+"x": 2.5,
+"y": -10.0,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": 2.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": 2.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 7.5,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 7.5,
+"y": -10.0,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": 7.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": 7.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": -10.0,
+"y": -10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": -10.0,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": 10.0,
+"y": -10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": 10.0,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Barn_01",
+"x": 0,
+"y": 2,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_FlagPole_01",
+"x": -6,
+"y": -5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_Crate_01",
+"x": 5,
+"y": -6,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_WaterTrough_01",
+"x": 6,
+"y": -4,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Stairs_01",
+"x": 8.2,
+"y": 4,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Stairs_01",
+"x": -8.2,
+"y": 4,
+"r": 180,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.36,
+0.42,
+0.22,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-fort-caer-berkstead": {
+"texte": "Fort de cavalerie en rondins (palissade 4×4, 4 tours de guet, portail), bâtiment principal au centre (Large), mât à drapeau.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -7.5,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -7.5,
+"y": -10.0,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": -7.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": -7.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -2.5,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -2.5,
+"y": -10.0,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": -2.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": -2.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 2.5,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Entrance_01",
+"x": 2.5,
+"y": -10.0,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": 2.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": 2.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 7.5,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 7.5,
+"y": -10.0,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": 7.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": 7.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": -10.0,
+"y": -10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": -10.0,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": 10.0,
+"y": -10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": 10.0,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Large_01",
+"x": 0,
+"y": 2,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Double_Front_01",
+"x": 0,
+"y": 2,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Double_Roof_01",
+"x": 0,
+"y": 2,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Double_Facade_01",
+"x": 0,
+"y": 2,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Double_Deck_01",
+"x": 0,
+"y": 2,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Double_Balcony_01",
+"x": 0,
+"y": 2,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Double_Balcony_Stairs_01",
+"x": 0,
+"y": 2,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_FlagPole_01",
+"x": -6,
+"y": -5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_Crate_01",
+"x": 5,
+"y": -6,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_WaterTrough_01",
+"x": 6,
+"y": -4,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Stairs_01",
+"x": 8.2,
+"y": 4,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Stairs_01",
+"x": -8.2,
+"y": 4,
+"r": 180,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.55,
+0.5,
+0.28,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-fort-caer-erasleigh": {
+"texte": "Fort de cavalerie en rondins (palissade 4×4, 4 tours de guet, portail), bâtiment principal au centre (Cabin), mât à drapeau.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -7.5,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -7.5,
+"y": -10.0,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": -7.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": -7.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -2.5,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -2.5,
+"y": -10.0,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": -2.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": -2.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 2.5,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Entrance_01",
+"x": 2.5,
+"y": -10.0,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": 2.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": 2.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 7.5,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 7.5,
+"y": -10.0,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": 7.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": 7.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": -10.0,
+"y": -10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": -10.0,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": 10.0,
+"y": -10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": 10.0,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Cabin_01",
+"x": 0,
+"y": 2,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_FlagPole_01",
+"x": -6,
+"y": -5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_Crate_01",
+"x": 5,
+"y": -6,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_WaterTrough_01",
+"x": 6,
+"y": -4,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Stairs_01",
+"x": 8.2,
+"y": 4,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Stairs_01",
+"x": -8.2,
+"y": 4,
+"r": 180,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.55,
+0.5,
+0.28,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-fort-caer-boldiam": {
+"texte": "Fort de cavalerie en rondins (palissade 4×4, 4 tours de guet, portail), bâtiment principal au centre (Jail), mât à drapeau.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -7.5,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -7.5,
+"y": -10.0,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": -7.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": -7.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -2.5,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -2.5,
+"y": -10.0,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": -2.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": -2.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 2.5,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Entrance_01",
+"x": 2.5,
+"y": -10.0,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": 2.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": 2.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 7.5,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 7.5,
+"y": -10.0,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": 7.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": 7.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": -10.0,
+"y": -10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": -10.0,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": 10.0,
+"y": -10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": 10.0,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Jail_01",
+"x": 0,
+"y": 2,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_FlagPole_01",
+"x": -6,
+"y": -5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_Crate_01",
+"x": 5,
+"y": -6,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_WaterTrough_01",
+"x": 6,
+"y": -4,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Stairs_01",
+"x": 8.2,
+"y": 4,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Stairs_01",
+"x": -8.2,
+"y": 4,
+"r": 180,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.55,
+0.5,
+0.28,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-fort-caer-sursbrooke": {
+"texte": "Fort de cavalerie en rondins (palissade 4×4, 4 tours de guet, portail), bâtiment principal au centre (Barn), mât à drapeau.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -7.5,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -7.5,
+"y": -10.0,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": -7.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": -7.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -2.5,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -2.5,
+"y": -10.0,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": -2.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": -2.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 2.5,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Entrance_01",
+"x": 2.5,
+"y": -10.0,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": 2.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": 2.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 7.5,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 7.5,
+"y": -10.0,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": 7.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": 7.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": -10.0,
+"y": -10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": -10.0,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": 10.0,
+"y": -10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": 10.0,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Barn_01",
+"x": 0,
+"y": 2,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_FlagPole_01",
+"x": -6,
+"y": -5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_Crate_01",
+"x": 5,
+"y": -6,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_WaterTrough_01",
+"x": 6,
+"y": -4,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Stairs_01",
+"x": 8.2,
+"y": 4,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Stairs_01",
+"x": -8.2,
+"y": 4,
+"r": 180,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.55,
+0.5,
+0.28,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-fort-caer-hurbury": {
+"texte": "Fort de cavalerie en rondins (palissade 4×4, 4 tours de guet, portail), bâtiment principal au centre (Cabin), mât à drapeau.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -7.5,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -7.5,
+"y": -10.0,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": -7.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": -7.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -2.5,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -2.5,
+"y": -10.0,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": -2.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": -2.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 2.5,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Entrance_01",
+"x": 2.5,
+"y": -10.0,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": 2.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": 2.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 7.5,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 7.5,
+"y": -10.0,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": 7.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": 7.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": -10.0,
+"y": -10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": -10.0,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": 10.0,
+"y": -10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": 10.0,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Cabin_01",
+"x": 0,
+"y": 2,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_FlagPole_01",
+"x": -6,
+"y": -5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_Crate_01",
+"x": 5,
+"y": -6,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_WaterTrough_01",
+"x": 6,
+"y": -4,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Stairs_01",
+"x": 8.2,
+"y": 4,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Stairs_01",
+"x": -8.2,
+"y": 4,
+"r": 180,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.62,
+0.35,
+0.22,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-fort-caer-renaris": {
+"texte": "Fort de cavalerie en rondins (palissade 4×4, 4 tours de guet, portail), bâtiment principal au centre (Large), mât à drapeau.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -7.5,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -7.5,
+"y": -10.0,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": -7.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": -7.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -2.5,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -2.5,
+"y": -10.0,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": -2.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": -2.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 2.5,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Entrance_01",
+"x": 2.5,
+"y": -10.0,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": 2.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": 2.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 7.5,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 7.5,
+"y": -10.0,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": 7.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": 7.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": -10.0,
+"y": -10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": -10.0,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": 10.0,
+"y": -10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": 10.0,
+"y": 10.0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Large_01",
+"x": 0,
+"y": 2,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Double_Front_01",
+"x": 0,
+"y": 2,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Double_Roof_01",
+"x": 0,
+"y": 2,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Double_Facade_01",
+"x": 0,
+"y": 2,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Double_Deck_01",
+"x": 0,
+"y": 2,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Double_Balcony_01",
+"x": 0,
+"y": 2,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Double_Balcony_Stairs_01",
+"x": 0,
+"y": 2,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_FlagPole_01",
+"x": -6,
+"y": -5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_Crate_01",
+"x": 5,
+"y": -6,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_WaterTrough_01",
+"x": 6,
+"y": -4,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Stairs_01",
+"x": 8.2,
+"y": 4,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Stairs_01",
+"x": -8.2,
+"y": 4,
+"r": 180,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.36,
+0.42,
+0.22,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-fort-castle-excalibur": {
+"texte": "Grand fort (palissade 5×5, tours d'angle) autour d'une petite ville militaire : tour de l horloge, caserne, écurie.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": 12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": -12.5,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 12.5,
+"y": -10.0,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -12.5,
+"y": -10.0,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -5.0,
+"y": 12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -5.0,
+"y": -12.5,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 12.5,
+"y": -5.0,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -12.5,
+"y": -5.0,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 0.0,
+"y": 12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Entrance_01",
+"x": 0.0,
+"y": -12.5,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 12.5,
+"y": 0.0,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -12.5,
+"y": 0.0,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 5.0,
+"y": 12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 5.0,
+"y": -12.5,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 12.5,
+"y": 5.0,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -12.5,
+"y": 5.0,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": 12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": -12.5,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 12.5,
+"y": 10.0,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -12.5,
+"y": 10.0,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": -12.5,
+"y": -12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": -12.5,
+"y": 12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": 12.5,
+"y": -12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": 12.5,
+"y": 12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_TowerClock_01",
+"x": 0,
+"y": 4,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Barn_01",
+"x": -6,
+"y": -3,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_01",
+"x": 7,
+"y": -3,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Front_01",
+"x": 7,
+"y": -3,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Roof_01",
+"x": 7,
+"y": -3,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Facade_01",
+"x": 7,
+"y": -3,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Deck_01",
+"x": 7,
+"y": -3,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_DeckCover_01",
+"x": 7,
+"y": -3,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_FlagPole_01",
+"x": 3,
+"y": -8,
+"r": 0,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.36,
+0.42,
+0.22,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-fort-castle-myrddin": {
+"texte": "Grand fort (palissade 5×5, tours d'angle) autour d'une petite ville militaire : chapelle, caserne, écurie.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": 12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -10.0,
+"y": -12.5,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 12.5,
+"y": -10.0,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -12.5,
+"y": -10.0,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -5.0,
+"y": 12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -5.0,
+"y": -12.5,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 12.5,
+"y": -5.0,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -12.5,
+"y": -5.0,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 0.0,
+"y": 12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Entrance_01",
+"x": 0.0,
+"y": -12.5,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 12.5,
+"y": 0.0,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -12.5,
+"y": 0.0,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 5.0,
+"y": 12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 5.0,
+"y": -12.5,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 12.5,
+"y": 5.0,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -12.5,
+"y": 5.0,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": 12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.0,
+"y": -12.5,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 12.5,
+"y": 10.0,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -12.5,
+"y": 10.0,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": -12.5,
+"y": -12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": -12.5,
+"y": 12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": 12.5,
+"y": -12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": 12.5,
+"y": 12.5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Church_01",
+"x": 0,
+"y": 4,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Barn_01",
+"x": -6,
+"y": -3,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_01",
+"x": 7,
+"y": -3,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Front_01",
+"x": 7,
+"y": -3,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Roof_01",
+"x": 7,
+"y": -3,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Facade_01",
+"x": 7,
+"y": -3,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Deck_01",
+"x": 7,
+"y": -3,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_DeckCover_01",
+"x": 7,
+"y": -3,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_FlagPole_01",
+"x": 3,
+"y": -8,
+"r": 0,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.62,
+0.35,
+0.22,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-lieu-snowdonia-fortress": {
+"texte": "Ville minière fortifiée dans la montagne : tour de carrière, bâtiments de la mine, entrée de mine, saloon et maisons à étage.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Bld_Quarry_Tower_02",
+"x": -10,
+"y": 6,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Quarry_01",
+"x": -2,
+"y": 8,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Quarry_Wall_Mine_Entrance_01",
+"x": -12,
+"y": 14,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Saloon_01",
+"x": 10,
+"y": 4,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Double_01",
+"x": 2,
+"y": -6,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Front_01",
+"x": 2,
+"y": -6,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Roof_01",
+"x": 2,
+"y": -6,
+"r": 90,
+"s": 1,
+"z": 3
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Facade_01",
+"x": 2,
+"y": -6,
+"r": 90,
+"s": 1,
+"z": 3
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Deck_01",
+"x": 2,
+"y": -6,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Balcony_01",
+"x": 2,
+"y": -6,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_01",
+"x": 8,
+"y": -8,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Front_01",
+"x": 8,
+"y": -8,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Roof_01",
+"x": 8,
+"y": -8,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Facade_01",
+"x": 8,
+"y": -8,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Deck_01",
+"x": 8,
+"y": -8,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_DeckCover_01",
+"x": 8,
+"y": -8,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -6,
+"y": -12,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Entrance_01",
+"x": -1,
+"y": -12,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 4,
+"y": -12,
+"r": 180,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.62,
+0.35,
+0.22,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-lieu-castle-sauvage": {
+"texte": "Grande ville de la frontière dans la forêt : grand-rue de 60 m avec saloon, prison, église, banque et maisons à étage des deux côtés, écurie, château d'eau, le tout dans une palissade en rondins avec 4 tours et un portail.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Env_Road_Straight_01",
+"x": 0,
+"y": -26,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Road_Straight_01",
+"x": 0,
+"y": -12,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Road_Straight_01",
+"x": 0,
+"y": 2,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Road_Straight_01",
+"x": 0,
+"y": 16,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Saloon_01",
+"x": -13,
+"y": 20,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Large_01",
+"x": -10,
+"y": 4,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Double_Front_01",
+"x": -10,
+"y": 4,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Double_Roof_01",
+"x": -10,
+"y": 4,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Double_Facade_01",
+"x": -10,
+"y": 4,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Double_Deck_01",
+"x": -10,
+"y": 4,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Double_Balcony_01",
+"x": -10,
+"y": 4,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Double_Balcony_Stairs_01",
+"x": -10,
+"y": 4,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Double_01",
+"x": -10,
+"y": -6,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Front_01",
+"x": -10,
+"y": -6,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Roof_01",
+"x": -10,
+"y": -6,
+"r": 90,
+"s": 1,
+"z": 3
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Facade_01",
+"x": -10,
+"y": -6,
+"r": 90,
+"s": 1,
+"z": 3
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Deck_01",
+"x": -10,
+"y": -6,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Balcony_01",
+"x": -10,
+"y": -6,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_01",
+"x": -10,
+"y": -13,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Front_01",
+"x": -10,
+"y": -13,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Roof_01",
+"x": -10,
+"y": -13,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Facade_01",
+"x": -10,
+"y": -13,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Deck_01",
+"x": -10,
+"y": -13,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_DeckCover_01",
+"x": -10,
+"y": -13,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Church_01",
+"x": -12,
+"y": -25,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Jail_01",
+"x": 12,
+"y": 20,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Large_01",
+"x": 10,
+"y": 6,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Double_Front_01",
+"x": 10,
+"y": 6,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Double_Roof_01",
+"x": 10,
+"y": 6,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Double_Facade_01",
+"x": 10,
+"y": 6,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Double_Deck_01",
+"x": 10,
+"y": 6,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Double_Balcony_01",
+"x": 10,
+"y": 6,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Double_Balcony_Stairs_01",
+"x": 10,
+"y": 6,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Double_01",
+"x": 10,
+"y": -4,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Front_01",
+"x": 10,
+"y": -4,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Roof_01",
+"x": 10,
+"y": -4,
+"r": -90,
+"s": 1,
+"z": 3
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Facade_01",
+"x": 10,
+"y": -4,
+"r": -90,
+"s": 1,
+"z": 3
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Deck_01",
+"x": 10,
+"y": -4,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Balcony_01",
+"x": 10,
+"y": -4,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_01",
+"x": 10,
+"y": -11,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Front_01",
+"x": 10,
+"y": -11,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Roof_01",
+"x": 10,
+"y": -11,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Facade_01",
+"x": 10,
+"y": -11,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_Deck_01",
+"x": 10,
+"y": -11,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Single_DeckCover_01",
+"x": 10,
+"y": -11,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Barn_01",
+"x": 14,
+"y": -25,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Prop_Water_Tower_01",
+"x": 0,
+"y": 32,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Prop_HitchingPost_01",
+"x": -4,
+"y": 8,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Prop_HitchingPost_01",
+"x": 4,
+"y": -2,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_WaterTrough_01",
+"x": -4,
+"y": -8,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -19.5,
+"y": 36,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -19.5,
+"y": -36,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -14.5,
+"y": 36,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -14.5,
+"y": -36,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -9.5,
+"y": 36,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -9.5,
+"y": -36,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -4.5,
+"y": 36,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -4.5,
+"y": -36,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 0.5,
+"y": 36,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Entrance_01",
+"x": 0.5,
+"y": -36,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 5.5,
+"y": 36,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 5.5,
+"y": -36,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.5,
+"y": 36,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 10.5,
+"y": -36,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 15.5,
+"y": 36,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 15.5,
+"y": -36,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 22,
+"y": -33.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -22,
+"y": -33.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 22,
+"y": -28.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -22,
+"y": -28.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 22,
+"y": -23.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -22,
+"y": -23.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 22,
+"y": -18.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -22,
+"y": -18.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 22,
+"y": -13.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -22,
+"y": -13.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 22,
+"y": -8.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -22,
+"y": -8.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 22,
+"y": -3.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -22,
+"y": -3.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 22,
+"y": 1.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -22,
+"y": 1.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 22,
+"y": 6.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -22,
+"y": 6.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 22,
+"y": 11.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -22,
+"y": 11.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 22,
+"y": 16.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -22,
+"y": 16.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 22,
+"y": 21.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -22,
+"y": 21.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 22,
+"y": 26.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -22,
+"y": 26.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 22,
+"y": 31.5,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -22,
+"y": 31.5,
+"r": -90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": -22,
+"y": -36,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": -22,
+"y": 36,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": 22,
+"y": -36,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": 22,
+"y": 36,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_02",
+"x": -47.927769924878184,
+"y": 14.78862061803842,
+"r": 162.65963541584352,
+"s": 1.1420182543617035,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_02",
+"x": 19.484738564017274,
+"y": 49.11941985664963,
+"r": 226.7577792780487,
+"s": 1.117190749007981,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": 39.29826211180252,
+"y": 26.390857293354994,
+"r": 193.92966308796426,
+"s": 1.1561521968049957,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_02",
+"x": -33.56380197892328,
+"y": -37.79885758729238,
+"r": 347.31280120520404,
+"s": 1.061569013413536,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": -34.20072710514268,
+"y": -30.360597503437283,
+"r": 299.4125851259921,
+"s": 0.8252659680233929,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": 52.33415555988183,
+"y": 11.923289592112315,
+"r": 280.1190263555676,
+"s": 0.9305173410193059,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": -38.817456154115014,
+"y": -24.95781229303352,
+"r": 230.50501485090376,
+"s": 0.9999092608827167,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_02",
+"x": -25.636819083062882,
+"y": -41.794210816616,
+"r": 146.4403456386643,
+"s": 1.0205070942511905,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_02",
+"x": 40.837508317901204,
+"y": -18.699640147211003,
+"r": 113.49979812559796,
+"s": 0.8918663606431623,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": -10.870339368588317,
+"y": 43.43280743530713,
+"r": 144.14392977065677,
+"s": 1.1386334487524714,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": -41.24848617367863,
+"y": 35.67921924075851,
+"r": 76.86060425265332,
+"s": 1.1708168593355177,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_02",
+"x": 45.55267899850485,
+"y": 15.5389674850977,
+"r": 151.12490435163528,
+"s": 1.0264966983480899,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_02",
+"x": 16.355932083038827,
+"y": 48.75357781787273,
+"r": 31.371911406781248,
+"s": 0.9330342501853391,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": 51.008743629725934,
+"y": -11.72266907494863,
+"r": 48.45472878738984,
+"s": 1.0828064116866776,
+"z": 0
+}
+],
+"sol": [
+0.36,
+0.42,
+0.22,
+1
+],
+"zoom": 0.9
+},
+"mf-albion-objet-albion-banner": {
+"texte": "Mât à drapeau de la cavalerie (le drapeau prend la couleur du camp).",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Prop_FlagPole_01",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.36,
+0.42,
+0.22,
+1
+],
+"zoom": 1.3
+},
+"mf-albion-objet-forge": {
+"texte": "Forge de maréchal-ferrant : abri, cheminée, bois, abreuvoir, roue de chariot à réparer.",
+"pieces": [
+{
+"pk": "w",
+"n": "SM_Bld_Shed_01",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Quarry_Chimney_01",
+"x": 3,
+"y": 2,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_WoodPile_01",
+"x": -4,
+"y": -1,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_WaterTrough_01",
+"x": 2,
+"y": -4,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_WagonWheel_01",
+"x": -2,
+"y": -4,
+"r": 30,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.62,
+0.47,
+0.3,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-objet-lathe": {
+"texte": "Atelier du charpentier : tas de planches, rondins, tas de bois, table de travail.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Prop_Quarry_Planks_01",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_LogPile_01",
+"x": 4,
+"y": 1,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_Shifting_Table_01",
+"x": -3,
+"y": 1,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_WoodPile_02",
+"x": 1,
+"y": -3,
+"r": 0,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.62,
+0.47,
+0.3,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-routes": {
+"texte": "Piste de terre des diligences, avec panneau indicateur et barre d'attache pour les chevaux.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Env_Road_Straight_01",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Road_Straight_01",
+"x": 14.5,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Road_Round_01",
+"x": -14,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Prop_RoadSign_01",
+"x": 4,
+"y": 4,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Prop_HitchingPost_01",
+"x": -4,
+"y": 4,
+"r": 0,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.55,
+0.5,
+0.28,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-passages": {
+"texte": "Passage entre deux zones : portail de ranch en bois sur la piste, et pont de rondins quand il y a une rivière.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Prop_Entrance_01",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Road_Straight_01",
+"x": 0,
+"y": -6,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Bridge_01",
+"x": 14,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Fence_01",
+"x": -5,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Fence_01",
+"x": 5,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.55,
+0.5,
+0.28,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-camp-arawnite-snowdonia": {
+"texte": "Camp de chasseurs de têtes hors-la-loi : tentes, feu, barricade de bois, piques et caisses de butin.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Prop_Campfire_01",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Tent_01",
+"x": -5,
+"y": 3,
+"r": 20,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Tent_02",
+"x": 4,
+"y": 4,
+"r": -30,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_Barricade_Wood_01",
+"x": 0,
+"y": -5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_Pike_01",
+"x": -4,
+"y": -4,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_SkullPole_01",
+"x": 5,
+"y": -3,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_Crate_02",
+"x": 6,
+"y": 1,
+"r": 0,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.62,
+0.35,
+0.22,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-camp-tylwyth-snowdonia": {
+"texte": "Camp de trappeurs : tente, séchoir à peaux, tapis de fourrure, canoë, feu de camp.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Prop_Campfire_01",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Tent_02",
+"x": -4,
+"y": 3,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_SkinRack_01",
+"x": 3,
+"y": 3,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_Fur_Rug_01",
+"x": 2,
+"y": -2,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_Canoe_01",
+"x": -4,
+"y": -4,
+"r": 30,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_LogSeat_01",
+"x": 1,
+"y": 1.8,
+"r": 0,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.62,
+0.35,
+0.22,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-village-villager-pennine-mountains": {
+"texte": "Hameau en adobe : maisons mexicaines, murets, puits, pots de fleurs.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Bld_Mexican_02",
+"x": -5,
+"y": 3,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Mexican_03",
+"x": 5,
+"y": 4,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Mexican_04",
+"x": 4,
+"y": -4,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Well_01",
+"x": -2,
+"y": -4,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Mexican_Wall_Small_01",
+"x": -6,
+"y": -6,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_PlantPot_01",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.55,
+0.5,
+0.28,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-camp-waylayer-hadrians-wall": {
+"texte": "Camp de bandits de grand chemin : diligence pillée, tentes, barricade de sacs de sable, caisses de dynamite.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Prop_Campfire_01",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_Wagon_Destroyed_01",
+"x": -5,
+"y": -3,
+"r": 30,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Tent_01",
+"x": 4,
+"y": 4,
+"r": -20,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_Barricade_Sand_01",
+"x": 0,
+"y": -6,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_Tnt_Barrel_01",
+"x": 5,
+"y": -2,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_Tnt_Box",
+"x": 6,
+"y": -1,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_Weapon_Rack_01",
+"x": -4,
+"y": 4,
+"r": 0,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.55,
+0.5,
+0.28,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-ruines-legionnaire-hadrians-wall": {
+"texte": "Ruines d'une vieille mission : murets d'adobe écroulés, chariot cassé, tonneaux brisés, crâne de vache, arbres morts.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Bld_Mexican_Wall_Small_01",
+"x": -3,
+"y": 2,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Mexican_Wall_Small_End_01",
+"x": 2,
+"y": 3,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Mexican_Wall_End_01",
+"x": 4,
+"y": -2,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_Wagon_Destroyed_01",
+"x": -4,
+"y": -4,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Prop_Barrel_Broken_01",
+"x": 1,
+"y": -1,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Prop_Cow_Skull_01",
+"x": 3,
+"y": -4,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Dead_01",
+"x": -6,
+"y": 5,
+"r": 0,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.55,
+0.5,
+0.28,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-camp-goblin-snowdonia": {
+"texte": "Camp de chercheurs d'or : entrée de mine, rails, table de tamisage, batée, tente, lanterne.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Env_Mine_Entrance_01",
+"x": 0,
+"y": 5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Mine_Track_Straight_01",
+"x": 0,
+"y": 1,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_Shifting_Table_01",
+"x": 4,
+"y": -1,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_GoldPan_01",
+"x": 3,
+"y": -3,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Tent_02",
+"x": -5,
+"y": -1,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_Lantern_01",
+"x": 2,
+"y": 3,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_RockTall_01",
+"x": -8,
+"y": 9,
+"r": 0,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.62,
+0.35,
+0.22,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-camp-forester-forest-sauvage": {
+"texte": "Camp de chasseurs en forêt : tente, séchoir à peaux, siège en rondin, feu, sapins autour.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Prop_Campfire_01",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Tent_02",
+"x": -4,
+"y": 3,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_SkinRack_01",
+"x": 3,
+"y": 3,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_LogSeat_01",
+"x": 2,
+"y": -1,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_Quiver_01",
+"x": -2,
+"y": -2,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": -5.316190426617533,
+"y": 6.298481919444413,
+"r": 251.63799614264565,
+"s": 0.8976386042888612,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_02",
+"x": -8.593042649024017,
+"y": -4.338105287939675,
+"r": 262.60030419811835,
+"s": 0.9151751059560747,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_02",
+"x": 7.531346043104548,
+"y": -0.944414875324701,
+"r": 59.38635731168636,
+"s": 0.9368223224639431,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Birch_01",
+"x": 8.31890991442755,
+"y": -3.7094959500208353,
+"r": 27.94337358508639,
+"s": 1.02323030106135,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_02",
+"x": 2.6956472713543724,
+"y": -10.759218121139005,
+"r": 250.30633185851735,
+"s": 1.0377479508420073,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": -8.136447782219442,
+"y": -4.464938217490926,
+"r": 340.08519423885747,
+"s": 0.9896393349678578,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Birch_01",
+"x": -3.751910620895652,
+"y": -6.265943353617246,
+"r": 111.45865554337492,
+"s": 1.0311784922870872,
+"z": 0
+}
+],
+"sol": [
+0.36,
+0.42,
+0.22,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-village-ellyll-guard-snowdonia": {
+"texte": "Village de tipis (The River) : trois tipis, mât totem, feu, peaux.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Prop_Campfire_01",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Teepee_01",
+"x": -6,
+"y": 3,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Teepee_02",
+"x": 5,
+"y": 4,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Teepee_03",
+"x": 0,
+"y": -7,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_TotemPole_01",
+"x": -2,
+"y": 2,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_SkinRack_01",
+"x": 6,
+"y": -3,
+"r": 0,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.62,
+0.35,
+0.22,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-camp-knifeman-snowdonia": {
+"texte": "Repaire de hors-la-loi : tente, râtelier d'armes, sacs de sable, feu, tonneaux.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Prop_Campfire_01",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Tent_01",
+"x": -4,
+"y": 3,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_Weapon_Rack_01",
+"x": 3,
+"y": 3,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_Barricade_Sand_01",
+"x": 0,
+"y": -5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_Barrel_Dirt_01",
+"x": 4,
+"y": -1,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_Alcohol_Barrel_01",
+"x": 5,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.62,
+0.35,
+0.22,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-camp-tylwyth-pennine-mountains": {
+"texte": "Camp de trappeurs de montagne : tente, peaux, tas de bois, feu, rochers.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Prop_Campfire_01",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Tent_02",
+"x": -4,
+"y": 3,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_SkinRack_01",
+"x": 3,
+"y": 3,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_WoodPile_01",
+"x": 3,
+"y": -2,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_ChestFur_01",
+"x": -2,
+"y": -2,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_RockFlat_03",
+"x": -8,
+"y": -3,
+"r": 0,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.55,
+0.5,
+0.28,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-camp-templar-hadrians-wall": {
+"texte": "Petite mission : chapelle en bois, cimetière, clôture, puits.",
+"pieces": [
+{
+"pk": "w",
+"n": "SM_Bld_Church_01",
+"x": 0,
+"y": 3,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Grave_01",
+"x": 6,
+"y": -2,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Prop_Grave_06",
+"x": 7,
+"y": 1,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Prop_Church_Cross_01",
+"x": 5,
+"y": -5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Fence_01",
+"x": -4,
+"y": -5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Fence_02",
+"x": -1,
+"y": -5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Well_01",
+"x": -5,
+"y": -1,
+"r": 0,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.55,
+0.5,
+0.28,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-ruines-legionnaire-forest-sauvage": {
+"texte": "Cimetière abandonné dans la forêt : tombes, cercueil, tas d'os, arbre mort couché.",
+"pieces": [
+{
+"pk": "w",
+"n": "SM_Env_Grave_01",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Prop_Grave_06",
+"x": 2,
+"y": 1,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Prop_Coffin_01",
+"x": -2,
+"y": -1,
+"r": 30,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_BonePile_Small_01",
+"x": 1,
+"y": -2,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_TreeDead_Fallen_01",
+"x": -4,
+"y": 3,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_Dead_01",
+"x": 4,
+"y": 4,
+"r": 0,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.36,
+0.42,
+0.22,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-village-ellyll-guard-pennine-mountains": {
+"texte": "Poste fortifié en adobe : mur d'enceinte mexicain avec porche, deux maisons, pots.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Bld_Mexican_Wall_Small_Entrance_01",
+"x": 0,
+"y": -6,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Mexican_Wall_01",
+"x": -6.6,
+"y": 0,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Mexican_Wall_01",
+"x": 6.6,
+"y": 0,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Mexican_04",
+"x": -2,
+"y": 3,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Mexican_03",
+"x": 4,
+"y": 3,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_PlantPot_02",
+"x": 0,
+"y": -2,
+"r": 0,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.55,
+0.5,
+0.28,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-nature-collines-pennine-mountains": {
+"texte": "Collines herbeuses de haute prairie (buttes douces), touffes d'herbe sèche.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Env_Mound_Hill_01",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_ShrubGrass_02",
+"x": -3.3597998019325077,
+"y": -7.284006450037994,
+"r": 319.334505205713,
+"s": 0.9388021022753803,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_ShrubGrass_01",
+"x": 5.958181593212778,
+"y": -2.332167586132102,
+"r": 177.72947804051333,
+"s": 0.8872831099278718,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_ShrubGrass_02",
+"x": -3.096398901450271,
+"y": 12.924812937483114,
+"r": 140.74189312796176,
+"s": 1.1485687896505197,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_ShrubGrass_02",
+"x": 7.071051115723508,
+"y": 3.9209050203273983,
+"r": 318.01817751894447,
+"s": 1.1277119351342966,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_ShrubGrass_02",
+"x": 3.2895573452711804,
+"y": -3.7808382882172005,
+"r": 355.128149160427,
+"s": 1.0730892237549807,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_ShrubGrass_01",
+"x": -3.035463249942912,
+"y": 2.8350926987387415,
+"r": 63.438382256533316,
+"s": 0.8927827467278143,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_ShrubGrass_01",
+"x": 0.9126887145110126,
+"y": 8.681485279151874,
+"r": 94.58878294747366,
+"s": 0.8016374413540256,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_ShrubGrass_02",
+"x": -5.802854536885703,
+"y": 3.2409406626307704,
+"r": 343.1152531890343,
+"s": 1.076197462854391,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_ShrubGrass_01",
+"x": -11.064153380089747,
+"y": -1.0792824086455222,
+"r": 164.39173999303492,
+"s": 1.1483918004631086,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_ShrubGrass_02",
+"x": 11.694178695107333,
+"y": -3.6492881961950587,
+"r": 143.30506700003428,
+"s": 0.9576480063901457,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_ShrubGrass_01",
+"x": -7.159372218974406,
+"y": 0.8355732993998144,
+"r": 24.245141703488944,
+"s": 0.8835052741784658,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_ShrubGrass_01",
+"x": 3.204804044592133,
+"y": 5.2149259465739215,
+"r": 36.85665518107995,
+"s": 1.0267134432532339,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_ShrubGrass_01",
+"x": -16.631339201672212,
+"y": -3.8938117814595303,
+"r": 25.313607415256296,
+"s": 0.8831810731115013,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_ShrubGrass_02",
+"x": -8.136287146360404,
+"y": 8.012671077280814,
+"r": 216.82050802632298,
+"s": 0.9896605852927036,
+"z": 0
+}
+],
+"sol": [
+0.55,
+0.5,
+0.28,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-nature-collines-snowdonia": {
+"texte": "Collines rouges du désert, plateaux arrondis et cactus.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Env_Mound_Large_03",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Mound_Flattop_02",
+"x": 18,
+"y": 10,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Cactus_02",
+"x": 5.846309432569389,
+"y": 5.177116587715798,
+"r": 172.94223766163347,
+"s": 0.9247409256872078,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Cactus_02",
+"x": 7.404379463441565,
+"y": 9.43662955886237,
+"r": 172.30389966359684,
+"s": 1.0768227075381236,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Cactus_02",
+"x": -3.266194405627534,
+"y": -0.336084873772725,
+"r": 52.77691400367265,
+"s": 1.0172689703528457,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Cactus_Large_01",
+"x": 8.328077444950067,
+"y": 1.4287823356290679,
+"r": 250.63084292680867,
+"s": 0.9044460788917448,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Cactus_Large_01",
+"x": -1.7886454092357766,
+"y": 1.9859320666051505,
+"r": 191.73326309743643,
+"s": 1.111621956535271,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Cactus_Large_01",
+"x": -1.7124407235221328,
+"y": 3.1309629958263683,
+"r": 290.1882905228403,
+"s": 1.1273331773301494,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Cactus_02",
+"x": -0.231178459185153,
+"y": -3.620458587388243,
+"r": 128.00251560778494,
+"s": 0.8115920602965462,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Cactus_02",
+"x": 4.402001509611668,
+"y": 0.780711867615646,
+"r": 69.71218056461137,
+"s": 1.0420556126729104,
+"z": 0
+}
+],
+"sol": [
+0.62,
+0.35,
+0.22,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-nature-eau-forest-sauvage": {
+"texte": "Rivière de la forêt : lit de rivière, roseaux, bouleaux sur les berges.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Env_River_Straight_04",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Reeds_02",
+"x": -4.514124736916694,
+"y": 6.7082437271058275,
+"r": 343.80022727567996,
+"s": 0.9458543541447464,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Reeds_01",
+"x": 0.4186831530835282,
+"y": 2.2294858886834827,
+"r": 121.58549274187095,
+"s": 0.9930613208534311,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Reeds_01",
+"x": 6.07632566481167,
+"y": -0.5659109543436999,
+"r": 172.61043345415376,
+"s": 1.0611912171364035,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Reeds_01",
+"x": 0.2600548941075093,
+"y": -0.8069142634335202,
+"r": 327.51976951862025,
+"s": 1.112921153639236,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Reeds_01",
+"x": 0.0035543104677589806,
+"y": -4.780326124573968,
+"r": 156.2130272693094,
+"s": 1.054336888589016,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Reeds_02",
+"x": 8.090675980080155,
+"y": 4.905491643920023,
+"r": 166.73779446258584,
+"s": 1.0973410843217284,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Reeds_01",
+"x": 1.3677636082388387,
+"y": 0.8079277123162367,
+"r": 9.917586255179703,
+"s": 1.0363249209667804,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Reeds_02",
+"x": -6.403673210591492,
+"y": 1.4170271505071763,
+"r": 236.61658538496718,
+"s": 0.9401630048630012,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Reeds_01",
+"x": -1.2491341196465577,
+"y": -0.39413309916597944,
+"r": 287.7685242110525,
+"s": 1.090548022537454,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Reeds_01",
+"x": 5.98599114937461,
+"y": 4.510251613041361,
+"r": 156.17139723269483,
+"s": 1.1486971711957616,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Birch_02",
+"x": 6.664045646376064,
+"y": -12.85233852479154,
+"r": 76.60072524449224,
+"s": 1.0004647679344993,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Birch_02",
+"x": 1.309750104736352,
+"y": -15.225695094691229,
+"r": 300.310198718209,
+"s": 0.8243618098199876,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Birch_02",
+"x": -1.222912696813309,
+"y": -19.24511272947781,
+"r": 297.7702856837182,
+"s": 1.1512675121475724,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Birch_01",
+"x": 9.57766296426133,
+"y": 10.297196422841887,
+"r": 314.2100155237687,
+"s": 1.1106024628374216,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Birch_01",
+"x": -14.309733172925855,
+"y": -11.618098621684641,
+"r": 62.0448163968416,
+"s": 0.9893971729847826,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Birch_02",
+"x": -2.6249884611267587,
+"y": -16.690164476288402,
+"r": 245.63929130588124,
+"s": 1.0122905419929082,
+"z": 0
+}
+],
+"sol": [
+0.36,
+0.42,
+0.22,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-nature-falaises-forest-sauvage": {
+"texte": "Falaise de grès avec quelques sapins au pied.",
+"pieces": [
+{
+"pk": "w",
+"n": "SM_Env_Cliff_Straight_01",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Cliff_Curve_01",
+"x": 12,
+"y": 3,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": -7.717862601816768,
+"y": -7.146604148223277,
+"r": 89.4579555755124,
+"s": 0.9107668281859126,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": 0.707109922653286,
+"y": -13.027658033662842,
+"r": 273.597531332406,
+"s": 1.164995214531925,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": -5.739797594190147,
+"y": -5.861363872071955,
+"r": 249.3831609173625,
+"s": 0.9809383169059639,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": -4.676297720178394,
+"y": -8.992024076331619,
+"r": 251.7184375849029,
+"s": 1.1506141927122373,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": 2.4263330986230383,
+"y": -8.922888731676192,
+"r": 302.39992202155406,
+"s": 0.8548537743587407,
+"z": 0
+}
+],
+"sol": [
+0.36,
+0.42,
+0.22,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-nature-falaises-pennine-mountains": {
+"texte": "Falaises rocheuses et piliers de pierre, grands rochers au pied.",
+"pieces": [
+{
+"pk": "w",
+"n": "SM_Env_Cliff_Straight_02",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Cliff_Pillar_01",
+"x": 12,
+"y": -3,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_RockTall_02",
+"x": -4,
+"y": -10,
+"r": 0,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.55,
+0.5,
+0.28,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-nature-foret-forest-sauvage": {
+"texte": "Forêt du Nord : bosquets de sapins, grands pins, bouleaux, buissons.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Clump_01",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Clump_02",
+"x": 9,
+"y": 4,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": 5.1071376481901956,
+"y": 4.894594616647328,
+"r": 241.61596094541213,
+"s": 0.9713354708943389,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": 1.125488946131075,
+"y": 4.711928773686089,
+"r": 322.9295158363561,
+"s": 0.8617786495074768,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_02",
+"x": -2.233258309745942,
+"y": -10.325350152911515,
+"r": 91.11882148548824,
+"s": 0.8549018411861204,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": -11.702058641598871,
+"y": 2.406359310250391,
+"r": 143.3724748982179,
+"s": 0.994904309996352,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_02",
+"x": 13.291997078514015,
+"y": -0.8494882982842106,
+"r": 254.2764788519431,
+"s": 1.197629044996515,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Birch_01",
+"x": -5.546097295796299,
+"y": 3.830680731965956,
+"r": 114.66920460156983,
+"s": 1.0888603340564742,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Bush_01",
+"x": 8.798469483547404,
+"y": 1.0824435707145723,
+"r": 253.13449506841238,
+"s": 0.9537378231629666,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": -4.698982317862859,
+"y": -0.5163399070814563,
+"r": 40.62598492674504,
+"s": 1.1674192601095528,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": 1.884378788399619,
+"y": 13.895083268554362,
+"r": 95.60313804366712,
+"s": 0.8158352759656271,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_02",
+"x": 0.7834192426578654,
+"y": -4.2556284795957895,
+"r": 295.1198166013621,
+"s": 1.139835130904358,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Bush_01",
+"x": -6.79067495958727,
+"y": -13.527231271478747,
+"r": 53.77246106546816,
+"s": 1.1676686034047086,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": -10.122707866286365,
+"y": -4.80837216811537,
+"r": 100.46242848567321,
+"s": 1.1198350211626458,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Birch_01",
+"x": 5.825889748313434,
+"y": 13.08633352133624,
+"r": 337.8058952544586,
+"s": 1.053775802518624,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_02",
+"x": 0.42687486018139864,
+"y": -1.2700619642287856,
+"r": 23.984112554806124,
+"s": 1.1451099876215385,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Bush_01",
+"x": -5.19901305512704,
+"y": 1.5544738111857774,
+"r": 333.6009422656418,
+"s": 0.9071438986709817,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_02",
+"x": 5.801182303063493,
+"y": 6.117350885206458,
+"r": 337.7253299907038,
+"s": 1.1876851265473636,
+"z": 0
+}
+],
+"sol": [
+0.36,
+0.42,
+0.22,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-nature-foret-pennine-mountains": {
+"texte": "Pins de montagne clairsemés, pins morts, rochers plats.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_02",
+"x": -0.16221048013485975,
+"y": 2.167690897025948,
+"r": 226.32159493716017,
+"s": 1.0124343358263321,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_Dead_01",
+"x": 1.4641615262066132,
+"y": 5.143921520939316,
+"r": 64.04395831665433,
+"s": 0.9388004088511436,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": 2.985836586299271,
+"y": 0.34222700799143463,
+"r": 6.63620281151633,
+"s": 1.002261592599896,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": 6.1120797685127854,
+"y": -0.8494040636489437,
+"r": 336.47142232164737,
+"s": 0.8425125380108366,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_02",
+"x": 2.175543460629572,
+"y": -4.707755909682678,
+"r": 196.52625069365658,
+"s": 1.155490387657541,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": 3.629204624904851,
+"y": -0.685603555525642,
+"r": 353.678594549327,
+"s": 0.9370818501669897,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_Dead_01",
+"x": 4.1908178739622945,
+"y": -7.372882732492721,
+"r": 50.298772049629484,
+"s": 1.1957752267943387,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": 9.978641565247743,
+"y": -1.142732431669968,
+"r": 25.46021361024222,
+"s": 1.096355679273171,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": -0.06874531834977365,
+"y": 1.957751639065255,
+"r": 239.48196487767123,
+"s": 0.9523527141527468,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_Dead_01",
+"x": -11.643078824732985,
+"y": -0.43386622271761455,
+"r": 87.19665623729516,
+"s": 0.9172233970321342,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_RockFlat_03",
+"x": -1.8293377211989263,
+"y": 0.47656878695120936,
+"r": 1.3041765598021682,
+"s": 0.9456565408759907,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_RockFlat_03",
+"x": -5.623173347419096,
+"y": 10.395535649817756,
+"r": 88.00073781908168,
+"s": 1.1862667080235139,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_RockFlat_02",
+"x": -1.5636716737575562,
+"y": 3.983068143831551,
+"r": 120.71980221111758,
+"s": 0.8335562243301977,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_RockFlat_02",
+"x": -1.422630374056199,
+"y": 7.74260183894618,
+"r": 181.70483022515256,
+"s": 0.8019802126015774,
+"z": 0
+}
+],
+"sol": [
+0.55,
+0.5,
+0.28,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-nature-foret-snowdonia": {
+"texte": "Bosquet de bouleaux et quelques pins au creux d'un canyon.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Env_Birch_Clump_01",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Birch_03",
+"x": -0.07177790792043008,
+"y": 0.8045852340555766,
+"r": 211.24826353043395,
+"s": 0.9575914562418882,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Birch_02",
+"x": -1.7389184907928896,
+"y": 5.393642453840066,
+"r": 210.80998230538802,
+"s": 1.011675819317244,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_02",
+"x": 0.019279272427030224,
+"y": -5.91786165578835,
+"r": 282.25479808801896,
+"s": 1.0386237245485677,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Birch_03",
+"x": 0.5815345370352772,
+"y": -6.459973039373329,
+"r": 53.806733655211076,
+"s": 1.0896623093447302,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_02",
+"x": -0.2450474677279514,
+"y": -0.30864334775213775,
+"r": 321.099248116264,
+"s": 1.0509328497327706,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Birch_02",
+"x": -0.7413874421144263,
+"y": -7.27227678179244,
+"r": 327.5595550876306,
+"s": 1.101146863413963,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Birch_02",
+"x": -6.6496280339355796,
+"y": -3.050979564881834,
+"r": 297.50728374071286,
+"s": 1.0336246067224955,
+"z": 0
+}
+],
+"sol": [
+0.62,
+0.35,
+0.22,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-nature-marais-snowdonia": {
+"texte": "Marais : eau stagnante, roseaux, arbres morts, souches.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Env_River_Corner_L_02",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Reeds_01",
+"x": 4.803887750990862,
+"y": -3.833626927125697,
+"r": 30.633013033999404,
+"s": 0.8167448405417598,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Reeds_03",
+"x": -5.624843742742858,
+"y": -6.552517935008919,
+"r": 300.8956319279896,
+"s": 1.0234108985983739,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Reeds_01",
+"x": -3.9158644076964895,
+"y": -4.053508572558226,
+"r": 176.14595334951161,
+"s": 0.8013257308511392,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Reeds_01",
+"x": 1.9872186569394805,
+"y": -6.434512274902366,
+"r": 237.34781614956597,
+"s": 0.8264201424888609,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Reeds_01",
+"x": -0.1885069056251357,
+"y": -2.2619002870977947,
+"r": 304.60810643137216,
+"s": 0.8939142487327308,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Reeds_03",
+"x": 0.08373244994549586,
+"y": -2.0749363515876045,
+"r": 177.82156038575803,
+"s": 0.953024190892994,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Reeds_01",
+"x": -6.0997624187380275,
+"y": 0.8097027929327245,
+"r": 222.1106456801699,
+"s": 1.0571051901527944,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Reeds_03",
+"x": 1.17272173513107,
+"y": 0.6206368125440602,
+"r": 234.55237021713114,
+"s": 1.0771547296774897,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Reeds_03",
+"x": -0.869597056261711,
+"y": -0.82832824846973,
+"r": 21.83796506291104,
+"s": 0.9075091063156993,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Reeds_03",
+"x": -2.9329584510522286,
+"y": -5.496044039819746,
+"r": 104.70833223457285,
+"s": 1.0066142776177631,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Reeds_01",
+"x": -4.093945513572111,
+"y": 0.9245857911303109,
+"r": 357.58814663975426,
+"s": 1.0196306025959552,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Reeds_03",
+"x": -0.2919477954439252,
+"y": 0.7154116145954571,
+"r": 6.301604093998616,
+"s": 0.9835883291854388,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Dead_01",
+"x": -6,
+"y": 5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_TreeDead_Fallen_01",
+"x": 5,
+"y": -5,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_TreeStump_01",
+"x": 3,
+"y": 4,
+"r": 0,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.33,
+0.3,
+0.2,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-nature-rochers-pennine-mountains": {
+"texte": "Gros rochers dressés et pierres plates.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Env_RockTall_01",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_RockFlat_05",
+"x": 9,
+"y": -3,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_RockFlat_02",
+"x": -6,
+"y": -4,
+"r": 0,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.55,
+0.5,
+0.28,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-nature-rochers-snowdonia": {
+"texte": "Rochers ronds du désert et éboulis.",
+"pieces": [
+{
+"pk": "w",
+"n": "SM_Env_Rock_Round_01",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 3,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Rocks_01",
+"x": 5,
+"y": 2,
+"r": 0,
+"s": 2,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Rock_02",
+"x": -4,
+"y": -2,
+"r": 0,
+"s": 3,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Rock_Round_03",
+"x": 2,
+"y": -5,
+"r": 40,
+"s": 2.5,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Rocks_02",
+"x": -3,
+"y": 4,
+"r": 0,
+"s": 2,
+"z": 0
+}
+],
+"sol": [
+0.62,
+0.35,
+0.22,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-nature-terre-pennine-mountains": {
+"texte": "Terre battue et poussière : tas de poussière, herbe sèche, virevoltants.",
+"pieces": [
+{
+"pk": "w",
+"n": "SM_Env_DustPile_Large_01",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_DustPile_Small_01",
+"x": 5,
+"y": 3,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Grass_Desert_01",
+"x": 3.292033112296173,
+"y": -7.010382839050427,
+"r": 357.82810611066674,
+"s": 0.9547393387849248,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Grass_Desert_01",
+"x": 6.443691544629865,
+"y": -3.727770075040657,
+"r": 209.33005237958665,
+"s": 0.8566962711438125,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Grass_Desert_01",
+"x": -7.535065232948407,
+"y": -1.1473872392200333,
+"r": 217.2116665190318,
+"s": 1.0526672795675527,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Grass_Desert_01",
+"x": -0.16645885078377012,
+"y": 0.885917827800993,
+"r": 83.29809709816917,
+"s": 1.1590822782401597,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Grass_Desert_01",
+"x": -0.19792085918173943,
+"y": 0.017296774855998738,
+"r": 341.9854460433915,
+"s": 1.0726352466665514,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Grass_Desert_01",
+"x": -4.81986379642352,
+"y": 3.2575725479153848,
+"r": 123.82565271406034,
+"s": 0.9264312181499879,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Grass_Desert_01",
+"x": 0.007479869638412309,
+"y": -0.011752695566517144,
+"r": 302.07988607416627,
+"s": 0.848016539036873,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Grass_Desert_01",
+"x": 5.104596812877297,
+"y": -2.5457529578487357,
+"r": 91.1563978642219,
+"s": 0.8259909403112513,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Prop_Tumbleweed_01",
+"x": -3,
+"y": -3,
+"r": 0,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.55,
+0.5,
+0.28,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-sommet-01": {
+"texte": "Grande mesa de roche rouge à la place du sommet de montagne.",
+"pieces": [
+{
+"pk": "w",
+"n": "SM_Env_Butte_01",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_DustPile_Large_01",
+"x": 14,
+"y": -6,
+"r": 0,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.62,
+0.35,
+0.22,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-sommet-02": {
+"texte": "Butte haute et étroite à la place du sommet de montagne.",
+"pieces": [
+{
+"pk": "w",
+"n": "SM_Env_Butte_02",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Rocks_02",
+"x": 8,
+"y": -4,
+"r": 0,
+"s": 2,
+"z": 0
+}
+],
+"sol": [
+0.55,
+0.5,
+0.28,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-sommet-03": {
+"texte": "Groupe de trois aiguilles de roche à la place du sommet de montagne.",
+"pieces": [
+{
+"pk": "w",
+"n": "SM_Env_Butte_03",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Butte_04",
+"x": 7,
+"y": 3,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Butte_04",
+"x": -5,
+"y": 6,
+"r": 60,
+"s": 0.8,
+"z": 0
+}
+],
+"sol": [
+0.55,
+0.5,
+0.28,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-sommet-04": {
+"texte": "Plateau rocheux surmonté d'une aiguille à la place du sommet de montagne.",
+"pieces": [
+{
+"pk": "w",
+"n": "SM_Env_Butte_Base_03",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Butte_04",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 8.2
+}
+],
+"sol": [
+0.55,
+0.5,
+0.28,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-sommet-05": {
+"texte": "Piliers de roche rouge à la place du sommet de montagne.",
+"pieces": [
+{
+"pk": "w",
+"n": "SM_Env_Cliff_Pillar_01",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Cliff_Pillar_02",
+"x": 10,
+"y": 4,
+"r": 0,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.62,
+0.35,
+0.22,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-sommet-06": {
+"texte": "Plateau à sommet plat (table) à la place du sommet de montagne.",
+"pieces": [
+{
+"pk": "w",
+"n": "SM_Env_Cliff_Cap_01",
+"x": 0,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.55,
+0.5,
+0.28,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-creux-01": {
+"texte": "Vallée en canyon boisé avec rivière : deux falaises face à face, le fond plat entre les deux.",
+"pieces": [
+{
+"pk": "w",
+"n": "SM_Env_Cliff_Straight_01",
+"x": 0,
+"y": -13,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Cliff_Straight_01",
+"x": 0,
+"y": 13,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_River_Straight_04",
+"x": 0,
+"y": 0,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": -3.3542285304905075,
+"y": 2.769554088559432,
+"r": 129.85535661242585,
+"s": 0.9712211005558264,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": -0.03797432388363137,
+"y": 0.23833417678062643,
+"r": 18.582306060816002,
+"s": 1.064791271941731,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Birch_01",
+"x": -0.49258802838394383,
+"y": -0.5583407349059318,
+"r": 157.04666781385743,
+"s": 0.9262405490572722,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Birch_01",
+"x": 0.5692705902952936,
+"y": -3.884218903011565,
+"r": 318.3359599891608,
+"s": 1.124784906988309,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": -3.1080113287443516,
+"y": -3.346467620481656,
+"r": 259.0461295024133,
+"s": 0.819790413777427,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": -0.24975528007450895,
+"y": -2.2404241395066458,
+"r": 232.01665575066494,
+"s": 0.9144833281206343,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": 4.416213357996029,
+"y": 1.4035497592973718,
+"r": 61.47460915138027,
+"s": 0.9659466604699577,
+"z": 0
+}
+],
+"sol": [
+0.36,
+0.42,
+0.22,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-creux-02": {
+"texte": "Vallée en canyon : deux falaises face à face, le fond plat entre les deux.",
+"pieces": [
+{
+"pk": "w",
+"n": "SM_Env_Cliff_Curve_01",
+"x": 0,
+"y": -13,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Cliff_Curve_01",
+"x": 0,
+"y": 13,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Rocks_02",
+"x": -0.2533068499814332,
+"y": 1.2533733936836382,
+"r": 351.46662350754747,
+"s": 0.9040676218456306,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Rocks_02",
+"x": -0.8378305301466489,
+"y": -1.2492405104320654,
+"r": 240.7953556028932,
+"s": 0.8478970085600986,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Rocks_02",
+"x": -0.23373269289208495,
+"y": -0.29433735688272694,
+"r": 326.1455676872846,
+"s": 0.998830314130743,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Cactus_05",
+"x": 0.8485556321384936,
+"y": 4.45113529313845,
+"r": 153.87228854190246,
+"s": 1.019114119387886,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Rocks_02",
+"x": 0.0324912881294069,
+"y": 0.8728709500726073,
+"r": 32.79396232175517,
+"s": 0.8956506322869817,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Cactus_01",
+"x": -0.14935436799384436,
+"y": 2.844169928430849,
+"r": 269.8767387376843,
+"s": 0.9651126634563144,
+"z": 0
+}
+],
+"sol": [
+0.62,
+0.35,
+0.22,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-creux-03": {
+"texte": "Vallée en canyon avec une arche de pierre : deux falaises face à face, le fond plat entre les deux.",
+"pieces": [
+{
+"pk": "w",
+"n": "SM_Env_Cliff_Arch_01",
+"x": 0,
+"y": -13,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Cliff_Straight_01",
+"x": 0,
+"y": 13,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Cactus_05",
+"x": -2.24635032997885,
+"y": 1.3500800872085341,
+"r": 97.28634507770174,
+"s": 1.1008444013060912,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Cactus_05",
+"x": -2.871205897676961,
+"y": 0.03371523055352594,
+"r": 45.31456863307313,
+"s": 1.0013582990444472,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Cactus_01",
+"x": -2.9610767438265517,
+"y": -3.13771687845156,
+"r": 33.33533657765027,
+"s": 1.158716053511064,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Cactus_05",
+"x": -2.416022494776635,
+"y": 2.1421971690265345,
+"r": 343.41968709473133,
+"s": 1.139473470492181,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Cactus_01",
+"x": 0.0760705863676332,
+"y": -0.07813913733181328,
+"r": 153.07195645141778,
+"s": 1.1054763075581089,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Cactus_05",
+"x": 1.6177829448335583,
+"y": -4.5631122707488725,
+"r": 0.06432761497524808,
+"s": 0.9566084382839158,
+"z": 0
+}
+],
+"sol": [
+0.62,
+0.35,
+0.22,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-creux-04": {
+"texte": "Vallée en gorge sèche : deux falaises face à face, le fond plat entre les deux.",
+"pieces": [
+{
+"pk": "w",
+"n": "SM_Env_Cliff_Straight_02",
+"x": 0,
+"y": -13,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Cliff_Straight_02",
+"x": 0,
+"y": 13,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Cactus_05",
+"x": 3.698985454820693,
+"y": -1.8323332238062366,
+"r": 350.00680388228704,
+"s": 0.8993861132356739,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Rocks_02",
+"x": 0.5977013835530551,
+"y": 0.48843648893232516,
+"r": 349.8795068677293,
+"s": 0.8435561655208187,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Cactus_05",
+"x": 1.5985208500613153,
+"y": -3.1192765547156287,
+"r": 30.60121684178952,
+"s": 1.110744646309454,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Rocks_02",
+"x": 0.6282357151756732,
+"y": 0.00539217223737705,
+"r": 331.1712394172923,
+"s": 1.058202310547297,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Cactus_05",
+"x": -0.21208971224684034,
+"y": 0.603660343238166,
+"r": 190.17113141018743,
+"s": 0.9749722114163097,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Cactus_05",
+"x": 0.04312625807158466,
+"y": -0.4953501349602301,
+"r": 188.79720553513292,
+"s": 1.0331563895693474,
+"z": 0
+}
+],
+"sol": [
+0.62,
+0.35,
+0.22,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-creux-05": {
+"texte": "Vallée en canyon avec rivière : deux falaises face à face, le fond plat entre les deux.",
+"pieces": [
+{
+"pk": "w",
+"n": "SM_Env_Cliff_Straight_02",
+"x": 0,
+"y": -13,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Cliff_Straight_02",
+"x": 0,
+"y": 13,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_River_Straight_04",
+"x": 0,
+"y": 0,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Rocks_02",
+"x": -0.852666392845976,
+"y": 0.7229760338128342,
+"r": 0.4147285503609943,
+"s": 1.0149905273363629,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Cactus_05",
+"x": 1.3926508664973307,
+"y": -0.03199083282902701,
+"r": 232.047230170578,
+"s": 1.153509611613624,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Cactus_01",
+"x": -1.159721459950169,
+"y": 0.18151478211391478,
+"r": 10.541108144977084,
+"s": 0.964724060012858,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Cactus_01",
+"x": -0.16306676247780894,
+"y": -0.22335079793879256,
+"r": 179.3916880976071,
+"s": 1.069785304806138,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Rocks_02",
+"x": -1.1271898593384944,
+"y": 0.6196457298155562,
+"r": 152.75606522752267,
+"s": 0.9480872131192268,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Rocks_02",
+"x": -3.4756807249200405,
+"y": 0.15452253279061645,
+"r": 151.40046455290286,
+"s": 1.073026673186893,
+"z": 0
+}
+],
+"sol": [
+0.62,
+0.35,
+0.22,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-creux-06": {
+"texte": "Vallée en vallée boisée : deux falaises face à face, le fond plat entre les deux.",
+"pieces": [
+{
+"pk": "w",
+"n": "SM_Env_Cliff_Curve_02",
+"x": 0,
+"y": -13,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Cliff_Curve_02",
+"x": 0,
+"y": 13,
+"r": 180,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": 1.277313056452849,
+"y": 3.7750835104924985,
+"r": 73.87869133390798,
+"s": 1.1879434889567309,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": -1.5501069327155637,
+"y": 3.7957018810513468,
+"r": 167.44106650143422,
+"s": 0.9060087822689734,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Birch_01",
+"x": 0.41844547614485195,
+"y": -0.34924539339777605,
+"r": 219.63539203578793,
+"s": 1.158590472410095,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": -4.5318814619724685,
+"y": 0.4272848267399398,
+"r": 341.55406932628733,
+"s": 0.858553221589099,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": -0.8349118061371399,
+"y": 0.6607609169378915,
+"r": 149.53857614593647,
+"s": 1.083943435728953,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Birch_01",
+"x": 0.9045329793055562,
+"y": 2.058219496780862,
+"r": 263.7805557307154,
+"s": 1.1990119221191442,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Tall_01",
+"x": 1.4963720033025147,
+"y": -0.686214763002054,
+"r": 234.88856954065974,
+"s": 1.0099190316984308,
+"z": 0
+}
+],
+"sol": [
+0.36,
+0.42,
+0.22,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-biome-forest-sauvage": {
+"texte": "Ambiance « forêt du Nord » : herbe verte, sapins et bouleaux, rivières à roseaux, rondins.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Clump_01",
+"x": -6,
+"y": 4,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Birch_Clump_01",
+"x": 6,
+"y": 6,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_River_Straight_01",
+"x": 0,
+"y": -6,
+"r": 90,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Prop_Log_01",
+"x": 3,
+"y": -1,
+"r": 0,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.36,
+0.42,
+0.22,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-biome-snowdonia": {
+"texte": "Ambiance « canyons rouges » : mesas, falaises, cactus géants, rochers ronds.",
+"pieces": [
+{
+"pk": "w",
+"n": "SM_Env_Butte_02",
+"x": -8,
+"y": 8,
+"r": 0,
+"s": 0.5,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Cactus_Large_03",
+"x": 4,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Cactus_Large_05",
+"x": -2,
+"y": -4,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Env_Rock_Round_02",
+"x": 6,
+"y": -5,
+"r": 0,
+"s": 1,
+"z": 0
+}
+],
+"sol": [
+0.62,
+0.35,
+0.22,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-biome-pennine-mountains": {
+"texte": "Ambiance « haute prairie » : herbe sèche, rochers dressés, arbres du désert.",
+"pieces": [
+{
+"pk": "wf",
+"n": "SM_Env_RockTall_03",
+"x": -6,
+"y": 6,
+"r": 0,
+"s": 0.6,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Desert_01",
+"x": 4,
+"y": 2,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Tree_Desert_02",
+"x": -2,
+"y": -4,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Grass_Shrub_01",
+"x": -2.748498564913442,
+"y": 0.5673492535875019,
+"r": 302.0857198133923,
+"s": 1.1939931521764322,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_ShrubGrass_01",
+"x": -0.9171441373005843,
+"y": 0.3470730000124606,
+"r": 100.73031417336068,
+"s": 0.9405867440109943,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_ShrubGrass_01",
+"x": 1.0701113351583933,
+"y": -0.307350930805339,
+"r": 136.84668845226255,
+"s": 1.1074928337978531,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_ShrubGrass_01",
+"x": -2.6080805269501015,
+"y": 6.749022781081041,
+"r": 17.732640906366196,
+"s": 0.9893856203428383,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_ShrubGrass_01",
+"x": -5.766656759757516,
+"y": 5.93553083083514,
+"r": 116.39130690045349,
+"s": 1.0949279215842287,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_ShrubGrass_01",
+"x": -5.612262149799778,
+"y": 0.9062416419985246,
+"r": 292.2568299259766,
+"s": 1.1066672009371894,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_ShrubGrass_01",
+"x": 0.30351405687883276,
+"y": 0.07924835565044595,
+"r": 289.20170881768775,
+"s": 0.8248015590221165,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Grass_Shrub_01",
+"x": 0.19182741213505813,
+"y": 0.5321464973183226,
+"r": 130.67074371899125,
+"s": 0.9339883654048728,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Grass_Shrub_01",
+"x": 0.3758122294044582,
+"y": -0.11243209012126412,
+"r": 332.72210671921755,
+"s": 0.9189623504989493,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_ShrubGrass_01",
+"x": -0.9530349747543112,
+"y": -5.274707588837184,
+"r": 8.732413778950235,
+"s": 0.8935465041019361,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Grass_Shrub_01",
+"x": -8.506459559345501,
+"y": 1.3377021544850112,
+"r": 284.3275887547199,
+"s": 1.1654175860581937,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_Grass_Shrub_01",
+"x": 0.47279804394530306,
+"y": -1.0968002989040233,
+"r": 65.8581233258088,
+"s": 1.1210273293586261,
+"z": 0
+}
+],
+"sol": [
+0.55,
+0.5,
+0.28,
+1
+],
+"zoom": 1.0
+},
+"mf-albion-biome-hadrians-wall": {
+"texte": "Ambiance « plaine de la frontière » : prairie rase, clôtures de ranch, virevoltants, la palissade au loin.",
+"pieces": [
+{
+"pk": "w",
+"n": "SM_Bld_Fence_01",
+"x": -3,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_Fence_02",
+"x": 0.3,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Bld_FencePost_01",
+"x": 2,
+"y": 0,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Prop_Tumbleweed_01",
+"x": 2,
+"y": -3,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "w",
+"n": "SM_Prop_Tumbleweed_02",
+"x": -3,
+"y": -4,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": -4,
+"y": 9,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Wall_01",
+"x": 1,
+"y": 9,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Bld_Fort_Tower_01",
+"x": 4,
+"y": 9,
+"r": 0,
+"s": 1,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_ShrubGrass_02",
+"x": -0.4170033371279516,
+"y": -5.744170287171335,
+"r": 218.61152324833944,
+"s": 0.9311199243701767,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_ShrubGrass_02",
+"x": -1.0718647510720256,
+"y": 2.2950470547853703,
+"r": 184.27852087491934,
+"s": 0.956674163797157,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_ShrubGrass_02",
+"x": 1.5304284588258685,
+"y": 2.4093157263013896,
+"r": 173.4083655397152,
+"s": 1.0178466478757808,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_ShrubGrass_02",
+"x": 1.58900701644005,
+"y": 2.5279508275726834,
+"r": 355.6165786533014,
+"s": 0.9059565264719772,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_ShrubGrass_02",
+"x": 0.582940874831916,
+"y": 0.34021802644778865,
+"r": 355.8355693185152,
+"s": 1.1888466609923931,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_ShrubGrass_02",
+"x": 0.43186464564339483,
+"y": 0.8242311042420719,
+"r": 223.3107525173911,
+"s": 1.0696434475032488,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_ShrubGrass_02",
+"x": -0.07617969776756531,
+"y": -5.9284200897921355,
+"r": 280.71021305556314,
+"s": 0.9175693669729893,
+"z": 0
+},
+{
+"pk": "wf",
+"n": "SM_Env_ShrubGrass_02",
+"x": -0.3440170843529195,
+"y": 1.841808460990679,
+"r": 265.7042739817546,
+"s": 0.8796760363560848,
+"z": 0
+}
+],
+"sol": [
+0.55,
+0.5,
+0.28,
+1
+],
+"zoom": 1.0
+}
+}
