@@ -161,55 +161,25 @@ function ficheWestern(){
 }
 
 function blocPersosBlender2(){
-  const d = "assets/western/persos-blender-2/";
-  // [clé, classe, race, genre, triangles · couleurs, id du .glb dans le Drive privé, images du tour 360° (0 = pas encore, image de face)]
-  const P = [
-    ["cogneur-humains-homme","Le Cogneur","Humains","homme","2 827 tri · 15 couleurs","1hcNrN9vPt5sgjrsQjtjHSby67x4jy01t",24],
-    ["cogneur-humains-femme","Le Cogneur","Humains","femme","2 657 tri · 16 couleurs","1j7kRtVAM6QOVV4TLk1x4M-XwIxkuY6AV",24],
-    ["cogneur-fourneaux-homme","Le Cogneur","Les Fourneaux","homme","2 969 tri · 17 couleurs","1FPNkFUX-aW0bRGBb0asal6kk5dDfU1Zx",24],
-    ["cogneur-fourneaux-femme","Le Cogneur","Les Fourneaux","femme","2 730 tri · 17 couleurs","12G17DxMLu-XhZiR5t1EQ_gr9jfqWUibm",24],
-    ["cogneur-gueules-noires-homme","Le Cogneur","Les Gueules-Noires","homme","2 901 tri · 15 couleurs","1WMec3Xf5zf5pdrzYwlFLFmEnSNu6p4zw",24],
-    ["cogneur-gueules-noires-femme","Le Cogneur","Les Gueules-Noires","femme","2 707 tri · 16 couleurs","1n7Kqnf9VJa1iuuPJximnXGkQ0CWnFycJ",24],
-    ["cogneur-etincelles-homme","Le Cogneur","Les Étincelles","homme","2 819 tri · 15 couleurs","1A_6CgYGJtoIL2IlFxK52rxNXmX-hCxKH",24],
-    ["cogneur-etincelles-femme","Le Cogneur","Les Étincelles","femme","2 695 tri · 16 couleurs","1Hqg6F3fVD6J5R6fclwsIWIRqJv4OSpy1",24],
-    ["saboteur-humains-homme","Le Saboteur","Humains","homme","2 819 tri · 15 couleurs","1GqQqBXNp7SZ6dNvKy6ONIhOysHLTqDVi",24],
-    ["saboteur-humains-femme","Le Saboteur","Humains","femme","2 603 tri · 16 couleurs","16yzu4_M8mP-0jJYQATEQCEdwqRT6g7fz",24],
-    ["saboteur-fourneaux-homme","Le Saboteur","Les Fourneaux","homme","2 906 tri · 17 couleurs","12U-dXQ7hYxvJxw9byxNczTtqI3IpjZOe",24],
-    ["saboteur-fourneaux-femme","Le Saboteur","Les Fourneaux","femme","2 675 tri · 17 couleurs","1VBC-Rv1w0t0gpwn89uH7K4JZTxdAdsyh",24],
-    ["saboteur-gueules-noires-homme","Le Saboteur","Les Gueules-Noires","homme","2 877 tri · 15 couleurs","1JewHZdZR_vYmHrWCiXOIOK3zfyjoKcOM",24],
-    ["saboteur-gueules-noires-femme","Le Saboteur","Les Gueules-Noires","femme","2 620 tri · 16 couleurs","1p25ofXahd6VhvFk6Q231o9FYWvMp1aEm",24],
-    ["duelliste-notables-homme","Le Duelliste","Les Notables","homme","2 937 tri · 14 couleurs","1ZY8jYhElcX24-pRx6mBRuu2hrT3upu--",24],
-    ["duelliste-notables-femme","Le Duelliste","Les Notables","femme","2 656 tri · 15 couleurs","1NADU1TPUfhrQN-z3dlsNGotNzgFKQ6ML",24],
-    ["duelliste-gris-homme","Le Duelliste","Les Gris","homme","2 977 tri · 13 couleurs","1uRELgGzIntlnW5Nre9gNU83b_exW9nDB",24],
-    ["duelliste-gris-femme","Le Duelliste","Les Gris","femme","2 706 tri · 14 couleurs","1mfuDGwiw4fS3JTIQO33AKmIBeGy6tqKj",24]];
-  const CLS = {cogneur:["Le Cogneur","Les Bannis","Fer clouté, chapeau de cow-boy, sangles croisées"], saboteur:["Le Saboteur","Les Bannis","Chapeau melon à lunettes, cercles de cuivre"], duelliste:["Le Duelliste","La Compagnie","Cotte de mailles, ceinture rouge, Notables en haut-de-forme"]};
-  const etapesDe = (k, c) => c === "duelliste" ? [
-      [`${d}etapes/classe-duelliste.webp`,"1 · Inspiration de la classe","Planche validée par Emmanuel le 15 déc., toutes les races",520],
-      [`${d}etapes/${k}-dessin.webp`,"2 · Dessin validé","Armure de la classe d'origine (mailles)",180],
-      [`${d}etapes/${k}-enT.webp`,"3 · Dessin en T","Face, dos, profil : le plan pour la 3D",380],
-      [`${d}${k}.webp`,"4 · 3D Blender","Face, trois quarts, profil, dos du modèle final",380]] : [
-      [`${d}etapes/inspiration-${c}.webp`,"1 · Inspiration","Le dessin choisi par Emmanuel qui a lancé la classe",150],
-      [`${d}etapes/classe-${c}.webp`,"2 · La classe sur toutes les races","Planche validée le 15 déc., à la taille de chaque race",520],
-      [`${d}etapes/${k}-dessin.webp`,"3 · Dessin validé","Aplats, sans arme, peu de détails",180],
-      [`${d}etapes/${k}-enT.webp`,"4 · Dessin en T","Face, dos, profil : le plan pour la 3D",380],
-      [`${d}${k}.webp`,"5 · 3D Blender","Le modèle final, vu de plusieurs côtés",380]];
-  const inspiDe = (k, c) => c === "duelliste" ? `${d}etapes/inspiration-duelliste-${k.split("-")[1]}.webp` : `${d}etapes/inspiration-${c}.webp`;
+  const PL = (window.PERSOS_LIVRES || {persos: [], lots: []}), P = PL.persos, dernier = PL.lots[PL.lots.length - 1];
   const idp = k => "perso2:" + k + ":v1";
-  const faits = P.filter(x => pris[idp(x[0])]).length;
+  const faits = P.filter(x => pris[idp(x.k)]).length;
   const vign = (src, t) => `<a class="pc-mini" href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(t)}" loading="lazy"><span>${esc(t)}</span></a>`;
-  const carte = ([k, cl, ra, ge, n, gid, n360]) => {
-    const id = idp(k), ok = pris[id], c = k.split("-")[0], t = `${cl} · ${ra} · ${ge}`, E = etapesDe(k, c);
-    const vue = n360 ? `<div class="tour360" data-n="${n360}" data-src="${d}360/${k}.webp" role="img" aria-label="${esc(t)}, vue à 360°" style="aspect-ratio:1;background-repeat:no-repeat;background-size:${n360 * 100}% 100%;background-position:0 0;touch-action:pan-y;cursor:grab"></div><span class="pc-360">↻ 360°</span>`
-      : `<img class="pc-face" src="${d}face/${k}.webp" alt="${esc(t)}, de face" loading="lazy" style="aspect-ratio:1;width:100%;display:block"><span class="pc-360">360° bientôt</span>`;
+  const carte = x => {
+    const id = idp(x.k), ok = pris[id], t = `${x.cl} · ${x.ra} · ${x.ge}`, E = x.E, d = "assets/western/persos-blender-2/";
     return `<article class="pc${ok ? " pc-ok" : ""}" data-perso="${esc(id)}">
-      <div class="pc-vue">${vue}<span class="pc-badge">✓ Téléchargé${ok ? " le " + dateCourte(ok) : ""}</span></div>
-      <div class="pc-corps"><div class="pc-titre"><b>${esc(cl)}</b><span>${esc(ra)} · ${esc(ge)}</span></div><div class="pc-n">${esc(n)}</div>
-        <div class="pc-minis">${vign(inspiDe(k, c),"Inspiration")}${vign(`${d}etapes/${k}-dessin.webp`,"Dessin")}${vign(`${d}etapes/${k}-enT.webp`,"En T")}</div>
-        <a class="btn pri pc-dl" href="https://drive.google.com/uc?export=download&id=${gid}" target="_blank" rel="noopener" data-pris="${esc(id)}">⬇ Télécharger le .glb</a>
+      <div class="pc-vue"><div class="tour360" data-n="${x.n360}" data-src="${d}360/${x.k}.webp" role="img" aria-label="${esc(t)}, vue à 360°" style="aspect-ratio:1;background-repeat:no-repeat;background-size:${x.n360 * 100}% 100%;background-position:0 0;touch-action:pan-y;cursor:grab"></div><span class="pc-360">↻ 360°</span><span class="pc-badge">✓ Téléchargé${ok ? " le " + dateCourte(ok) : ""}</span></div>
+      <div class="pc-corps"><div class="pc-titre"><b>${esc(x.cl)}</b><span>${esc(x.ra)} · ${esc(x.ge)}</span></div><div class="pc-n">${esc(x.n)} · livré le ${esc(x.lot)}</div>
+        <div class="pc-minis">${x.M.map(([src, l]) => vign(src, l)).join("")}</div>
+        <a class="btn pri pc-dl" href="https://drive.google.com/uc?export=download&id=${x.gid}" target="_blank" rel="noopener" data-pris="${esc(id)}">⬇ Télécharger le .glb</a>
         <label class="pc-coche"><input type="checkbox" data-coche="${esc(id)}"${ok ? " checked" : ""}> J'ai téléchargé ce perso</label>
         <details class="pc-etapes"><summary>🎨 Voir les ${E.length} étapes, du dessin à la 3D</summary><div class="etapes">${E.map(([src, ti, tx, w]) => `<figure style="width:${w}px"><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(t)} : ${esc(ti)}" loading="lazy"></a><figcaption><b>${esc(ti)}</b><br><span>${esc(tx)}</span></figcaption></figure>`).join('<div class="fl">→</div>')}</div></details>
       </div></article>`;
   };
+  const maisons = ["La Compagnie", "The River", "Les Bannis"].filter(m => P.some(x => x.mai === m));
+  const classes = m => [...new Set(P.filter(x => x.mai === m).map(x => x.c))];
+  const groupe = (m, c) => { const L = P.filter(x => x.mai === m && x.c === c), nv = L.some(x => x.lot === dernier), f = L.filter(x => pris[idp(x.k)]).length;
+    return `<details class="pc-groupe"${nv ? " open" : ""}><summary><b>${esc(L[0].cl)}</b> <span>${L.length} persos · ${f} / ${L.length} téléchargés${nv ? " · nouveau" : ""}</span></summary><div class="pc-grille">${L.map(carte).join("")}</div></details>`; };
   return `<style>
   #persosBlender2 .pc-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:10px}
   #persosBlender2 .pc{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:opacity .2s}
@@ -234,15 +204,16 @@ function blocPersosBlender2(){
   #persosBlender2 .pc-ok .pc-badge{display:block}
   #persosBlender2 .pc-ok .pc-dl{background:var(--panel);color:var(--mute);border-color:var(--line2)}
   #persosBlender2 .pc-compte{font-weight:600}
-  #persosBlender2 .pc-classe{margin:18px 0 0;font-size:18px}#persosBlender2 .pc-classe span{font-size:13px;font-weight:400;color:var(--mute)}
+  #persosBlender2 .pc-classe{margin:18px 0 0;font-size:18px}
+  #persosBlender2 .pc-groupe{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;background:var(--panel2)}#persosBlender2 .pc-groupe>summary{cursor:pointer;font-size:15px}#persosBlender2 .pc-groupe>summary span{font-size:13px;color:var(--mute)}#persosBlender2 .pc-classe span{font-size:13px;font-weight:400;color:var(--mute)}
   </style>
   <section class="bloc" id="persosBlender2" style="border:3px solid #2e7d32">
-    <h2>🧪 À tester dans le jeu : 18 persos (15 déc.)</h2>
-    <div class="tags"><span class="tag" style="background:#2e7d32;color:#fff">À tester dans le jeu</span><span class="tag">Validés en 3D par Emmanuel le 15 déc.</span><span class="tag">18 persos · 2 603 à 2 977 tri</span><span class="tag">Le Cogneur · Le Saboteur · Le Duelliste</span></div>
+    <h2>🧪 À tester dans le jeu : ${P.length} persos</h2>
+    <div class="tags"><span class="tag" style="background:#2e7d32;color:#fff">À tester dans le jeu</span><span class="tag">Validés en 3D par Emmanuel le 15 déc.</span><span class="tag">${P.length} persos · moins de 3 000 tri</span><span class="tag">Livrés au fil des validations d’Emmanuel</span></div>
     <p>Un perso par carte. Fais-le tourner au doigt, regarde d'où il vient (inspiration, dessin, dessin en T), télécharge son .glb, puis coche <b>« J'ai téléchargé »</b> : la carte se grise et le reste quand tu reviens sur la page (sur ce téléphone ou cet ordinateur).</p>
-    <p class="pc-compte">📦 <span id="pcCompte">${faits}</span> / ${P.length} persos téléchargés</p>
-    <p style="background:#fff3e0;border-left:4px solid #ef6c00;padding:8px 10px;border-radius:6px;margin:6px 0">🔒 Les .glb sont dans le <b>dossier Drive privé</b> (ils viennent du kit acheté). Le bouton ouvre le fichier dans le Drive : il faut être connecté avec ton compte Google qui a accès. Dossiers : <a href="https://drive.google.com/drive/folders/15OzGs_sm0XSzeMSu16Y4yioWQTDLS0HH" target="_blank" rel="noopener">Cogneur et Saboteur</a> · <a href="https://drive.google.com/drive/folders/17RBQfJ1Pf0XUBwjOnAShp0wSBx8WpfTh" target="_blank" rel="noopener">Duelliste</a> (avec LISEZ-MOI).</p>
-    ${Object.keys(CLS).map(c => { const L = P.filter(x => x[0].startsWith(c + "-")); return `<h3 class="pc-classe">${esc(CLS[c][0])} <span>${esc(CLS[c][1])} · ${L.length} persos · ${esc(CLS[c][2])}</span></h3><div class="pc-grille">${L.map(carte).join("")}</div>`; }).join("")}
+    <p class="pc-compte">📦 <span id="pcCompte">${faits}</span> / ${P.length} persos téléchargés. Les classes livrées en dernier sont ouvertes, les autres se déplient d’un clic.</p>
+    <p style="background:#fff3e0;border-left:4px solid #ef6c00;padding:8px 10px;border-radius:6px;margin:6px 0">🔒 Les .glb sont dans le <b>dossier Drive privé</b> (ils viennent du kit acheté). Le bouton ouvre le fichier dans le Drive : il faut être connecté avec ton compte Google qui a accès. Tous les .glb sont dans <a href="https://drive.google.com/drive/folders/1pv-uiXYafdVJw3S1MIWyGgvr8KAeob5G" target="_blank" rel="noopener">le dossier privé des persos</a>, rangés par lot avec un LISEZ-MOI.</p>
+    ${maisons.map(m => `<h3 class="pc-classe">${esc(m)} <span>${P.filter(x => x.mai === m).length} persos</span></h3>${classes(m).map(c => groupe(m, c)).join("")}`).join("")}
     <details style="margin-top:12px"><summary><b>❓ Comment ils sont faits, et ce qu'il faut savoir</b></summary>
     <p class="fn" style="word-break:normal">Construits pièce par pièce par des scripts Blender à partir des corps du kit POLYGON Western, avec ta méthode du 14 déc. (nuancier du kit, une case par face, sans générateur 3D). Le Saboteur : chapeau melon à lunettes, cercles de cuivre. Le Cogneur : fer clouté, chapeau de cow-boy. Le Duelliste : cotte de mailles, Notables en haut-de-forme.</p>
     <ul class="regles"><li><b>Tête à 1,78 à 1,80 m</b> (cote du kit), pas 1,75 : tu préfères laquelle ? Yeux et sourcils du kit sous 4 cm, visages du kit avec nez.</li>
@@ -250,6 +221,7 @@ function blocPersosBlender2(){
     <li><b>Les Fourneaux</b> : cornes courtes à cause du plafond de 1,95 m, elles traversent un peu le bord du chapeau.</li>
     <li><b>Les Étincelles</b> : corps humain bleu aux oreilles pointues, la taille de 1,40 m est appliquée par le jeu.</li>
     <li><b>Les Bannis</b> : noir et gris foncé, le rouge seulement en accent.</li>
+    <li><b>Depuis le 16 déc.</b> (toutes les autres classes) : versions simplifiées des dessins, sans franges, colliers, clous ni petites pièces (règle des 4 cm) ; mailles et écailles en bandes de deux gris ; barbe en bloc qui se lit parfois comme un masque ; Cuirassier et Porte-Étendard proches ; les femmes gardent la basque de la veste du kit ; cape de dos en planche plate ; Ronces et Veilleurs presque humains, sans cornes.</li>
     <li><b>Le Duelliste</b> : mailles en bandes de deux gris (un anneau passerait sous 4 cm), ceinture rouge sans le pan du dessin (il se lisait comme un étui), haut-de-forme des Notables raccourci pour rester sous 1,95 m, peau des Gris plus bleue que mauve.</li></ul></details>
   </section>`;
 }
@@ -268,9 +240,10 @@ function brancher360(){
   document.querySelectorAll(".tour360").forEach(el => {
     if (el.dataset.ok) return; el.dataset.ok = 1;
     const n = +el.dataset.n || 8; const pas = n > 12 ? 12 : 25; let f = 0, auto = true, x0 = null, f0 = 0;
-    const img = new Image(); img.onload = () => { el.style.backgroundImage = `url("${el.dataset.src}")`; }; img.src = el.dataset.src;
+    let vu = false; const charge = () => { if (el.dataset.charge) return; el.dataset.charge = 1; const img = new Image(); img.onload = () => { el.style.backgroundImage = `url("${el.dataset.src}")`; }; img.src = el.dataset.src; };
+    if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => { vu = e.isIntersecting; if (vu) charge(); }), {rootMargin: "200px"}).observe(el); else { vu = true; charge(); }
     const pose = i => { f = ((i % n) + n) % n; el.style.backgroundPosition = (n > 1 ? f / (n - 1) * 100 : 0) + "% 0"; };
-    const t = setInterval(() => { if (!document.body.contains(el)) return clearInterval(t); if (auto) pose(f + 1); }, n > 12 ? 180 : 700);
+    const t = setInterval(() => { if (!document.body.contains(el)) return clearInterval(t); if (auto && vu) pose(f + 1); }, n > 12 ? 180 : 700);
     el.addEventListener("pointerdown", e => { auto = false; x0 = e.clientX; f0 = f; el.setPointerCapture(e.pointerId); el.style.cursor = "grabbing"; });
     el.addEventListener("pointermove", e => { if (x0 === null) return; pose(f0 - Math.round((e.clientX - x0) / pas)); });
     const fin = () => { x0 = null; el.style.cursor = "grab"; };
