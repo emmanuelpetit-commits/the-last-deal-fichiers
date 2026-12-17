@@ -1425,8 +1425,8 @@
 "ra": "Les Gris",
 "ge": "femme",
 "mai": "La Compagnie",
-"n": "2 682 tri · 10 couleurs",
-"gid": "14401Baz6459VK0zY4OSOZt3lc4H5vH5I",
+"n": "2710 tri · 10 couleurs",
+"gid": "1wNljzMH--P4idLmTVzz3a7UTmTsOARRB",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -1463,7 +1463,8 @@
 "3D"
 ]
 ],
-"etat": "pareil"
+"etat": "change",
+"v": 2
 },
 {
 "k": "agent-gris-homme",
@@ -8716,7 +8717,7 @@
 "17 déc. (2)"
 ],
 "definitive": {
-"quand": "17 déc. 2026 à 13:20 (Paris)",
+"quand": "17 déc. 2026 à 13:20 (Paris), mis à jour à 15:50",
 "sheet": "https://docs.google.com/spreadsheets/d/1bC0AhAwI7gZl5u-U6WH-mtdv6dVr-yY3yRbiou0wFpI/edit",
 "md": "assets/western/persos-version-definitive.md",
 "retires": 0,
@@ -8770,6 +8771,55 @@
 "race": "Les Étincelles",
 "maison": "Les Bannis",
 "taille": "1,40 m"
+}
+],
+"zips": [
+{
+"n": "persos-a-recharger-17dec-partie-1-sur-5.zip",
+"gid": "12VHUTRvHL61a5klfj5mhzOvFfWdYnOM3",
+"nb": 24,
+"maisons": [
+"La Compagnie"
+],
+"mo": 6.0
+},
+{
+"n": "persos-a-recharger-17dec-partie-2-sur-5.zip",
+"gid": "1elAt7R_cDmiFBQ1o7NBKSIozsFyjiK1j",
+"nb": 25,
+"maisons": [
+"La Compagnie",
+"The River"
+],
+"mo": 6.2
+},
+{
+"n": "persos-a-recharger-17dec-partie-3-sur-5.zip",
+"gid": "17An1XKMeJg3wNvG7hJK62ljiYjNQfPpN",
+"nb": 25,
+"maisons": [
+"The River"
+],
+"mo": 6.3
+},
+{
+"n": "persos-a-recharger-17dec-partie-4-sur-5.zip",
+"gid": "1MiNSSfGrnbk5R5fLPuoaja39z02QNa9G",
+"nb": 24,
+"maisons": [
+"The River",
+"Les Bannis"
+],
+"mo": 6.1
+},
+{
+"n": "persos-a-recharger-17dec-partie-5-sur-5.zip",
+"gid": "1OcXAOzwZ6PYfAB7OVABKWoY-LRadsI-9",
+"nb": 10,
+"maisons": [
+"Les Bannis"
+],
+"mo": 2.5
 }
 ]
 }

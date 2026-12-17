@@ -217,6 +217,7 @@ function blocPersosBlender2(){
   #pcDef .cpt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
   #pcDef .cpt div{border-radius:10px;padding:8px;text-align:center;color:#fff;font-size:13px;line-height:1.2}#pcDef .cpt b{display:block;font-size:26px}
   #pcDef .tailles{background:#fff;border:2px solid #1e1c19;border-radius:10px;padding:8px 10px;margin:10px 0}#pcDef .tailles table{border-collapse:collapse;width:100%;font-size:14px}#pcDef .tailles td{padding:3px 6px;border-top:1px solid #ddd}#pcDef .tailles td:last-child{text-align:right;white-space:nowrap}
+  #pcDef .zips{margin:10px 0;padding:10px;border-radius:10px;background:#e8f5e9;border:2px solid #2e7d32}#pcDef .zips .gros{display:block;width:100%;font-size:17px;padding:12px;background:#2e7d32;border-color:#2e7d32;color:#fff;font-weight:700;cursor:pointer}#pcDef .zips .mini{font-size:13px;margin:6px 0}#pcDef .zips .parts{display:flex;flex-wrap:wrap;gap:6px}
   #pcDef .liens{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
   #pcDef .filtre{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#pcDef .filtre button{border:2px solid #1e1c19;background:#fff;border-radius:999px;padding:7px 12px;font-weight:600;cursor:pointer}#pcDef .filtre button.on{background:#1e1c19;color:#fff}
   #persosBlender2[data-f="charger"] .pc.e-pareil{display:none}#persosBlender2[data-f="charger"] .pc-groupe[data-ch="0"]{display:none}
@@ -227,6 +228,9 @@ function blocPersosBlender2(){
       <div class="cpt"><div style="background:#c62828"><b>${nb("change")}</b>changés, à recharger</div><div style="background:#1565c0"><b>${nb("nouveau")}</b>nouveaux</div><div style="background:#607d8b"><b>${nb("pareil")}</b>pas bougé, rien à faire</div></div>
       <p>Chaque carte porte son état en haut à droite. ${DEF.retires ? `Les ${DEF.retires} Duellistes du tout premier essai (Humains et Gros-Bras, 14 déc.) sont retirés : ne les utilise plus.` : ""}</p>
       ${DEF.tailles ? `<div class="tailles"><p><b>📏 Important : la taille fait la race.</b> Plusieurs races ont volontairement le même corps que les Humains (les Gros-Bras, les petites races comme les Gueules-Noires) : c'est normal qu'elles se ressemblent. Chaque .glb est fait à la même hauteur de crâne (1,75 m) ; c'est le jeu qui applique la taille de la race :</p><table>${DEF.tailles.map(t => `<tr><td>${esc(t.race)}</td><td>${esc(t.maison)}</td><td><b>${esc(t.taille)}</b></td></tr>`).join("")}</table></div>` : ""}
+      ${DEF.zips ? `<div class="zips"><button type="button" class="btn pri gros" id="pcZipTout">⬇ Tout télécharger d'un coup : ${nb("change") + nb("nouveau")} persos à recharger</button>
+        <p class="mini">Un clic lance ${DEF.zips.length} fichiers .zip (Drive privé, moins de 7 Mo chacun) et coche toutes les cartes à recharger. Si ton navigateur n'en lance qu'un, prends les parties une par une :</p>
+        <div class="parts">${DEF.zips.map((z, i) => `<a class="btn sm" href="https://drive.google.com/uc?export=download&id=${z.gid}" target="_blank" rel="noopener" data-zip="${i}">Partie ${i + 1} : ${z.nb} persos (${esc(z.maisons.join(", "))})</a>`).join("")}</div></div>` : ""}
       <div class="liens"><a class="btn pri" href="${DEF.sheet}" target="_blank" rel="noopener">📋 La liste exacte (Google Sheet)</a><a class="btn" href="${DEF.md}" download data-pris="persos-definitif:v1">⬇ La liste pour ton Claude (.md)</a></div>
       <div class="filtre" role="group" aria-label="Filtrer"><button type="button" class="on" data-f="tout">Tout voir (${P.length})</button><button type="button" data-f="charger">À charger seulement (${nb("change") + nb("nouveau")})</button></div></div>` : ""}
     <h2>🧪 À tester dans le jeu : ${P.length} persos</h2>
@@ -254,6 +258,10 @@ function brancherPersos2(){
   const etat = (id, on) => { const el = document.querySelector(`#persosBlender2 [data-perso="${CSS.escape(id)}"]`); if (!el) return;
     el.classList.toggle("pc-ok", on); const b = el.querySelector(".pc-badge"); if (b) b.textContent = "✓ Téléchargé" + (on && pris[id] ? " le " + dateCourte(pris[id]) : "");
     const cb = el.querySelector("[data-coche]"); if (cb) cb.checked = on; maj(); };
+  const PL = window.PERSOS_LIVRES || {persos: []}, idp = x => "perso2:" + x.k + ":v" + (x.v || 1);
+  const toutCocher = () => { (PL.persos || []).filter(x => x.etat && x.etat !== "pareil").forEach(x => { const id = idp(x); if (!pris[id]) pris[id] = new Date().toISOString(); etat(id, true); }); sauver(); };
+  const zt = document.getElementById("pcZipTout");
+  if (zt && PL.definitive && PL.definitive.zips) zt.onclick = () => { PL.definitive.zips.forEach((z, i) => setTimeout(() => { const f = document.createElement("iframe"); f.style.display = "none"; f.src = "https://drive.google.com/uc?export=download&id=" + z.gid; document.body.appendChild(f); setTimeout(() => f.remove(), 120000); }, i * 1500)); toutCocher(); zt.textContent = "✓ Téléchargement lancé (" + PL.definitive.zips.length + " fichiers .zip) : cartes cochées"; };
   document.querySelectorAll("#persosBlender2 [data-coche]").forEach(cb => cb.onchange = () => {
     const id = cb.dataset.coche; if (cb.checked) { if (!pris[id]) pris[id] = new Date().toISOString(); } else delete pris[id]; sauver(); etat(id, cb.checked); });
   document.querySelectorAll("#persosBlender2 .pc-dl").forEach(a => a.addEventListener("click", () => { const id = a.dataset.pris; setTimeout(() => { if (!pris[id]) { pris[id] = new Date().toISOString(); sauver(); } etat(id, true); }, 0); }, true));

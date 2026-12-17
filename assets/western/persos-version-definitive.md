@@ -2,16 +2,26 @@
 
 À destination du Claude d'Aylic. Projet The Last Deal.
 
-Tous les persos sont validés par Emmanuel. Cette liste remplace toutes les précédentes (y compris celle de 12:45).
-Référence : ce que la page de livraison contenait le 16 déc. au soir.
+Tous les persos sont validés par Emmanuel. Cette liste remplace toutes les précédentes.
+Référence : ce que la page de livraison contenait le 16 déc. au soir. Mise à jour 15:50 (Paris) : Agent Gris femme corrigée (la page pointait sur sa version du 16 déc.).
 
-- **32 changés** : déjà livrés, le .glb a été remplacé. Supprime l'ancien et recharge.
+- **33 changés** : déjà livrés, le .glb a été remplacé. Supprime l'ancien et recharge.
 - **75 nouveaux** : jamais livrés avant (ou livrés aujourd'hui puis refaits : prends cette version). À charger.
-- **73 pas bougés** : même fichier qu'hier. Rien à faire.
+- **72 pas bougés** : même fichier qu'hier. Rien à faire.
 
 Total en jeu : 180 persos, tous dans une seule version. Les anciennes versions sont renommées « ARCHIVE » dans le Drive privé.
 Page : https://emmanuelpetit-commits.github.io/the-last-deal-fichiers/#western
 Liste triable (Google Sheet) : https://docs.google.com/spreadsheets/d/1bC0AhAwI7gZl5u-U6WH-mtdv6dVr-yY3yRbiou0wFpI/edit
+
+## Tout télécharger d'un coup (108 persos à recharger)
+
+Les 108 .glb à recharger sont dans 5 fichiers .zip (Drive privé, moins de 7 Mo chacun) :
+
+- Partie 1 : 24 persos (La Compagnie) : https://drive.google.com/uc?export=download&id=12VHUTRvHL61a5klfj5mhzOvFfWdYnOM3
+- Partie 2 : 25 persos (La Compagnie, The River) : https://drive.google.com/uc?export=download&id=1elAt7R_cDmiFBQ1o7NBKSIozsFyjiK1j
+- Partie 3 : 25 persos (The River) : https://drive.google.com/uc?export=download&id=17An1XKMeJg3wNvG7hJK62ljiYjNQfPpN
+- Partie 4 : 24 persos (The River, Les Bannis) : https://drive.google.com/uc?export=download&id=1MiNSSfGrnbk5R5fLPuoaja39z02QNa9G
+- Partie 5 : 10 persos (Les Bannis) : https://drive.google.com/uc?export=download&id=1OcXAOzwZ6PYfAB7OVABKWoY-LRadsI-9
 
 ## Important : la taille fait la race
 
@@ -32,7 +42,7 @@ Fais attention à cette règle à chaque fois que tu touches à une race.
 | Les Gueules-Noires | Les Bannis | 1,60 m |
 | Les Étincelles | Les Bannis | 1,40 m |
 
-## Changé, à recharger (32)
+## Changé, à recharger (33)
 
 | Fichier .glb | Maison | Classe | Race | Genre |
 |---|---|---|---|---|
@@ -46,6 +56,7 @@ Fais attention à cette règle à chaque fois que tu touches à une race.
 | chirurgien-notables-homme.glb | La Compagnie | Chirurgien | Les Notables | homme |
 | agent-humains-femme.glb | La Compagnie | L'Agent | Humains | femme |
 | agent-humains-homme.glb | La Compagnie | L'Agent | Humains | homme |
+| agent-gris-femme.glb | La Compagnie | L'Agent | Les Gris | femme |
 | agent-gris-homme.glb | La Compagnie | L'Agent | Les Gris | homme |
 | crieur-humains-femme.glb | La Compagnie | Le Crieur | Humains | femme |
 | crieur-humains-homme.glb | La Compagnie | Le Crieur | Humains | homme |
@@ -149,7 +160,7 @@ Fais attention à cette règle à chaque fois que tu touches à une race.
 | gueulard-etincelles-femme.glb | Les Bannis | Le Gueulard | Les Étincelles | femme |
 | gueulard-etincelles-homme.glb | Les Bannis | Le Gueulard | Les Étincelles | homme |
 
-## Pas bougé (73)
+## Pas bougé (72)
 
 | Fichier .glb | Maison | Classe | Race | Genre |
 |---|---|---|---|---|
@@ -167,7 +178,6 @@ Fais attention à cette règle à chaque fois que tu touches à une race.
 | ingenieur-humains-homme.glb | La Compagnie | Ingénieur | Humains | homme |
 | ingenieur-notables-femme.glb | La Compagnie | Ingénieur | Les Notables | femme |
 | ingenieur-notables-homme.glb | La Compagnie | Ingénieur | Les Notables | homme |
-| agent-gris-femme.glb | La Compagnie | L'Agent | Les Gris | femme |
 | alchimiste-humains-femme.glb | La Compagnie | L'Alchimiste | Humains | femme |
 | alchimiste-humains-homme.glb | La Compagnie | L'Alchimiste | Humains | homme |
 | alchimiste-gris-femme.glb | La Compagnie | L'Alchimiste | Les Gris | femme |
