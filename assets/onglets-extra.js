@@ -216,6 +216,7 @@ function blocPersosBlender2(){
   #pcDef h3{margin:0 0 6px;font-size:20px;color:#c62828}#pcDef p{margin:6px 0}
   #pcDef .cpt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
   #pcDef .cpt div{border-radius:10px;padding:8px;text-align:center;color:#fff;font-size:13px;line-height:1.2}#pcDef .cpt b{display:block;font-size:26px}
+  #pcDef .tailles{background:#fff;border:2px solid #1e1c19;border-radius:10px;padding:8px 10px;margin:10px 0}#pcDef .tailles table{border-collapse:collapse;width:100%;font-size:14px}#pcDef .tailles td{padding:3px 6px;border-top:1px solid #ddd}#pcDef .tailles td:last-child{text-align:right}
   #pcDef .liens{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
   #pcDef .filtre{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#pcDef .filtre button{border:2px solid #1e1c19;background:#fff;border-radius:999px;padding:7px 12px;font-weight:600;cursor:pointer}#pcDef .filtre button.on{background:#1e1c19;color:#fff}
   #persosBlender2[data-f="charger"] .pc.e-pareil{display:none}#persosBlender2[data-f="charger"] .pc-groupe[data-ch="0"]{display:none}
@@ -225,6 +226,7 @@ function blocPersosBlender2(){
       <p><b>Mise en ligne le ${esc(DEF.quand)}.</b> Tous les persos sont validés par Emmanuel. Cette page remplace tout ce que tu as téléchargé avant. Par rapport à ce que tu avais hier soir :</p>
       <div class="cpt"><div style="background:#c62828"><b>${nb("change")}</b>changés, à recharger</div><div style="background:#1565c0"><b>${nb("nouveau")}</b>nouveaux</div><div style="background:#607d8b"><b>${nb("pareil")}</b>pas bougé, rien à faire</div></div>
       <p>Chaque carte porte son état en haut à droite. ${DEF.retires ? `Les ${DEF.retires} Duellistes du tout premier essai (Humains et Gros-Bras, 14 déc.) sont retirés : ne les utilise plus.` : ""}</p>
+      ${DEF.tailles ? `<div class="tailles"><p><b>📏 Important : la taille fait la race.</b> Plusieurs races ont volontairement le même corps que les Humains (les Gros-Bras, les petites races comme les Gueules-Noires) : c'est normal qu'elles se ressemblent. Chaque .glb est fait à la même hauteur de crâne (1,75 m) ; c'est le jeu qui applique la taille de la race :</p><table>${DEF.tailles.map(t => `<tr><td>${esc(t.race)}</td><td>${esc(t.maison)}</td><td><b>${esc(t.taille)}</b></td></tr>`).join("")}</table></div>` : ""}
       <div class="liens"><a class="btn pri" href="${DEF.sheet}" target="_blank" rel="noopener">📋 La liste exacte (Google Sheet)</a><a class="btn" href="${DEF.md}" download data-pris="persos-definitif:v1">⬇ La liste pour ton Claude (.md)</a></div>
       <div class="filtre" role="group" aria-label="Filtrer"><button type="button" class="on" data-f="tout">Tout voir (${P.length})</button><button type="button" data-f="charger">À charger seulement (${nb("change") + nb("nouveau")})</button></div></div>` : ""}
     <h2>🧪 À tester dans le jeu : ${P.length} persos</h2>

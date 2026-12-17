@@ -833,8 +833,8 @@
 "ra": "Les Notables",
 "ge": "homme",
 "mai": "La Compagnie",
-"n": "2 848 tri · 14 couleurs",
-"gid": "10P2p34vutjGHooxOLZr5sHZlqbIV8eD3",
+"n": "2 847 tri · 13 couleurs",
+"gid": "1Zi6EhFIa2zsYzVIQDzDiSjsCSr_aurrN",
 "n360": 24,
 "lot": "15 déc.",
 "E": [
@@ -877,7 +877,7 @@
 "En T"
 ]
 ],
-"v": 3,
+"v": 4,
 "etat": "change"
 },
 {
@@ -887,8 +887,8 @@
 "ra": "Les Notables",
 "ge": "femme",
 "mai": "La Compagnie",
-"n": "2 604 tri · 15 couleurs",
-"gid": "1HFKlZkhEthZ9qRIXSlUc5Dpyq3p3y1lk",
+"n": "2 607 tri · 14 couleurs",
+"gid": "1-5x6kxchX67HDZEq6ai2OVXWVOa9-Jqe",
 "n360": 24,
 "lot": "15 déc.",
 "E": [
@@ -931,7 +931,7 @@
 "En T"
 ]
 ],
-"v": 3,
+"v": 4,
 "etat": "change"
 },
 {
@@ -941,8 +941,8 @@
 "ra": "Les Gris",
 "ge": "homme",
 "mai": "La Compagnie",
-"n": "2 872 tri · 13 couleurs",
-"gid": "1WpEMryBhcM84KzhknnXSARAeygQ1qi0w",
+"n": "2 863 tri · 12 couleurs",
+"gid": "1tW0ArZkIiuDIfAn4RvEnpnIqZCGTqJwG",
 "n360": 24,
 "lot": "15 déc.",
 "E": [
@@ -985,7 +985,7 @@
 "En T"
 ]
 ],
-"v": 3,
+"v": 4,
 "etat": "change"
 },
 {
@@ -995,8 +995,8 @@
 "ra": "Les Gris",
 "ge": "femme",
 "mai": "La Compagnie",
-"n": "2 645 tri · 14 couleurs",
-"gid": "1Y9wj0k2ZrFq4TnLtL7hbAMj1ZQl6P9zm",
+"n": "2 641 tri · 13 couleurs",
+"gid": "1Jwl7iy8drl3ZlV2x-fFaDGCnymMj-3RB",
 "n360": 24,
 "lot": "15 déc.",
 "E": [
@@ -1039,7 +1039,7 @@
 "En T"
 ]
 ],
-"v": 3,
+"v": 4,
 "etat": "change"
 },
 {
@@ -8499,6 +8499,194 @@
 ]
 ],
 "etat": "nouveau"
+},
+{
+"k": "duelliste-humains-homme",
+"c": "duelliste",
+"cl": "Le Duelliste",
+"ra": "Humains",
+"ge": "homme",
+"mai": "La Compagnie",
+"n": "2 862 tri · 13 couleurs",
+"gid": "1Hf35OPz1q3C-15NrIYiYxwwZdzSKO596",
+"n360": 24,
+"lot": "17 déc. (2)",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-duelliste.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/duelliste-humains-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/duelliste-humains-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-duelliste.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/duelliste-humains-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/duelliste-humains-homme.webp",
+"3D"
+]
+],
+"etat": "nouveau"
+},
+{
+"k": "duelliste-humains-femme",
+"c": "duelliste",
+"cl": "Le Duelliste",
+"ra": "Humains",
+"ge": "femme",
+"mai": "La Compagnie",
+"n": "2 652 tri · 14 couleurs",
+"gid": "1hCD_-KRcawv76nfNBlci9eC8du8JXf36",
+"n360": 24,
+"lot": "17 déc. (2)",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-duelliste.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/duelliste-humains-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/duelliste-humains-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-duelliste.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/duelliste-humains-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/duelliste-humains-femme.webp",
+"3D"
+]
+],
+"etat": "nouveau"
+},
+{
+"k": "duelliste-gros-bras-homme",
+"c": "duelliste",
+"cl": "Le Duelliste",
+"ra": "Les Gros-Bras",
+"ge": "homme",
+"mai": "La Compagnie",
+"n": "2 912 tri · 13 couleurs",
+"gid": "1_MlVYV0gVGoOvFkK6NeodRS8E806I0KW",
+"n360": 24,
+"lot": "17 déc. (2)",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-duelliste.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/duelliste-gros-bras-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/duelliste-gros-bras-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-duelliste.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/duelliste-gros-bras-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/duelliste-gros-bras-homme.webp",
+"3D"
+]
+],
+"etat": "nouveau"
+},
+{
+"k": "duelliste-gros-bras-femme",
+"c": "duelliste",
+"cl": "Le Duelliste",
+"ra": "Les Gros-Bras",
+"ge": "femme",
+"mai": "La Compagnie",
+"n": "2 675 tri · 14 couleurs",
+"gid": "1z3sMNF2r3tBVWkaPlFHte8PDmISOEpVM",
+"n360": 24,
+"lot": "17 déc. (2)",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-duelliste.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/duelliste-gros-bras-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/duelliste-gros-bras-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-duelliste.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/duelliste-gros-bras-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/duelliste-gros-bras-femme.webp",
+"3D"
+]
+],
+"etat": "nouveau"
 }
 ],
 "lots": [
@@ -8511,6 +8699,6 @@
 "quand": "17 déc. 2026 à 12:45 (Paris)",
 "sheet": "https://docs.google.com/spreadsheets/d/1NqR1ucOBaS2z8tNMQbZ8Y1o3nC49l6xhZztqDGZhXJw/edit",
 "md": "assets/western/persos-version-definitive.md",
-"retires": 4
+"retires": 0
 }
 }
