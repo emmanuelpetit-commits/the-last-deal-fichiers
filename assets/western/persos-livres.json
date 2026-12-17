@@ -1449,8 +1449,8 @@
 "ra": "Les Gris",
 "ge": "homme",
 "mai": "La Compagnie",
-"n": "2 905 tri · 9 couleurs",
-"gid": "1mvd8Ond1PraMi9sBHMsTydaGNs--yiG4",
+"n": "2 973 tri · 9 couleurs",
+"gid": "1EX7MeuYTe0KLwJLh17eP5s20QLrsvKOJ",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -1487,8 +1487,8 @@
 "3D"
 ]
 ],
-"v": 2,
-"maj": "Nouvelle version sans bandes (16 déc.)"
+"v": 3,
+"maj": "Nouvelle version du 17 déc. (foulard en triangle)"
 },
 {
 "k": "agent-humains-femme",
@@ -1497,8 +1497,8 @@
 "ra": "Humains",
 "ge": "femme",
 "mai": "La Compagnie",
-"n": "2 639 tri · 10 couleurs",
-"gid": "11YMmVbKJZsovsuE7B1PCFyK_wQFsILk3",
+"n": "2 705 tri · 10 couleurs",
+"gid": "1iv4U1P89gcZgdQbXAGYqJcIAp0zKOspG",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -1535,8 +1535,8 @@
 "3D"
 ]
 ],
-"v": 2,
-"maj": "Nouvelle version sans bandes (16 déc.)"
+"v": 3,
+"maj": "Nouvelle version du 17 déc. (foulard en triangle)"
 },
 {
 "k": "agent-humains-homme",
@@ -1545,8 +1545,8 @@
 "ra": "Humains",
 "ge": "homme",
 "mai": "La Compagnie",
-"n": "2 883 tri · 9 couleurs",
-"gid": "1mAZigmR5FXlRbNFScZjTdzFN1kFI3u-F",
+"n": "2 949 tri · 9 couleurs",
+"gid": "1yEc-lelGZ5e5qCASEuM4PgrpR6lFNHfl",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -1583,8 +1583,8 @@
 "3D"
 ]
 ],
-"v": 2,
-"maj": "Nouvelle version sans bandes (16 déc.)"
+"v": 3,
+"maj": "Nouvelle version du 17 déc. (foulard en triangle)"
 },
 {
 "k": "fusilier-gris-femme",
@@ -1593,8 +1593,8 @@
 "ra": "Les Gris",
 "ge": "femme",
 "mai": "La Compagnie",
-"n": "2 113 tri · 9 couleurs",
-"gid": "1DDsHDy-0pOBizwuKhBvSS7JX6uZTGU7E",
+"n": "2 174 tri · 9 couleurs",
+"gid": "1KsFTD3x4B9Uu5cv0pZI-1ssFFgpM8qTb",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -1630,7 +1630,9 @@
 "assets/western/persos-blender-2/fusilier-gris-femme.webp",
 "3D"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version du 17 déc. (foulard en triangle)"
 },
 {
 "k": "fusilier-gris-homme",
@@ -1639,8 +1641,8 @@
 "ra": "Les Gris",
 "ge": "homme",
 "mai": "La Compagnie",
-"n": "2 467 tri · 8 couleurs",
-"gid": "1Zv0ZDp7P6nblYIHTNPUb760eETZPF0hu",
+"n": "2 531 tri · 8 couleurs",
+"gid": "1rY3zpwsoPgGuuhh7i6gVlkQ-8Chid0Oy",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -1676,7 +1678,9 @@
 "assets/western/persos-blender-2/fusilier-gris-homme.webp",
 "3D"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version du 17 déc. (foulard en triangle)"
 },
 {
 "k": "fusilier-gros-bras-femme",
@@ -1685,8 +1689,8 @@
 "ra": "Les Gros-Bras",
 "ge": "femme",
 "mai": "La Compagnie",
-"n": "2 118 tri · 10 couleurs",
-"gid": "141RiknaynafNE4p9MNfErjhRteurBuRU",
+"n": "2 150 tri · 10 couleurs",
+"gid": "1c9eo9Rw71dPgld1004WoRa3vL5lAWSKF",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -1722,7 +1726,9 @@
 "assets/western/persos-blender-2/fusilier-gros-bras-femme.webp",
 "3D"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version du 17 déc. (foulard en triangle)"
 },
 {
 "k": "fusilier-gros-bras-homme",
@@ -1731,8 +1737,8 @@
 "ra": "Les Gros-Bras",
 "ge": "homme",
 "mai": "La Compagnie",
-"n": "2 505 tri · 9 couleurs",
-"gid": "1zUCY0WNNiXyBNqFo5LyP2sdYCMWzA5qG",
+"n": "2 558 tri · 9 couleurs",
+"gid": "1j8o2dCryrZ8qaP3gcfy4q4F84DWUhnG3",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -1768,7 +1774,9 @@
 "assets/western/persos-blender-2/fusilier-gros-bras-homme.webp",
 "3D"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version du 17 déc. (foulard en triangle)"
 },
 {
 "k": "fusilier-humains-femme",
@@ -1777,8 +1785,8 @@
 "ra": "Humains",
 "ge": "femme",
 "mai": "La Compagnie",
-"n": "2 107 tri · 10 couleurs",
-"gid": "1bqyap3Q29paymUtabyleNiwgooJlgYtT",
+"n": "2 175 tri · 10 couleurs",
+"gid": "1t2CoVxTPD9OWRPYNrSD6HRUj5gTnCMj9",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -1814,7 +1822,9 @@
 "assets/western/persos-blender-2/fusilier-humains-femme.webp",
 "3D"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version du 17 déc. (foulard en triangle)"
 },
 {
 "k": "fusilier-humains-homme",
@@ -1823,8 +1833,8 @@
 "ra": "Humains",
 "ge": "homme",
 "mai": "La Compagnie",
-"n": "2 441 tri · 9 couleurs",
-"gid": "1qjCBUs-70pzsl_tKFFjvNf4zwpfBmStA",
+"n": "2 507 tri · 9 couleurs",
+"gid": "1fhfE-rwxaxzcDZXeDGYWOmfCOvjjC2Wr",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -1860,7 +1870,9 @@
 "assets/western/persos-blender-2/fusilier-humains-homme.webp",
 "3D"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version du 17 déc. (foulard en triangle)"
 },
 {
 "k": "porte-etendard-gris-femme",
@@ -2375,8 +2387,8 @@
 "ra": "Humains",
 "ge": "femme",
 "mai": "La Compagnie",
-"n": "2 619 tri · 13 couleurs",
-"gid": "1a6DUQfvrImctWyC625G6qLFuNHRs2jCZ",
+"n": "2 629 tri · 13 couleurs",
+"gid": "1O2EaqPQRQDzrNb12pCVfk9l-6JkpdUlX",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -2412,7 +2424,9 @@
 "assets/western/persos-blender-2/brancardier-humains-femme.webp",
 "3D"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version sans bandes (17 déc.)"
 },
 {
 "k": "brancardier-humains-homme",
@@ -2421,8 +2435,8 @@
 "ra": "Humains",
 "ge": "homme",
 "mai": "La Compagnie",
-"n": "2 893 tri · 12 couleurs",
-"gid": "13SXEf1V7t-_qFjUSgGrnVkWrkqUDBS0w",
+"n": "2 887 tri · 12 couleurs",
+"gid": "1txy9VZAHhgoagbKo_gLpFJvtYxfm5un8",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -2458,7 +2472,9 @@
 "assets/western/persos-blender-2/brancardier-humains-homme.webp",
 "3D"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version sans bandes (17 déc.)"
 },
 {
 "k": "chirurgien-gros-bras-femme",
@@ -2467,8 +2483,8 @@
 "ra": "Les Gros-Bras",
 "ge": "femme",
 "mai": "La Compagnie",
-"n": "2 642 tri · 13 couleurs",
-"gid": "1IrIB2YguT_15bsLaPET0nLQEWu4AV_Vh",
+"n": "2 596 tri · 13 couleurs",
+"gid": "123T8F0poKXWf1yaqk7oi-nkOR04109y2",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -2504,7 +2520,9 @@
 "assets/western/persos-blender-2/chirurgien-gros-bras-femme.webp",
 "3D"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version sans bandes (17 déc.)"
 },
 {
 "k": "chirurgien-gros-bras-homme",
@@ -2513,8 +2531,8 @@
 "ra": "Les Gros-Bras",
 "ge": "homme",
 "mai": "La Compagnie",
-"n": "2 938 tri · 12 couleurs",
-"gid": "1GRR9qj_g1wXSsShMwbP-A4fcD3w2er9p",
+"n": "2 910 tri · 12 couleurs",
+"gid": "1CDcwxjxUhZne0pQMvGfAWNMQUjSifUXW",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -2550,7 +2568,9 @@
 "assets/western/persos-blender-2/chirurgien-gros-bras-homme.webp",
 "3D"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version sans bandes (17 déc.)"
 },
 {
 "k": "chirurgien-humains-femme",
@@ -2559,8 +2579,8 @@
 "ra": "Humains",
 "ge": "femme",
 "mai": "La Compagnie",
-"n": "2 651 tri · 13 couleurs",
-"gid": "1yab7vMyCsGQ_V34F02AKgte-9tiS3Ts-",
+"n": "2 607 tri · 13 couleurs",
+"gid": "1PI-5gpny9wTDs1Oqj2amfvvh-EFV5Uve",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -2596,7 +2616,9 @@
 "assets/western/persos-blender-2/chirurgien-humains-femme.webp",
 "3D"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version sans bandes (17 déc.)"
 },
 {
 "k": "chirurgien-humains-homme",
@@ -2605,8 +2627,8 @@
 "ra": "Humains",
 "ge": "homme",
 "mai": "La Compagnie",
-"n": "2 895 tri · 12 couleurs",
-"gid": "1p4ETQ8vHRSYYSdoXs_bgz_o8wl3ouoLK",
+"n": "2 867 tri · 12 couleurs",
+"gid": "14FJEfnMFe3OlRPv3BDa9RqAO6Y35n_-B",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -2642,7 +2664,9 @@
 "assets/western/persos-blender-2/chirurgien-humains-homme.webp",
 "3D"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version sans bandes (17 déc.)"
 },
 {
 "k": "chirurgien-notables-femme",
@@ -2651,8 +2675,8 @@
 "ra": "Les Notables",
 "ge": "femme",
 "mai": "La Compagnie",
-"n": "2 697 tri · 13 couleurs",
-"gid": "1h6cmCxjRLKWBoyT28AfWqjvMmNYEwDhk",
+"n": "2 650 tri · 13 couleurs",
+"gid": "1MJQO1pySz2U4iaVcTVcGcFQzinSkGsol",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -2688,7 +2712,9 @@
 "assets/western/persos-blender-2/chirurgien-notables-femme.webp",
 "3D"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version sans bandes (17 déc.)"
 },
 {
 "k": "chirurgien-notables-homme",
@@ -2697,8 +2723,8 @@
 "ra": "Les Notables",
 "ge": "homme",
 "mai": "La Compagnie",
-"n": "2 937 tri · 12 couleurs",
-"gid": "1Ko8_pPzvmetETQcWH6I_ZRF1XOJW2arG",
+"n": "2 909 tri · 12 couleurs",
+"gid": "1CAv0TLw6JhrcltKaF2jAa_EoAsa2UTo1",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -2734,7 +2760,9 @@
 "assets/western/persos-blender-2/chirurgien-notables-homme.webp",
 "3D"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version sans bandes (17 déc.)"
 },
 {
 "k": "crieur-gris-homme",
@@ -2743,8 +2771,8 @@
 "ra": "Les Gris",
 "ge": "homme",
 "mai": "La Compagnie",
-"n": "2 830 tri · 12 couleurs · cape drapée",
-"gid": "1qUrUoototi1BLWT_LlaIpuYErBAaQefA",
+"n": "2 798 tri · 12 couleurs",
+"gid": "1PHp73oLxn8RPX1adHAY-pZAXqFsWgFhd",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -2780,7 +2808,9 @@
 "assets/western/persos-blender-2/crieur-gris-homme.webp",
 "3D"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version sans bandes (17 déc.)"
 },
 {
 "k": "crieur-gros-bras-femme",
@@ -2789,8 +2819,8 @@
 "ra": "Les Gros-Bras",
 "ge": "femme",
 "mai": "La Compagnie",
-"n": "2 643 tri · 14 couleurs · cape drapée",
-"gid": "1GNehxHh-TlCPeO9ogNZBHCFdeNYNUXwD",
+"n": "2 599 tri · 14 couleurs",
+"gid": "1a7ETsT0dmz7cT7pfh34wiZhgOGKgeN4z",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -2826,7 +2856,9 @@
 "assets/western/persos-blender-2/crieur-gros-bras-femme.webp",
 "3D"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version sans bandes (17 déc.)"
 },
 {
 "k": "crieur-gros-bras-homme",
@@ -2835,8 +2867,8 @@
 "ra": "Les Gros-Bras",
 "ge": "homme",
 "mai": "La Compagnie",
-"n": "2 843 tri · 13 couleurs · cape drapée",
-"gid": "1IO5RiKFN8QPDli1Nh4LFh5mILy8_ExTb",
+"n": "2 811 tri · 13 couleurs",
+"gid": "1ESA2xOjbWNYmh_A_rC3wMN_M23J0V13j",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -2872,7 +2904,9 @@
 "assets/western/persos-blender-2/crieur-gros-bras-homme.webp",
 "3D"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version sans bandes (17 déc.)"
 },
 {
 "k": "crieur-humains-femme",
@@ -2881,8 +2915,8 @@
 "ra": "Humains",
 "ge": "femme",
 "mai": "La Compagnie",
-"n": "2 626 tri · 14 couleurs · cape drapée",
-"gid": "1RjSrF_SQ_XyFDChNTUcbVzpN1sV9q2Vr",
+"n": "2 574 tri · 14 couleurs",
+"gid": "12Tx6seX56rfPhhWSDWt23VTqnJSXaCYP",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -2918,7 +2952,9 @@
 "assets/western/persos-blender-2/crieur-humains-femme.webp",
 "3D"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version sans bandes (17 déc.)"
 },
 {
 "k": "crieur-humains-homme",
@@ -2927,8 +2963,8 @@
 "ra": "Humains",
 "ge": "homme",
 "mai": "La Compagnie",
-"n": "2 827 tri · 13 couleurs · cape drapée",
-"gid": "1n-tN8EFiZo5rq3MXCzaLUsqEZZT50brQ",
+"n": "2 799 tri · 13 couleurs",
+"gid": "1D5N2KfSI-ogVFEbIVwcg-51QYf9okZS2",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -2964,7 +3000,9 @@
 "assets/western/persos-blender-2/crieur-humains-homme.webp",
 "3D"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version sans bandes (17 déc.)"
 },
 {
 "k": "ingenieur-humains-femme",
@@ -3801,8 +3839,8 @@
 "ra": "Les Étincelles",
 "ge": "femme",
 "mai": "Les Bannis",
-"n": "2 585 tri · 9 couleurs",
-"gid": "1CgA5hSc6aqLPRQmCCqaj5FpIUKoi36pU",
+"n": "2 648 tri · 9 couleurs",
+"gid": "1Fd6qiPX9zt0-8zIvjikJgcBwuVHNS5yX",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -3838,7 +3876,9 @@
 "assets/western/persos-blender-2/chasseur-de-primes-etincelles-femme.webp",
 "3D"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version du 17 déc. (foulard en triangle)"
 },
 {
 "k": "chasseur-de-primes-etincelles-homme",
@@ -3847,8 +3887,8 @@
 "ra": "Les Étincelles",
 "ge": "homme",
 "mai": "Les Bannis",
-"n": "2 849 tri · 8 couleurs",
-"gid": "136R1qNo99yNWlo8vosKFaKLB0S935Fkh",
+"n": "2 912 tri · 8 couleurs",
+"gid": "1Vz91_bI0uECozAZSqETv7Av_ePhSxtv6",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -3884,7 +3924,9 @@
 "assets/western/persos-blender-2/chasseur-de-primes-etincelles-homme.webp",
 "3D"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version du 17 déc. (foulard en triangle)"
 },
 {
 "k": "chasseur-de-primes-gueules-noires-femme",
@@ -3893,8 +3935,8 @@
 "ra": "Les Gueules-Noires",
 "ge": "femme",
 "mai": "Les Bannis",
-"n": "2 566 tri · 9 couleurs",
-"gid": "1HTAKSc9ar9iXY4yKdkoxxeCSSHPyzNMC",
+"n": "2 633 tri · 9 couleurs",
+"gid": "1cJt-4xJ2EKEW4_u1ei1UuUggH91qSjNC",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -3930,7 +3972,9 @@
 "assets/western/persos-blender-2/chasseur-de-primes-gueules-noires-femme.webp",
 "3D"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version du 17 déc. (foulard en triangle)"
 },
 {
 "k": "chasseur-de-primes-gueules-noires-homme",
@@ -3939,8 +3983,8 @@
 "ra": "Les Gueules-Noires",
 "ge": "homme",
 "mai": "Les Bannis",
-"n": "2 885 tri · 8 couleurs",
-"gid": "1bNd7QO3krErsy76y42Hr60KO4xex6N2q",
+"n": "2 951 tri · 8 couleurs",
+"gid": "15rP1twbNSSg0-2b6INsyWEnPjg1le1j_",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -3976,7 +4020,9 @@
 "assets/western/persos-blender-2/chasseur-de-primes-gueules-noires-homme.webp",
 "3D"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version du 17 déc. (foulard en triangle)"
 },
 {
 "k": "chasseur-de-primes-humains-femme",
@@ -3985,8 +4031,8 @@
 "ra": "Humains",
 "ge": "femme",
 "mai": "Les Bannis",
-"n": "2 546 tri · 9 couleurs",
-"gid": "1kRjneiGEmWVewl_IBiomcdRrj0srKcXX",
+"n": "2 613 tri · 9 couleurs",
+"gid": "1yr3H4Ib87SdvDigdmoyCWdx54cfe74uv",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -4022,7 +4068,9 @@
 "assets/western/persos-blender-2/chasseur-de-primes-humains-femme.webp",
 "3D"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version du 17 déc. (foulard en triangle)"
 },
 {
 "k": "chasseur-de-primes-humains-homme",
@@ -4031,8 +4079,8 @@
 "ra": "Humains",
 "ge": "homme",
 "mai": "Les Bannis",
-"n": "2 823 tri · 8 couleurs",
-"gid": "12nxwgB6LkMXQ20Z3BIZQrjCEEgjj-WgB",
+"n": "2 887 tri · 8 couleurs",
+"gid": "1Bcq2sC6_L4yDkBdxwXSe2DJ5n1gB7yaD",
 "n360": 24,
 "lot": "16 déc.",
 "E": [
@@ -4068,7 +4116,9 @@
 "assets/western/persos-blender-2/chasseur-de-primes-humains-homme.webp",
 "3D"
 ]
-]
+],
+"v": 2,
+"maj": "Nouvelle version du 17 déc. (foulard en triangle)"
 },
 {
 "k": "feu-follet-cerfs-femme",
@@ -5035,10 +5085,655 @@
 "3D"
 ]
 ]
+},
+{
+"k": "coupe-gorge-etincelles-femme",
+"c": "coupe-gorge",
+"cl": "Coupe-Gorge",
+"ra": "Les Étincelles",
+"ge": "femme",
+"mai": "Les Bannis",
+"n": "2 678 tri · 9 couleurs",
+"gid": "1fIU99Cm2pA52ot5Eashmp4mLTGMR2uwu",
+"n360": 24,
+"lot": "17 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-coupe-gorge.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/coupe-gorge-etincelles-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/coupe-gorge-etincelles-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-coupe-gorge.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/coupe-gorge-etincelles-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/coupe-gorge-etincelles-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "coupe-gorge-etincelles-homme",
+"c": "coupe-gorge",
+"cl": "Coupe-Gorge",
+"ra": "Les Étincelles",
+"ge": "homme",
+"mai": "Les Bannis",
+"n": "2 966 tri · 8 couleurs",
+"gid": "1NS7Dz8PXazCcy22nOtRTfZmw4bUGszk1",
+"n360": 24,
+"lot": "17 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-coupe-gorge.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/coupe-gorge-etincelles-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/coupe-gorge-etincelles-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-coupe-gorge.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/coupe-gorge-etincelles-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/coupe-gorge-etincelles-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "coupe-gorge-humains-femme",
+"c": "coupe-gorge",
+"cl": "Coupe-Gorge",
+"ra": "Humains",
+"ge": "femme",
+"mai": "Les Bannis",
+"n": "2 655 tri · 9 couleurs",
+"gid": "19Vho8kJgiJElkXTTfItAL3LDzwq0h2qf",
+"n360": 24,
+"lot": "17 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-coupe-gorge.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/coupe-gorge-humains-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/coupe-gorge-humains-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-coupe-gorge.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/coupe-gorge-humains-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/coupe-gorge-humains-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "coupe-gorge-humains-homme",
+"c": "coupe-gorge",
+"cl": "Coupe-Gorge",
+"ra": "Humains",
+"ge": "homme",
+"mai": "Les Bannis",
+"n": "2 937 tri · 8 couleurs",
+"gid": "1-T9_-p7uRaF2jUdWz8yjgEchGXql0wMR",
+"n360": 24,
+"lot": "17 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-coupe-gorge.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/coupe-gorge-humains-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/coupe-gorge-humains-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-coupe-gorge.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/coupe-gorge-humains-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/coupe-gorge-humains-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "doc-gueules-noires-femme",
+"c": "doc",
+"cl": "Le Doc",
+"ra": "Les Gueules-Noires",
+"ge": "femme",
+"mai": "Les Bannis",
+"n": "2 668 tri · 12 couleurs",
+"gid": "1oCwtNckixDzmAuBggO2DOyft-yxaOMrS",
+"n360": 24,
+"lot": "17 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-doc.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/doc-gueules-noires-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/doc-gueules-noires-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-doc.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/doc-gueules-noires-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/doc-gueules-noires-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "doc-gueules-noires-homme",
+"c": "doc",
+"cl": "Le Doc",
+"ra": "Les Gueules-Noires",
+"ge": "homme",
+"mai": "Les Bannis",
+"n": "2 848 tri · 11 couleurs",
+"gid": "118pNT5bH7TCHXtuidnh3hDKwF2u0JeKz",
+"n360": 24,
+"lot": "17 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-doc.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/doc-gueules-noires-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/doc-gueules-noires-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-doc.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/doc-gueules-noires-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/doc-gueules-noires-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "doc-humains-femme",
+"c": "doc",
+"cl": "Le Doc",
+"ra": "Humains",
+"ge": "femme",
+"mai": "Les Bannis",
+"n": "2 615 tri · 12 couleurs",
+"gid": "1pwJ5BRpM9SDYrpfWcLq2cRFIVOJ8PRqT",
+"n360": 24,
+"lot": "17 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-doc.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/doc-humains-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/doc-humains-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-doc.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/doc-humains-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/doc-humains-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "doc-humains-homme",
+"c": "doc",
+"cl": "Le Doc",
+"ra": "Humains",
+"ge": "homme",
+"mai": "Les Bannis",
+"n": "2 798 tri · 11 couleurs",
+"gid": "1dCZK3npjUPvrJIiOKtD-xAYZoY2Xi-qy",
+"n360": 24,
+"lot": "17 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-doc.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/doc-humains-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/doc-humains-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-doc.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/doc-humains-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/doc-humains-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "lame-double-cerfs-femme",
+"c": "lame-double",
+"cl": "Le Lame-Double",
+"ra": "Les Cerfs",
+"ge": "femme",
+"mai": "The River",
+"n": "2 546 tri · 14 couleurs",
+"gid": "1UXwFN4HUZ2MJpzdmy6CT1p_Ttq8ZbTbl",
+"n360": 24,
+"lot": "17 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-lame-double.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/lame-double-cerfs-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/lame-double-cerfs-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-lame-double.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/lame-double-cerfs-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/lame-double-cerfs-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "lame-double-cerfs-homme",
+"c": "lame-double",
+"cl": "Le Lame-Double",
+"ra": "Les Cerfs",
+"ge": "homme",
+"mai": "The River",
+"n": "2 863 tri · 14 couleurs",
+"gid": "1FL-HEY5NimTgsVqArsLN8xvN3ECN6UPW",
+"n360": 24,
+"lot": "17 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-lame-double.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/lame-double-cerfs-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/lame-double-cerfs-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-lame-double.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/lame-double-cerfs-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/lame-double-cerfs-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "lame-double-humains-femme",
+"c": "lame-double",
+"cl": "Le Lame-Double",
+"ra": "Humains",
+"ge": "femme",
+"mai": "The River",
+"n": "2 520 tri · 12 couleurs",
+"gid": "1eGX90IH_2m43_3V2NEN0K2yoRS6E8Nk9",
+"n360": 24,
+"lot": "17 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-lame-double.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/lame-double-humains-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/lame-double-humains-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-lame-double.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/lame-double-humains-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/lame-double-humains-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "lame-double-humains-homme",
+"c": "lame-double",
+"cl": "Le Lame-Double",
+"ra": "Humains",
+"ge": "homme",
+"mai": "The River",
+"n": "2 803 tri · 11 couleurs",
+"gid": "1MyKNHK_NfY-oOkrKX9O9rb0js4QGWa_5",
+"n360": 24,
+"lot": "17 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-lame-double.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/lame-double-humains-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/lame-double-humains-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-lame-double.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/lame-double-humains-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/lame-double-humains-homme.webp",
+"3D"
+]
+]
+},
+{
+"k": "lame-double-veilleurs-femme",
+"c": "lame-double",
+"cl": "Le Lame-Double",
+"ra": "Les Veilleurs",
+"ge": "femme",
+"mai": "The River",
+"n": "2 554 tri · 11 couleurs",
+"gid": "14ptyDIdB6PWCe3mzyPfid76K6GOnd8Ux",
+"n360": 24,
+"lot": "17 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-lame-double.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/lame-double-veilleurs-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/lame-double-veilleurs-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-lame-double.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/lame-double-veilleurs-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/lame-double-veilleurs-femme.webp",
+"3D"
+]
+]
+},
+{
+"k": "lame-double-veilleurs-homme",
+"c": "lame-double",
+"cl": "Le Lame-Double",
+"ra": "Les Veilleurs",
+"ge": "homme",
+"mai": "The River",
+"n": "2 846 tri · 10 couleurs",
+"gid": "1CRbp4eok812lqmgtUC3K17cL_KEQ4Rb1",
+"n360": 24,
+"lot": "17 déc.",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-lame-double.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/lame-double-veilleurs-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/lame-double-veilleurs-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-lame-double.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/lame-double-veilleurs-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/lame-double-veilleurs-homme.webp",
+"3D"
+]
+]
 }
 ],
 "lots": [
 "15 déc.",
-"16 déc."
+"16 déc.",
+"17 déc."
 ]
 }
