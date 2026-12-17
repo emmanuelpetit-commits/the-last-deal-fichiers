@@ -11,7 +11,7 @@ Référence : ce que la page de livraison contenait le 16 déc. au soir.
 
 Total en jeu : 180 persos, tous dans une seule version. Les anciennes versions sont renommées « ARCHIVE » dans le Drive privé.
 Page : https://emmanuelpetit-commits.github.io/the-last-deal-fichiers/#western
-Liste triable (Google Sheet) : https://docs.google.com/spreadsheets/d/1NqR1ucOBaS2z8tNMQbZ8Y1o3nC49l6xhZztqDGZhXJw/edit
+Liste triable (Google Sheet) : https://docs.google.com/spreadsheets/d/1bC0AhAwI7gZl5u-U6WH-mtdv6dVr-yY3yRbiou0wFpI/edit
 
 ## Important : la taille fait la race
 
