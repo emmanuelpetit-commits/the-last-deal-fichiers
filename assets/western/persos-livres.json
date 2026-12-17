@@ -5547,7 +5547,7 @@
 "ge": "femme",
 "mai": "The River",
 "n": "2 546 tri · 14 couleurs",
-"gid": "1UXwFN4HUZ2MJpzdmy6CT1p_Ttq8ZbTbl",
+"gid": "1jxcgH3WYuwKyk3WvcBkbsuJtZdxPfg6Q",
 "n360": 24,
 "lot": "17 déc.",
 "E": [
@@ -5584,7 +5584,8 @@
 "3D"
 ]
 ],
-"etat": "nouveau"
+"etat": "nouveau",
+"v": 2
 },
 {
 "k": "lame-double-cerfs-homme",
@@ -5594,7 +5595,7 @@
 "ge": "homme",
 "mai": "The River",
 "n": "2 863 tri · 14 couleurs",
-"gid": "1FL-HEY5NimTgsVqArsLN8xvN3ECN6UPW",
+"gid": "1zKO4zdBk0DdbEXKyUmKivMmZ9v7fD_3l",
 "n360": 24,
 "lot": "17 déc.",
 "E": [
@@ -5631,7 +5632,8 @@
 "3D"
 ]
 ],
-"etat": "nouveau"
+"etat": "nouveau",
+"v": 2
 },
 {
 "k": "lame-double-humains-femme",
@@ -5640,8 +5642,8 @@
 "ra": "Humains",
 "ge": "femme",
 "mai": "The River",
-"n": "2 520 tri · 12 couleurs",
-"gid": "1eGX90IH_2m43_3V2NEN0K2yoRS6E8Nk9",
+"n": "2 517 tri · 12 couleurs",
+"gid": "1GchkQZFWLOADGVCtanG5HlXXjQx40yaS",
 "n360": 24,
 "lot": "17 déc.",
 "E": [
@@ -5678,7 +5680,8 @@
 "3D"
 ]
 ],
-"etat": "nouveau"
+"etat": "nouveau",
+"v": 2
 },
 {
 "k": "lame-double-humains-homme",
@@ -5687,8 +5690,8 @@
 "ra": "Humains",
 "ge": "homme",
 "mai": "The River",
-"n": "2 803 tri · 11 couleurs",
-"gid": "1MyKNHK_NfY-oOkrKX9O9rb0js4QGWa_5",
+"n": "2 805 tri · 11 couleurs",
+"gid": "1z2PHdgKLs3Z4PWZ6JNHpcgi-Nfi0J0O1",
 "n360": 24,
 "lot": "17 déc.",
 "E": [
@@ -5725,7 +5728,8 @@
 "3D"
 ]
 ],
-"etat": "nouveau"
+"etat": "nouveau",
+"v": 2
 },
 {
 "k": "lame-double-veilleurs-femme",
@@ -5734,8 +5738,8 @@
 "ra": "Les Veilleurs",
 "ge": "femme",
 "mai": "The River",
-"n": "2 554 tri · 11 couleurs",
-"gid": "14ptyDIdB6PWCe3mzyPfid76K6GOnd8Ux",
+"n": "2 555 tri · 11 couleurs",
+"gid": "1fHM_GqDUQqn1P4FuDrCUUCKMhZdDxZbD",
 "n360": 24,
 "lot": "17 déc.",
 "E": [
@@ -5772,7 +5776,8 @@
 "3D"
 ]
 ],
-"etat": "nouveau"
+"etat": "nouveau",
+"v": 2
 },
 {
 "k": "lame-double-veilleurs-homme",
@@ -5782,7 +5787,7 @@
 "ge": "homme",
 "mai": "The River",
 "n": "2 846 tri · 10 couleurs",
-"gid": "1CRbp4eok812lqmgtUC3K17cL_KEQ4Rb1",
+"gid": "1X9VXvYPAOZ1wt6Gpu64mDjKa1u9g4wZ-",
 "n360": 24,
 "lot": "17 déc.",
 "E": [
@@ -5819,7 +5824,8 @@
 "3D"
 ]
 ],
-"etat": "nouveau"
+"etat": "nouveau",
+"v": 2
 },
 {
 "k": "gueulard-etincelles-femme",
@@ -6204,8 +6210,8 @@
 "ra": "Les Cerfs",
 "ge": "femme",
 "mai": "The River",
-"n": "2 547 tri · 16 couleurs",
-"gid": "1hTb6hWORRJgxTDG_CBR0mflyx0A_AuPG",
+"n": "2 547 tri · 15 couleurs",
+"gid": "1QbMt_kIlGl3-62cxCSqAK4AFeMW4LmYn",
 "n360": 24,
 "lot": "17 déc. (2)",
 "E": [
@@ -6242,7 +6248,8 @@
 "3D"
 ]
 ],
-"etat": "nouveau"
+"etat": "nouveau",
+"v": 2
 },
 {
 "k": "bucheron-cerfs-homme",
@@ -6251,8 +6258,8 @@
 "ra": "Les Cerfs",
 "ge": "homme",
 "mai": "The River",
-"n": "2 800 tri · 16 couleurs",
-"gid": "18mi5lM6w-qRJcP3xQ_PiAthv2XJv6dXg",
+"n": "2 790 tri · 15 couleurs",
+"gid": "1evIky1bapDBNpbI7ZV6e453CVVhMXnFc",
 "n360": 24,
 "lot": "17 déc. (2)",
 "E": [
@@ -6289,7 +6296,8 @@
 "3D"
 ]
 ],
-"etat": "nouveau"
+"etat": "nouveau",
+"v": 2
 },
 {
 "k": "bucheron-humains-femme",
@@ -6298,8 +6306,8 @@
 "ra": "Humains",
 "ge": "femme",
 "mai": "The River",
-"n": "2 508 tri · 15 couleurs",
-"gid": "1GdDiQVqnhLYX4B8QXZtyAupZTGBb6lhE",
+"n": "2 505 tri · 13 couleurs",
+"gid": "1ijkGU4Q_5ah-3g2G7sEHjgTbI20scbX_",
 "n360": 24,
 "lot": "17 déc. (2)",
 "E": [
@@ -6336,7 +6344,8 @@
 "3D"
 ]
 ],
-"etat": "nouveau"
+"etat": "nouveau",
+"v": 2
 },
 {
 "k": "bucheron-humains-homme",
@@ -6345,8 +6354,8 @@
 "ra": "Humains",
 "ge": "homme",
 "mai": "The River",
-"n": "2 773 tri · 14 couleurs",
-"gid": "1tepF7Ue5rqUkzewldcP65wj9UF4j4BPX",
+"n": "2 773 tri · 12 couleurs",
+"gid": "1KyA_hDHmJLerUrsV63it2uHHdWjl3Tof",
 "n360": 24,
 "lot": "17 déc. (2)",
 "E": [
@@ -6383,7 +6392,8 @@
 "3D"
 ]
 ],
-"etat": "nouveau"
+"etat": "nouveau",
+"v": 2
 },
 {
 "k": "bucheron-ronces-femme",
@@ -6392,8 +6402,8 @@
 "ra": "Les Ronces",
 "ge": "femme",
 "mai": "The River",
-"n": "2 551 tri · 14 couleurs",
-"gid": "104Rl02tTp1U_1sVGvCBLJwq9QqxCRcId",
+"n": "2 541 tri · 13 couleurs",
+"gid": "1aob7zvgLWACJM73nG_w_P-KFoFPClS1u",
 "n360": 24,
 "lot": "17 déc. (2)",
 "E": [
@@ -6430,7 +6440,8 @@
 "3D"
 ]
 ],
-"etat": "nouveau"
+"etat": "nouveau",
+"v": 2
 },
 {
 "k": "bucheron-ronces-homme",
@@ -6439,8 +6450,8 @@
 "ra": "Les Ronces",
 "ge": "homme",
 "mai": "The River",
-"n": "2 808 tri · 13 couleurs",
-"gid": "1MMiPbrlodeXsnv5A6skKB6sHs3KdsUQA",
+"n": "2 808 tri · 12 couleurs",
+"gid": "1k4UpOtTQBZZKId9htIZgqkVENXh5W3bJ",
 "n360": 24,
 "lot": "17 déc. (2)",
 "E": [
@@ -6477,7 +6488,8 @@
 "3D"
 ]
 ],
-"etat": "nouveau"
+"etat": "nouveau",
+"v": 2
 },
 {
 "k": "conteur-humains-femme",
@@ -6486,8 +6498,8 @@
 "ra": "Humains",
 "ge": "femme",
 "mai": "The River",
-"n": "2 599 tri · 13 couleurs",
-"gid": "1d4lkykjfh9q9Lf3BRKdCZTT-gVBmBBqn",
+"n": "2 594 tri · 13 couleurs",
+"gid": "1XFhR7jCrhgzAygEaanxIio04RGw9ycdA",
 "n360": 24,
 "lot": "17 déc. (2)",
 "E": [
@@ -6524,7 +6536,8 @@
 "3D"
 ]
 ],
-"etat": "nouveau"
+"etat": "nouveau",
+"v": 2
 },
 {
 "k": "conteur-humains-homme",
@@ -6533,8 +6546,8 @@
 "ra": "Humains",
 "ge": "homme",
 "mai": "The River",
-"n": "2 799 tri · 12 couleurs",
-"gid": "1YGNAz2KilSDzozjg_O5mOC_NY_S63bd9",
+"n": "2 797 tri · 12 couleurs",
+"gid": "1fhsOISUEne-C8lMM74vC9O_s8Q24jT9r",
 "n360": 24,
 "lot": "17 déc. (2)",
 "E": [
@@ -6571,7 +6584,8 @@
 "3D"
 ]
 ],
-"etat": "nouveau"
+"etat": "nouveau",
+"v": 2
 },
 {
 "k": "conteur-veilleurs-femme",
@@ -6580,8 +6594,8 @@
 "ra": "Les Veilleurs",
 "ge": "femme",
 "mai": "The River",
-"n": "2 639 tri · 12 couleurs",
-"gid": "1wM3lo6yjRoQiy55aZxx6PDTyAh8FfMjS",
+"n": "2 634 tri · 12 couleurs",
+"gid": "1hF2B3YF-p73TpYMghX_XlM4j7E3jXVyG",
 "n360": 24,
 "lot": "17 déc. (2)",
 "E": [
@@ -6618,7 +6632,8 @@
 "3D"
 ]
 ],
-"etat": "nouveau"
+"etat": "nouveau",
+"v": 2
 },
 {
 "k": "conteur-veilleurs-homme",
@@ -6627,8 +6642,8 @@
 "ra": "Les Veilleurs",
 "ge": "homme",
 "mai": "The River",
-"n": "2 870 tri · 11 couleurs",
-"gid": "1VnWGPCNVovfnkf7QJipat-xrXJd-ESV5",
+"n": "2 868 tri · 11 couleurs",
+"gid": "1Hx__ietCnzOG4OSDz95Ook4qa02hAebX",
 "n360": 24,
 "lot": "17 déc. (2)",
 "E": [
@@ -6665,7 +6680,8 @@
 "3D"
 ]
 ],
-"etat": "nouveau"
+"etat": "nouveau",
+"v": 2
 },
 {
 "k": "contrebandier-etincelles-femme",
@@ -7849,8 +7865,8 @@
 "ra": "Humains",
 "ge": "femme",
 "mai": "The River",
-"n": "2 647 tri · 16 couleurs",
-"gid": "1CX0Ea4lXdwFG4bI1eOn9TOtUTu1wavaP",
+"n": "2 638 tri · 15 couleurs",
+"gid": "1sWh_FkiHwd5GZM2XCbcW95HGvFrXGEPu",
 "n360": 24,
 "lot": "17 déc. (2)",
 "E": [
@@ -7887,7 +7903,8 @@
 "3D"
 ]
 ],
-"etat": "nouveau"
+"etat": "nouveau",
+"v": 2
 },
 {
 "k": "guerisseur-humains-homme",
@@ -7896,8 +7913,8 @@
 "ra": "Humains",
 "ge": "homme",
 "mai": "The River",
-"n": "2 832 tri · 15 couleurs",
-"gid": "1Mc0gAJlKYQr5bMuTYbtQueCEljCfn8HN",
+"n": "2 833 tri · 14 couleurs",
+"gid": "1YadqyJ_jLRY48IhrFN1yv29nbmpBtNSk",
 "n360": 24,
 "lot": "17 déc. (2)",
 "E": [
@@ -7934,7 +7951,8 @@
 "3D"
 ]
 ],
-"etat": "nouveau"
+"etat": "nouveau",
+"v": 2
 },
 {
 "k": "guerisseur-veilleurs-femme",
@@ -7943,8 +7961,8 @@
 "ra": "Les Veilleurs",
 "ge": "femme",
 "mai": "The River",
-"n": "2 691 tri · 15 couleurs",
-"gid": "1Mt8zpohuKLnZPIxBV906jNM7PhTCPAar",
+"n": "2 693 tri · 14 couleurs",
+"gid": "1BDaaIRgzbESfhnugAQu5a2kUxSHY9-C4",
 "n360": 24,
 "lot": "17 déc. (2)",
 "E": [
@@ -7981,7 +7999,8 @@
 "3D"
 ]
 ],
-"etat": "nouveau"
+"etat": "nouveau",
+"v": 2
 },
 {
 "k": "guerisseur-veilleurs-homme",
@@ -7990,8 +8009,8 @@
 "ra": "Les Veilleurs",
 "ge": "homme",
 "mai": "The River",
-"n": "2 904 tri · 14 couleurs",
-"gid": "1GlRkRfaivZ-ZZIAJMJXG1wxxPWz-RMlT",
+"n": "2 906 tri · 13 couleurs",
+"gid": "1JjY0bIBPha9wpcJUxei9cb_PV9DSePHM",
 "n360": 24,
 "lot": "17 déc. (2)",
 "E": [
@@ -8028,7 +8047,8 @@
 "3D"
 ]
 ],
-"etat": "nouveau"
+"etat": "nouveau",
+"v": 2
 },
 {
 "k": "artilleur-notables-femme",
@@ -8696,9 +8716,61 @@
 "17 déc. (2)"
 ],
 "definitive": {
-"quand": "17 déc. 2026 à 12:45 (Paris)",
+"quand": "17 déc. 2026 à 13:20 (Paris)",
 "sheet": "https://docs.google.com/spreadsheets/d/1NqR1ucOBaS2z8tNMQbZ8Y1o3nC49l6xhZztqDGZhXJw/edit",
 "md": "assets/western/persos-version-definitive.md",
-"retires": 0
+"retires": 0,
+"tailles": [
+{
+"race": "Humains",
+"maison": "les 3 maisons",
+"taille": "1,75 m"
+},
+{
+"race": "Les Gros-Bras",
+"maison": "La Compagnie",
+"taille": "2,17 m"
+},
+{
+"race": "Les Notables",
+"maison": "La Compagnie",
+"taille": "2,00 m"
+},
+{
+"race": "Les Gris",
+"maison": "La Compagnie",
+"taille": "1,50 m"
+},
+{
+"race": "Les Veilleurs",
+"maison": "The River",
+"taille": "2,00 m"
+},
+{
+"race": "Les Cerfs",
+"maison": "The River",
+"taille": "1,75 m"
+},
+{
+"race": "Les Ronces",
+"maison": "The River",
+"taille": "1,37 m"
+},
+{
+"race": "Les Fourneaux",
+"maison": "Les Bannis",
+"taille": "2,00 m"
+},
+{
+"race": "Les Gueules-Noires",
+"maison": "Les Bannis",
+"taille": "1,60 m"
+},
+{
+"race": "Les Étincelles",
+"maison": "Les Bannis",
+"taille": "1,40 m"
+}
+]
 }
 }

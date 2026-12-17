@@ -2,17 +2,35 @@
 
 À destination du Claude d'Aylic. Projet The Last Deal.
 
-Tous les persos sont validés par Emmanuel. Cette liste remplace toutes les précédentes.
+Tous les persos sont validés par Emmanuel. Cette liste remplace toutes les précédentes (y compris celle de 12:45).
 Référence : ce que la page de livraison contenait le 16 déc. au soir.
 
 - **32 changés** : déjà livrés, le .glb a été remplacé. Supprime l'ancien et recharge.
-- **71 nouveaux** : jamais livrés avant. À charger.
+- **75 nouveaux** : jamais livrés avant (ou livrés aujourd'hui puis refaits : prends cette version). À charger.
 - **73 pas bougés** : même fichier qu'hier. Rien à faire.
-- **4 retirés** : anciens essais du 14 déc. Ne plus les utiliser.
 
-Total en jeu : 176 persos. Les .glb sont dans le Drive privé (liens dans la colonne Drive et sur la page).
+Total en jeu : 180 persos, tous dans une seule version. Les anciennes versions sont renommées « ARCHIVE » dans le Drive privé.
 Page : https://emmanuelpetit-commits.github.io/the-last-deal-fichiers/#western
 Liste triable (Google Sheet) : https://docs.google.com/spreadsheets/d/1NqR1ucOBaS2z8tNMQbZ8Y1o3nC49l6xhZztqDGZhXJw/edit
+
+## Important : la taille fait la race
+
+Plusieurs races ont volontairement le même corps que les Humains (les Gros-Bras, les petites races comme les Gueules-Noires). C'est voulu : ne les « corrige » pas.
+Chaque .glb est construit à la même hauteur de crâne (1,75 m). C'est le jeu qui applique la taille de la race, à l'échelle, au moment de l'afficher.
+Fais attention à cette règle à chaque fois que tu touches à une race.
+
+| Race | Maison | Taille en jeu |
+|---|---|---|
+| Humains | les 3 maisons | 1,75 m |
+| Les Gros-Bras | La Compagnie | 2,17 m |
+| Les Notables | La Compagnie | 2,00 m |
+| Les Gris | La Compagnie | 1,50 m |
+| Les Veilleurs | The River | 2,00 m |
+| Les Cerfs | The River | 1,75 m |
+| Les Ronces | The River | 1,37 m |
+| Les Fourneaux | Les Bannis | 2,00 m |
+| Les Gueules-Noires | Les Bannis | 1,60 m |
+| Les Étincelles | Les Bannis | 1,40 m |
 
 ## Changé, à recharger (32)
 
@@ -51,39 +69,17 @@ Liste triable (Google Sheet) : https://docs.google.com/spreadsheets/d/1NqR1ucOBa
 | chasseur-de-primes-etincelles-femme.glb | Les Bannis | Chasseur de primes | Les Étincelles | femme |
 | chasseur-de-primes-etincelles-homme.glb | Les Bannis | Chasseur de primes | Les Étincelles | homme |
 
-## Nouveau (71)
+## Nouveau (75)
 
 | Fichier .glb | Maison | Classe | Race | Genre |
 |---|---|---|---|---|
 | artilleur-notables-femme.glb | La Compagnie | Artilleur | Les Notables | femme |
 | artilleur-notables-homme.glb | La Compagnie | Artilleur | Les Notables | homme |
 | crieur-gris-femme.glb | La Compagnie | Le Crieur | Les Gris | femme |
-| coupe-gorge-humains-femme.glb | Les Bannis | Coupe-Gorge | Humains | femme |
-| coupe-gorge-humains-homme.glb | Les Bannis | Coupe-Gorge | Humains | homme |
-| coupe-gorge-etincelles-femme.glb | Les Bannis | Coupe-Gorge | Les Étincelles | femme |
-| coupe-gorge-etincelles-homme.glb | Les Bannis | Coupe-Gorge | Les Étincelles | homme |
-| enrage-humains-femme.glb | Les Bannis | Enragé | Humains | femme |
-| enrage-humains-homme.glb | Les Bannis | Enragé | Humains | homme |
-| enrage-fourneaux-femme.glb | Les Bannis | Enragé | Les Fourneaux | femme |
-| enrage-fourneaux-homme.glb | Les Bannis | Enragé | Les Fourneaux | homme |
-| enrage-gueules-noires-femme.glb | Les Bannis | Enragé | Les Gueules-Noires | femme |
-| enrage-gueules-noires-homme.glb | Les Bannis | Enragé | Les Gueules-Noires | homme |
-| contrebandier-fourneaux-femme.glb | Les Bannis | Le Contrebandier | Les Fourneaux | femme |
-| contrebandier-fourneaux-homme.glb | Les Bannis | Le Contrebandier | Les Fourneaux | homme |
-| contrebandier-etincelles-femme.glb | Les Bannis | Le Contrebandier | Les Étincelles | femme |
-| contrebandier-etincelles-homme.glb | Les Bannis | Le Contrebandier | Les Étincelles | homme |
-| doc-humains-femme.glb | Les Bannis | Le Doc | Humains | femme |
-| doc-humains-homme.glb | Les Bannis | Le Doc | Humains | homme |
-| doc-gueules-noires-femme.glb | Les Bannis | Le Doc | Les Gueules-Noires | femme |
-| doc-gueules-noires-homme.glb | Les Bannis | Le Doc | Les Gueules-Noires | homme |
-| gueulard-humains-femme.glb | Les Bannis | Le Gueulard | Humains | femme |
-| gueulard-humains-homme.glb | Les Bannis | Le Gueulard | Humains | homme |
-| gueulard-fourneaux-femme.glb | Les Bannis | Le Gueulard | Les Fourneaux | femme |
-| gueulard-fourneaux-homme.glb | Les Bannis | Le Gueulard | Les Fourneaux | homme |
-| gueulard-gueules-noires-femme.glb | Les Bannis | Le Gueulard | Les Gueules-Noires | femme |
-| gueulard-gueules-noires-homme.glb | Les Bannis | Le Gueulard | Les Gueules-Noires | homme |
-| gueulard-etincelles-femme.glb | Les Bannis | Le Gueulard | Les Étincelles | femme |
-| gueulard-etincelles-homme.glb | Les Bannis | Le Gueulard | Les Étincelles | homme |
+| duelliste-humains-femme.glb | La Compagnie | Le Duelliste | Humains | femme |
+| duelliste-humains-homme.glb | La Compagnie | Le Duelliste | Humains | homme |
+| duelliste-gros-bras-femme.glb | La Compagnie | Le Duelliste | Les Gros-Bras | femme |
+| duelliste-gros-bras-homme.glb | La Compagnie | Le Duelliste | Les Gros-Bras | homme |
 | bucheron-humains-femme.glb | The River | Bûcheron | Humains | femme |
 | bucheron-humains-homme.glb | The River | Bûcheron | Humains | homme |
 | bucheron-cerfs-femme.glb | The River | Bûcheron | Les Cerfs | femme |
@@ -126,6 +122,32 @@ Liste triable (Google Sheet) : https://docs.google.com/spreadsheets/d/1NqR1ucOBa
 | protecteur-humains-homme.glb | The River | Le Protecteur | Humains | homme |
 | protecteur-veilleurs-femme.glb | The River | Le Protecteur | Les Veilleurs | femme |
 | protecteur-veilleurs-homme.glb | The River | Le Protecteur | Les Veilleurs | homme |
+| coupe-gorge-humains-femme.glb | Les Bannis | Coupe-Gorge | Humains | femme |
+| coupe-gorge-humains-homme.glb | Les Bannis | Coupe-Gorge | Humains | homme |
+| coupe-gorge-etincelles-femme.glb | Les Bannis | Coupe-Gorge | Les Étincelles | femme |
+| coupe-gorge-etincelles-homme.glb | Les Bannis | Coupe-Gorge | Les Étincelles | homme |
+| enrage-humains-femme.glb | Les Bannis | Enragé | Humains | femme |
+| enrage-humains-homme.glb | Les Bannis | Enragé | Humains | homme |
+| enrage-fourneaux-femme.glb | Les Bannis | Enragé | Les Fourneaux | femme |
+| enrage-fourneaux-homme.glb | Les Bannis | Enragé | Les Fourneaux | homme |
+| enrage-gueules-noires-femme.glb | Les Bannis | Enragé | Les Gueules-Noires | femme |
+| enrage-gueules-noires-homme.glb | Les Bannis | Enragé | Les Gueules-Noires | homme |
+| contrebandier-fourneaux-femme.glb | Les Bannis | Le Contrebandier | Les Fourneaux | femme |
+| contrebandier-fourneaux-homme.glb | Les Bannis | Le Contrebandier | Les Fourneaux | homme |
+| contrebandier-etincelles-femme.glb | Les Bannis | Le Contrebandier | Les Étincelles | femme |
+| contrebandier-etincelles-homme.glb | Les Bannis | Le Contrebandier | Les Étincelles | homme |
+| doc-humains-femme.glb | Les Bannis | Le Doc | Humains | femme |
+| doc-humains-homme.glb | Les Bannis | Le Doc | Humains | homme |
+| doc-gueules-noires-femme.glb | Les Bannis | Le Doc | Les Gueules-Noires | femme |
+| doc-gueules-noires-homme.glb | Les Bannis | Le Doc | Les Gueules-Noires | homme |
+| gueulard-humains-femme.glb | Les Bannis | Le Gueulard | Humains | femme |
+| gueulard-humains-homme.glb | Les Bannis | Le Gueulard | Humains | homme |
+| gueulard-fourneaux-femme.glb | Les Bannis | Le Gueulard | Les Fourneaux | femme |
+| gueulard-fourneaux-homme.glb | Les Bannis | Le Gueulard | Les Fourneaux | homme |
+| gueulard-gueules-noires-femme.glb | Les Bannis | Le Gueulard | Les Gueules-Noires | femme |
+| gueulard-gueules-noires-homme.glb | Les Bannis | Le Gueulard | Les Gueules-Noires | homme |
+| gueulard-etincelles-femme.glb | Les Bannis | Le Gueulard | Les Étincelles | femme |
+| gueulard-etincelles-homme.glb | Les Bannis | Le Gueulard | Les Étincelles | homme |
 
 ## Pas bougé (73)
 
@@ -166,6 +188,20 @@ Liste triable (Google Sheet) : https://docs.google.com/spreadsheets/d/1NqR1ucOBa
 | porte-etendard-gros-bras-homme.glb | La Compagnie | Porte-Étendard | Les Gros-Bras | homme |
 | porte-etendard-notables-femme.glb | La Compagnie | Porte-Étendard | Les Notables | femme |
 | porte-etendard-notables-homme.glb | La Compagnie | Porte-Étendard | Les Notables | homme |
+| cartomancien-cerfs-femme.glb | The River | Cartomancien | Les Cerfs | femme |
+| cartomancien-cerfs-homme.glb | The River | Cartomancien | Les Cerfs | homme |
+| cartomancien-ronces-femme.glb | The River | Cartomancien | Les Ronces | femme |
+| cartomancien-ronces-homme.glb | The River | Cartomancien | Les Ronces | homme |
+| feu-follet-cerfs-femme.glb | The River | Le Feu-Follet | Les Cerfs | femme |
+| feu-follet-cerfs-homme.glb | The River | Le Feu-Follet | Les Cerfs | homme |
+| feu-follet-ronces-femme.glb | The River | Le Feu-Follet | Les Ronces | femme |
+| feu-follet-ronces-homme.glb | The River | Le Feu-Follet | Les Ronces | homme |
+| sourcier-humains-femme.glb | The River | Le Sourcier | Humains | femme |
+| sourcier-humains-homme.glb | The River | Le Sourcier | Humains | homme |
+| sourcier-cerfs-femme.glb | The River | Le Sourcier | Les Cerfs | femme |
+| sourcier-cerfs-homme.glb | The River | Le Sourcier | Les Cerfs | homme |
+| sourcier-ronces-femme.glb | The River | Le Sourcier | Les Ronces | femme |
+| sourcier-ronces-homme.glb | The River | Le Sourcier | Les Ronces | homme |
 | fossoyeur-humains-femme.glb | Les Bannis | Fossoyeur | Humains | femme |
 | fossoyeur-humains-homme.glb | Les Bannis | Fossoyeur | Humains | homme |
 | fossoyeur-etincelles-femme.glb | Les Bannis | Fossoyeur | Les Étincelles | femme |
@@ -190,26 +226,3 @@ Liste triable (Google Sheet) : https://docs.google.com/spreadsheets/d/1NqR1ucOBa
 | saboteur-fourneaux-homme.glb | Les Bannis | Le Saboteur | Les Fourneaux | homme |
 | saboteur-gueules-noires-femme.glb | Les Bannis | Le Saboteur | Les Gueules-Noires | femme |
 | saboteur-gueules-noires-homme.glb | Les Bannis | Le Saboteur | Les Gueules-Noires | homme |
-| cartomancien-cerfs-femme.glb | The River | Cartomancien | Les Cerfs | femme |
-| cartomancien-cerfs-homme.glb | The River | Cartomancien | Les Cerfs | homme |
-| cartomancien-ronces-femme.glb | The River | Cartomancien | Les Ronces | femme |
-| cartomancien-ronces-homme.glb | The River | Cartomancien | Les Ronces | homme |
-| feu-follet-cerfs-femme.glb | The River | Le Feu-Follet | Les Cerfs | femme |
-| feu-follet-cerfs-homme.glb | The River | Le Feu-Follet | Les Cerfs | homme |
-| feu-follet-ronces-femme.glb | The River | Le Feu-Follet | Les Ronces | femme |
-| feu-follet-ronces-homme.glb | The River | Le Feu-Follet | Les Ronces | homme |
-| sourcier-humains-femme.glb | The River | Le Sourcier | Humains | femme |
-| sourcier-humains-homme.glb | The River | Le Sourcier | Humains | homme |
-| sourcier-cerfs-femme.glb | The River | Le Sourcier | Les Cerfs | femme |
-| sourcier-cerfs-homme.glb | The River | Le Sourcier | Les Cerfs | homme |
-| sourcier-ronces-femme.glb | The River | Le Sourcier | Les Ronces | femme |
-| sourcier-ronces-homme.glb | The River | Le Sourcier | Les Ronces | homme |
-
-## Retiré (essai du 14 déc.), ne plus utiliser (4)
-
-| Fichier .glb | Maison | Classe | Race | Genre |
-|---|---|---|---|---|
-| duelliste-humains-femme.glb | La Compagnie | Le Duelliste | Humains | femme |
-| duelliste-humains-homme.glb | La Compagnie | Le Duelliste | Humains | homme |
-| duelliste-gros-bras-femme.glb | La Compagnie | Le Duelliste | Les Gros-Bras | femme |
-| duelliste-gros-bras-homme.glb | La Compagnie | Le Duelliste | Les Gros-Bras | homme |
