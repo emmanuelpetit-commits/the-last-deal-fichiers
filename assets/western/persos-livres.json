@@ -56,7 +56,8 @@
 "assets/western/persos-blender-2/etapes/cogneur-humains-homme-enT.webp",
 "En T"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "cogneur-humains-femme",
@@ -114,7 +115,8 @@
 "assets/western/persos-blender-2/etapes/cogneur-humains-femme-enT.webp",
 "En T"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "cogneur-fourneaux-homme",
@@ -172,7 +174,8 @@
 "assets/western/persos-blender-2/etapes/cogneur-fourneaux-homme-enT.webp",
 "En T"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "cogneur-fourneaux-femme",
@@ -230,7 +233,8 @@
 "assets/western/persos-blender-2/etapes/cogneur-fourneaux-femme-enT.webp",
 "En T"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "cogneur-gueules-noires-homme",
@@ -288,7 +292,8 @@
 "assets/western/persos-blender-2/etapes/cogneur-gueules-noires-homme-enT.webp",
 "En T"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "cogneur-gueules-noires-femme",
@@ -346,7 +351,8 @@
 "assets/western/persos-blender-2/etapes/cogneur-gueules-noires-femme-enT.webp",
 "En T"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "cogneur-etincelles-homme",
@@ -404,7 +410,8 @@
 "assets/western/persos-blender-2/etapes/cogneur-etincelles-homme-enT.webp",
 "En T"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "cogneur-etincelles-femme",
@@ -462,7 +469,8 @@
 "assets/western/persos-blender-2/etapes/cogneur-etincelles-femme-enT.webp",
 "En T"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "saboteur-humains-homme",
@@ -520,7 +528,8 @@
 "assets/western/persos-blender-2/etapes/saboteur-humains-homme-enT.webp",
 "En T"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "saboteur-humains-femme",
@@ -578,7 +587,8 @@
 "assets/western/persos-blender-2/etapes/saboteur-humains-femme-enT.webp",
 "En T"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "saboteur-fourneaux-homme",
@@ -636,7 +646,8 @@
 "assets/western/persos-blender-2/etapes/saboteur-fourneaux-homme-enT.webp",
 "En T"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "saboteur-fourneaux-femme",
@@ -694,7 +705,8 @@
 "assets/western/persos-blender-2/etapes/saboteur-fourneaux-femme-enT.webp",
 "En T"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "saboteur-gueules-noires-homme",
@@ -752,7 +764,8 @@
 "assets/western/persos-blender-2/etapes/saboteur-gueules-noires-homme-enT.webp",
 "En T"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "saboteur-gueules-noires-femme",
@@ -810,7 +823,8 @@
 "assets/western/persos-blender-2/etapes/saboteur-gueules-noires-femme-enT.webp",
 "En T"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "duelliste-notables-homme",
@@ -864,7 +878,7 @@
 ]
 ],
 "v": 3,
-"maj": "Nouvelle version en vraie cotte de mailles (17 déc.)"
+"etat": "change"
 },
 {
 "k": "duelliste-notables-femme",
@@ -918,7 +932,7 @@
 ]
 ],
 "v": 3,
-"maj": "Nouvelle version en vraie cotte de mailles (17 déc.)"
+"etat": "change"
 },
 {
 "k": "duelliste-gris-homme",
@@ -972,7 +986,7 @@
 ]
 ],
 "v": 3,
-"maj": "Nouvelle version en vraie cotte de mailles (17 déc.)"
+"etat": "change"
 },
 {
 "k": "duelliste-gris-femme",
@@ -1026,7 +1040,7 @@
 ]
 ],
 "v": 3,
-"maj": "Nouvelle version en vraie cotte de mailles (17 déc.)"
+"etat": "change"
 },
 {
 "k": "cuirassier-gris-femme",
@@ -1072,7 +1086,8 @@
 "assets/western/persos-blender-2/cuirassier-gris-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "cuirassier-gris-homme",
@@ -1118,7 +1133,8 @@
 "assets/western/persos-blender-2/cuirassier-gris-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "cuirassier-humains-femme",
@@ -1164,7 +1180,8 @@
 "assets/western/persos-blender-2/cuirassier-humains-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "cuirassier-humains-homme",
@@ -1210,7 +1227,8 @@
 "assets/western/persos-blender-2/cuirassier-humains-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "cuirassier-notables-femme",
@@ -1256,7 +1274,8 @@
 "assets/western/persos-blender-2/cuirassier-notables-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "cuirassier-notables-homme",
@@ -1302,7 +1321,8 @@
 "assets/western/persos-blender-2/cuirassier-notables-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "porte-etendard-humains-femme",
@@ -1348,7 +1368,8 @@
 "assets/western/persos-blender-2/porte-etendard-humains-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "porte-etendard-humains-homme",
@@ -1394,7 +1415,8 @@
 "assets/western/persos-blender-2/porte-etendard-humains-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "agent-gris-femme",
@@ -1440,7 +1462,8 @@
 "assets/western/persos-blender-2/agent-gris-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "agent-gris-homme",
@@ -1488,7 +1511,7 @@
 ]
 ],
 "v": 3,
-"maj": "Nouvelle version du 17 déc. (foulard en triangle)"
+"etat": "change"
 },
 {
 "k": "agent-humains-femme",
@@ -1536,7 +1559,7 @@
 ]
 ],
 "v": 3,
-"maj": "Nouvelle version du 17 déc. (foulard en triangle)"
+"etat": "change"
 },
 {
 "k": "agent-humains-homme",
@@ -1584,7 +1607,7 @@
 ]
 ],
 "v": 3,
-"maj": "Nouvelle version du 17 déc. (foulard en triangle)"
+"etat": "change"
 },
 {
 "k": "fusilier-gris-femme",
@@ -1632,7 +1655,7 @@
 ]
 ],
 "v": 2,
-"maj": "Nouvelle version du 17 déc. (foulard en triangle)"
+"etat": "change"
 },
 {
 "k": "fusilier-gris-homme",
@@ -1680,7 +1703,7 @@
 ]
 ],
 "v": 2,
-"maj": "Nouvelle version du 17 déc. (foulard en triangle)"
+"etat": "change"
 },
 {
 "k": "fusilier-gros-bras-femme",
@@ -1728,7 +1751,7 @@
 ]
 ],
 "v": 2,
-"maj": "Nouvelle version du 17 déc. (foulard en triangle)"
+"etat": "change"
 },
 {
 "k": "fusilier-gros-bras-homme",
@@ -1776,7 +1799,7 @@
 ]
 ],
 "v": 2,
-"maj": "Nouvelle version du 17 déc. (foulard en triangle)"
+"etat": "change"
 },
 {
 "k": "fusilier-humains-femme",
@@ -1824,7 +1847,7 @@
 ]
 ],
 "v": 2,
-"maj": "Nouvelle version du 17 déc. (foulard en triangle)"
+"etat": "change"
 },
 {
 "k": "fusilier-humains-homme",
@@ -1872,7 +1895,7 @@
 ]
 ],
 "v": 2,
-"maj": "Nouvelle version du 17 déc. (foulard en triangle)"
+"etat": "change"
 },
 {
 "k": "porte-etendard-gris-femme",
@@ -1918,7 +1941,8 @@
 "assets/western/persos-blender-2/porte-etendard-gris-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "porte-etendard-gris-homme",
@@ -1964,7 +1988,8 @@
 "assets/western/persos-blender-2/porte-etendard-gris-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "porte-etendard-notables-femme",
@@ -2010,7 +2035,8 @@
 "assets/western/persos-blender-2/porte-etendard-notables-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "porte-etendard-notables-homme",
@@ -2056,7 +2082,8 @@
 "assets/western/persos-blender-2/porte-etendard-notables-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "alchimiste-gris-femme",
@@ -2102,7 +2129,8 @@
 "assets/western/persos-blender-2/alchimiste-gris-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "alchimiste-gris-homme",
@@ -2148,7 +2176,8 @@
 "assets/western/persos-blender-2/alchimiste-gris-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "alchimiste-humains-femme",
@@ -2194,7 +2223,8 @@
 "assets/western/persos-blender-2/alchimiste-humains-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "alchimiste-humains-homme",
@@ -2240,7 +2270,8 @@
 "assets/western/persos-blender-2/alchimiste-humains-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "alchimiste-notables-femme",
@@ -2286,7 +2317,8 @@
 "assets/western/persos-blender-2/alchimiste-notables-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "alchimiste-notables-homme",
@@ -2332,7 +2364,8 @@
 "assets/western/persos-blender-2/alchimiste-notables-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "artilleur-humains-homme",
@@ -2378,7 +2411,8 @@
 "assets/western/persos-blender-2/artilleur-humains-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "brancardier-humains-femme",
@@ -2426,7 +2460,7 @@
 ]
 ],
 "v": 2,
-"maj": "Nouvelle version sans bandes (17 déc.)"
+"etat": "change"
 },
 {
 "k": "brancardier-humains-homme",
@@ -2474,7 +2508,7 @@
 ]
 ],
 "v": 2,
-"maj": "Nouvelle version sans bandes (17 déc.)"
+"etat": "change"
 },
 {
 "k": "chirurgien-gros-bras-femme",
@@ -2522,7 +2556,7 @@
 ]
 ],
 "v": 2,
-"maj": "Nouvelle version sans bandes (17 déc.)"
+"etat": "change"
 },
 {
 "k": "chirurgien-gros-bras-homme",
@@ -2570,7 +2604,7 @@
 ]
 ],
 "v": 2,
-"maj": "Nouvelle version sans bandes (17 déc.)"
+"etat": "change"
 },
 {
 "k": "chirurgien-humains-femme",
@@ -2618,7 +2652,7 @@
 ]
 ],
 "v": 2,
-"maj": "Nouvelle version sans bandes (17 déc.)"
+"etat": "change"
 },
 {
 "k": "chirurgien-humains-homme",
@@ -2666,7 +2700,7 @@
 ]
 ],
 "v": 2,
-"maj": "Nouvelle version sans bandes (17 déc.)"
+"etat": "change"
 },
 {
 "k": "chirurgien-notables-femme",
@@ -2714,7 +2748,7 @@
 ]
 ],
 "v": 2,
-"maj": "Nouvelle version sans bandes (17 déc.)"
+"etat": "change"
 },
 {
 "k": "chirurgien-notables-homme",
@@ -2762,7 +2796,7 @@
 ]
 ],
 "v": 2,
-"maj": "Nouvelle version sans bandes (17 déc.)"
+"etat": "change"
 },
 {
 "k": "crieur-gris-homme",
@@ -2810,7 +2844,7 @@
 ]
 ],
 "v": 2,
-"maj": "Nouvelle version sans bandes (17 déc.)"
+"etat": "change"
 },
 {
 "k": "crieur-gros-bras-femme",
@@ -2858,7 +2892,7 @@
 ]
 ],
 "v": 2,
-"maj": "Nouvelle version sans bandes (17 déc.)"
+"etat": "change"
 },
 {
 "k": "crieur-gros-bras-homme",
@@ -2906,7 +2940,7 @@
 ]
 ],
 "v": 2,
-"maj": "Nouvelle version sans bandes (17 déc.)"
+"etat": "change"
 },
 {
 "k": "crieur-humains-femme",
@@ -2954,7 +2988,7 @@
 ]
 ],
 "v": 2,
-"maj": "Nouvelle version sans bandes (17 déc.)"
+"etat": "change"
 },
 {
 "k": "crieur-humains-homme",
@@ -3002,7 +3036,7 @@
 ]
 ],
 "v": 2,
-"maj": "Nouvelle version sans bandes (17 déc.)"
+"etat": "change"
 },
 {
 "k": "ingenieur-humains-femme",
@@ -3048,7 +3082,8 @@
 "assets/western/persos-blender-2/ingenieur-humains-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "ingenieur-humains-homme",
@@ -3094,7 +3129,8 @@
 "assets/western/persos-blender-2/ingenieur-humains-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "ingenieur-notables-femme",
@@ -3140,7 +3176,8 @@
 "assets/western/persos-blender-2/ingenieur-notables-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "ingenieur-notables-homme",
@@ -3186,7 +3223,8 @@
 "assets/western/persos-blender-2/ingenieur-notables-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "occultiste-gris-femme",
@@ -3232,7 +3270,8 @@
 "assets/western/persos-blender-2/occultiste-gris-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "occultiste-gris-homme",
@@ -3278,7 +3317,8 @@
 "assets/western/persos-blender-2/occultiste-gris-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "occultiste-humains-femme",
@@ -3324,7 +3364,8 @@
 "assets/western/persos-blender-2/occultiste-humains-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "occultiste-humains-homme",
@@ -3370,7 +3411,8 @@
 "assets/western/persos-blender-2/occultiste-humains-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "occultiste-notables-femme",
@@ -3416,7 +3458,8 @@
 "assets/western/persos-blender-2/occultiste-notables-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "occultiste-notables-homme",
@@ -3462,7 +3505,8 @@
 "assets/western/persos-blender-2/occultiste-notables-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "artilleur-humains-femme",
@@ -3508,7 +3552,8 @@
 "assets/western/persos-blender-2/artilleur-humains-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "cuirassier-gros-bras-homme",
@@ -3554,7 +3599,8 @@
 "assets/western/persos-blender-2/cuirassier-gros-bras-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "cuirassier-gros-bras-femme",
@@ -3600,7 +3646,8 @@
 "assets/western/persos-blender-2/cuirassier-gros-bras-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "porte-etendard-gros-bras-homme",
@@ -3646,7 +3693,8 @@
 "assets/western/persos-blender-2/porte-etendard-gros-bras-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "cartomancien-cerfs-femme",
@@ -3692,7 +3740,8 @@
 "assets/western/persos-blender-2/cartomancien-cerfs-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "cartomancien-cerfs-homme",
@@ -3738,7 +3787,8 @@
 "assets/western/persos-blender-2/cartomancien-cerfs-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "cartomancien-ronces-femme",
@@ -3784,7 +3834,8 @@
 "assets/western/persos-blender-2/cartomancien-ronces-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "cartomancien-ronces-homme",
@@ -3830,7 +3881,8 @@
 "assets/western/persos-blender-2/cartomancien-ronces-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "chasseur-de-primes-etincelles-femme",
@@ -3878,7 +3930,7 @@
 ]
 ],
 "v": 2,
-"maj": "Nouvelle version du 17 déc. (foulard en triangle)"
+"etat": "change"
 },
 {
 "k": "chasseur-de-primes-etincelles-homme",
@@ -3926,7 +3978,7 @@
 ]
 ],
 "v": 2,
-"maj": "Nouvelle version du 17 déc. (foulard en triangle)"
+"etat": "change"
 },
 {
 "k": "chasseur-de-primes-gueules-noires-femme",
@@ -3974,7 +4026,7 @@
 ]
 ],
 "v": 2,
-"maj": "Nouvelle version du 17 déc. (foulard en triangle)"
+"etat": "change"
 },
 {
 "k": "chasseur-de-primes-gueules-noires-homme",
@@ -4022,7 +4074,7 @@
 ]
 ],
 "v": 2,
-"maj": "Nouvelle version du 17 déc. (foulard en triangle)"
+"etat": "change"
 },
 {
 "k": "chasseur-de-primes-humains-femme",
@@ -4070,7 +4122,7 @@
 ]
 ],
 "v": 2,
-"maj": "Nouvelle version du 17 déc. (foulard en triangle)"
+"etat": "change"
 },
 {
 "k": "chasseur-de-primes-humains-homme",
@@ -4118,7 +4170,7 @@
 ]
 ],
 "v": 2,
-"maj": "Nouvelle version du 17 déc. (foulard en triangle)"
+"etat": "change"
 },
 {
 "k": "feu-follet-cerfs-femme",
@@ -4164,7 +4216,8 @@
 "assets/western/persos-blender-2/feu-follet-cerfs-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "feu-follet-cerfs-homme",
@@ -4210,7 +4263,8 @@
 "assets/western/persos-blender-2/feu-follet-cerfs-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "feu-follet-ronces-femme",
@@ -4256,7 +4310,8 @@
 "assets/western/persos-blender-2/feu-follet-ronces-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "feu-follet-ronces-homme",
@@ -4302,7 +4357,8 @@
 "assets/western/persos-blender-2/feu-follet-ronces-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "fossoyeur-etincelles-femme",
@@ -4348,7 +4404,8 @@
 "assets/western/persos-blender-2/fossoyeur-etincelles-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "fossoyeur-etincelles-homme",
@@ -4394,7 +4451,8 @@
 "assets/western/persos-blender-2/fossoyeur-etincelles-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "fossoyeur-humains-femme",
@@ -4440,7 +4498,8 @@
 "assets/western/persos-blender-2/fossoyeur-humains-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "fossoyeur-humains-homme",
@@ -4486,7 +4545,8 @@
 "assets/western/persos-blender-2/fossoyeur-humains-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "meche-etincelles-femme",
@@ -4532,7 +4592,8 @@
 "assets/western/persos-blender-2/meche-etincelles-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "meche-etincelles-homme",
@@ -4578,7 +4639,8 @@
 "assets/western/persos-blender-2/meche-etincelles-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "meche-gueules-noires-femme",
@@ -4624,7 +4686,8 @@
 "assets/western/persos-blender-2/meche-gueules-noires-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "meche-gueules-noires-homme",
@@ -4670,7 +4733,8 @@
 "assets/western/persos-blender-2/meche-gueules-noires-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "meche-humains-femme",
@@ -4716,7 +4780,8 @@
 "assets/western/persos-blender-2/meche-humains-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "meche-humains-homme",
@@ -4762,7 +4827,8 @@
 "assets/western/persos-blender-2/meche-humains-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "porte-etendard-gros-bras-femme",
@@ -4808,7 +4874,8 @@
 "assets/western/persos-blender-2/porte-etendard-gros-bras-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "sourcier-cerfs-femme",
@@ -4854,7 +4921,8 @@
 "assets/western/persos-blender-2/sourcier-cerfs-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "sourcier-cerfs-homme",
@@ -4900,7 +4968,8 @@
 "assets/western/persos-blender-2/sourcier-cerfs-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "sourcier-humains-femme",
@@ -4946,7 +5015,8 @@
 "assets/western/persos-blender-2/sourcier-humains-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "sourcier-humains-homme",
@@ -4992,7 +5062,8 @@
 "assets/western/persos-blender-2/sourcier-humains-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "sourcier-ronces-femme",
@@ -5038,7 +5109,8 @@
 "assets/western/persos-blender-2/sourcier-ronces-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "sourcier-ronces-homme",
@@ -5084,7 +5156,8 @@
 "assets/western/persos-blender-2/sourcier-ronces-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "pareil"
 },
 {
 "k": "coupe-gorge-etincelles-femme",
@@ -5130,7 +5203,8 @@
 "assets/western/persos-blender-2/coupe-gorge-etincelles-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "coupe-gorge-etincelles-homme",
@@ -5176,7 +5250,8 @@
 "assets/western/persos-blender-2/coupe-gorge-etincelles-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "coupe-gorge-humains-femme",
@@ -5222,7 +5297,8 @@
 "assets/western/persos-blender-2/coupe-gorge-humains-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "coupe-gorge-humains-homme",
@@ -5268,7 +5344,8 @@
 "assets/western/persos-blender-2/coupe-gorge-humains-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "doc-gueules-noires-femme",
@@ -5316,7 +5393,7 @@
 ]
 ],
 "v": 2,
-"maj": "Nouvelle version en vraie cotte de mailles (17 déc.)"
+"etat": "nouveau"
 },
 {
 "k": "doc-gueules-noires-homme",
@@ -5364,7 +5441,7 @@
 ]
 ],
 "v": 2,
-"maj": "Nouvelle version en vraie cotte de mailles (17 déc.)"
+"etat": "nouveau"
 },
 {
 "k": "doc-humains-femme",
@@ -5412,7 +5489,7 @@
 ]
 ],
 "v": 2,
-"maj": "Nouvelle version en vraie cotte de mailles (17 déc.)"
+"etat": "nouveau"
 },
 {
 "k": "doc-humains-homme",
@@ -5460,7 +5537,7 @@
 ]
 ],
 "v": 2,
-"maj": "Nouvelle version en vraie cotte de mailles (17 déc.)"
+"etat": "nouveau"
 },
 {
 "k": "lame-double-cerfs-femme",
@@ -5506,7 +5583,8 @@
 "assets/western/persos-blender-2/lame-double-cerfs-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "lame-double-cerfs-homme",
@@ -5552,7 +5630,8 @@
 "assets/western/persos-blender-2/lame-double-cerfs-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "lame-double-humains-femme",
@@ -5598,7 +5677,8 @@
 "assets/western/persos-blender-2/lame-double-humains-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "lame-double-humains-homme",
@@ -5644,7 +5724,8 @@
 "assets/western/persos-blender-2/lame-double-humains-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "lame-double-veilleurs-femme",
@@ -5690,7 +5771,8 @@
 "assets/western/persos-blender-2/lame-double-veilleurs-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "lame-double-veilleurs-homme",
@@ -5736,7 +5818,8 @@
 "assets/western/persos-blender-2/lame-double-veilleurs-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "gueulard-etincelles-femme",
@@ -5782,7 +5865,8 @@
 "assets/western/persos-blender-2/gueulard-etincelles-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "gueulard-etincelles-homme",
@@ -5828,7 +5912,8 @@
 "assets/western/persos-blender-2/gueulard-etincelles-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "gueulard-fourneaux-femme",
@@ -5874,7 +5959,8 @@
 "assets/western/persos-blender-2/gueulard-fourneaux-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "gueulard-fourneaux-homme",
@@ -5920,7 +6006,8 @@
 "assets/western/persos-blender-2/gueulard-fourneaux-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "gueulard-gueules-noires-femme",
@@ -5966,7 +6053,8 @@
 "assets/western/persos-blender-2/gueulard-gueules-noires-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "gueulard-gueules-noires-homme",
@@ -6012,7 +6100,8 @@
 "assets/western/persos-blender-2/gueulard-gueules-noires-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "gueulard-humains-femme",
@@ -6058,7 +6147,8 @@
 "assets/western/persos-blender-2/gueulard-humains-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "gueulard-humains-homme",
@@ -6104,7 +6194,8 @@
 "assets/western/persos-blender-2/gueulard-humains-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "bucheron-cerfs-femme",
@@ -6150,7 +6241,8 @@
 "assets/western/persos-blender-2/bucheron-cerfs-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "bucheron-cerfs-homme",
@@ -6196,7 +6288,8 @@
 "assets/western/persos-blender-2/bucheron-cerfs-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "bucheron-humains-femme",
@@ -6242,7 +6335,8 @@
 "assets/western/persos-blender-2/bucheron-humains-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "bucheron-humains-homme",
@@ -6288,7 +6382,8 @@
 "assets/western/persos-blender-2/bucheron-humains-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "bucheron-ronces-femme",
@@ -6334,7 +6429,8 @@
 "assets/western/persos-blender-2/bucheron-ronces-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "bucheron-ronces-homme",
@@ -6380,7 +6476,8 @@
 "assets/western/persos-blender-2/bucheron-ronces-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "conteur-humains-femme",
@@ -6426,7 +6523,8 @@
 "assets/western/persos-blender-2/conteur-humains-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "conteur-humains-homme",
@@ -6472,7 +6570,8 @@
 "assets/western/persos-blender-2/conteur-humains-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "conteur-veilleurs-femme",
@@ -6518,7 +6617,8 @@
 "assets/western/persos-blender-2/conteur-veilleurs-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "conteur-veilleurs-homme",
@@ -6564,7 +6664,8 @@
 "assets/western/persos-blender-2/conteur-veilleurs-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "contrebandier-etincelles-femme",
@@ -6610,7 +6711,8 @@
 "assets/western/persos-blender-2/contrebandier-etincelles-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "contrebandier-etincelles-homme",
@@ -6656,7 +6758,8 @@
 "assets/western/persos-blender-2/contrebandier-etincelles-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "contrebandier-fourneaux-femme",
@@ -6702,7 +6805,8 @@
 "assets/western/persos-blender-2/contrebandier-fourneaux-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "contrebandier-fourneaux-homme",
@@ -6748,7 +6852,8 @@
 "assets/western/persos-blender-2/contrebandier-fourneaux-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "crieur-gris-femme",
@@ -6794,7 +6899,8 @@
 "assets/western/persos-blender-2/crieur-gris-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "enrage-fourneaux-femme",
@@ -6840,7 +6946,8 @@
 "assets/western/persos-blender-2/enrage-fourneaux-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "enrage-fourneaux-homme",
@@ -6886,7 +6993,8 @@
 "assets/western/persos-blender-2/enrage-fourneaux-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "enrage-gueules-noires-femme",
@@ -6932,7 +7040,8 @@
 "assets/western/persos-blender-2/enrage-gueules-noires-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "enrage-gueules-noires-homme",
@@ -6978,7 +7087,8 @@
 "assets/western/persos-blender-2/enrage-gueules-noires-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "enrage-humains-femme",
@@ -7024,7 +7134,8 @@
 "assets/western/persos-blender-2/enrage-humains-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "enrage-humains-homme",
@@ -7070,7 +7181,8 @@
 "assets/western/persos-blender-2/enrage-humains-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "nuit-cerfs-femme",
@@ -7116,7 +7228,8 @@
 "assets/western/persos-blender-2/nuit-cerfs-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "nuit-cerfs-homme",
@@ -7162,7 +7275,8 @@
 "assets/western/persos-blender-2/nuit-cerfs-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "nuit-ronces-femme",
@@ -7208,7 +7322,8 @@
 "assets/western/persos-blender-2/nuit-ronces-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "nuit-ronces-homme",
@@ -7254,7 +7369,8 @@
 "assets/western/persos-blender-2/nuit-ronces-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "pisteur-cerfs-femme",
@@ -7300,7 +7416,8 @@
 "assets/western/persos-blender-2/pisteur-cerfs-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "pisteur-cerfs-homme",
@@ -7346,7 +7463,8 @@
 "assets/western/persos-blender-2/pisteur-cerfs-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "pisteur-humains-femme",
@@ -7392,7 +7510,8 @@
 "assets/western/persos-blender-2/pisteur-humains-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "pisteur-humains-homme",
@@ -7438,7 +7557,8 @@
 "assets/western/persos-blender-2/pisteur-humains-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "pisteur-ronces-femme",
@@ -7484,7 +7604,8 @@
 "assets/western/persos-blender-2/pisteur-ronces-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "pisteur-ronces-homme",
@@ -7530,7 +7651,8 @@
 "assets/western/persos-blender-2/pisteur-ronces-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "protecteur-humains-femme",
@@ -7576,7 +7698,8 @@
 "assets/western/persos-blender-2/protecteur-humains-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "protecteur-humains-homme",
@@ -7622,7 +7745,8 @@
 "assets/western/persos-blender-2/protecteur-humains-homme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "protecteur-veilleurs-femme",
@@ -7668,7 +7792,8 @@
 "assets/western/persos-blender-2/protecteur-veilleurs-femme.webp",
 "3D"
 ]
-]
+],
+"etat": "nouveau"
 },
 {
 "k": "protecteur-veilleurs-homme",
@@ -7714,7 +7839,666 @@
 "assets/western/persos-blender-2/protecteur-veilleurs-homme.webp",
 "3D"
 ]
+],
+"etat": "nouveau"
+},
+{
+"k": "guerisseur-humains-femme",
+"c": "guerisseur",
+"cl": "Guérisseur",
+"ra": "Humains",
+"ge": "femme",
+"mai": "The River",
+"n": "2 647 tri · 16 couleurs",
+"gid": "1CX0Ea4lXdwFG4bI1eOn9TOtUTu1wavaP",
+"n360": 24,
+"lot": "17 déc. (2)",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-guerisseur.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/guerisseur-humains-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/guerisseur-humains-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
 ]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-guerisseur.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/guerisseur-humains-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/guerisseur-humains-femme.webp",
+"3D"
+]
+],
+"etat": "nouveau"
+},
+{
+"k": "guerisseur-humains-homme",
+"c": "guerisseur",
+"cl": "Guérisseur",
+"ra": "Humains",
+"ge": "homme",
+"mai": "The River",
+"n": "2 832 tri · 15 couleurs",
+"gid": "1Mc0gAJlKYQr5bMuTYbtQueCEljCfn8HN",
+"n360": 24,
+"lot": "17 déc. (2)",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-guerisseur.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/guerisseur-humains-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/guerisseur-humains-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-guerisseur.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/guerisseur-humains-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/guerisseur-humains-homme.webp",
+"3D"
+]
+],
+"etat": "nouveau"
+},
+{
+"k": "guerisseur-veilleurs-femme",
+"c": "guerisseur",
+"cl": "Guérisseur",
+"ra": "Les Veilleurs",
+"ge": "femme",
+"mai": "The River",
+"n": "2 691 tri · 15 couleurs",
+"gid": "1Mt8zpohuKLnZPIxBV906jNM7PhTCPAar",
+"n360": 24,
+"lot": "17 déc. (2)",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-guerisseur.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/guerisseur-veilleurs-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/guerisseur-veilleurs-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-guerisseur.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/guerisseur-veilleurs-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/guerisseur-veilleurs-femme.webp",
+"3D"
+]
+],
+"etat": "nouveau"
+},
+{
+"k": "guerisseur-veilleurs-homme",
+"c": "guerisseur",
+"cl": "Guérisseur",
+"ra": "Les Veilleurs",
+"ge": "homme",
+"mai": "The River",
+"n": "2 904 tri · 14 couleurs",
+"gid": "1GlRkRfaivZ-ZZIAJMJXG1wxxPWz-RMlT",
+"n360": 24,
+"lot": "17 déc. (2)",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-guerisseur.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/guerisseur-veilleurs-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/guerisseur-veilleurs-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-guerisseur.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/guerisseur-veilleurs-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/guerisseur-veilleurs-homme.webp",
+"3D"
+]
+],
+"etat": "nouveau"
+},
+{
+"k": "artilleur-notables-femme",
+"c": "artilleur",
+"cl": "Artilleur",
+"ra": "Les Notables",
+"ge": "femme",
+"mai": "La Compagnie",
+"n": "2 107 tri · 12 couleurs",
+"gid": "174cgpj8GmuwizXghBi3Ynemz8xl0IYuH",
+"n360": 24,
+"lot": "17 déc. (2)",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-artilleur.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/artilleur-notables-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/artilleur-notables-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-artilleur.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/artilleur-notables-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/artilleur-notables-femme.webp",
+"3D"
+]
+],
+"etat": "nouveau"
+},
+{
+"k": "artilleur-notables-homme",
+"c": "artilleur",
+"cl": "Artilleur",
+"ra": "Les Notables",
+"ge": "homme",
+"mai": "La Compagnie",
+"n": "2 389 tri · 10 couleurs",
+"gid": "1Cv-k5GSs9IvpRnb7ket0tcBOUTu1TVd6",
+"n360": 24,
+"lot": "17 déc. (2)",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-artilleur.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/artilleur-notables-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/artilleur-notables-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-artilleur.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/artilleur-notables-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/artilleur-notables-homme.webp",
+"3D"
+]
+],
+"etat": "nouveau"
+},
+{
+"k": "gardien-du-gue-cerfs-femme",
+"c": "gardien-du-gue",
+"cl": "Gardien du Gué",
+"ra": "Les Cerfs",
+"ge": "femme",
+"mai": "The River",
+"n": "2 430 tri · 17 couleurs",
+"gid": "15CAgWvEa760-J70RPo3SNQ-YlIXMcgWj",
+"n360": 24,
+"lot": "17 déc. (2)",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-gardien-du-gue.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/gardien-du-gue-cerfs-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/gardien-du-gue-cerfs-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-gardien-du-gue.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/gardien-du-gue-cerfs-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/gardien-du-gue-cerfs-femme.webp",
+"3D"
+]
+],
+"etat": "nouveau"
+},
+{
+"k": "gardien-du-gue-cerfs-homme",
+"c": "gardien-du-gue",
+"cl": "Gardien du Gué",
+"ra": "Les Cerfs",
+"ge": "homme",
+"mai": "The River",
+"n": "2 790 tri · 15 couleurs",
+"gid": "1JjRxZlmyuEswOd180jVss8o6qKp4EY5-",
+"n360": 24,
+"lot": "17 déc. (2)",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-gardien-du-gue.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/gardien-du-gue-cerfs-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/gardien-du-gue-cerfs-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-gardien-du-gue.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/gardien-du-gue-cerfs-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/gardien-du-gue-cerfs-homme.webp",
+"3D"
+]
+],
+"etat": "nouveau"
+},
+{
+"k": "gardien-du-gue-humains-femme",
+"c": "gardien-du-gue",
+"cl": "Gardien du Gué",
+"ra": "Humains",
+"ge": "femme",
+"mai": "The River",
+"n": "2 410 tri · 18 couleurs",
+"gid": "1vtr_4BME-9kx2HIZ4HQ3od8mT48yomem",
+"n360": 24,
+"lot": "17 déc. (2)",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-gardien-du-gue.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/gardien-du-gue-humains-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/gardien-du-gue-humains-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-gardien-du-gue.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/gardien-du-gue-humains-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/gardien-du-gue-humains-femme.webp",
+"3D"
+]
+],
+"etat": "nouveau"
+},
+{
+"k": "gardien-du-gue-humains-homme",
+"c": "gardien-du-gue",
+"cl": "Gardien du Gué",
+"ra": "Humains",
+"ge": "homme",
+"mai": "The River",
+"n": "2 878 tri · 17 couleurs",
+"gid": "1-hnlYGOvh7Q6lKHJ4AtA074xCpeZtYZo",
+"n360": 24,
+"lot": "17 déc. (2)",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-gardien-du-gue.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/gardien-du-gue-humains-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/gardien-du-gue-humains-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-gardien-du-gue.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/gardien-du-gue-humains-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/gardien-du-gue-humains-homme.webp",
+"3D"
+]
+],
+"etat": "nouveau"
+},
+{
+"k": "gardien-du-gue-ronces-femme",
+"c": "gardien-du-gue",
+"cl": "Gardien du Gué",
+"ra": "Les Ronces",
+"ge": "femme",
+"mai": "The River",
+"n": "2 446 tri · 18 couleurs",
+"gid": "17CVajROiEHRPOYmjmPZEBjXX-x7ep-ch",
+"n360": 24,
+"lot": "17 déc. (2)",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-gardien-du-gue.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/gardien-du-gue-ronces-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/gardien-du-gue-ronces-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-gardien-du-gue.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/gardien-du-gue-ronces-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/gardien-du-gue-ronces-femme.webp",
+"3D"
+]
+],
+"etat": "nouveau"
+},
+{
+"k": "gardien-du-gue-ronces-homme",
+"c": "gardien-du-gue",
+"cl": "Gardien du Gué",
+"ra": "Les Ronces",
+"ge": "homme",
+"mai": "The River",
+"n": "2 912 tri · 17 couleurs",
+"gid": "1NBgSzhmg9zk-95r0-8T55mgqNhPIrs52",
+"n360": 24,
+"lot": "17 déc. (2)",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-gardien-du-gue.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/gardien-du-gue-ronces-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/gardien-du-gue-ronces-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-gardien-du-gue.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/gardien-du-gue-ronces-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/gardien-du-gue-ronces-homme.webp",
+"3D"
+]
+],
+"etat": "nouveau"
+},
+{
+"k": "gardien-du-gue-veilleurs-femme",
+"c": "gardien-du-gue",
+"cl": "Gardien du Gué",
+"ra": "Les Veilleurs",
+"ge": "femme",
+"mai": "The River",
+"n": "2 454 tri · 17 couleurs",
+"gid": "1Xz_aKs3kupdhxLT2MqLYng7ZJsCDlMZC",
+"n360": 24,
+"lot": "17 déc. (2)",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-gardien-du-gue.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/gardien-du-gue-veilleurs-femme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/gardien-du-gue-veilleurs-femme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-gardien-du-gue.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/gardien-du-gue-veilleurs-femme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/gardien-du-gue-veilleurs-femme.webp",
+"3D"
+]
+],
+"etat": "nouveau"
+},
+{
+"k": "gardien-du-gue-veilleurs-homme",
+"c": "gardien-du-gue",
+"cl": "Gardien du Gué",
+"ra": "Les Veilleurs",
+"ge": "homme",
+"mai": "The River",
+"n": "2 912 tri · 16 couleurs",
+"gid": "17zPlYOu0z2BqDnIl_HhX0_f7m7prf1tW",
+"n360": 24,
+"lot": "17 déc. (2)",
+"E": [
+[
+"assets/western/persos-blender-2/etapes/classe-gardien-du-gue.webp",
+"1 · Inspiration de la classe",
+"Planche validée par Emmanuel, toutes les races",
+520
+],
+[
+"assets/western/persos-blender-2/etapes/gardien-du-gue-veilleurs-homme-enT.webp",
+"2 · Dessin en T",
+"Face, dos, profil : le plan pour la 3D",
+380
+],
+[
+"assets/western/persos-blender-2/gardien-du-gue-veilleurs-homme.webp",
+"3 · 3D Blender",
+"Face, trois quarts, profil, dos du modèle final",
+380
+]
+],
+"M": [
+[
+"assets/western/persos-blender-2/etapes/classe-gardien-du-gue.webp",
+"Inspiration"
+],
+[
+"assets/western/persos-blender-2/etapes/gardien-du-gue-veilleurs-homme-enT.webp",
+"En T"
+],
+[
+"assets/western/persos-blender-2/gardien-du-gue-veilleurs-homme.webp",
+"3D"
+]
+],
+"etat": "nouveau"
 }
 ],
 "lots": [
@@ -7722,5 +8506,11 @@
 "16 déc.",
 "17 déc.",
 "17 déc. (2)"
-]
+],
+"definitive": {
+"quand": "17 déc. 2026 à 12:45 (Paris)",
+"sheet": "https://docs.google.com/spreadsheets/d/1NqR1ucOBaS2z8tNMQbZ8Y1o3nC49l6xhZztqDGZhXJw/edit",
+"md": "assets/western/persos-version-definitive.md",
+"retires": 4
+}
 }

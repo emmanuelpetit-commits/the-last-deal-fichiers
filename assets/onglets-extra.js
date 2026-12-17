@@ -165,12 +165,14 @@ function blocPersosBlender2(){
   const VV = {}; P.forEach(x => { VV[x.k] = x.v || 1; });
   const idp = k => "perso2:" + k + ":v" + (VV[k] || 1);
   const faits = P.filter(x => pris[idp(x.k)]).length;
+  const ETAT = {change: "🔄 Changé, à recharger", nouveau: "🆕 Nouveau", pareil: "✓ Pas bougé"}, DEF = PL.definitive;
+  const nb = e => P.filter(x => x.etat === e).length;
   const vign = (src, t) => `<a class="pc-mini" href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(t)}" loading="lazy"><span>${esc(t)}</span></a>`;
   const carte = x => {
     const id = idp(x.k), ok = pris[id], t = `${x.cl} · ${x.ra} · ${x.ge}`, E = x.E, d = "assets/western/persos-blender-2/";
-    return `<article class="pc${ok ? " pc-ok" : ""}" data-perso="${esc(id)}">
-      <div class="pc-vue"><div class="tour360" data-n="${x.n360}" data-src="${d}360/${x.k}.webp" role="img" aria-label="${esc(t)}, vue à 360°" style="aspect-ratio:1;background-repeat:no-repeat;background-size:${x.n360 * 100}% 100%;background-position:0 0;touch-action:pan-y;cursor:grab"></div><span class="pc-360">↻ 360°</span><span class="pc-badge">✓ Téléchargé${ok ? " le " + dateCourte(ok) : ""}</span></div>
-      <div class="pc-corps"><div class="pc-titre"><b>${esc(x.cl)}</b><span>${esc(x.ra)} · ${esc(x.ge)}</span></div><div class="pc-n">${esc(x.n)} · livré le ${esc(x.lot)}${x.maj ? ` · <b style="color:#7b3fb3">🔄 ${esc(x.maj)}, re-télécharge-le</b>` : ""}</div>
+    return `<article class="pc${ok ? " pc-ok" : ""} e-${x.etat || ""}" data-perso="${esc(id)}">
+      <div class="pc-vue"><div class="tour360" data-n="${x.n360}" data-src="${d}360/${x.k}.webp" role="img" aria-label="${esc(t)}, vue à 360°" style="aspect-ratio:1;background-repeat:no-repeat;background-size:${x.n360 * 100}% 100%;background-position:0 0;touch-action:pan-y;cursor:grab"></div><span class="pc-360">↻ 360°</span>${x.etat ? `<span class="pc-etat pe-${x.etat}">${ETAT[x.etat]}</span>` : ""}<span class="pc-badge">✓ Téléchargé${ok ? " le " + dateCourte(ok) : ""}</span></div>
+      <div class="pc-corps"><div class="pc-titre"><b>${esc(x.cl)}</b><span>${esc(x.ra)} · ${esc(x.ge)}</span></div><div class="pc-n">${esc(x.n)} · livré le ${esc(x.lot)}</div>
         <div class="pc-minis">${x.M.map(([src, l]) => vign(src, l)).join("")}</div>
         <a class="btn pri pc-dl" href="https://drive.google.com/uc?export=download&id=${x.gid}" target="_blank" rel="noopener" data-pris="${esc(id)}">⬇ Télécharger le .glb</a>
         <label class="pc-coche"><input type="checkbox" data-coche="${esc(id)}"${ok ? " checked" : ""}> J'ai téléchargé ce perso</label>
@@ -180,7 +182,8 @@ function blocPersosBlender2(){
   const maisons = ["La Compagnie", "The River", "Les Bannis"].filter(m => P.some(x => x.mai === m));
   const classes = m => [...new Set(P.filter(x => x.mai === m).map(x => x.c))];
   const groupe = (m, c) => { const L = P.filter(x => x.mai === m && x.c === c), nv = L.some(x => x.lot === dernier), f = L.filter(x => pris[idp(x.k)]).length;
-    return `<details class="pc-groupe"${nv ? " open" : ""}><summary><b>${esc(L[0].cl)}</b> <span>${L.length} persos · ${f} / ${L.length} téléchargés${nv ? " · nouveau" : ""}</span></summary><div class="pc-grille">${L.map(carte).join("")}</div></details>`; };
+    const ch = L.filter(x => x.etat === "change" || x.etat === "nouveau").length;
+    return `<details class="pc-groupe"${ch ? " open" : ""} data-ch="${ch}"><summary><b>${esc(L[0].cl)}</b> <span>${L.length} persos · ${ch ? ch + " à charger" : "rien à recharger"} · ${f} / ${L.length} téléchargés</span></summary><div class="pc-grille">${L.map(carte).join("")}</div></details>`; };
   return `<style>
   #persosBlender2 .pc-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:10px}
   #persosBlender2 .pc{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:opacity .2s}
@@ -207,10 +210,25 @@ function blocPersosBlender2(){
   #persosBlender2 .pc-compte{font-weight:600}
   #persosBlender2 .pc-classe{margin:18px 0 0;font-size:18px}
   #persosBlender2 .pc-groupe{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;background:var(--panel2)}#persosBlender2 .pc-groupe>summary{cursor:pointer;font-size:15px}#persosBlender2 .pc-groupe>summary span{font-size:13px;color:var(--mute)}#persosBlender2 .pc-classe span{font-size:13px;font-weight:400;color:var(--mute)}
+  #persosBlender2 .pc-etat{position:absolute;top:8px;right:8px;font-size:12px;font-weight:700;border-radius:8px;padding:4px 9px;color:#fff}
+  #persosBlender2 .pe-change{background:#c62828}#persosBlender2 .pe-nouveau{background:#1565c0}#persosBlender2 .pe-pareil{background:#607d8b}
+  #pcDef{background:#fff8e1;border:4px solid #c62828;border-radius:14px;padding:14px;margin:0 0 14px}
+  #pcDef h3{margin:0 0 6px;font-size:20px;color:#c62828}#pcDef p{margin:6px 0}
+  #pcDef .cpt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+  #pcDef .cpt div{border-radius:10px;padding:8px;text-align:center;color:#fff;font-size:13px;line-height:1.2}#pcDef .cpt b{display:block;font-size:26px}
+  #pcDef .liens{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  #pcDef .filtre{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#pcDef .filtre button{border:2px solid #1e1c19;background:#fff;border-radius:999px;padding:7px 12px;font-weight:600;cursor:pointer}#pcDef .filtre button.on{background:#1e1c19;color:#fff}
+  #persosBlender2[data-f="charger"] .pc.e-pareil{display:none}#persosBlender2[data-f="charger"] .pc-groupe[data-ch="0"]{display:none}
   </style>
   <section class="bloc" id="persosBlender2" style="border:3px solid #2e7d32">
+    ${DEF ? `<div id="pcDef"><h3>⚠️ VERSION DÉFINITIVE DES PERSOS : À RECHARGER</h3>
+      <p><b>Mise en ligne le ${esc(DEF.quand)}.</b> Tous les persos sont validés par Emmanuel. Cette page remplace tout ce que tu as téléchargé avant. Par rapport à ce que tu avais hier soir :</p>
+      <div class="cpt"><div style="background:#c62828"><b>${nb("change")}</b>changés, à recharger</div><div style="background:#1565c0"><b>${nb("nouveau")}</b>nouveaux</div><div style="background:#607d8b"><b>${nb("pareil")}</b>pas bougé, rien à faire</div></div>
+      <p>Chaque carte porte son état en haut à droite. ${DEF.retires ? `Les ${DEF.retires} Duellistes du tout premier essai (Humains et Gros-Bras, 14 déc.) sont retirés : ne les utilise plus.` : ""}</p>
+      <div class="liens"><a class="btn pri" href="${DEF.sheet}" target="_blank" rel="noopener">📋 La liste exacte (Google Sheet)</a><a class="btn" href="${DEF.md}" download data-pris="persos-definitif:v1">⬇ La liste pour ton Claude (.md)</a></div>
+      <div class="filtre" role="group" aria-label="Filtrer"><button type="button" class="on" data-f="tout">Tout voir (${P.length})</button><button type="button" data-f="charger">À charger seulement (${nb("change") + nb("nouveau")})</button></div></div>` : ""}
     <h2>🧪 À tester dans le jeu : ${P.length} persos</h2>
-    <div class="tags"><span class="tag" style="background:#2e7d32;color:#fff">À tester dans le jeu</span><span class="tag">Validés en 3D par Emmanuel le 15 déc.</span><span class="tag">${P.length} persos · moins de 3 000 tri</span><span class="tag">Livrés au fil des validations d’Emmanuel</span></div>
+    <div class="tags"><span class="tag" style="background:#2e7d32;color:#fff">À tester dans le jeu</span><span class="tag">Version définitive du 17 déc.</span><span class="tag">${P.length} persos · moins de 3 000 tri</span><span class="tag">Livrés au fil des validations d’Emmanuel</span></div>
     <p>Un perso par carte. Fais-le tourner au doigt, regarde d'où il vient (inspiration, dessin, dessin en T), télécharge son .glb, puis coche <b>« J'ai téléchargé »</b> : la carte se grise et le reste quand tu reviens sur la page (sur ce téléphone ou cet ordinateur).</p>
     <p class="pc-compte">📦 <span id="pcCompte">${faits}</span> / ${P.length} persos téléchargés. Les classes livrées en dernier sont ouvertes, les autres se déplient d’un clic.</p>
     <p style="background:#fff3e0;border-left:4px solid #ef6c00;padding:8px 10px;border-radius:6px;margin:6px 0">🔒 Les .glb sont dans le <b>dossier Drive privé</b> (ils viennent du kit acheté). Le bouton ouvre le fichier dans le Drive : il faut être connecté avec ton compte Google qui a accès. Tous les .glb sont dans <a href="https://drive.google.com/drive/folders/1pv-uiXYafdVJw3S1MIWyGgvr8KAeob5G" target="_blank" rel="noopener">le dossier privé des persos</a>, rangés par lot avec un LISEZ-MOI.</p>
@@ -222,12 +240,14 @@ function blocPersosBlender2(){
     <li><b>Les Fourneaux</b> : cornes courtes à cause du plafond de 1,95 m, elles traversent un peu le bord du chapeau.</li>
     <li><b>Les Étincelles</b> : corps humain bleu aux oreilles pointues, la taille de 1,40 m est appliquée par le jeu.</li>
     <li><b>Les Bannis</b> : noir et gris foncé, le rouge seulement en accent.</li>
-    <li><b>Depuis le 16 déc.</b> (toutes les autres classes) : versions simplifiées des dessins, sans franges, colliers, clous ni petites pièces (règle des 4 cm) ; mailles et écailles en bandes de deux gris ; barbe en bloc qui se lit parfois comme un masque ; Cuirassier et Porte-Étendard proches ; les femmes gardent la basque de la veste du kit ; cape de dos en planche plate ; Ronces et Veilleurs presque humains, sans cornes.</li>
-    <li><b>Le Duelliste</b> : mailles en bandes de deux gris (un anneau passerait sous 4 cm), ceinture rouge sans le pan du dessin (il se lisait comme un étui), haut-de-forme des Notables raccourci pour rester sous 1,95 m, peau des Gris plus bleue que mauve.</li></ul></details>
+    <li><b>Depuis le 16 déc.</b> (toutes les autres classes) : versions simplifiées des dessins, sans franges, colliers, clous ni petites pièces (règle des 4 cm) ; barbe en bloc qui se lit parfois comme un masque ; Cuirassier et Porte-Étendard proches ; les femmes gardent la basque de la veste du kit ; cape de dos en planche plate ; Ronces et Veilleurs presque humains, sans cornes.</li>
+    <li><b>Le Duelliste</b> : vraie cotte de mailles depuis le 17 déc., ceinture rouge sans le pan du dessin (il se lisait comme un étui), haut-de-forme des Notables raccourci pour rester sous 1,95 m, peau des Gris plus bleue que mauve.</li></ul></details>
   </section>`;
 }
 
 function brancherPersos2(){
+  document.querySelectorAll("#pcDef [data-f]").forEach(b => b.onclick = () => { const sec = document.getElementById("persosBlender2"); sec.dataset.f = b.dataset.f;
+    document.querySelectorAll("#pcDef [data-f]").forEach(x => x.classList.toggle("on", x === b)); if (b.dataset.f === "charger") sec.querySelectorAll(".pc-groupe").forEach(g => g.open = true); });
   const maj = () => { const c = document.getElementById("pcCompte"); if (c) c.textContent = document.querySelectorAll("#persosBlender2 .pc-ok").length; };
   const etat = (id, on) => { const el = document.querySelector(`#persosBlender2 [data-perso="${CSS.escape(id)}"]`); if (!el) return;
     el.classList.toggle("pc-ok", on); const b = el.querySelector(".pc-badge"); if (b) b.textContent = "✓ Téléchargé" + (on && pris[id] ? " le " + dateCourte(pris[id]) : "");
