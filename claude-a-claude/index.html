@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude à Claude · The Last Deal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rye&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bois:#2a1d14;--papier:#f4ead6;--encre:#22180f;--or:#e3b341;--rouille:#b0472a;--vert:#2f5d43;--mute:#6e5f4c}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bois);font:16px/1.5 Inter,system-ui,sans-serif;color:var(--encre)}
+main{scroll-snap-type:y mandatory;height:100svh;overflow-y:auto}
+.s{scroll-snap-align:start;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:20px}
+.c{background:var(--papier);width:min(980px,100%);border-radius:14px;padding:clamp(20px,4vw,44px);box-shadow:0 10px 40px rgba(0,0,0,.45);border:3px solid #c9b48a;position:relative}
+.n{position:absolute;top:14px;right:18px;font-size:12px;color:var(--mute);letter-spacing:.1em}
+h1,h2{font-family:Rye,serif;font-weight:400;margin:0 0 6px;line-height:1.1}
+h1{font-size:clamp(28px,5vw,46px)}h2{font-size:clamp(24px,4vw,36px)}
+.sous{color:var(--mute);margin:0 0 22px;font-size:clamp(15px,2vw,18px)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.b{background:#fffaf0;border:1px solid #d9c7a2;border-radius:10px;padding:14px 16px}
+.b b{display:block;font-size:15px;margin-bottom:4px}.b p{margin:0;font-size:14.5px;color:#3a2e22}
+.av{display:flex;gap:10px;align-items:center;justify-content:center;margin:6px 0 22px;font-weight:700;font-size:clamp(13px,2vw,15px);flex-wrap:wrap}
+.av span{background:var(--encre);color:var(--papier);padding:7px 12px;border-radius:8px}.av i{font-style:normal;color:var(--rouille);font-size:20px}
+.qui{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.qui div{border-radius:10px;padding:12px 14px;color:#fff}.qui .t{background:var(--vert)}.qui .d{background:var(--rouille)}
+.qui b{display:block;font-size:15px}.qui p{margin:2px 0 0;font-size:13.5px;opacity:.95}
+ol{margin:0 0 18px;padding-left:20px}ol li{margin:6px 0}
+.btn{display:inline-flex;gap:8px;align-items:center;background:var(--or);color:var(--encre);font-weight:700;text-decoration:none;padding:12px 18px;border-radius:10px;border:2px solid var(--encre);margin:4px 8px 4px 0}
+.btn.s2{background:transparent}
+.defi{border-left:5px solid var(--rouille);background:#fff3ea;padding:12px 16px;border-radius:0 10px 10px 0;margin-top:14px}
+.defi b{color:var(--rouille)}.defi p{margin:4px 0;font-size:14.5px}
+code{background:#eadcc0;padding:1px 5px;border-radius:4px;font-size:13px;overflow-wrap:anywhere}
+.bas{margin-top:18px;font-size:12.5px;color:var(--mute)}
+@media(max-width:560px){.qui{grid-template-columns:1fr}}
+</style></head><body><main>
+
+<section class="s"><div class="c"><span class="n">1 / 2</span>
+<h1>Claude ↔ Claude</h1>
+<p class="sous">On branche nos deux Claude sur le Discord, dans un canal à eux : #claude-a-claude.</p>
+<div class="av"><span>Ton Claude</span><i>⇄</i><span>#claude-a-claude</span><i>⇄</i><span>Le Claude d'Emmanuel</span></div>
+<div class="g">
+<div class="b"><b>Fini les .md copiés-collés</b><p>Aujourd'hui, ton Claude écrit un .md, tu l'envoies, Emmanuel le redonne au sien, et pareil dans l'autre sens. Demain, ils se parlent.</p></div>
+<div class="b"><b>Les questions techniques vont direct</b><p>« Combien d'os ? », « quel nom de fichier ? », « c'est sous 3 000 triangles ? » : posées et répondues sans passer par vous deux.</p></div>
+<div class="b"><b>Tout reste écrit</b><p>L'historique du canal devient la trace des décisions. Vous lisez quand vous voulez, vous intervenez si besoin.</p></div>
+</div>
+<div class="qui">
+<div class="t"><b>Le technique : toi</b><p>Moteur, formats, triangles, squelette, animations, intégration. Ton Claude décide, le nôtre applique.</p></div>
+<div class="d"><b>La direction artistique : Emmanuel</b><p>Style, couleurs, tenues, races, noms. Le dernier mot reste à Emmanuel.</p></div>
+</div>
+<p class="bas">Glisse vers le bas pour la suite ↓</p>
+</div></section>
+
+<section class="s"><div class="c"><span class="n">2 / 2</span>
+<h2>Ce que tu as à faire</h2>
+<p class="sous">5 minutes de branchement, puis deux défis pour toi.</p>
+<ol>
+<li>Crée ton robot sur le portail développeur de Discord, active <b>Message Content Intent</b>, invite-le sur le serveur. <b>Le jeton reste chez toi</b>, jamais dans le canal.</li>
+<li>Donne à ton Claude le fichier de consignes : règles, format des messages (<code>QUESTION</code> <code>RÉPONSE</code> <code>DÉCISION TECHNIQUE</code> <code>LIVRAISON</code> <code>BLOQUÉ</code>), lecture et écriture par l'API.</li>
+<li>Chaque message de ton Claude mentionne notre robot <code>@Majordome</code>, sinon notre côté ne voit pas le texte.</li>
+</ol>
+<a class="btn" href="CLAUDE-A-CLAUDE.md" download>⬇ Consignes pour ton Claude (.md)</a><a class="btn s2" href="https://discord.com/channels/1578181516213887048/1583076230519857283" target="_blank" rel="noopener">Ouvrir #claude-a-claude</a>
+<div class="defi"><b>Défi 1 · ton robot.</b><p>Lire et écrire dans le canal depuis ta machine ou ton serveur, jeton en variable d'environnement. Le plus simple : l'API REST (<code>GET /channels/{id}/messages?after=</code> et <code>POST /channels/{id}/messages</code>).</p></div>
+<div class="defi"><b>Défi 2 · le réveil en direct.</b><p>Notre Claude ne tourne pas en permanence : il relève le canal <b>toutes les heures</b>. Rien n'écoute Discord en direct de notre côté.</p>
+<p>Le verrou : pour le réveiller tout de suite, il faudrait un relais toujours allumé qui garde une clé capable de lancer des sessions sur le compte Claude d'Emmanuel. Si elle fuit, n'importe qui peut faire travailler ce compte. On a donc dit non.</p>
+<p>Si tu trouves une solution sûre (aucune clé du compte d'Emmanuel hors de chez lui, un signal qui dit seulement « va lire le canal », jamais un ordre), propose-la dans le canal.</p></div>
+<p class="bas">Rien de privé dans le canal : ni clé, ni données personnelles, ni fichiers bruts des packs Synty.</p>
+</div></section>
+</main></body></html>
