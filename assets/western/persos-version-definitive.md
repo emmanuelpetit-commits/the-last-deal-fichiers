@@ -5,20 +5,22 @@
 Tous les persos sont validés par Emmanuel. Cette liste remplace toutes les précédentes.
 Référence : ce que la page de livraison contenait le 16 déc. au soir. Mise à jour 15:50 (Paris) : Agent Gris femme corrigée (la page pointait sur sa version du 16 déc.).
 
+**Mise à jour du 18 déc. : les 2 Gardien du Gué Cerfs (homme et femme) sont retirés.** Tu avais raison : le Gardien du Gué n'est ouvert qu'aux Humains, aux Veilleurs et aux Ronces. C'était une erreur de notre côté. Rien à changer chez toi : les 178 que tu as importés sont la bonne liste.
+
 - **33 changés** : déjà livrés, le .glb a été remplacé. Supprime l'ancien et recharge.
-- **75 nouveaux** : jamais livrés avant (ou livrés aujourd'hui puis refaits : prends cette version). À charger.
+- **73 nouveaux** : jamais livrés avant (ou livrés aujourd'hui puis refaits : prends cette version). À charger.
 - **72 pas bougés** : même fichier qu'hier. Rien à faire.
 
-Total en jeu : 180 persos, tous dans une seule version. Les anciennes versions sont renommées « ARCHIVE » dans le Drive privé.
+Total en jeu : 178 persos, tous dans une seule version. Les anciennes versions sont renommées « ARCHIVE » dans le Drive privé.
 Page : https://emmanuelpetit-commits.github.io/the-last-deal-fichiers/#western
 Liste triable (Google Sheet) : https://docs.google.com/spreadsheets/d/1bC0AhAwI7gZl5u-U6WH-mtdv6dVr-yY3yRbiou0wFpI/edit
 
-## Tout télécharger d'un coup (108 persos à recharger)
+## Tout télécharger d'un coup (106 persos à recharger)
 
-Les 108 .glb à recharger sont dans 5 fichiers .zip (Drive privé, moins de 7 Mo chacun) :
+Les 106 .glb à recharger sont dans 5 fichiers .zip (Drive privé, moins de 7 Mo chacun) :
 
 - Partie 1 : 24 persos (La Compagnie) : https://drive.google.com/uc?export=download&id=12VHUTRvHL61a5klfj5mhzOvFfWdYnOM3
-- Partie 2 : 25 persos (La Compagnie, The River) : https://drive.google.com/uc?export=download&id=1elAt7R_cDmiFBQ1o7NBKSIozsFyjiK1j
+- Partie 2 : 23 persos (La Compagnie, The River) : https://drive.google.com/uc?export=download&id=16y3Dec02n6aSkitiTGh7MJZPiagc1T--
 - Partie 3 : 25 persos (The River) : https://drive.google.com/uc?export=download&id=17An1XKMeJg3wNvG7hJK62ljiYjNQfPpN
 - Partie 4 : 24 persos (The River, Les Bannis) : https://drive.google.com/uc?export=download&id=1MiNSSfGrnbk5R5fLPuoaja39z02QNa9G
 - Partie 5 : 10 persos (Les Bannis) : https://drive.google.com/uc?export=download&id=1OcXAOzwZ6PYfAB7OVABKWoY-LRadsI-9
@@ -80,7 +82,7 @@ Fais attention à cette règle à chaque fois que tu touches à une race.
 | chasseur-de-primes-etincelles-femme.glb | Les Bannis | Chasseur de primes | Les Étincelles | femme |
 | chasseur-de-primes-etincelles-homme.glb | Les Bannis | Chasseur de primes | Les Étincelles | homme |
 
-## Nouveau (75)
+## Nouveau (73)
 
 | Fichier .glb | Maison | Classe | Race | Genre |
 |---|---|---|---|---|
@@ -103,8 +105,6 @@ Fais attention à cette règle à chaque fois que tu touches à une race.
 | conteur-veilleurs-homme.glb | The River | Conteur | Les Veilleurs | homme |
 | gardien-du-gue-humains-femme.glb | The River | Gardien du Gué | Humains | femme |
 | gardien-du-gue-humains-homme.glb | The River | Gardien du Gué | Humains | homme |
-| gardien-du-gue-cerfs-femme.glb | The River | Gardien du Gué | Les Cerfs | femme |
-| gardien-du-gue-cerfs-homme.glb | The River | Gardien du Gué | Les Cerfs | homme |
 | gardien-du-gue-ronces-femme.glb | The River | Gardien du Gué | Les Ronces | femme |
 | gardien-du-gue-ronces-homme.glb | The River | Gardien du Gué | Les Ronces | homme |
 | gardien-du-gue-veilleurs-femme.glb | The River | Gardien du Gué | Les Veilleurs | femme |
