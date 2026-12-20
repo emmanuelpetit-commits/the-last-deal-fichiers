@@ -7,8 +7,10 @@ Référence : ce que la page de livraison contenait le 16 déc. au soir. Mise à
 
 **Mise à jour du 18 déc. : les 2 Gardien du Gué Cerfs (homme et femme) sont retirés.** Tu avais raison : le Gardien du Gué n'est ouvert qu'aux Humains, aux Veilleurs et aux Ronces. C'était une erreur de notre côté. Rien à changer chez toi : les 178 que tu as importés sont la bonne liste.
 
-- **33 changés** : déjà livrés, le .glb a été remplacé. Supprime l'ancien et recharge.
-- **73 nouveaux** : jamais livrés avant (ou livrés aujourd'hui puis refaits : prends cette version). À charger.
+**Mise à jour du 20 déc. : les 6 Gardien du Gué (Humains, Ronces, Veilleurs, homme et femme) sont refaits, à recharger.** Comme tu l'as demandé, les revers des bottes sont écartés (environ 4 cm, 2,9 cm chez les Veilleurs) : plus de bande marron entre les jambes à la course. Aussi : dessous des plaques en gris sombre, dos des plaques fermés, foulard de la femme en vert. Les zip contiennent encore l'ancienne version de ces 6 : prends-les un par un sur la page.
+
+- **39 changés** : déjà livrés, le .glb a été remplacé (dont les 6 Gardien du Gué du 20 déc.). Supprime l'ancien et recharge.
+- **67 nouveaux** : jamais livrés avant (ou livrés aujourd'hui puis refaits : prends cette version). À charger.
 - **72 pas bougés** : même fichier qu'hier. Rien à faire.
 
 Total en jeu : 178 persos, tous dans une seule version. Les anciennes versions sont renommées « ARCHIVE » dans le Drive privé.
@@ -44,10 +46,16 @@ Fais attention à cette règle à chaque fois que tu touches à une race.
 | Les Gueules-Noires | Les Bannis | 1,60 m |
 | Les Étincelles | Les Bannis | 1,40 m |
 
-## Changé, à recharger (33)
+## Changé, à recharger (39)
 
 | Fichier .glb | Maison | Classe | Race | Genre |
 |---|---|---|---|---|
+| gardien-du-gue-humains-femme.glb | The River | Gardien du Gué | Humains | femme |
+| gardien-du-gue-humains-homme.glb | The River | Gardien du Gué | Humains | homme |
+| gardien-du-gue-ronces-femme.glb | The River | Gardien du Gué | Les Ronces | femme |
+| gardien-du-gue-ronces-homme.glb | The River | Gardien du Gué | Les Ronces | homme |
+| gardien-du-gue-veilleurs-femme.glb | The River | Gardien du Gué | Les Veilleurs | femme |
+| gardien-du-gue-veilleurs-homme.glb | The River | Gardien du Gué | Les Veilleurs | homme |
 | brancardier-humains-femme.glb | La Compagnie | Brancardier | Humains | femme |
 | brancardier-humains-homme.glb | La Compagnie | Brancardier | Humains | homme |
 | chirurgien-humains-femme.glb | La Compagnie | Chirurgien | Humains | femme |
@@ -82,7 +90,7 @@ Fais attention à cette règle à chaque fois que tu touches à une race.
 | chasseur-de-primes-etincelles-femme.glb | Les Bannis | Chasseur de primes | Les Étincelles | femme |
 | chasseur-de-primes-etincelles-homme.glb | Les Bannis | Chasseur de primes | Les Étincelles | homme |
 
-## Nouveau (73)
+## Nouveau (67)
 
 | Fichier .glb | Maison | Classe | Race | Genre |
 |---|---|---|---|---|
@@ -103,12 +111,6 @@ Fais attention à cette règle à chaque fois que tu touches à une race.
 | conteur-humains-homme.glb | The River | Conteur | Humains | homme |
 | conteur-veilleurs-femme.glb | The River | Conteur | Les Veilleurs | femme |
 | conteur-veilleurs-homme.glb | The River | Conteur | Les Veilleurs | homme |
-| gardien-du-gue-humains-femme.glb | The River | Gardien du Gué | Humains | femme |
-| gardien-du-gue-humains-homme.glb | The River | Gardien du Gué | Humains | homme |
-| gardien-du-gue-ronces-femme.glb | The River | Gardien du Gué | Les Ronces | femme |
-| gardien-du-gue-ronces-homme.glb | The River | Gardien du Gué | Les Ronces | homme |
-| gardien-du-gue-veilleurs-femme.glb | The River | Gardien du Gué | Les Veilleurs | femme |
-| gardien-du-gue-veilleurs-homme.glb | The River | Gardien du Gué | Les Veilleurs | homme |
 | guerisseur-humains-femme.glb | The River | Guérisseur | Humains | femme |
 | guerisseur-humains-homme.glb | The River | Guérisseur | Humains | homme |
 | guerisseur-veilleurs-femme.glb | The River | Guérisseur | Les Veilleurs | femme |

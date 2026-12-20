@@ -8152,10 +8152,10 @@
 "ra": "Humains",
 "ge": "femme",
 "mai": "The River",
-"n": "2 410 tri · 18 couleurs",
-"gid": "1vtr_4BME-9kx2HIZ4HQ3od8mT48yomem",
+"n": "2 457 tri · 16 couleurs",
+"gid": "1eg1bLZGo05aJxxOmu_K84kM5nR7O_IGz",
 "n360": 24,
-"lot": "17 déc. (2)",
+"lot": "19 déc. (bottes écartées, re-télécharge-le)",
 "E": [
 [
 "assets/western/persos-blender-2/etapes/classe-gardien-du-gue.webp",
@@ -8190,7 +8190,9 @@
 "3D"
 ]
 ],
-"etat": "nouveau"
+"etat": "change",
+"v": 2,
+"maj": "20 déc. : bottes écartées (plus de bande entre les jambes à la course), dessous des plaques en gris, dos des plaques fermés."
 },
 {
 "k": "gardien-du-gue-humains-homme",
@@ -8199,10 +8201,10 @@
 "ra": "Humains",
 "ge": "homme",
 "mai": "The River",
-"n": "2 878 tri · 17 couleurs",
-"gid": "1-hnlYGOvh7Q6lKHJ4AtA074xCpeZtYZo",
+"n": "2 854 tri · 16 couleurs",
+"gid": "1CMy5Ehpp0CpzBlEG1_WHrdUrs--8eGmS",
 "n360": 24,
-"lot": "17 déc. (2)",
+"lot": "19 déc. (bottes écartées, re-télécharge-le)",
 "E": [
 [
 "assets/western/persos-blender-2/etapes/classe-gardien-du-gue.webp",
@@ -8237,7 +8239,9 @@
 "3D"
 ]
 ],
-"etat": "nouveau"
+"etat": "change",
+"v": 2,
+"maj": "20 déc. : bottes écartées (plus de bande entre les jambes à la course), dessous des plaques en gris, dos des plaques fermés."
 },
 {
 "k": "gardien-du-gue-ronces-femme",
@@ -8246,10 +8250,10 @@
 "ra": "Les Ronces",
 "ge": "femme",
 "mai": "The River",
-"n": "2 446 tri · 18 couleurs",
-"gid": "17CVajROiEHRPOYmjmPZEBjXX-x7ep-ch",
+"n": "2 493 tri · 16 couleurs",
+"gid": "1sbzJF4Xs0IBI72Uf1zU8OyWxJ-zl17eK",
 "n360": 24,
-"lot": "17 déc. (2)",
+"lot": "19 déc. (bottes écartées, re-télécharge-le)",
 "E": [
 [
 "assets/western/persos-blender-2/etapes/classe-gardien-du-gue.webp",
@@ -8284,7 +8288,9 @@
 "3D"
 ]
 ],
-"etat": "nouveau"
+"etat": "change",
+"v": 2,
+"maj": "20 déc. : bottes écartées (plus de bande entre les jambes à la course), dessous des plaques en gris, dos des plaques fermés."
 },
 {
 "k": "gardien-du-gue-ronces-homme",
@@ -8293,10 +8299,10 @@
 "ra": "Les Ronces",
 "ge": "homme",
 "mai": "The River",
-"n": "2 912 tri · 17 couleurs",
-"gid": "1NBgSzhmg9zk-95r0-8T55mgqNhPIrs52",
+"n": "2 896 tri · 16 couleurs",
+"gid": "15jNBI62vOsRJPfL0l1mS2SY9XuRGZdrh",
 "n360": 24,
-"lot": "17 déc. (2)",
+"lot": "19 déc. (bottes écartées, re-télécharge-le)",
 "E": [
 [
 "assets/western/persos-blender-2/etapes/classe-gardien-du-gue.webp",
@@ -8331,7 +8337,9 @@
 "3D"
 ]
 ],
-"etat": "nouveau"
+"etat": "change",
+"v": 2,
+"maj": "20 déc. : bottes écartées (plus de bande entre les jambes à la course), dessous des plaques en gris, dos des plaques fermés."
 },
 {
 "k": "gardien-du-gue-veilleurs-femme",
@@ -8340,10 +8348,10 @@
 "ra": "Les Veilleurs",
 "ge": "femme",
 "mai": "The River",
-"n": "2 454 tri · 17 couleurs",
-"gid": "1Xz_aKs3kupdhxLT2MqLYng7ZJsCDlMZC",
+"n": "2 500 tri · 15 couleurs",
+"gid": "1pcRqmMCFpC2EtB-M6_w2s0peerJCGV3o",
 "n360": 24,
-"lot": "17 déc. (2)",
+"lot": "19 déc. (bottes écartées, re-télécharge-le)",
 "E": [
 [
 "assets/western/persos-blender-2/etapes/classe-gardien-du-gue.webp",
@@ -8378,7 +8386,9 @@
 "3D"
 ]
 ],
-"etat": "nouveau"
+"etat": "change",
+"v": 2,
+"maj": "20 déc. : bottes écartées (plus de bande entre les jambes à la course), dessous des plaques en gris, dos des plaques fermés."
 },
 {
 "k": "gardien-du-gue-veilleurs-homme",
@@ -8387,10 +8397,10 @@
 "ra": "Les Veilleurs",
 "ge": "homme",
 "mai": "The River",
-"n": "2 912 tri · 16 couleurs",
-"gid": "17zPlYOu0z2BqDnIl_HhX0_f7m7prf1tW",
+"n": "2 912 tri · 15 couleurs",
+"gid": "1lTbX8oL6bgE8TAymTi_eI-GqaI1b2UQO",
 "n360": 24,
-"lot": "17 déc. (2)",
+"lot": "19 déc. (bottes écartées, re-télécharge-le)",
 "E": [
 [
 "assets/western/persos-blender-2/etapes/classe-gardien-du-gue.webp",
@@ -8425,7 +8435,9 @@
 "3D"
 ]
 ],
-"etat": "nouveau"
+"etat": "change",
+"v": 2,
+"maj": "20 déc. : bottes écartées (plus de bande entre les jambes à la course), dessous des plaques en gris, dos des plaques fermés."
 },
 {
 "k": "duelliste-humains-homme",
@@ -8623,7 +8635,7 @@
 "17 déc. (2)"
 ],
 "definitive": {
-"quand": "17 déc. 2026 à 13:20 (Paris), mis à jour le 18 déc. à 11:00",
+"quand": "17 déc. 2026 à 13:20 (Paris), mis à jour le 18 déc. à 11:00 et le 20 déc. à 02:40",
 "sheet": "https://docs.google.com/spreadsheets/d/1bC0AhAwI7gZl5u-U6WH-mtdv6dVr-yY3yRbiou0wFpI/edit",
 "md": "assets/western/persos-version-definitive.md",
 "retires": 2,
@@ -8728,6 +8740,6 @@
 "mo": 2.5
 }
 ],
-"retiresTxt": "18 déc. : les 2 Gardien du Gué Cerfs (homme et femme) sont retirés. Tu avais raison : le Gardien du Gué n'est ouvert qu'aux Humains, Veilleurs et Ronces. Rien à changer chez toi."
+"retiresTxt": "18 déc. : les 2 Gardien du Gué Cerfs (homme et femme) sont retirés. Tu avais raison : le Gardien du Gué n'est ouvert qu'aux Humains, Veilleurs et Ronces. Rien à changer chez toi. 20 déc. : les 6 Gardien du Gué (Humains, Ronces, Veilleurs, homme et femme) sont refaits avec les bottes écartées, demande d'Aylic : ils passent en « Changé, à recharger ». Les zip ci-dessous contiennent encore leur ancienne version : prends ces 6 avec leur bouton, un par un."
 }
 }
