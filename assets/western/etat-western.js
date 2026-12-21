@@ -1,7 +1,7 @@
 // « Où on en est » : les vraies tâches du Western v2, par personne. Mis à jour à la main à chaque changement.
 // [id, qui, tâche, statut, détail] ; CHOIX[id] = boutons de résolution (sinon bouton « Fait ») ; statut : a_decider | a_faire | en_cours | en_pause | a_tester | fait
 window.ETAT_W = {
-  maj: "2026-12-15T21:15:00Z",
+  maj: "2026-12-21T23:30:00Z",
   badge: "10 tâches ouvertes",
   qui: {emmanuel: "Emmanuel décide", claude: "Claude fabrique", aylic: "Aylic teste"},
   items: [
@@ -9,16 +9,16 @@ window.ETAT_W = {
     ["races-figees", "emmanuel", "Figer la liste des races", "a_decider", "Les 12 noms sont validés et les premiers persos Blender sont faits sur ces races. Dis si la liste est définitive."],
     ["cornes-bois", "emmanuel", "Qui porte des cornes ou des bois ?", "fait", "Tranché le 11 déc. (corrigé à minuit) : seule la race Les Cerfs porte des bois. Pas de cornes ni de bois pour Les Gros-Bras ni pour Les Veilleurs."],
     ["synty-fichiers", "emmanuel", "Mettre les 2 gros fichiers du pack Western sur le Drive", "fait", "Le zip (46 Mo) et le unitypackage (131 Mo) sont dans le dossier « Synty POLYGON Western »."],
-    ["nouvelle-direction","claude","Construire les persos dans Blender avec les règles d'Aylic, classe par classe","en_cours","Avec ta méthode, dans l'usine des persos. Livrés au fil des validations d'Emmanuel : le compte à jour est dans l'onglet Western v2. Les autres arrivent quand Emmanuel les valide."],
+    ["nouvelle-direction","claude","Dessiner chaque perso pour la 3D (inspiration + dessin en T)","en_cours","Depuis le 21 déc., c'est toi qui fais la 3D des persos. De notre côté : le dessin d'inspiration et le dessin en T de chaque classe, race et genre, mis dans l'onglet « Dessins des persos » dès qu'Emmanuel les valide."],
     ["tailles-races","claude","Recaler les tailles des races","fait","Plus à faire de notre côté : règle d'Aylic du 14 déc., tous les persos sont faits avec le crâne à 1,75 m et c'est le jeu qui applique la taille de chaque race."],
     ["decor", "claude", "Lancer le décor western et désert", "a_faire", "À partir des packs Western Frontier et Arid Desert."],
     ["noms-ia", "aylic", "Donner le LISEZ-MOI des nouveaux noms à ton IA", "a_faire", "Avant de brancher les persos : les noms des maisons, races et classes ont changé. Bouton rouge en haut de l'onglet Western v2."],
     ["roues-classes", "aylic", "Brancher les roues des 33 classes", "a_faire", "Validées par Emmanuel le 12 déc. Onglet « Roues des classes » : donne le LISEZ-MOI à ton IA, puis le JSON (boutons, sorts par rang, coups d'arme, opportunités, capacités de royaume)."],
     ["ecran-combat", "aylic", "Construire l'écran de combat de référence", "a_faire", "Validé par Emmanuel le 12 déc. Version 2 (icônes « avis de recherche », furtif, garde des tanks). Onglet « Écran de combat » : LISEZ-MOI v2 pour ton IA + 2 images. Remplace la v1."],
     ["musiques","aylic","Mettre les sons principaux des 3 maisons sur la page d'accueil du jeu","a_faire","Validés par Emmanuel le 15 déc. Onglet « Musiques » : écran titre, La Compagnie, The River, Les Bannis en tête, puis les 4 autres. Fichiers dans le Drive (licence Epidemic Sound)."],
-["persos-blender-2","aylic","Tester les persos livrés (onglet Western v2)","a_tester","Nouveau le 15 déc., validés en 3D par Emmanuel, construits dans Blender avec ta méthode. Une carte par perso dans l'onglet Western v2 : .glb du Drive privé, case « J'ai téléchargé »."],
+["persos-blender-2","aylic","Modéliser les persos en 3D à partir des dessins","a_faire","Depuis le 21 déc. Onglet « Dessins des persos » : une fiche par classe, race et genre avec le dessin d'inspiration, le dessin en T et la taille de la race. Les persos 3D livrés avant le 21 déc. sont retirés."],
     ["menus-paper", "aylic", "Construire les menus à partir de Paper", "a_faire", "Validés par Emmanuel le 12 déc. Onglets « Menus » et « Interface dans Paper » : maquette cliquable de 64 écrans, chat et Ma Bande compris."],
-    ["test-aylic", "aylic", "Tester le poids en foule dans ton moteur", "a_tester", "Combien d'images par seconde sur téléphone avec une grosse foule de persos Blender (environ 2 300 à 2 800 triangles chacun) ? Réponds dans #classes."]
+    ["test-aylic", "aylic", "Tester le poids en foule dans ton moteur", "fait", "Retiré le 21 déc. avec les persos 3D livrés : c'est toi qui fais la 3D maintenant."],
   ]
 };
 // Boutons de résolution d'Emmanuel. Une réponse = une ligne dans l'onglet « decisions » du tableur caché.

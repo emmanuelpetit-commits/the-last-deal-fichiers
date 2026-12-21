@@ -146,18 +146,43 @@ function ficheMusique(){
 
 function ficheWestern(){
   const nomsPris = pris["nomsia:v1"];
-  $("#fiche").innerHTML = `<div class="tete"><h1>Western v2 · persos à tester</h1>
-    <div class="tags"><span class="tag" style="background:#2e7d32;color:#fff">🧪 Nouvelles versions de test</span><span class="tag">Tes règles de création du 14 déc.</span><span class="tag">Sans arme, sans squelette</span></div>
-    <p style="background:#e8f5e9;border-left:4px solid #2e7d32;padding:8px 10px;border-radius:6px;margin:8px 0"><b>Mis à jour le 15 déc. : seuls les derniers persos sont ici.</b> Tous les anciens persos (visuels de classe du 12 déc., Gardien du Gué généré, essai 1 du 14 déc. avec le Cerf et le Duelliste) sont retirés. Si tu les avais téléchargés, tu peux les jeter : seuls ceux de cette page comptent.</p>
+  $("#fiche").innerHTML = `<div class="tete"><h1>Dessins pour la 3D des persos</h1>
+    <div class="tags"><span class="tag" style="background:#2e7d32;color:#fff">🎨 Une fiche par classe, race et genre</span><span class="tag">Dessin d'inspiration + dessin en T</span><span class="tag">Taille de la race</span></div>
+    <p style="background:#fff8e1;border-left:4px solid #f5b301;padding:8px 10px;border-radius:6px;margin:8px 0"><b>Mis à jour le 21 déc. : les persos 3D sont retirés de la page.</b> Ici, pour chaque perso, le dessin d'inspiration et le dessin en T qui servent de modèle pour la 3D. Une fiche apparaît dès que son dessin est validé par Emmanuel ; les autres disent « dessin à venir ».</p>
     <div id="alerteNoms" style="border:3px solid #c62828;background:#fdecea;color:#7f0000;border-radius:var(--r);padding:12px 14px;margin:10px 0">
       <p style="margin:0 0 6px"><b>⚠️ Les noms des maisons, des races et des classes ont changé.</b> Donne d'abord ce LISEZ-MOI à ton IA : ancien nom → nouveau nom, quelle race joue quelle classe. Tes <code>id_code</code> et tes chiffres ne changent pas.</p>
       <a class="btn sm pri" style="background:#c62828;border-color:#c62828" href="assets/western/LISEZ-MOI-IA_nouveaux-noms.md" download data-pris="nomsia:v1">⬇ LISEZ-MOI des nouveaux noms pour ton IA</a>
       ${nomsPris?`<span class="etat">✓ Téléchargé le ${dateCourte(nomsPris)}</span>`:""}
     </div></div>
-  ${blocPersosBlender2()}
+  ${blocDessins3D()}
   <section class="bloc"><h2>📜 Lore et nouveaux noms</h2><p>Les noms validés des 3 maisons, 12 races et 33 classes et leur histoire sont dans l'onglet <a href="#noms" data-aller="noms">Lore et nouveaux noms</a>.</p></section>`;
-  brancher(); brancher360(); brancherPersos2();
+  brancher();
   const l = document.querySelector('[data-aller="noms"]'); if (l) l.onclick = e => { e.preventDefault(); aller("noms"); };
+}
+
+function blocDessins3D(){
+  const F = (window.DESSINS_3D || {fiches: []}).fiches, prets = F.filter(x => x.enT || x.insp).length;
+  const img = (src, t, alt) => src ? `<a class="d3-img" href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(alt)}" loading="lazy"><span>${esc(t)}</span></a>`
+    : `<div class="d3-img d3-vide"><span class="d3-avenir">Dessin à venir</span><span>${esc(t)}</span></div>`;
+  const fiche = x => { const t = `${x.cl} · ${x.ra} · ${x.ge}`, ok = x.enT || x.insp;
+    return `<article class="d3${ok ? " d3-ok" : ""}"><div class="d3-titre"><b>${esc(x.ra)} · ${esc(x.ge)}</b><span>Taille en jeu ${esc(x.taille)}${x.le ? " · validé le " + esc(x.le) : ""}</span></div>
+      <div class="d3-imgs">${img(x.insp, "Inspiration", t + " : inspiration")}${img(x.enT, "Dessin en T", t + " : dessin en T")}</div></article>`; };
+  const maisons = ["La Compagnie", "The River", "Les Bannis"];
+  const groupe = (m, c) => { const L = F.filter(x => x.mai === m && x.cl === c), n = L.filter(x => x.enT || x.insp).length;
+    return `<details class="d3-groupe"${n ? " open" : ""}><summary><b>${esc(c)}</b> <span>${L.length} fiches · ${n ? n + " dessin" + (n > 1 ? "s" : "") + " prêt" + (n > 1 ? "s" : "") : "dessins à venir"}</span></summary><div class="d3-grille">${L.map(fiche).join("")}</div></details>`; };
+  return `<style>
+  #dessins3d .d3-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:10px 0}
+  #dessins3d .d3{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+  #dessins3d .d3-titre b{display:block;font-size:15px}#dessins3d .d3-titre span{font-size:12px;color:var(--mute)}
+  #dessins3d .d3-imgs{display:grid;grid-template-columns:1fr 1.6fr;gap:6px}
+  #dessins3d .d3-img{display:flex;flex-direction:column;text-decoration:none;color:var(--mute);font-size:11px;text-align:center;gap:2px}
+  #dessins3d .d3-img img{width:100%;height:120px;object-fit:contain;background:#dfe3e8;border-radius:8px}
+  #dessins3d .d3-vide .d3-avenir{height:120px;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#eee,#eee 8px,#f6f6f6 8px,#f6f6f6 16px);border-radius:8px;color:#888;font-weight:600}
+  #dessins3d .d3-groupe{margin:6px 0}#dessins3d .d3-groupe summary{cursor:pointer;padding:6px 0}#dessins3d .d3-groupe summary span{color:var(--mute);font-size:13px;margin-left:6px}
+  #dessins3d h3{margin:16px 0 4px}
+  </style><section class="bloc" id="dessins3d"><h2>🎨 Dessins pour la 3D · ${prets} / ${F.length} prêts</h2>
+  <p>Une fiche par classe, race et genre (${F.length} en tout, d'après le tableau des races ouvertes à chaque classe). Les fichiers 3D sont toujours faits avec le crâne à 1,75 m : c'est le jeu qui applique la taille de la race, indiquée sur chaque fiche.</p>
+  ${maisons.map(m => `<h3>${esc(m)}</h3>` + [...new Set(F.filter(x => x.mai === m).map(x => x.cl))].map(c => groupe(m, c)).join("")).join("")}</section>`;
 }
 
 function blocPersosBlender2(){
