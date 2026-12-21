@@ -161,15 +161,17 @@ function ficheWestern(){
 }
 
 function blocDessins3D(){
-  const F = (window.DESSINS_3D || {fiches: []}).fiches, prets = F.filter(x => x.enT || x.insp).length;
+  const F = (window.DESSINS_3D || {fiches: []}).fiches;
   const img = (src, t, alt) => src ? `<a class="d3-img" href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(alt)}" loading="lazy"><span>${esc(t)}</span></a>`
     : `<div class="d3-img d3-vide"><span class="d3-avenir">Dessin à venir</span><span>${esc(t)}</span></div>`;
-  const fiche = x => { const t = `${x.cl} · ${x.ra} · ${x.ge}`, ok = x.enT || x.insp;
-    return `<article class="d3${ok ? " d3-ok" : ""}"><div class="d3-titre"><b>${esc(x.ra)} · ${esc(x.ge)}</b><span>Taille en jeu ${esc(x.taille)}${x.le ? " · validé le " + esc(x.le) : ""}</span></div>
-      <div class="d3-imgs">${img(x.insp, "Inspiration", t + " : inspiration")}${img(x.enT, "Dessin en T", t + " : dessin en T")}</div></article>`; };
-  const maisons = ["La Compagnie", "The River", "Les Bannis"];
-  const groupe = (m, c) => { const L = F.filter(x => x.mai === m && x.cl === c), n = L.filter(x => x.enT || x.insp).length;
-    return `<details class="d3-groupe"${n ? " open" : ""}><summary><b>${esc(c)}</b> <span>${L.length} fiches · ${n ? n + " dessin" + (n > 1 ? "s" : "") + " prêt" + (n > 1 ? "s" : "") : "dessins à venir"}</span></summary><div class="d3-grille">${L.map(fiche).join("")}</div></details>`; };
+  const pret = x => !!(x.enT || x.insp || (x.var || []).some(v => v.enT || v.insp));
+  const fiche = x => { const t = `${x.cl} · ${x.ra} · ${x.ge}`, ok = pret(x);
+    const corps = x.var ? x.var.map(v => `<div class="d3-var"><b>${esc(v.nom)}</b><div class="d3-imgs">${img(v.insp, "Inspiration", t + ", " + v.nom + " : inspiration")}${img(v.enT, "Dessin en T", t + ", " + v.nom + " : dessin en T")}</div></div>`).join("")
+      : `<div class="d3-imgs">${img(x.insp, "Inspiration", t + " : inspiration")}${img(x.enT, "Dessin en T", t + " : dessin en T")}</div>`;
+    return `<article class="d3${ok ? " d3-ok" : ""}"><div class="d3-titre"><b>${esc(x.ra)} · ${esc(x.ge)}</b><span>Taille en jeu ${esc(x.taille)}${x.le ? " · validé le " + esc(x.le) : ""}</span></div>${corps}</article>`; };
+  const prets = F.filter(pret).length, maisons = ["La Compagnie", "The River", "Les Bannis"];
+  const groupe = (m, c) => { const L = F.filter(x => x.mai === m && x.cl === c), n = L.filter(pret).length, nt = L[0] && L[0].note ? `<p class="d3-note">⚠️ ${esc(L[0].note)}</p>` : "";
+    return `<details class="d3-groupe"${n ? " open" : ""}><summary><b>${esc(c)}</b> <span>${L.length} fiches · ${n ? n + " dessin" + (n > 1 ? "s" : "") + " prêt" + (n > 1 ? "s" : "") : "dessins à venir"}</span></summary>${nt}<div class="d3-grille">${L.map(fiche).join("")}</div></details>`; };
   return `<style>
   #dessins3d .d3-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:10px 0}
   #dessins3d .d3{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
@@ -180,6 +182,8 @@ function blocDessins3D(){
   #dessins3d .d3-vide .d3-avenir{height:120px;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#eee,#eee 8px,#f6f6f6 8px,#f6f6f6 16px);border-radius:8px;color:#888;font-weight:600}
   #dessins3d .d3-groupe{margin:6px 0}#dessins3d .d3-groupe summary{cursor:pointer;padding:6px 0}#dessins3d .d3-groupe summary span{color:var(--mute);font-size:13px;margin-left:6px}
   #dessins3d h3{margin:16px 0 4px}
+  #dessins3d .d3-note{background:#fff8e1;border-left:4px solid #f5b301;padding:6px 8px;border-radius:6px;font-size:13px;margin:6px 0}
+  #dessins3d .d3-var{border-top:1px dashed var(--line);padding-top:6px}#dessins3d .d3-var b{font-size:13px;display:block;margin-bottom:4px}
   </style><section class="bloc" id="dessins3d"><h2>🎨 Dessins pour la 3D · ${prets} / ${F.length} prêts</h2>
   <p>Une fiche par classe, race et genre (${F.length} en tout, d'après le tableau des races ouvertes à chaque classe). Les fichiers 3D sont toujours faits avec le crâne à 1,75 m : c'est le jeu qui applique la taille de la race, indiquée sur chaque fiche.</p>
   ${maisons.map(m => `<h3>${esc(m)}</h3>` + [...new Set(F.filter(x => x.mai === m).map(x => x.cl))].map(c => groupe(m, c)).join("")).join("")}</section>`;
