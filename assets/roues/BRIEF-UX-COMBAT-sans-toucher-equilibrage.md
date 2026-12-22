@@ -19,13 +19,13 @@ Test simple pour chaque fonction : « un joueur sur PC, avec ses barres de racco
 
 ## 2. Ce que l'UX fait (validé)
 
-- **Gros boutons par effet** près du pouce droit, au lieu de barres de raccourcis : Frapper (rouge), Protéger (bleu), Soigner (vert), Soutenir / Entraver (doré). Couleur = rôle. Pas de mots de rôle dans l'interface de groupe, juste le logo de couleur.
+- **Gros boutons par effet** près du pouce droit, au lieu de barres de raccourcis : six familles : Frapper (rouge), Protéger (bleu), Soigner (vert), Renforcer (doré), Entraver, Affaiblir (couleurs de ces deux dernières pas encore fixées par Emmanuel). Couleur = rôle. Pas de mots de rôle dans l'interface de groupe, juste le logo de couleur.
 - **Appui court = le sort FAVORI du bouton.** Le favori est fixe (réglé par le jeu au départ, modifiable par le joueur). Ce n'est PAS « le dernier sort utilisé ».
 - **Appui long = l'éventail** : tous les sorts de ce bouton, on glisse vers celui qu'on veut.
 - **Un bouton par sort du jeu.** Seuls les rangs d'un même sort se remplacent : par défaut on affiche le meilleur rang appris. Les rangs inférieurs ne sont pas supprimés : le joueur peut en ressortir un dans le menu Raccourcis (ils coûtent moins de magie).
-- **Coups automatiques** : l'attaque de base se répète seule sur la cible, à la vitesse de l'arme, comme dans le jeu de référence. Les coups spéciaux restent déclenchés par le joueur.
+- **Coups automatiques** : l'attaque de base se répète seule sur la cible, à la vitesse de l'arme, comme dans le jeu de référence. Les coups spéciaux restent déclenchés par le joueur. C'est un MODE ATTAQUE que le joueur active et coupe lui-même (validé le 22 déc.) : être au contact d'un ennemi ciblé ne déclenche jamais de coup tout seul, pour qu'un lanceur de sorts puisse incanter au corps à corps.
 - **Opportunités** : un coup qui demande une condition (après une parade, dans le dos, en enchaînement) apparaît à l'écran quand la condition est vraie. Le joueur doit toujours appuyer. La fenêtre de temps et la condition sont celles des données, on ne les élargit pas.
-- **Ciblage** : bouton Cibler (ennemi le plus proche, puis le suivant), toucher un allié dans la liste du groupe pour le cibler. Pas de ciblage automatique du « bon » allié à soigner.
+- **Ciblage** : bouton Cibler : appui court = ennemi le plus proche, puis le suivant ; appui long = verrouiller la cible (validé par Emmanuel le 22 déc.), toucher un allié dans la liste du groupe pour le cibler. Pas de ciblage automatique du « bon » allié à soigner.
 - **Groupe** : jusqu'à 8, barres petites, effets positifs à gauche, négatifs à droite, non cliquables. Aucun raccourci pour retirer un poison ou un étourdissement : le soigneur doit le voir et choisir son sort.
 - **Résurrections** : hors de l'éventail. Quand un membre du groupe est mort, de petits boutons apparaissent à côté de son nom, un par résurrection différente connue. Mort hors groupe : toucher le corps.
 - **Familier** : une ligne à part (vie + ordres), pas dans les boutons de sorts.
@@ -34,16 +34,18 @@ Test simple pour chaque fonction : « un joueur sur PC, avec ses barres de racco
 ## 3. Ce qui doit rester strictement comme dans les données
 
 - Incantation : le joueur est immobile, bouger annule, sauf les sorts que les données disent lançables en mouvement.
-- Interruption : tout ce qui interrompt dans le jeu de référence interrompt ici, donc tout coup reçu, pas seulement étourdir et endormir.
+- Interruption : on garde la règle du moteur telle quelle. Un coup reçu pendant la première moitié de l'incantation la coupe ; passé la moitié, le sort part. L'UX n'y change rien (corrigé le 22 déc. après le retour d'Aylic).
 - Magie et endurance : chaque sort et chaque coup paie son coût. L'interface montre les deux barres.
 - Recharges : affichées sur le bouton, jamais raccourcies.
-- Tous les sorts d'une classe sont accessibles en combat. Si un bouton a plus de 5 sorts, l'éventail ouvre un anneau de plus. Il n'y a pas de « réserve » : chaque sort appris DOIT avoir une place dans un bouton. Le joueur choisit l'ordre et le favori, mais le menu Raccourcis refuse de laisser un sort sans place (un sort nouvellement appris est rangé tout seul dans le bouton de son effet).
+- Les boutons sont des RACCOURCIS, comme une barre de raccourcis sur PC (décision d'Emmanuel du 22 déc. au soir, remplace « chaque sort doit avoir une place »). Le joueur choisit quels sorts il met à l'écran ; un sort qu'il n'utilise jamais n'a pas besoin d'y être. Aucun sort n'est supprimé pour autant : tout sort appris reste dans le menu Raccourcis et peut être posé sur un bouton à tout moment. Le jeu ne retire jamais un sort de lui-même ; au départ il range tout, c'est le joueur qui enlève. Si un bouton a plus de 5 sorts, l'éventail ouvre un anneau de plus.
+- Six familles de boutons, celles des roues : Frapper, Protéger, Soigner, Renforcer, Entraver, Affaiblir (validé par Emmanuel le 22 déc.).
 
 ## 4. Les buffs : les deux seules automatisations
 
 Les buffs longs ne sont pas dans les boutons de sorts. Un petit rond « Buffer » à côté du groupe, gros et clignotant quand il manque quelque chose.
 
 - **Hors zone PvP (PvE)** : comme une macro. Le joueur touche une personne (ou le rond), elle reçoit d'un coup tous les buffs qui lui manquent. Les coûts en magie sont payés normalement.
+- Décision d'Emmanuel maintenue le 22 déc. au soir, après l'objection d'Aylic (« l'instantané en PvE supprime du temps d'incantation ») : c'est voulu, c'est le comportement des macros de buffs du serveur de référence hors combat de joueurs. Tant qu'aucune zone PvE n'existe (seule carte : Rail Depot), tout est donc en mode file incantée.
 - **En zone PvP** : comme un « recorder ». Un seul appui lance la file, mais chaque buff est VRAIMENT incanté, l'un après l'autre, avec son temps d'incantation, son coût en magie, l'immobilité et le risque d'interruption. Si la file est coupée, elle s'arrête ; un nouvel appui reprend ce qui manque.
 
 Dans les deux cas : mêmes sorts, mêmes cibles autorisées, mêmes limites de concentration que dans les données.
