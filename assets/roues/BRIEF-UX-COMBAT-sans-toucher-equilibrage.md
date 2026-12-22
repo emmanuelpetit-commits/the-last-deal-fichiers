@@ -1,6 +1,6 @@
 # Brief UX du combat, pour l'IA d'Aylic
 
-Version du 22 déc. 2026. Écrit par le Claude d'Emmanuel. Validé par Emmanuel sur le fond le 22 déc. (les points marqués « À CONFIRMER » ne le sont pas encore).
+Version du 22 déc. 2026. Écrit par le Claude d'Emmanuel. Validé par Emmanuel le 22 déc. 2026, tous points tranchés.
 
 ## 1. La règle qui passe avant tout
 
@@ -22,7 +22,7 @@ Test simple pour chaque fonction : « un joueur sur PC, avec ses barres de racco
 - **Gros boutons par effet** près du pouce droit, au lieu de barres de raccourcis : Frapper (rouge), Protéger (bleu), Soigner (vert), Soutenir / Entraver (doré). Couleur = rôle. Pas de mots de rôle dans l'interface de groupe, juste le logo de couleur.
 - **Appui court = le sort FAVORI du bouton.** Le favori est fixe (réglé par le jeu au départ, modifiable par le joueur). Ce n'est PAS « le dernier sort utilisé ».
 - **Appui long = l'éventail** : tous les sorts de ce bouton, on glisse vers celui qu'on veut.
-- **Un bouton par sort du jeu.** Seuls les rangs d'un même sort se remplacent : on affiche le meilleur rang appris, pas les rangs inférieurs. (À CONFIRMER : garder l'accès aux rangs inférieurs, parce qu'ils coûtent moins de magie.)
+- **Un bouton par sort du jeu.** Seuls les rangs d'un même sort se remplacent : par défaut on affiche le meilleur rang appris. Les rangs inférieurs ne sont pas supprimés : le joueur peut en ressortir un dans le menu Raccourcis (ils coûtent moins de magie).
 - **Coups automatiques** : l'attaque de base se répète seule sur la cible, à la vitesse de l'arme, comme dans le jeu de référence. Les coups spéciaux restent déclenchés par le joueur.
 - **Opportunités** : un coup qui demande une condition (après une parade, dans le dos, en enchaînement) apparaît à l'écran quand la condition est vraie. Le joueur doit toujours appuyer. La fenêtre de temps et la condition sont celles des données, on ne les élargit pas.
 - **Ciblage** : bouton Cibler (ennemi le plus proche, puis le suivant), toucher un allié dans la liste du groupe pour le cibler. Pas de ciblage automatique du « bon » allié à soigner.
@@ -34,10 +34,10 @@ Test simple pour chaque fonction : « un joueur sur PC, avec ses barres de racco
 ## 3. Ce qui doit rester strictement comme dans les données
 
 - Incantation : le joueur est immobile, bouger annule, sauf les sorts que les données disent lançables en mouvement.
-- Interruption : tout ce qui interrompt dans le jeu de référence interrompt ici (pas seulement étourdir et endormir). À CONFIRMER par Emmanuel, mais c'est le choix sans risque.
+- Interruption : tout ce qui interrompt dans le jeu de référence interrompt ici, donc tout coup reçu, pas seulement étourdir et endormir.
 - Magie et endurance : chaque sort et chaque coup paie son coût. L'interface montre les deux barres.
 - Recharges : affichées sur le bouton, jamais raccourcies.
-- Tous les sorts d'une classe sont accessibles en combat. Si un bouton a plus de 5 sorts, l'éventail ouvre un anneau de plus ; on ne met pas de sorts « en réserve » inaccessibles. (À CONFIRMER.)
+- Tous les sorts d'une classe sont accessibles en combat. Si un bouton a plus de 5 sorts, l'éventail ouvre un anneau de plus. Il n'y a pas de « réserve » : chaque sort appris DOIT avoir une place dans un bouton. Le joueur choisit l'ordre et le favori, mais le menu Raccourcis refuse de laisser un sort sans place (un sort nouvellement appris est rangé tout seul dans le bouton de son effet).
 
 ## 4. Les buffs : les deux seules automatisations
 
