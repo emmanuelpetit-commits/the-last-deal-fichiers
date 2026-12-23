@@ -8,7 +8,7 @@
   "Les points de spécialité sont limités : on ne monte jamais tout au niveau 50. Builds proposés : une spécialité à fond, deux égales, trois égales, puis un curseur par spécialité.",
   "Les buffs longs (lancés une fois, relancés si quelqu'un meurt) et le familier n'ont pas de place dans la roue : deux petits ronds à côté de la liste du groupe, qui grossissent et pulsent quand il faut relancer.",
   "Les opportunités (coups qui ne marchent qu'après une parade, une esquive, un coup précis, de dos, de côté...) remplacent un bouton de la roue à sa place, le temps de la fenêtre.",
-  "Capacités de royaume : aucun passif dans la roue. Chaque active va dans le bouton de son effet (marquée ★) et le joueur la choisit dans un menu limité par ses points de royaume.",
+  "Atouts : aucun passif dans la roue. Chaque active va dans le bouton de son effet (marquée ★) et le joueur la choisit dans un menu limité par ses points de renom.",
   "Deux raccourcis de potions à côté du joystick (par défaut vie + magie ou endurance ; au choix : force, adresse, résistance, vitesse).",
   "L'anneau du joystick porte Sprint, Cibler (ennemi le plus proche puis le suivant, 30 m) et, selon la classe, Technique (capacités utilitaires).",
   "Groupe de 8 en 2 colonnes, effets positifs à gauche, négatifs à droite, non cliquables. Pas de raccourci pour enlever poison ou hébétement."
@@ -43035,7 +43035,7 @@
     },
     {
      "nom": "Botte du vide",
-     "effet": "Coup d'arme spécial très puissant, acheté avec les points de royaume.",
+     "effet": "Coup d'arme spécial très puissant, acheté avec les points de renom.",
      "cout_points": 14,
      "va_dans_le_bouton": "Frapper"
     }
@@ -43703,7 +43703,7 @@
     },
     {
      "nom": "Botte du malheur",
-     "effet": "Coup d'arme spécial très puissant, acheté avec les points de royaume.",
+     "effet": "Coup d'arme spécial très puissant, acheté avec les points de renom.",
      "cout_points": 14,
      "va_dans_le_bouton": "Frapper"
     }
@@ -44429,7 +44429,7 @@
     },
     {
      "nom": "Botte de la toundra",
-     "effet": "Coup d'arme spécial très puissant, acheté avec les points de royaume.",
+     "effet": "Coup d'arme spécial très puissant, acheté avec les points de renom.",
      "cout_points": 14,
      "va_dans_le_bouton": "Frapper"
     }
@@ -45250,7 +45250,7 @@
     },
     {
      "nom": "Botte de la lune d'hiver",
-     "effet": "Coup d'arme spécial très puissant, acheté avec les points de royaume.",
+     "effet": "Coup d'arme spécial très puissant, acheté avec les points de renom.",
      "cout_points": 14,
      "va_dans_le_bouton": "Frapper"
     }
@@ -46225,7 +46225,7 @@
     },
     {
      "nom": "Botte du sanglier",
-     "effet": "Coup d'arme spécial très puissant, acheté avec les points de royaume.",
+     "effet": "Coup d'arme spécial très puissant, acheté avec les points de renom.",
      "cout_points": 14,
      "va_dans_le_bouton": "Frapper"
     }

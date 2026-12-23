@@ -9,22 +9,19 @@
    "id_code": "house",
    "ancien_nom": "The House",
    "nouveau_nom": "La Compagnie",
-   "accroche": "L'ordre, le progrès et un salaire chaque samedi.",
-   "fiche_stats_origine": "Albion"
+   "accroche": "L'ordre, le progrès et un salaire chaque samedi."
   },
   {
    "id_code": "river",
    "ancien_nom": "The River",
    "nouveau_nom": "The River",
-   "accroche": "La terre ne nous appartient pas. C'est nous qui lui appartenons.",
-   "fiche_stats_origine": "Hibernia"
+   "accroche": "La terre ne nous appartient pas. C'est nous qui lui appartenons."
   },
   {
    "id_code": "burned",
    "ancien_nom": "The Burned",
    "nouveau_nom": "Les Bannis",
-   "accroche": "Rejetés par tous. Et ensemble, enfin.",
-   "fiche_stats_origine": "Midgard"
+   "accroche": "Rejetés par tous. Et ensemble, enfin."
   }
  ],
  "races": [
@@ -35,8 +32,7 @@
    "ancien_nom": "Humains",
    "nouveau_nom": "Humains",
    "accroche": "Ceux qui ont signé le contrat.",
-   "taille": "1,75 m",
-   "fiche_stats_origine": "Briton"
+   "taille": "1,75 m"
   },
   {
    "id_code": "H-ECA",
@@ -46,7 +42,6 @@
    "nouveau_nom": "Les Gros-Bras",
    "accroche": "Deux mètres de muscles en uniforme.",
    "taille": "2,17 m",
-   "fiche_stats_origine": "Highlander",
    "nom_provisoire_11dec_matin": "Jersey Devil"
   },
   {
@@ -56,8 +51,7 @@
    "ancien_nom": "Vif-Argent",
    "nouveau_nom": "Les Gris",
    "accroche": "Le mercure leur a pris la couleur, pas la vitesse.",
-   "taille": "1,50 m",
-   "fiche_stats_origine": "Saracen"
+   "taille": "1,50 m"
   },
   {
    "id_code": "H-FDF",
@@ -66,8 +60,7 @@
    "ancien_nom": "Fils-de-Fer",
    "nouveau_nom": "Les Notables",
    "accroche": "Ils ne tirent pas. Ils décident qui tire.",
-   "taille": "2,00 m",
-   "fiche_stats_origine": "Avalonian"
+   "taille": "2,00 m"
   },
   {
    "id_code": "R-HUM",
@@ -76,8 +69,7 @@
    "ancien_nom": "Humains",
    "nouveau_nom": "Humains",
    "accroche": "Ils étaient là bien avant le premier train.",
-   "taille": "1,75 m",
-   "fiche_stats_origine": "Celt"
+   "taille": "1,75 m"
   },
   {
    "id_code": "R-RAM",
@@ -87,7 +79,6 @@
    "nouveau_nom": "Les Veilleurs",
    "accroche": "Quand ils descendent de la montagne, l'hiver est là.",
    "taille": "2,00 m",
-   "fiche_stats_origine": "Firbolg",
    "nom_provisoire_11dec_matin": "Wendigo"
   },
   {
@@ -98,7 +89,6 @@
    "nouveau_nom": "Les Cerfs",
    "accroche": "Les gardiens de la forêt portent sa couronne.",
    "taille": "1,75 m",
-   "fiche_stats_origine": "Elf",
    "nom_provisoire_11dec_matin": "Ondin"
   },
   {
@@ -109,7 +99,6 @@
    "nouveau_nom": "Les Ronces",
    "accroche": "Si tu les vois, c'est qu'ils l'ont décidé.",
    "taille": "1,37 m",
-   "fiche_stats_origine": "Lurikeen",
    "nom_provisoire_11dec_matin": "Oreillard"
   },
   {
@@ -119,8 +108,7 @@
    "ancien_nom": "Humains",
    "nouveau_nom": "Humains",
    "accroche": "Une prime sur la tête et rien à regretter.",
-   "taille": "1,75 m",
-   "fiche_stats_origine": "Norseman"
+   "taille": "1,75 m"
   },
   {
    "id_code": "B-VDG",
@@ -129,8 +117,7 @@
    "ancien_nom": "Vert-de-Gris",
    "nouveau_nom": "Les Fourneaux",
    "accroche": "Le feu les a faits. Maintenant ils le portent.",
-   "taille": "2,00 m",
-   "fiche_stats_origine": "Troll"
+   "taille": "2,00 m"
   },
   {
    "id_code": "B-FOU",
@@ -140,7 +127,6 @@
    "nouveau_nom": "Les Gueules-Noires",
    "accroche": "Trente ans sous la terre. Ils sont remontés.",
    "taille": "1,60 m",
-   "fiche_stats_origine": "Dwarf",
    "nom_provisoire_11dec_matin": "Sasquatch"
   },
   {
@@ -151,7 +137,6 @@
    "nouveau_nom": "Les Étincelles",
    "accroche": "Petits, bleus, et toujours prêts à tout faire sauter.",
    "taille": "1,40 m",
-   "fiche_stats_origine": "Kobold",
    "nom_provisoire_11dec_matin": "Escarbille"
   }
  ],
@@ -170,8 +155,7 @@
     "H-ECA",
     "H-VIF",
     "H-FDF"
-   ],
-   "fiche_stats_origine": "Armsman"
+   ]
   },
   {
    "id_code": "house-porte-etendard",
@@ -187,8 +171,7 @@
     "H-ECA",
     "H-VIF",
     "H-FDF"
-   ],
-   "fiche_stats_origine": "Paladin"
+   ]
   },
   {
    "id_code": "house-sabreur",
@@ -204,8 +187,7 @@
     "H-ECA",
     "H-VIF",
     "H-FDF"
-   ],
-   "fiche_stats_origine": "Mercenary"
+   ]
   },
   {
    "id_code": "house-tireur",
@@ -220,8 +202,7 @@
     "H-HUM",
     "H-ECA",
     "H-VIF"
-   ],
-   "fiche_stats_origine": "Scout"
+   ]
   },
   {
    "id_code": "house-espion",
@@ -235,8 +216,7 @@
    "races_ok": [
     "H-HUM",
     "H-VIF"
-   ],
-   "fiche_stats_origine": "Infiltrator"
+   ]
   },
   {
    "id_code": "house-artilleur",
@@ -250,8 +230,7 @@
    "races_ok": [
     "H-HUM",
     "H-FDF"
-   ],
-   "fiche_stats_origine": "Wizard"
+   ]
   },
   {
    "id_code": "house-ingenieur",
@@ -265,8 +244,7 @@
    "races_ok": [
     "H-HUM",
     "H-FDF"
-   ],
-   "fiche_stats_origine": "Theurgist"
+   ]
   },
   {
    "id_code": "house-chimiste",
@@ -281,8 +259,7 @@
     "H-HUM",
     "H-VIF",
     "H-FDF"
-   ],
-   "fiche_stats_origine": "Sorcerer"
+   ]
   },
   {
    "id_code": "house-spirite",
@@ -297,8 +274,7 @@
     "H-HUM",
     "H-VIF",
     "H-FDF"
-   ],
-   "fiche_stats_origine": "Cabalist"
+   ]
   },
   {
    "id_code": "house-chirurgien",
@@ -313,8 +289,7 @@
     "H-HUM",
     "H-ECA",
     "H-FDF"
-   ],
-   "fiche_stats_origine": "Cleric"
+   ]
   },
   {
    "id_code": "house-brancardier",
@@ -327,8 +302,7 @@
    "role": "Soin",
    "races_ok": [
     "H-HUM"
-   ],
-   "fiche_stats_origine": "Friar"
+   ]
   },
   {
    "id_code": "house-clairon",
@@ -343,8 +317,7 @@
     "H-HUM",
     "H-ECA",
     "H-VIF"
-   ],
-   "fiche_stats_origine": "Minstrel"
+   ]
   },
   {
    "id_code": "river-gardien-du-gue",
@@ -359,8 +332,7 @@
     "R-HUM",
     "R-RAM",
     "R-ORE"
-   ],
-   "fiche_stats_origine": "Hero"
+   ]
   },
   {
    "id_code": "river-bucheron",
@@ -375,8 +347,7 @@
     "R-HUM",
     "R-OND",
     "R-ORE"
-   ],
-   "fiche_stats_origine": "Champion"
+   ]
   },
   {
    "id_code": "river-coureur",
@@ -391,8 +362,7 @@
     "R-HUM",
     "R-RAM",
     "R-OND"
-   ],
-   "fiche_stats_origine": "Blademaster"
+   ]
   },
   {
    "id_code": "river-trappeur",
@@ -407,8 +377,7 @@
     "R-HUM",
     "R-OND",
     "R-ORE"
-   ],
-   "fiche_stats_origine": "Ranger"
+   ]
   },
   {
    "id_code": "river-ombre",
@@ -422,8 +391,7 @@
    "races_ok": [
     "R-OND",
     "R-ORE"
-   ],
-   "fiche_stats_origine": "Nightshade"
+   ]
   },
   {
    "id_code": "river-cartomancien",
@@ -437,8 +405,7 @@
    "races_ok": [
     "R-OND",
     "R-ORE"
-   ],
-   "fiche_stats_origine": "Eldritch"
+   ]
   },
   {
    "id_code": "river-lanternier",
@@ -452,8 +419,7 @@
    "races_ok": [
     "R-OND",
     "R-ORE"
-   ],
-   "fiche_stats_origine": "Enchanter"
+   ]
   },
   {
    "id_code": "river-herboriste",
@@ -468,8 +434,7 @@
     "R-HUM",
     "R-OND",
     "R-ORE"
-   ],
-   "fiche_stats_origine": "Mentalist"
+   ]
   },
   {
    "id_code": "river-guerisseur",
@@ -483,8 +448,7 @@
    "races_ok": [
     "R-HUM",
     "R-RAM"
-   ],
-   "fiche_stats_origine": "Druid"
+   ]
   },
   {
    "id_code": "river-conteur",
@@ -498,8 +462,7 @@
    "races_ok": [
     "R-HUM",
     "R-RAM"
-   ],
-   "fiche_stats_origine": "Bard"
+   ]
   },
   {
    "id_code": "river-veilleur",
@@ -513,8 +476,7 @@
    "races_ok": [
     "R-HUM",
     "R-RAM"
-   ],
-   "fiche_stats_origine": "Warden"
+   ]
   },
   {
    "id_code": "burned-cogneur",
@@ -530,8 +492,7 @@
     "B-VDG",
     "B-FOU",
     "B-ESC"
-   ],
-   "fiche_stats_origine": "Warrior"
+   ]
   },
   {
    "id_code": "burned-briseur",
@@ -546,8 +507,7 @@
     "B-HUM",
     "B-VDG",
     "B-FOU"
-   ],
-   "fiche_stats_origine": "Thane"
+   ]
   },
   {
    "id_code": "burned-enrage",
@@ -562,8 +522,7 @@
     "B-HUM",
     "B-VDG",
     "B-FOU"
-   ],
-   "fiche_stats_origine": "Berserker"
+   ]
   },
   {
    "id_code": "burned-chasseur",
@@ -578,8 +537,7 @@
     "B-HUM",
     "B-FOU",
     "B-ESC"
-   ],
-   "fiche_stats_origine": "Hunter"
+   ]
   },
   {
    "id_code": "burned-coupe-gorge",
@@ -593,8 +551,7 @@
    "races_ok": [
     "B-HUM",
     "B-ESC"
-   ],
-   "fiche_stats_origine": "Shadowblade"
+   ]
   },
   {
    "id_code": "burned-dynamiteur",
@@ -609,8 +566,7 @@
     "B-HUM",
     "B-FOU",
     "B-ESC"
-   ],
-   "fiche_stats_origine": "Runemaster"
+   ]
   },
   {
    "id_code": "burned-fossoyeur",
@@ -624,8 +580,7 @@
    "races_ok": [
     "B-HUM",
     "B-ESC"
-   ],
-   "fiche_stats_origine": "Spiritmaster"
+   ]
   },
   {
    "id_code": "burned-charlatan",
@@ -639,8 +594,7 @@
    "races_ok": [
     "B-HUM",
     "B-FOU"
-   ],
-   "fiche_stats_origine": "Healer"
+   ]
   },
   {
    "id_code": "burned-distillateur",
@@ -654,8 +608,7 @@
    "races_ok": [
     "B-VDG",
     "B-ESC"
-   ],
-   "fiche_stats_origine": "Shaman"
+   ]
   },
   {
    "id_code": "burned-meneur",
@@ -671,8 +624,7 @@
     "B-VDG",
     "B-FOU",
     "B-ESC"
-   ],
-   "fiche_stats_origine": "Skald"
+   ]
   }
  ]
 }

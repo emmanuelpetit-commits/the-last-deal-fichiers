@@ -1,6 +1,6 @@
 {
-"mf-albion-fort-hibernia-portal-keep": {
-"texte": "Fort de garnison en rondins (palissade 5×5, tours d'angle, portail), avec le grand mât à drapeau et les chariots du convoi : c'est la porte d'entrée vers la frontière Hibernia.",
+"carte-fort-porte-river": {
+"texte": "Fort de garnison en rondins (palissade 5×5, tours d'angle, portail), avec le grand mât à drapeau et les chariots du convoi : c'est la porte d'entrée vers la frontière de The River.",
 "pieces": [
 {
 "pk": "wf",
@@ -272,8 +272,8 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-fort-midgard-portal-keep": {
-"texte": "Fort de garnison en rondins (palissade 5×5, tours d'angle, portail), avec le grand mât à drapeau et les chariots du convoi : c'est la porte d'entrée vers la frontière Midgard.",
+"carte-fort-porte-bannis": {
+"texte": "Fort de garnison en rondins (palissade 5×5, tours d'angle, portail), avec le grand mât à drapeau et les chariots du convoi : c'est la porte d'entrée vers la frontière des Bannis.",
 "pieces": [
 {
 "pk": "wf",
@@ -545,7 +545,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-fort-caer-benowyc": {
+"carte-fort-cavalerie-1": {
 "texte": "Fort de cavalerie en rondins (palissade 4×4, 4 tours de guet, portail), bâtiment principal au centre (Barn), mât à drapeau.",
 "pieces": [
 {
@@ -791,7 +791,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-fort-caer-berkstead": {
+"carte-fort-cavalerie-2": {
 "texte": "Fort de cavalerie en rondins (palissade 4×4, 4 tours de guet, portail), bâtiment principal au centre (Large), mât à drapeau.",
 "pieces": [
 {
@@ -1091,7 +1091,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-fort-caer-erasleigh": {
+"carte-fort-cavalerie-3": {
 "texte": "Fort de cavalerie en rondins (palissade 4×4, 4 tours de guet, portail), bâtiment principal au centre (Cabin), mât à drapeau.",
 "pieces": [
 {
@@ -1337,7 +1337,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-fort-caer-boldiam": {
+"carte-fort-cavalerie-4": {
 "texte": "Fort de cavalerie en rondins (palissade 4×4, 4 tours de guet, portail), bâtiment principal au centre (Jail), mât à drapeau.",
 "pieces": [
 {
@@ -1583,7 +1583,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-fort-caer-sursbrooke": {
+"carte-fort-cavalerie-5": {
 "texte": "Fort de cavalerie en rondins (palissade 4×4, 4 tours de guet, portail), bâtiment principal au centre (Barn), mât à drapeau.",
 "pieces": [
 {
@@ -1829,7 +1829,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-fort-caer-hurbury": {
+"carte-fort-cavalerie-6": {
 "texte": "Fort de cavalerie en rondins (palissade 4×4, 4 tours de guet, portail), bâtiment principal au centre (Cabin), mât à drapeau.",
 "pieces": [
 {
@@ -2075,7 +2075,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-fort-caer-renaris": {
+"carte-fort-cavalerie-7": {
 "texte": "Fort de cavalerie en rondins (palissade 4×4, 4 tours de guet, portail), bâtiment principal au centre (Large), mât à drapeau.",
 "pieces": [
 {
@@ -2375,7 +2375,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-fort-castle-excalibur": {
+"carte-grand-fort-horloge": {
 "texte": "Grand fort (palissade 5×5, tours d'angle) autour d'une petite ville militaire : tour de l horloge, caserne, écurie.",
 "pieces": [
 {
@@ -2684,7 +2684,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-fort-castle-myrddin": {
+"carte-grand-fort-chapelle": {
 "texte": "Grand fort (palissade 5×5, tours d'angle) autour d'une petite ville militaire : chapelle, caserne, écurie.",
 "pieces": [
 {
@@ -2993,7 +2993,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-lieu-snowdonia-fortress": {
+"carte-lieu-ville-miniere": {
 "texte": "Ville minière fortifiée dans la montagne : tour de carrière, bâtiments de la mine, entrée de mine, saloon et maisons à étage.",
 "pieces": [
 {
@@ -3176,7 +3176,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-lieu-castle-sauvage": {
+"carte-lieu-grande-ville": {
 "texte": "Grande ville de la frontière dans la forêt : grand-rue de 60 m avec saloon, prison, église, banque et maisons à étage des deux côtés, écurie, château d'eau, le tout dans une palissade en rondins avec 4 tours et un portail.",
 "pieces": [
 {
@@ -4196,7 +4196,7 @@
 ],
 "zoom": 0.9
 },
-"mf-albion-objet-albion-banner": {
+"carte-objet-mat-drapeau": {
 "texte": "Mât à drapeau de la cavalerie (le drapeau prend la couleur du camp).",
 "pieces": [
 {
@@ -4217,7 +4217,7 @@
 ],
 "zoom": 1.3
 },
-"mf-albion-objet-forge": {
+"carte-objet-forge": {
 "texte": "Forge de maréchal-ferrant : abri, cheminée, bois, abreuvoir, roue de chariot à réparer.",
 "pieces": [
 {
@@ -4274,7 +4274,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-objet-lathe": {
+"carte-objet-atelier-charpentier": {
 "texte": "Atelier du charpentier : tas de planches, rondins, tas de bois, table de travail.",
 "pieces": [
 {
@@ -4322,7 +4322,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-routes": {
+"carte-routes": {
 "texte": "Piste de terre des diligences, avec panneau indicateur et barre d'attache pour les chevaux.",
 "pieces": [
 {
@@ -4379,7 +4379,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-passages": {
+"carte-passages": {
 "texte": "Passage entre deux zones : portail de ranch en bois sur la piste, et pont de rondins quand il y a une rivière.",
 "pieces": [
 {
@@ -4436,7 +4436,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-camp-arawnite-snowdonia": {
+"carte-camp-chasseurs-de-tetes-canyons-rouges": {
 "texte": "Camp de chasseurs de têtes hors-la-loi : tentes, feu, barricade de bois, piques et caisses de butin.",
 "pieces": [
 {
@@ -4511,7 +4511,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-camp-tylwyth-snowdonia": {
+"carte-camp-trappeurs-canyons-rouges": {
 "texte": "Camp de trappeurs : tente, séchoir à peaux, tapis de fourrure, canoë, feu de camp.",
 "pieces": [
 {
@@ -4577,7 +4577,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-village-villager-pennine-mountains": {
+"carte-village-adobe-haute-prairie": {
 "texte": "Hameau en adobe : maisons mexicaines, murets, puits, pots de fleurs.",
 "pieces": [
 {
@@ -4643,7 +4643,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-camp-waylayer-hadrians-wall": {
+"carte-camp-bandits-plaine-frontiere": {
 "texte": "Camp de bandits de grand chemin : diligence pillée, tentes, barricade de sacs de sable, caisses de dynamite.",
 "pieces": [
 {
@@ -4718,7 +4718,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-ruines-legionnaire-hadrians-wall": {
+"carte-ruines-mission-plaine-frontiere": {
 "texte": "Ruines d'une vieille mission : murets d'adobe écroulés, chariot cassé, tonneaux brisés, crâne de vache, arbres morts.",
 "pieces": [
 {
@@ -4793,7 +4793,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-camp-goblin-snowdonia": {
+"carte-camp-chercheurs-d-or-canyons-rouges": {
 "texte": "Camp de chercheurs d'or : entrée de mine, rails, table de tamisage, batée, tente, lanterne.",
 "pieces": [
 {
@@ -4868,7 +4868,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-camp-forester-forest-sauvage": {
+"carte-camp-chasseurs-foret-du-nord": {
 "texte": "Camp de chasseurs en forêt : tente, séchoir à peaux, siège en rondin, feu, sapins autour.",
 "pieces": [
 {
@@ -4988,7 +4988,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-village-ellyll-guard-snowdonia": {
+"carte-village-tipis-canyons-rouges": {
 "texte": "Village de tipis (The River) : trois tipis, mât totem, feu, peaux.",
 "pieces": [
 {
@@ -5054,7 +5054,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-camp-knifeman-snowdonia": {
+"carte-camp-hors-la-loi-canyons-rouges": {
 "texte": "Repaire de hors-la-loi : tente, râtelier d'armes, sacs de sable, feu, tonneaux.",
 "pieces": [
 {
@@ -5120,7 +5120,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-camp-tylwyth-pennine-mountains": {
+"carte-camp-trappeurs-haute-prairie": {
 "texte": "Camp de trappeurs de montagne : tente, peaux, tas de bois, feu, rochers.",
 "pieces": [
 {
@@ -5186,7 +5186,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-camp-templar-hadrians-wall": {
+"carte-camp-mission-plaine-frontiere": {
 "texte": "Petite mission : chapelle en bois, cimetière, clôture, puits.",
 "pieces": [
 {
@@ -5261,7 +5261,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-ruines-legionnaire-forest-sauvage": {
+"carte-ruines-cimetiere-foret-du-nord": {
 "texte": "Cimetière abandonné dans la forêt : tombes, cercueil, tas d'os, arbre mort couché.",
 "pieces": [
 {
@@ -5327,7 +5327,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-village-ellyll-guard-pennine-mountains": {
+"carte-village-poste-adobe-haute-prairie": {
 "texte": "Poste fortifié en adobe : mur d'enceinte mexicain avec porche, deux maisons, pots.",
 "pieces": [
 {
@@ -5393,7 +5393,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-nature-collines-pennine-mountains": {
+"carte-nature-collines-haute-prairie": {
 "texte": "Collines herbeuses de haute prairie (buttes douces), touffes d'herbe sèche.",
 "pieces": [
 {
@@ -5540,7 +5540,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-nature-collines-snowdonia": {
+"carte-nature-collines-canyons-rouges": {
 "texte": "Collines rouges du désert, plateaux arrondis et cactus.",
 "pieces": [
 {
@@ -5642,7 +5642,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-nature-eau-forest-sauvage": {
+"carte-nature-eau-foret-du-nord": {
 "texte": "Rivière de la forêt : lit de rivière, roseaux, bouleaux sur les berges.",
 "pieces": [
 {
@@ -5807,7 +5807,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-nature-falaises-forest-sauvage": {
+"carte-nature-falaises-foret-du-nord": {
 "texte": "Falaise de grès avec quelques sapins au pied.",
 "pieces": [
 {
@@ -5882,7 +5882,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-nature-falaises-pennine-mountains": {
+"carte-nature-falaises-haute-prairie": {
 "texte": "Falaises rocheuses et piliers de pierre, grands rochers au pied.",
 "pieces": [
 {
@@ -5921,7 +5921,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-nature-foret-forest-sauvage": {
+"carte-nature-foret-foret-du-nord": {
 "texte": "Forêt du Nord : bosquets de sapins, grands pins, bouleaux, buissons.",
 "pieces": [
 {
@@ -6095,7 +6095,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-nature-foret-pennine-mountains": {
+"carte-nature-foret-haute-prairie": {
 "texte": "Pins de montagne clairsemés, pins morts, rochers plats.",
 "pieces": [
 {
@@ -6233,7 +6233,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-nature-foret-snowdonia": {
+"carte-nature-foret-canyons-rouges": {
 "texte": "Bosquet de bouleaux et quelques pins au creux d'un canyon.",
 "pieces": [
 {
@@ -6317,7 +6317,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-nature-marais-snowdonia": {
+"carte-nature-marais-canyons-rouges": {
 "texte": "Marais : eau stagnante, roseaux, arbres morts, souches.",
 "pieces": [
 {
@@ -6473,7 +6473,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-nature-rochers-pennine-mountains": {
+"carte-nature-rochers-haute-prairie": {
 "texte": "Gros rochers dressés et pierres plates.",
 "pieces": [
 {
@@ -6512,7 +6512,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-nature-rochers-snowdonia": {
+"carte-nature-rochers-canyons-rouges": {
 "texte": "Rochers ronds du désert et éboulis.",
 "pieces": [
 {
@@ -6569,7 +6569,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-nature-terre-pennine-mountains": {
+"carte-nature-terre-haute-prairie": {
 "texte": "Terre battue et poussière : tas de poussière, herbe sèche, virevoltants.",
 "pieces": [
 {
@@ -6680,7 +6680,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-sommet-01": {
+"carte-sommet-01": {
 "texte": "Grande mesa de roche rouge à la place du sommet de montagne.",
 "pieces": [
 {
@@ -6710,7 +6710,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-sommet-02": {
+"carte-sommet-02": {
 "texte": "Butte haute et étroite à la place du sommet de montagne.",
 "pieces": [
 {
@@ -6740,7 +6740,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-sommet-03": {
+"carte-sommet-03": {
 "texte": "Groupe de trois aiguilles de roche à la place du sommet de montagne.",
 "pieces": [
 {
@@ -6779,7 +6779,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-sommet-04": {
+"carte-sommet-04": {
 "texte": "Plateau rocheux surmonté d'une aiguille à la place du sommet de montagne.",
 "pieces": [
 {
@@ -6809,7 +6809,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-sommet-05": {
+"carte-sommet-05": {
 "texte": "Piliers de roche rouge à la place du sommet de montagne.",
 "pieces": [
 {
@@ -6839,7 +6839,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-sommet-06": {
+"carte-sommet-06": {
 "texte": "Plateau à sommet plat (table) à la place du sommet de montagne.",
 "pieces": [
 {
@@ -6860,7 +6860,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-creux-01": {
+"carte-creux-01": {
 "texte": "Vallée en canyon boisé avec rivière : deux falaises face à face, le fond plat entre les deux.",
 "pieces": [
 {
@@ -6962,7 +6962,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-creux-02": {
+"carte-creux-02": {
 "texte": "Vallée en canyon : deux falaises face à face, le fond plat entre les deux.",
 "pieces": [
 {
@@ -7046,7 +7046,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-creux-03": {
+"carte-creux-03": {
 "texte": "Vallée en canyon avec une arche de pierre : deux falaises face à face, le fond plat entre les deux.",
 "pieces": [
 {
@@ -7130,7 +7130,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-creux-04": {
+"carte-creux-04": {
 "texte": "Vallée en gorge sèche : deux falaises face à face, le fond plat entre les deux.",
 "pieces": [
 {
@@ -7214,7 +7214,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-creux-05": {
+"carte-creux-05": {
 "texte": "Vallée en canyon avec rivière : deux falaises face à face, le fond plat entre les deux.",
 "pieces": [
 {
@@ -7307,7 +7307,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-creux-06": {
+"carte-creux-06": {
 "texte": "Vallée en vallée boisée : deux falaises face à face, le fond plat entre les deux.",
 "pieces": [
 {
@@ -7400,7 +7400,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-biome-forest-sauvage": {
+"carte-biome-foret-du-nord": {
 "texte": "Ambiance « forêt du Nord » : herbe verte, sapins et bouleaux, rivières à roseaux, rondins.",
 "pieces": [
 {
@@ -7448,7 +7448,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-biome-snowdonia": {
+"carte-biome-canyons-rouges": {
 "texte": "Ambiance « canyons rouges » : mesas, falaises, cactus géants, rochers ronds.",
 "pieces": [
 {
@@ -7496,7 +7496,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-biome-pennine-mountains": {
+"carte-biome-haute-prairie": {
 "texte": "Ambiance « haute prairie » : herbe sèche, rochers dressés, arbres du désert.",
 "pieces": [
 {
@@ -7643,7 +7643,7 @@
 ],
 "zoom": 1.0
 },
-"mf-albion-biome-hadrians-wall": {
+"carte-biome-plaine-frontiere": {
 "texte": "Ambiance « plaine de la frontière » : prairie rase, clôtures de ranch, virevoltants, la palissade au loin.",
 "pieces": [
 {

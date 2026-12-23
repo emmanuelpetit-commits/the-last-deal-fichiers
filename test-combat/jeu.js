@@ -471,10 +471,10 @@ function majRole(u, dt) {
   G.degats(c, P.degats * (u.etats.renforce ? 1.5 : 1), u);
 }
 
-// Familier, comme DAoC (étude livrables/familiers) : humeur agressif / défensif / passif, déplacement suivre / rester.
+// Familier : humeur agressif / défensif / passif, déplacement suivre / rester.
 // Défensif (défaut) : il se bat si on lui ordonne ou si on frappe son maître ou lui. Agressif : il attaque aussi
 // tout ennemi proche. Passif : il ne se bat jamais.
-const RAYON_AGRESSIF = 10; // [INFÉRENCE] 512 unités DAoC, à caler avec Aylic
+const RAYON_AGRESSIF = 10; // [INFÉRENCE] à caler avec Aylic
 function majFamilier(f, dt) {
   if (f.mort) return;
   if (f.humeur === 'passif') f.ordre = null;
@@ -659,7 +659,7 @@ function disposerBoutons() {
     pos[id] = { x: piv.x + Math.cos(a) * r * k, y: piv.y + Math.sin(a) * r * k };
   });
   place(['soigner', 'frapper', 'entraver'].filter((id) => !BOUTONS.find((b) => b.id === id).absent), 100, 180, 270);
-  place(['proteger', 'renforcer', 'affaiblir', 'familier', 'tir', 'royaume'].filter((id) => !BOUTONS.find((b) => b.id === id).absent), 205, 190, 262);
+  place(['proteger', 'renforcer', 'affaiblir', 'familier', 'tir', 'atouts'].filter((id) => !BOUTONS.find((b) => b.id === id).absent), 205, 190, 262);
   return pos;
 }
 

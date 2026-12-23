@@ -81,7 +81,7 @@ header.top{background:var(--panel);border-bottom:1px solid var(--line);position:
 .arme .h .num{margin-top:1px}
 .arme .h b{font-size:15px;line-height:1.3;display:block}
 .arme .g{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600}
-.arme .tag.daoc{align-self:flex-start;font-size:12px}
+.arme .tag.ref{align-self:flex-start;font-size:12px}
 .lisez{background:var(--warnbg);border:2px solid var(--warn);border-radius:var(--r);padding:14px 16px;margin-bottom:12px;display:flex;gap:12px;align-items:flex-start}
 .lisez .tri{margin-top:3px}
 .lisez h3{margin:0 0 4px;font-size:16px}
@@ -135,7 +135,7 @@ nav.classes{position:sticky;top:84px;background:var(--panel);border:1px solid va
 .tete h1{font-family:Rye,serif;font-weight:400;font-size:32px;margin:0;line-height:1.1}
 .tags{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
 .tag{font-size:12.5px;padding:4px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
-.tag.daoc{background:var(--accentbg);border-color:transparent;color:var(--accent);font-weight:600}
+.tag.ref{background:var(--accentbg);border-color:transparent;color:var(--accent);font-weight:600}
 .bilan{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px}
 .barre{flex:1;min-width:200px}
 .barre .t{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-bottom:6px}
@@ -388,14 +388,14 @@ dialog#v3d::backdrop{background:rgba(10,10,10,.6)}
 
 <script src="data.js"></script>
 
-<script src="assets/western/lore.js?v=2280"></script>
-<script src="assets/western/classes.js?v=2280"></script>
-<script src="assets/western/noms.js?v=2280"></script>
-<script src="assets/western/etat-western.js?v=2280"></script>
-<script src="assets/western/dessins-3d.js?v=2280"></script>
-<script src="assets/carte-albion/data.js?v=2280"></script>
-<script src="assets/roues/roues.js?v=2280"></script>
-<script src="assets/onglets-extra.js?v=2280"></script>
+<script src="assets/western/lore.js?v=2281"></script>
+<script src="assets/western/classes.js?v=2281"></script>
+<script src="assets/western/noms.js?v=2281"></script>
+<script src="assets/western/etat-western.js?v=2281"></script>
+<script src="assets/western/dessins-3d.js?v=2281"></script>
+<script src="assets/carte-frontiere/data.js?v=2281"></script>
+<script src="assets/roues/roues.js?v=2281"></script>
+<script src="assets/onglets-extra.js?v=2281"></script>
 <script src="assets/signal.js"></script>
 <script>
 const D = window.DONNEES;
@@ -504,7 +504,7 @@ function marquerNouvellesVersions(){
 function tout(){
   document.documentElement.dataset.f = etat.f;
   const fac = factionParId[etat.f];
-  $("#tabs").innerHTML = `<button class="tab tab-etat" role="tab" aria-selected="${etat.f==="etat"}" data-f="etat"><b>Où on en est</b><span>${(window.ETAT_W||ETAT)?`<span class="mini" style="background:#f5b301;color:#222;white-space:nowrap">${resumeEtat()}</span> `:""}Western v2</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="western"}" data-f="western"><b>Dessins des persos</b><span>🎨 Dessins pour la 3D · une fiche par classe, race et genre</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="carte"}" data-f="carte"><b>Carte${pris["carte-albion:v1"]?"":' <span class="mini new">nouveau</span>'}</b><span>🗺️ ${(window.CARTE_ALBION||{items:[]}).items.length} éléments en far west · validés le 16 déc.</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="musique"}" data-f="musique"><b>Musiques${pris["musique:v1"]?"":' <span class="mini new">nouveau</span>'}</b><span>🎵 Sons principaux des 3 maisons · validés le 15 déc.</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="noms"}" data-f="noms"><b>Lore et nouveaux noms${pris["noms:v2"]?"":' <span class="mini new">nouveau</span>'}</b><span>Maisons, races, classes · correspondances</span></button>`   + `<button class="tab" role="tab" aria-selected="${etat.f==="roues"}" data-f="roues"><b>Roues des classes${pris["roues:v1"]?"":' <span class="mini new">nouveau</span>'}</b><span>33 roues de combat · validées le 12 déc.</span></button>`   + `<button class="tab" role="tab" aria-selected="${etat.f==="ecran"}" data-f="ecran"><b>Écran de combat${pris["ecran:v2"]?"":(pris["ecran:v1"]?' <span class="mini maj">nouvelle version</span>':' <span class="mini new">nouveau</span>')}</b><span>Interface de référence v2 · validée le 12 déc.</span></button>`   + `<button class="tab" role="tab" aria-selected="${etat.f==="menus"}" data-f="menus"><b>Menus${pris["menus-illus:v1"]?"":' <span class="mini new">nouveau</span>'}</b><span>🆕 Menus du perso · 3 maisons · 23 déc.</span></button>`   + `<button class="tab" role="tab" aria-selected="${etat.f==="paper"}" data-f="paper"><b>Interface dans Paper${pris["ui-paper:v1"]?"":' <span class="mini new">nouveau</span>'}</b><span>Tous les écrans en calques · menus perso · chat et Ma Bande</span></button>`   ;
+  $("#tabs").innerHTML = `<button class="tab tab-etat" role="tab" aria-selected="${etat.f==="etat"}" data-f="etat"><b>Où on en est</b><span>${(window.ETAT_W||ETAT)?`<span class="mini" style="background:#f5b301;color:#222;white-space:nowrap">${resumeEtat()}</span> `:""}Western v2</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="western"}" data-f="western"><b>Dessins des persos</b><span>🎨 Dessins pour la 3D · une fiche par classe, race et genre</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="carte"}" data-f="carte"><b>Carte${pris["carte-frontiere:v1"]?"":' <span class="mini new">nouveau</span>'}</b><span>🗺️ ${(window.CARTE_FRONTIERE||{items:[]}).items.length} éléments en far west · validés le 16 déc.</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="musique"}" data-f="musique"><b>Musiques${pris["musique:v1"]?"":' <span class="mini new">nouveau</span>'}</b><span>🎵 Sons principaux des 3 maisons · validés le 15 déc.</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="noms"}" data-f="noms"><b>Lore et nouveaux noms${pris["noms:v2"]?"":' <span class="mini new">nouveau</span>'}</b><span>Maisons, races, classes · correspondances</span></button>`   + `<button class="tab" role="tab" aria-selected="${etat.f==="roues"}" data-f="roues"><b>Roues des classes${pris["roues:v1"]?"":' <span class="mini new">nouveau</span>'}</b><span>33 roues de combat · validées le 12 déc.</span></button>`   + `<button class="tab" role="tab" aria-selected="${etat.f==="ecran"}" data-f="ecran"><b>Écran de combat${pris["ecran:v2"]?"":(pris["ecran:v1"]?' <span class="mini maj">nouvelle version</span>':' <span class="mini new">nouveau</span>')}</b><span>Interface de référence v2 · validée le 12 déc.</span></button>`   + `<button class="tab" role="tab" aria-selected="${etat.f==="menus"}" data-f="menus"><b>Menus${pris["menus-illus:v1"]?"":' <span class="mini new">nouveau</span>'}</b><span>🆕 Menus du perso · 3 maisons · 23 déc.</span></button>`   + `<button class="tab" role="tab" aria-selected="${etat.f==="paper"}" data-f="paper"><b>Interface dans Paper${pris["ui-paper:v1"]?"":' <span class="mini new">nouveau</span>'}</b><span>Tous les écrans en calques · menus perso · chat et Ma Bande</span></button>`   ;
   document.querySelectorAll(".aide, .legende, details.format").forEach(e => e.style.display = ["house","river","burned"].includes(etat.f) ? "" : "none");
   $("#tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { aller(b.dataset.f); window.scrollTo({top:0}); });
   if (etat.f === "western") ficheWestern(); else if (etat.f === "carte") ficheCarte(); else if (etat.f === "musique") ficheMusique(); else if (etat.f === "noms") ficheNoms(); else if (etat.f === "roues") ficheRoues(); else if (etat.f === "ecran") ficheEcran(); else if (etat.f === "menus") ficheMenus(); else if (etat.f === "paper") fichePaper(); else ficheEtat();
@@ -534,8 +534,8 @@ function tuileCorps(co, p){
 }
 
 function carteArme(o){
-  const qui = o.classes.length ? o.classes.map(c => `<span>${esc(c.nom)}${c.daoc?` <i>${esc(c.daoc)}</i>`:""}</span>`).join("") : `<span class="vide">Classes à définir</span>`;
-  const tete = `<div class="h"><span class="num">${o.num}</span><div><span class="g">${esc(o.groupe)}</span><b>${esc(o.nom)}</b></div></div><span class="tag daoc">DAoC : ${esc(o.daoc)}</span><div class="qui">${qui}</div>`;
+  const qui = o.classes.length ? o.classes.map(c => `<span>${esc(c.nom)}</span>`).join("") : `<span class="vide">Classes à définir</span>`;
+  const tete = `<div class="h"><span class="num">${o.num}</span><div><span class="g">${esc(o.groupe)}</span><b>${esc(o.nom)}</b></div></div><div class="qui">${qui}</div>`;
   const apercu = o.vue ? `<div class="apercu"><img src="${o.vue}" alt="${esc(o.nom)}, vue de face" loading="lazy"><span class="badge-prod">Dessin validé · 3D en cours</span></div>` : "";
   if (o.etat !== "pret") return `<div class="arme enprod">${apercu}${tete}<span class="etat">◌ En cours de production</span></div>`;
   const ok = pris[o.id];
@@ -593,7 +593,7 @@ function carteArmure(a, fac){
   const ok = pris[a.id];
   return `<div class="arme pret armure ${ok?"pris-ok":""}" data-id="${a.id}"><div class="vue" data-rendu="${a.rendu}" data-dessin="${a.dessin}"><div class="seg"><button aria-pressed="true" data-v="dessin">${esc(a.vueNom||"Dessin et 3D")}</button><button aria-pressed="false" data-v="rendu">3D</button></div><img class="dessin" src="${a.dessin}" alt="Armure ${esc(a.nom)} : dessin et 3D" loading="lazy"></div>
     <div class="h"><span class="num">N${a.niveau}</span><div><span class="g">Palier ${a.palier} · ${esc(a.corps)}</span><b>${esc(a.nom)}</b></div></div>
-    <span class="tag daoc">DAoC : ${esc(a.daoc)}</span>
+    
     <p class="fn" style="margin:0">${esc(a.pieces)}. ${a.triangles} triangles tout équipé.</p>
     <span class="fn">${esc(a.fichier)} · ${a.taille} (pièces séparées + tout équipé)</span>
     <div class="acts"><button class="btn sm" data-3d="${a.glb}" data-t="${esc(fac.nom+" · armure "+a.nom)}">Voir en 3D</button><a class="btn sm pri" href="${a.zip}" download data-pris="${a.id}">⬇ Télécharger</a></div>
@@ -606,12 +606,12 @@ function fiche(fac){
   const peuples = D.peuples.filter(p => p.faction === fac.id);
   const cls = D.classes.filter(c => c.faction === fac.id);
   const objs = D.objets.filter(o => o.faction === fac.id);
-  const arms = D.armuresPretes.filter(a => a.faction === fac.id).map(a => ({...a, daoc: (fac.armures.find(x => x.niveau === a.niveau) || {}).daoc || ""}));
+  const arms = D.armuresPretes.filter(a => a.faction === fac.id).map(a => ({...a, ref: ""}));
   const pc = n => b.total ? (n / b.total * 100) : 0;
   let h = `<div class="tete">
     <h1>${esc(fac.nom)}</h1>
     <div class="tags">
-      <span class="tag daoc">DAoC : ${esc(fac.daoc)}</span>
+      
       <span class="tag">${peuples.length} peuples · ${peuples.length*2} corps</span>
       ${arms.length?`<span class="tag">${arms.length} armures</span>`:""}
       <span class="tag">${objs.length} armes et accessoires</span>
@@ -632,7 +632,7 @@ function fiche(fac){
   for (const p of peuples) {
     const alerte = p.particularites.length ? `<div class="alerte"><i class="tri" title="Particularité"></i><div><b>Particularité</b><ul>${p.particularites.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>` : "";
     const qui = cls.filter(c => c.peuples.includes(p.id)).map(c => esc(c.nom)).join(", ");
-    h += `<div class="peuple"><div class="ph"><h3>${esc(p.nom)}</h3><span class="tag daoc">DAoC : ${esc(p.daoc)}</span><span class="tag">${esc(p.taille)}</span>${p.particularites.length?'<i class="tri" title="Particularité, lire la note"></i>':""}</div><p class="clsl"><b>Classes :</b> ${qui}</p>${alerte}<div class="duo">${p.corps.map(co => tuileCorps(co, p)).join("")}</div></div>`;
+    h += `<div class="peuple"><div class="ph"><h3>${esc(p.nom)}</h3><span class="tag">${esc(p.taille)}</span>${p.particularites.length?'<i class="tri" title="Particularité, lire la note"></i>':""}</div><p class="clsl"><b>Classes :</b> ${qui}</p>${alerte}<div class="duo">${p.corps.map(co => tuileCorps(co, p)).join("")}</div></div>`;
   }
   h += `</div></section>`;
 
@@ -656,8 +656,8 @@ function fiche(fac){
     <div class="armes">${objs.map(carteArme).join("")}</div></section>`;
 
   // Classes
-  h += `<section class="bloc" id="classes"><h2>Classes de ${esc(fac.nom)} · DAoC de 2001</h2><div class="tcl"><div class="r th"><div>Classe</div><div>DAoC</div><div>Rôle</div><div>Peuples</div></div>`;
-  for (const c of cls) h += `<div class="r"><div><b>${esc(c.nom)}</b></div><div>${esc(c.daoc)}</div><div>${esc(c.role)}</div><div>${c.peuples.map(id => esc(peupleParId[id].nom)).join(", ")}</div></div>`;
+  h += `<section class="bloc" id="classes"><h2>Classes de ${esc(fac.nom)}</h2><div class="tcl"><div class="r th"><div>Classe</div><div>Rôle</div><div>Peuples</div></div>`;
+  for (const c of cls) h += `<div class="r"><div><b>${esc(c.nom)}</b></div><div>${esc(c.role)}</div><div>${c.peuples.map(id => esc(peupleParId[id].nom)).join(", ")}</div></div>`;
   h += `</div></section>`;
   $("#fiche").innerHTML = h;
   brancher();
@@ -686,7 +686,7 @@ function ficheBibli(){
   </div>`;
   if (D.armuresPretes.length) h += `<section class="bloc" id="gardee"><h2>Armure gardée telle quelle</h2>`;
   for (const fac of D.factions) {
-    const arms = D.armuresPretes.filter(a => a.faction === fac.id).map(a => ({...a, daoc: (fac.armures.find(x => x.niveau === a.niveau) || {}).daoc || ""}));
+    const arms = D.armuresPretes.filter(a => a.faction === fac.id).map(a => ({...a, ref: ""}));
     if (arms.length) h += `<div class="armures2">${arms.map(a => carteArmure(a, fac)).join("")}</div>`;
   }
   if (D.armuresPretes.length) h += `</section>`;
@@ -726,7 +726,7 @@ function ficheAnims(){
   const A = D.anims, ok = pris[A.id], n = A.clips.length;
   let h = `<div class="tete">
     <h1>Animations de combat</h1>
-    <div class="tags"><span class="tag daoc">D'après ta bible d'animation</span><span class="tag">${n} clips prêts sur ${A.total}</span><span class="tag">Un seul fichier pour tous les corps</span></div>
+    <div class="tags"><span class="tag ref">D'après ta bible d'animation</span><span class="tag">${n} clips prêts sur ${A.total}</span><span class="tag">Un seul fichier pour tous les corps</span></div>
     <div class="bilan"><div class="barre"><div class="t"><span><b>${n}</b> prêts sur ${A.total} clips</span><span>${A.total-n} en production</span></div>
       <div class="track"><i style="width:${n/A.total*100}%;background:${ok?"var(--done)":"var(--ok)"}"></i></div></div></div>
     ${alerteMainRevolver(true)}
@@ -751,18 +751,18 @@ function ficheAnims(){
     <div class="clips demos">${(A.demos||[]).map(d => `<div class="clip large${carteClipPris(ficheAnimsCle(d.famille))}"><video src="${d.video}" muted loop playsinline autoplay preload="metadata"></video><div class="ct"><b>${esc(d.famille)}</b>${boutonFamille(d.famille)}</div></div>`).join("")}</div>
     <h3 class="demo-t">Clip par clip</h3>
     <div class="clips">${A.clips.map(c => `<div class="clip${carteClipPris(c.nom)}"><video src="${c.video}" muted loop playsinline autoplay preload="metadata"></video>
-      <div class="ct"><b>${esc(c.nom)}</b><div class="ctags"><span class="tag">${esc(c.famille)}</span><span class="tag">${c.images} images</span>${c.cle!=null?`<span class="tag daoc">image clé ${c.cle}</span>`:""}${c.boucle?'<span class="tag">boucle</span>':""}</div>
+      <div class="ct"><b>${esc(c.nom)}</b><div class="ctags"><span class="tag">${esc(c.famille)}</span><span class="tag">${c.images} images</span>${c.cle!=null?`<span class="tag ref">image clé ${c.cle}</span>`:""}${c.boucle?'<span class="tag">boucle</span>':""}</div>
       <span>${esc(c.voir)}</span>${c.video12?`<a href="${c.video12}" target="_blank" rel="noopener">Voir sur les 12 corps</a>`:""}${boutonClip(c.nom)}</div></div>`).join("")}</div></section>`;
   if (A.plus && A.plus.length) h += `<section class="bloc" id="plus"><h2>En plus de la bible · attente bâton et instruments</h2>
     <ul class="regles"><li><b>7 clips de plus, dans le même fichier</b> que ceux de la bible (même squelette, mêmes règles : 30 images/s, haut du corps seulement, Start 9 images, Release 18 avec l'instant fort à l'image 6, boucles de 2,5 s).</li>
-    <li><b>Idle_Staff_Loop</b> : attente quand le perso porte un bâton. <b>Play_Bugle_*</b> (clairon) et <b>Play_Banjo_*</b> (banjo) : les 8 chants qui se jouent à l'instrument (4 au clairon, 4 au banjo, d'après la base de DAoC). Pas d'accordéon : aucun sort du Meneur ne demande d'instrument.</li>
+    <li><b>Idle_Staff_Loop</b> : attente quand le perso porte un bâton. <b>Play_Bugle_*</b> (clairon) et <b>Play_Banjo_*</b> (banjo) : les 8 chants qui se jouent à l'instrument (4 au clairon, 4 au banjo). Pas d'accordéon : aucun sort du Meneur ne demande d'instrument.</li>
     <li><b>Prise par corps.</b> Avec un seul clip pour tous, le bec du clairon tombe à 2 à 18 cm de la bouche selon le corps. Deux solutions au choix : <b>prises-par-personnage.json</b> donne pour chaque corps l'os qui tient l'objet, et la position et la rotation de l'objet dans le repère de cet os (bâton, clairon, banjo) ; ou les <b>fichiers par personnage</b> plus bas, où la main droite est déjà recalée sur la bouche (clairon) ou sur les cordes (banjo) de ce corps.</li>
     <li>Contrôlé sur les 12 corps : aucun défaut. Limites : Fils-de-Fer et Vif-Argent ont la main ouverte (l'objet traverse la paume) ; sur l'Écaillé homme de profil droit, le bras cache le museau au clairon.</li></ul>
     <div class="anim-dl"><span class="fn"><b>prises-par-personnage.json</b> · position de l'objet dans la main, pour chaque corps</span>
       <div class="acts"><a class="btn sm pri" href="${A.prises}" download>⬇ Télécharger</a></div></div>
     <div class="clips demos">${A.plusVideos.map(d => `<div class="clip large${carteClipPris(ficheAnimsCle(d.famille))}"><video src="${d.v12}" muted loop playsinline autoplay preload="metadata"></video><div class="ct"><span><b>${esc(d.famille)}</b>, les 12 corps. <a href="${d.gros}" target="_blank" rel="noopener">Voir le gros plan</a></span>${boutonFamille(d.famille)}</div></div>`).join("")}</div>
     <h3 class="demo-t">Les 7 clips</h3>
-    <div class="clips">${A.plus.map(c => `<div class="clip${carteClipPris(c.nom)}"><div class="ct"><b>${esc(c.nom)}</b><div class="ctags"><span class="tag">${esc(c.famille)}</span><span class="tag">${c.images} images</span>${c.cle!=null?`<span class="tag daoc">image clé ${c.cle}</span>`:""}${c.boucle?'<span class="tag">boucle</span>':""}</div><span>${esc(c.voir)}</span>${boutonClip(c.nom)}</div></div>`).join("")}</div>
+    <div class="clips">${A.plus.map(c => `<div class="clip${carteClipPris(c.nom)}"><div class="ct"><b>${esc(c.nom)}</b><div class="ctags"><span class="tag">${esc(c.famille)}</span><span class="tag">${c.images} images</span>${c.cle!=null?`<span class="tag ref">image clé ${c.cle}</span>`:""}${c.boucle?'<span class="tag">boucle</span>':""}</div><span>${esc(c.voir)}</span>${boutonClip(c.nom)}</div></div>`).join("")}</div>
     <h3 class="demo-t">Fichiers par personnage (main recalée sur chaque corps)</h3>
     <div class="persos-dl">${A.persos.map(f => `<div class="anim-dl"><span class="fn"><b>${esc(f.fichier)}</b> · ${f.taille}</span><div class="acts"><a class="btn sm" href="${f.glb}" download>⬇ Télécharger</a></div></div>`).join("")}</div></section>`;
   const F = D.effets;
@@ -778,7 +778,7 @@ function ficheAnims(){
     <h3 class="demo-t">Chaque effet de près</h3>
     <p class="demo-p"><b>Un par un</b> : chaque effet a son bouton. Le .zip contient la vidéo, le code de cet effet seul et la liste de ses sorts.</p>
     <div class="clips demos">${F.liste.map(e => { const z = "effet_" + e.video.split("/").pop().replace(".mp4", "") + ".zip", id = "effet:" + z.replace(".zip", "") + ":v1", p = pris[id]; return `<div class="clip large${p?" pris-ok":""}"><video src="${e.video}" muted loop playsinline autoplay preload="metadata"></video>
-      <div class="ct"><b>${esc(e.nom)}</b><div class="ctags"><span class="tag">${esc(e.posture)}</span><span class="tag">${e.nb} sorts</span><span class="tag daoc">${esc(e.formes)}</span></div><span>${esc(e.voir)}</span>
+      <div class="ct"><b>${esc(e.nom)}</b><div class="ctags"><span class="tag">${esc(e.posture)}</span><span class="tag">${e.nb} sorts</span><span class="tag ref">${esc(e.formes)}</span></div><span>${esc(e.voir)}</span>
       <div class="clip-dl"><a class="btn sm pri" href="assets/effets/par-effet/${z}" download="${z}" data-pris="${id}">⬇ Télécharger cet effet</a><span class="ok">✓ pris${p?" le "+dateCourte(p):""}</span></div></div></div>`; }).join("")}</div></section>`;
   h += `<section class="bloc" id="avenir"><h2>En production</h2><ul class="avenir">${A.avenir.length?"":"<li>Les clips de la bible, l'attente bâton et les clips d'instruments sont faits.</li>"}${A.avenir.map(a => `<li><b>${esc(a.famille)}</b> : ${esc(a.clips)}</li>`).join("")}</ul>
     <p>Le fichier sera remplacé au même endroit à chaque nouveau lot, avec tous les clips déjà faits.</p></section>`;

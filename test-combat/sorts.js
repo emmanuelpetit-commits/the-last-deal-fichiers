@@ -10,7 +10,7 @@ export const BOUTONS = [
   { id: 'affaiblir', nom: 'Affaiblir', ic: '💀', coul: '#7b3fb0', absent: true },
   { id: 'entraver',  nom: 'Entraver',  ic: '🌀', coul: '#1f9c9c' },
   { id: 'familier',  nom: 'Familier',  ic: '🐾', coul: '#8a5a2b' },
-  { id: 'royaume',   nom: 'Royaume',   ic: '👑', coul: '#6b6b6b', absent: true },
+  { id: 'atouts',    nom: 'Atouts',   ic: '👑', coul: '#6b6b6b', absent: true },
   { id: 'tir',       nom: 'Tir',       ic: '🏹', coul: '#5d6d7e', absent: true }, // seulement en mode vraies classes
 ];
 

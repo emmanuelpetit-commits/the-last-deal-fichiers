@@ -6,7 +6,7 @@ export const PROFIL = [
   { id: 'sexe', type: 'choix', q: 'Tu es', options: ['Femme', 'Homme'] },
   { id: 'joueur', type: 'choix', q: 'Le jeu vidéo et toi', options: ['Hardcore gamer', 'Je joue un peu', 'Pas joueur'] },
   { id: 'plateforme', type: 'choix', q: 'Tu joues surtout sur', options: ['Mobile', 'PC', 'Console', 'Un peu tout', 'Je ne joue pas'] },
-  { id: 'mmorpg', type: 'choix', q: 'Les MMORPG (WoW, DAoC, Lost Ark...)', options: ['J\'y joue souvent', 'J\'y ai déjà joué', 'Jamais'] },
+  { id: 'mmorpg', type: 'choix', q: 'Les MMORPG (WoW, Lost Ark...)', options: ['J\'y joue souvent', 'J\'y ai déjà joué', 'Jamais'] },
   { id: 'tenue', type: 'choix', q: 'Pour ce test, tu tiens l\'écran', options: ['Téléphone, deux pouces', 'Téléphone, un doigt', 'Tablette', 'Ordinateur et souris'] },
 ];
 

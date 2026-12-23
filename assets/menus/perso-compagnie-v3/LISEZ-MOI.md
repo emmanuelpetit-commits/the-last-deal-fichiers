@@ -11,7 +11,7 @@
 | 5-specialites.png | Spécialités : répartir les points |
 | 6-competences.png | Compétences : la liste des coups et sorts appris |
 | 7-raccourcis.png | Raccourcis : ranger ses sorts dans les 6 boutons |
-| 8-atouts.png | Atouts (capacités de royaume) |
+| 8-atouts.png | Atouts |
 
 ## Ce qu'il faut retenir pour coder
 

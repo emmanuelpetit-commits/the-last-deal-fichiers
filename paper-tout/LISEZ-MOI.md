@@ -114,7 +114,7 @@ Couleurs de rôle, partout dans le jeu : bleu = tank, rouge = dégâts, vert = s
 - **Spécialités** : 3 builds tout faits (une à fond, deux égales, trois égales), puis un curseur par ligne. Le coût d'un niveau est le numéro du niveau suivant, et on ne peut jamais tout monter. Les règles sont dans `roues-des-classes.json` (onglet Roues).
 - **Compétences** : le livre de toutes les compétences, avec une phrase par compétence. Celles qui ne sont pas encore apprises sont grisées avec leur niveau. La fiche de droite indique quand l'utiliser, le coût et le bouton de la roue où elle va.
 - **Raccourcis** : on glisse une compétence de la réserve vers un bouton de la roue. Il y a 5 places au plus par bouton. Un appui court lance le favori (★), un appui long ouvre l'éventail.
-- **Atouts** : ce sont les capacités de royaume, payées en points de renom. L'onglet « À activer » les met dans le bouton de leur effet (★), l'onglet « Toujours actifs » contient les passifs.
+- **Atouts** : capacités spéciales, payées en points de renom. L'onglet « À activer » les met dans le bouton de leur effet (★), l'onglet « Toujours actifs » contient les passifs.
 
 ## Pour ton IA (à copier tel quel)
 

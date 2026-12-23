@@ -53,7 +53,7 @@
    "id": "mus-h-jour",
    "faction": "The House",
    "couleur": "#2d4f9e",
-   "nom": "Terres du royaume",
+   "nom": "Terres de la maison",
    "pistes": [
     {
      "id": "looking-for-justice",
@@ -107,7 +107,7 @@
    "id": "mus-r-jour",
    "faction": "The River",
    "couleur": "#1f7a72",
-   "nom": "Terres du royaume",
+   "nom": "Terres de la maison",
    "pistes": [
     {
      "id": "hunting-in-the-wild",
@@ -161,7 +161,7 @@
    "id": "mus-b-jour",
    "faction": "The Burned",
    "couleur": "#8a3a12",
-   "nom": "Terres du royaume",
+   "nom": "Terres de la maison",
    "pistes": [
     {
      "id": "wasteland-lullaby",

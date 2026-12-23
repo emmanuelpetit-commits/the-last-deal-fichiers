@@ -31,7 +31,7 @@ window.EXTRA = {
       ["v13", "7 déc.", "Toucher à moins de 45 points d'un personnage le cible (une testeuse ratait les corps). Correction : les sorts du 8 contre 8 n'apparaissent plus dans les roues des missions normales. Rapport : 3 testeurs humains (anonymes)."],
       ["v12", "6 déc.", "Bouton 🎯 Cibler dans l'anneau du joystick : ennemi le plus proche, puis le suivant à chaque appui (30 m max). Cadre de cible en bas au milieu, plus gros, bord rouge si ennemi, distance et barre de vie."],
       ["v11", "5 déc.", "8 contre 8 en dernier exercice : 2 tanks, 2 DPS, 2 soutiens, 1 soigneur principal, 1 soigneur-soutien par camp. Le joueur choisit son rôle et ne voit que les sorts de sa classe ; l'IA tient les 7 autres places."],
-      ["v10", "5 déc.", "Groupes de 8 (liste en 2 colonnes au-delà de 4). Fenêtre du familier façon DAoC : Attaque, Suis/Reste, Humeur, Viens ici, Va là, Relâcher."],
+      ["v10", "5 déc.", "Groupes de 8 (liste en 2 colonnes au-delà de 4). Fenêtre du familier : Attaque, Suis/Reste, Humeur, Viens ici, Va là, Relâcher."],
       ["v9", "5 déc.", "Version d'essai (?essai=1) : n'importe quelle mission, sans questions. Barres du groupe : effets positifs à gauche, négatifs à droite. Pas de raccourci pour enlever poison ou hébétement : le soigneur guette."],
       ["v8", "5 déc.", "5 corrections du test IA : cadre de cible, ciblage évident, fenêtres d'action de 2,5 s, fiole en vrai bouton, moins de boutons. Jouable depuis Facebook et Messenger (rotation forcée)."],
       ["v7", "5 déc.", "2 bugs corrigés : riposte bloquée à 2/2, loup qui ne mordait pas."],
@@ -40,34 +40,34 @@ window.EXTRA = {
   },
   familiers: {
     id: "familiers-choix-3",
-    doc: "assets/familiers/familiers-daoc-et-the-last-deal.md",
-    sorts: "assets/familiers/sorts-familiers-opendaoc.tsv",
-    modeles: "assets/familiers/modeles-familiers-opendaoc.tsv",
+    doc: "assets/familiers/etude-familiers.md",
+    sorts: "assets/familiers/sorts-familiers.tsv",
+    modeles: "assets/familiers/modeles-familiers.tsv",
     planche: "assets/familiers/planche-bases-retenues.jpg",
     planche9: "assets/familiers/familiers-un-par-classe.jpg",
     choix: [
-      ["Fossoyeur", "Spiritmaster", "The Burned", "Squelette (le chef à cornes au sommet)", "Invoqué", "Validé"],
-      ["Chasseur de primes", "Hunter", "The Burned", "Fennec guerrier (bandana, cartouchière)", "Invoqué (charme fusionné : meilleur niveau des deux)", "Validé"],
-      ["Spirite", "Cabalist", "The House", "Brise-marée (1,4 fois un humain, comme le simulacre DAoC)", "Invoqué", "Validé"],
-      ["Ingénieur", "Theurgist", "The House", "Gnome zouave de l'armée (4 couleurs)", "Invoqué court, plusieurs", "Validé"],
-      ["Chimiste", "Sorcerer", "The House", "Rat de laboratoire muté", "Règles du charme permanent", "Validé"],
-      ["Clairon", "Minstrel", "The House", "Molosse de guerre", "Règles du charme pulsé", "Validé"],
-      ["Guérisseur", "Druid", "The River", "Cerf-mirage", "Invoqué", "Validé"],
-      ["Lanternier", "Enchanter", "The River", "Diablotin à lanterne (couleurs River)", "Invoqué", "Validé"],
-      ["Herboriste", "Mentalist", "The River", "Loup", "Règles du charme pulsé", "Validé"]
+      ["Fossoyeur", "", "The Burned", "Squelette (le chef à cornes au sommet)", "Invoqué", "Validé"],
+      ["Chasseur de primes", "", "The Burned", "Fennec guerrier (bandana, cartouchière)", "Invoqué (charme fusionné : meilleur niveau des deux)", "Validé"],
+      ["Spirite", "", "The House", "Brise-marée (1,4 fois un humain)", "Invoqué", "Validé"],
+      ["Ingénieur", "", "The House", "Gnome zouave de l'armée (4 couleurs)", "Invoqué court, plusieurs", "Validé"],
+      ["Chimiste", "", "The House", "Rat de laboratoire muté", "Règles du charme permanent", "Validé"],
+      ["Clairon", "", "The House", "Molosse de guerre", "Règles du charme pulsé", "Validé"],
+      ["Guérisseur", "", "The River", "Cerf-mirage", "Invoqué", "Validé"],
+      ["Lanternier", "", "The River", "Diablotin à lanterne (couleurs River)", "Invoqué", "Validé"],
+      ["Herboriste", "", "The River", "Loup", "Règles du charme pulsé", "Validé"]
     ],
     // Familiers validés par Emmanuel le 6 déc. 2026 (usine à familiers). Fichiers dans assets/familiers/<slug>/.
     valides: [
-      ["chasseur-fennec", "Chasseur de primes", "Hunter", "The Burned", "Fennec guerrier (bandana, cartouchière)", "Invoqué, charme fusionné (meilleur niveau des deux)"],
-      ["fossoyeur-squelette", "Fossoyeur", "Spiritmaster", "The Burned", "Squelette", "Invoqué en nombre"],
-      ["fossoyeur-chef", "Fossoyeur", "Spiritmaster", "The Burned", "Chef squelette à cornes", "Le plus fort, au sommet de la ligne"],
-      ["chimiste-rat", "Chimiste", "Sorcerer", "The House", "Rat de laboratoire muté", "Règles du charme permanent"],
-      ["clairon-molosse", "Clairon", "Minstrel", "The House", "Molosse de guerre", "Règles du charme pulsé"],
-      ["guerisseur-cerf-mirage", "Guérisseur", "Druid", "The River", "Cerf-mirage", "Invoqué"],
-      ["lanternier-diablotin", "Lanternier", "Enchanter", "The River", "Diablotin à lanterne", "Invoqué"],
-      ["herboriste-loup", "Herboriste", "Mentalist", "The River", "Loup", "Règles du charme pulsé"],
-      ["spirite-brise-maree", "Spirite", "Cabalist", "The House", "Brise-marée", "Invoqué. Taille en jeu : 1,4 fois un humain (environ 2,45 m), comme le simulacre DAoC qui grandit avec le rang (OpenDAoC npctemplate : size 42 à 50)"],
-      ["ingenieur-gnome", "Ingénieur", "Theurgist", "The House", "Gnome zouave de l'armée", "Invoqué court, plusieurs. Même modèle en 4 couleurs : zouave, terre, glace, air (les 3 élémentaires du Theurgist dans DAoC)", [["terre", "Terre"], ["glace", "Glace"], ["air", "Air"]]]
+      ["chasseur-fennec", "Chasseur de primes", "", "The Burned", "Fennec guerrier (bandana, cartouchière)", "Invoqué, charme fusionné (meilleur niveau des deux)"],
+      ["fossoyeur-squelette", "Fossoyeur", "", "The Burned", "Squelette", "Invoqué en nombre"],
+      ["fossoyeur-chef", "Fossoyeur", "", "The Burned", "Chef squelette à cornes", "Le plus fort, au sommet de la ligne"],
+      ["chimiste-rat", "Chimiste", "", "The House", "Rat de laboratoire muté", "Règles du charme permanent"],
+      ["clairon-molosse", "Clairon", "", "The House", "Molosse de guerre", "Règles du charme pulsé"],
+      ["guerisseur-cerf-mirage", "Guérisseur", "", "The River", "Cerf-mirage", "Invoqué"],
+      ["lanternier-diablotin", "Lanternier", "", "The River", "Diablotin à lanterne", "Invoqué"],
+      ["herboriste-loup", "Herboriste", "", "The River", "Loup", "Règles du charme pulsé"],
+      ["spirite-brise-maree", "Spirite", "", "The House", "Brise-marée", "Invoqué. Taille en jeu : 1,4 fois un humain (environ 2,45 m), il grandit avec le rang (taille 42 à 50)"],
+      ["ingenieur-gnome", "Ingénieur", "", "The House", "Gnome zouave de l'armée", "Invoqué court, plusieurs. Même modèle en 4 couleurs : zouave, terre, glace, air", [["terre", "Terre"], ["glace", "Glace"], ["air", "Air"]]]
     ]
   }
 };
@@ -75,12 +75,12 @@ window.EXTRA = {
 function ficheCombat(){
   const C = EXTRA.combat, ok = pris[C.id];
   $("#fiche").innerHTML = `<div class="tete"><h1>Test de combat mobile</h1>
-    <div class="tags"><span class="tag daoc">Logique du combat sur téléphone</span><span class="tag">Version ${C.versions[0][0]}</span><span class="tag">Jouable dans le navigateur</span></div>
-    <ul class="regles"><li><b>But</b> : vérifier que le combat de DAoC se joue au pouce sur téléphone avant que tu le codes : ciblage, soins, contrôle, riposte, familier, groupe de 8, 8 contre 8.</li>
+    <div class="tags"><span class="tag ref">Logique du combat sur téléphone</span><span class="tag">Version ${C.versions[0][0]}</span><span class="tag">Jouable dans le navigateur</span></div>
+    <ul class="regles"><li><b>But</b> : vérifier que notre combat se joue au pouce sur téléphone avant que tu le codes : ciblage, soins, contrôle, riposte, familier, groupe de 8, 8 contre 8.</li>
     <li><b>Le rapport</b> réunit le test IA (12 testeurs IA naïfs et 1 000 joueurs simulés, verdict : jouable mais pas encore agréable) et les testeurs humains, anonymes. Le .md est fait pour ton Claude : règles exactes, sorts, missions, format des données, recommandations.</li></ul></div>
   <section class="bloc" style="border:3px solid #e0453a;background:rgba(224,69,58,.08)"><h2>⚠️🔺 Lisez-moi Claude : comment coder le combat</h2>
     <ul class="regles"><li><b>À donner à ton Claude avant qu'il code le combat.</b> Les conclusions des tests et la façon de coder roue, favori, ciblage, incantation, opportunités, groupe, familier et 8 contre 8, avec pseudo-code.</li>
-    <li><b>Priorité n°1 : que ça marche bien. Priorité n°2 : respecter les classes et les sorts de DAoC.</b> Le nom et l'icône sont ceux de The Last Deal, mais derrière chaque sort est le sort DAoC (données OpenDAoC). Les sorts du test sont des doublures.</li></ul>
+    <li><b>Priorité n°1 : que ça marche bien. Priorité n°2 : respecter les classes et les sorts tels qu'ils sont dans ta feuille Sorts.</b> Les chiffres de chaque sort ne changent pas. Les sorts du test sont des doublures.</li></ul>
     <div class="anim-dl ${pris[C.idCoder]?"pris-ok":""}"><span class="fn"><b>CODER le combat mobile</b> (.md pour ton Claude)</span><div class="acts"><a class="btn sm pri" href="${C.coder}" download data-pris="${C.idCoder}">⬇ Lisez-moi Claude .md</a></div>
       ${pris[C.idCoder]?`<span class="etat">✓ Téléchargé le ${dateCourte(pris[C.idCoder])}</span>`:""}</div></section>
   <section class="bloc"><h2>Jouer</h2>
@@ -97,20 +97,20 @@ function ficheCombat(){
 function ficheFamiliers(){
   const F = EXTRA.familiers, ok = pris[F.id];
   $("#fiche").innerHTML = `<div class="tete"><h1>Familiers</h1>
-    <div class="tags"><span class="tag daoc">D'après DAoC et le code d'OpenDAoC</span><span class="tag">9 classes sur 33</span><span class="tag">${F.valides.length} familiers validés en 3D, les 9 classes</span></div>
-    <ul class="regles"><li><b>Ce qu'il y a</b> : qui a un familier, à quel niveau (88 % du niveau du joueur en général, fixé à l'invocation), sa puissance, les commandes, les règles du charme, et la recette pour ton moteur (partie 4 du document, fichiers et lignes d'OpenDAoC cités).</li>
+    <div class="tags"><span class="tag ref">Règles des familiers</span><span class="tag">9 classes sur 33</span><span class="tag">${F.valides.length} familiers validés en 3D, les 9 classes</span></div>
+    <ul class="regles"><li><b>Ce qu'il y a</b> : qui a un familier, à quel niveau (88 % du niveau du joueur en général, fixé à l'invocation), sa puissance, les commandes, les règles du charme, et la recette pour ton moteur (partie 4 du document, avec les règles chiffrées).</li>
     <li><b>Dans ta feuille Sorts</b>, tous les sorts d'invocation et de charme sont encore « Pas encore lançable ».</li>
     <li><b>Modèles 3D</b> : ${F.valides.length} validés, téléchargeables plus bas (15 000 triangles environ, texture 2048, un seul matériau). <b>Pas encore d'os ni d'animation</b> : ils arrivent ensuite, même dossier, nouveau fichier.</li></ul></div>
   <section class="bloc"><h2>Un familier par classe (validé par Emmanuel le 6 déc.)</h2>
-    <ul class="regles"><li><b>Un seul familier par classe</b>, unique à sa classe. Ce n'est que l'apparence : force, niveau et règles viennent de DAoC.</li>
-    <li><b>Pas de monstres à charmer en jeu</b> : Chimiste, Clairon et Herboriste invoquent leur familier mais gardent les règles du charme DAoC (niveau, pulsation, casse qui retourne la créature, coûts).</li>
-    <li><b>Squelettes réservés au Fossoyeur</b>. Le Guérisseur n'a que le loup (DAoC tirait au hasard loup, lynx, ours ou esprit).</li></ul>
-    <table class="tr" style="width:100%"><tr><th>Classe</th><th>DAoC</th><th>Faction</th><th>Familier</th><th>Sorte</th><th>État</th></tr>${F.choix.map(c => `<tr>${c.map((x,i) => `<td>${i===3?`<b>${esc(x)}</b>`:esc(x)}</td>`).join("")}</tr>`).join("")}</table>
+    <ul class="regles"><li><b>Un seul familier par classe</b>, unique à sa classe. Ce n'est que l'apparence : force, niveau et règles ne changent pas.</li>
+    <li><b>Pas de monstres à charmer en jeu</b> : Chimiste, Clairon et Herboriste invoquent leur familier mais gardent les règles du charme (niveau, pulsation, casse qui retourne la créature, coûts).</li>
+    <li><b>Squelettes réservés au Fossoyeur</b>. Le Guérisseur n'a que le loup.</li></ul>
+    <table class="tr" style="width:100%"><tr><th>Classe</th><th>Faction</th><th>Familier</th><th>Sorte</th><th>État</th></tr>${F.choix.map(c => `<tr>${c.map((x,i) => i===1?"":`<td>${i===3?`<b>${esc(x)}</b>`:esc(x)}</td>`).join("")}</tr>`).join("")}</table>
     </section>
   <section class="bloc"><h2>Familiers validés en 3D</h2>
     <ul class="regles"><li>Faits d'après le dessin validé, dans le style du jeu. Taille dans le fichier : à régler en jeu par rapport au joueur (le dessin montre la proportion voulue).</li></ul>
     ${F.valides.map(v => { const b = "assets/familiers/"+v[0]+"/", id = "fam:"+v[0]+":v1", pv = pris[id]; return `<div class="anim-dl ${pv?"pris-ok":""}" style="display:block">
-      <span class="fn"><b>${esc(v[4])}</b> · ${esc(v[1])} (${esc(v[2])}) · ${esc(v[3])} · ${esc(v[5])}</span>
+      <span class="fn"><b>${esc(v[4])}</b> · ${esc(v[1])} · ${esc(v[3])} · ${esc(v[5])}</span>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0">
         <img src="${b}dessin.webp" alt="Dessin validé" loading="lazy" style="width:100%;border-radius:var(--r)">
         <img src="${b}3d.webp" alt="Rendu 3D" loading="lazy" style="width:100%;border-radius:var(--r)">
@@ -121,7 +121,7 @@ function ficheFamiliers(){
     <img src="${F.planche9}" alt="Les 9 familiers du premier choix" loading="lazy" style="width:100%;border-radius:var(--r)">
     <p class="fn">Remplacé par le tableau du haut. Les fichiers 3D du kit Bestiaire ne sont pas sur cette page (licence).</p></section>
   <section class="bloc"><h2>À télécharger</h2>
-    <div class="anim-dl ${ok?"pris-ok":""}"><span class="fn"><b>L'étude complète</b> (.md) et les données extraites d'OpenDAoC : 196 sorts liés aux familiers, 62 modèles (taille, vitesse, pouvoirs)</span>
+    <div class="anim-dl ${ok?"pris-ok":""}"><span class="fn"><b>L'étude complète</b> (.md) et les données chiffrées : 196 sorts liés aux familiers, 62 modèles (taille, vitesse, pouvoirs)</span>
       <div class="acts"><a class="btn sm pri" href="${F.doc}" download data-pris="${F.id}">⬇ Étude .md</a><a class="btn sm" href="${F.sorts}" download>⬇ Sorts .tsv</a><a class="btn sm" href="${F.modeles}" download>⬇ Modèles .tsv</a></div>
       ${ok?`<span class="etat">✓ Téléchargé le ${dateCourte(ok)}</span>`:""}</div></section>
   <section class="bloc"><h2>Anciennes bases essayées le 5 déc. (remplacées)</h2><img src="${F.planche}" alt="Bases 3D retenues pour les familiers" loading="lazy" style="width:100%;border-radius:var(--r)"></section>`;
@@ -451,7 +451,7 @@ function ficheRoues(){
   const pr = pris["roues:v1"];
   $("#fiche").innerHTML = `<div class="tete"><h1>Roues des classes</h1>
     <div class="tags"><span class="tag">Validées par Emmanuel le 12 déc.</span><span class="tag">33 classes</span><span class="tag">Nouveaux noms des classes</span></div>
-    <ul class="regles"><li><b>Ce que c'est</b> : pour chaque classe, ce qu'il y a dans la roue de combat (boutons, sorts par rang, coups d'arme, opportunités, capacités de royaume avec leurs noms du jeu, animations). C'est la roue du test de combat v13.</li>
+    <ul class="regles"><li><b>Ce que c'est</b> : pour chaque classe, ce qu'il y a dans la roue de combat (boutons, sorts par rang, coups d'arme, opportunités, capacités spéciales, animations). C'est la roue du test de combat v13.</li>
     <li><b>Pour ton IA</b> : donne-lui d'abord le LISEZ-MOI <code>ROUES-DES-CLASSES.md</code> (règles communes + résumé par classe), puis le JSON (tout le détail). Les classes portent les nouveaux noms : si ce n'est pas fait, donne-lui aussi le <a href="assets/western/LISEZ-MOI-IA_nouveaux-noms.md" download>LISEZ-MOI des nouveaux noms</a>.</li>
     <li><b>Pas encore définitif</b> : les coups d'arme n'ont pas de nom, ils s'appellent « arme n°k » pour l'instant.</li></ul>
     <div class="acts" style="margin-bottom:8px"><a class="btn pri" style="white-space:normal;text-align:left;max-width:100%;box-sizing:border-box" href="assets/roues/BRIEF-UX-COMBAT-sans-toucher-equilibrage.md" download>⬇ 🆕 Brief UX du combat pour ton IA (22 déc., .md)</a></div><div class="acts"><a class="btn sm pri" href="assets/roues/ROUES-DES-CLASSES.md" download data-pris="roues:v1">⬇ LISEZ-MOI des roues pour ton IA (.md)</a><a class="btn sm pri" href="assets/roues/roues-des-classes.json" download data-pris="roues:v1:json">⬇ Tout le détail (.json, 1,4 Mo)</a></div>
@@ -548,17 +548,17 @@ function ficheEcran(){
 }
 
 function ficheCarte(){
-  const C = window.CARTE_ALBION || {items: []}, A = "assets/carte-albion/";
+  const C = window.CARTE_FRONTIERE || {items: []}, A = "assets/carte-frontiere/";
   const CAT = [["fort","🏰 Forts"],["camp","⛺ Camps"],["village","🏘️ Villages"],["lieu","📍 Lieux"],["ruines","🏚️ Ruines"],["sommet","⛰️ Sommets"],["creux","🕳️ Creux"],["nature","🌲 Nature"],["biome","🗺️ Biomes"],["routes","🛤️ Routes"],["passages","🌉 Passages"],["objet","📦 Objets"]];
   const carte = x => `<div class="ca"><a href="${x.img}" target="_blank" rel="noopener"><img loading="lazy" src="${x.img}" alt="${esc(x.k)}"></a><div class="ca-t"><b>${esc(x.k)}</b><p>${esc(x.t)}</p><details><summary>${x.p.length} pièces des packs</summary><ul>${x.p.map(p => `<li><code>${esc(p)}</code></li>`).join("")}</ul></details></div></div>`;
   const grp = CAT.map(([c, n]) => { const l = C.items.filter(x => x.k.split("-")[0] === c); return l.length ? `<details class="ca-g" ${c==="fort"?"open":""}><summary><b>${n}</b> · ${l.length}</summary><div class="ca-l">${l.map(carte).join("")}</div></details>` : ""; }).join("");
-  const p = pris["carte-albion:v1"];
+  const p = pris["carte-frontiere:v1"];
   $("#fiche").innerHTML = `<div class="tete"><h1>Carte · première frontière en far west</h1>
     <div class="tags"><span class="tag" style="background:#2e7d32;color:#fff">Validée par Emmanuel le 16 déc.</span><span class="tag">${C.items.length} éléments remplacés</span><span class="tag">Packs Synty Western + Western Frontier</span></div>
     <p style="background:#e8f5e9;border-left:4px solid #2e7d32;padding:8px 10px;border-radius:6px;margin:8px 0">Chaque élément de la carte d'origine (fort, camp, forêt, falaise…) est remplacé par un assemblage de pièces des packs Synty que tu as déjà. Les images sont des rendus de ces assemblages. <b>Aucun fichier des packs ici</b> : tu assembles avec les noms de pièces et les positions du fichier JSON.</p></div>
   <style>.ca-g{margin:10px 0;border:1px solid var(--bord,#ddd);border-radius:8px;padding:6px 10px}.ca-g>summary{cursor:pointer;padding:4px 0}.ca-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:8px}.ca{border:1px solid var(--bord,#ddd);border-radius:8px;overflow:hidden;background:#fff}.ca img{width:100%;display:block;aspect-ratio:3/2;object-fit:cover}.ca-t{padding:8px 10px}.ca-t p{margin:4px 0;font-size:.9em}.ca-t ul{margin:4px 0;padding-left:18px;font-size:.8em;word-break:break-all}</style>
   <section class="bloc" style="border:3px solid #2e7d32"><h2>⬇ Les fichiers</h2>
-    <div class="acts"><a class="btn sm pri" href="${A}LIVRAISON-AYLIC-16dec.md" download data-pris="carte-albion:v1">⬇ Fiche de livraison (une fiche par élément)</a><a class="btn sm" href="${A}positions-compo.json" download data-pris="carte-albion:v1:json">⬇ Positions exactes (JSON)</a><a class="btn sm" href="https://drive.google.com/drive/folders/${window.CARTE_DRIVE||""}" target="_blank" rel="noopener">📁 Dans le Drive</a></div>
+    <div class="acts"><a class="btn sm pri" href="${A}LIVRAISON-AYLIC-16dec.md" download data-pris="carte-frontiere:v1">⬇ Fiche de livraison (une fiche par élément)</a><a class="btn sm" href="${A}positions-compo.json" download data-pris="carte-frontiere:v1:json">⬇ Positions exactes (JSON)</a><a class="btn sm" href="https://drive.google.com/drive/folders/${window.CARTE_DRIVE||""}" target="_blank" rel="noopener">📁 Dans le Drive</a></div>
     ${p?`<p class="etat">✓ Téléchargé le ${dateCourte(p)}</p>`:""}
     <ul class="fn"><li>Les maisons du pack Western sont modulaires : la coque (SM_Bld_Large_01, Double_01, Single_01) seule n'a ni toit ni devanture. Pose avec elle Front, Roof, Facade, Deck et Balcony (même origine).</li><li>Le drapeau de SM_Prop_FlagPole_01 pointe une zone noire de la texture : donne-lui la couleur du camp.</li><li><b>Question d'Emmanuel</b> (forteresse de montagne) : pourra-t-on entrer dans les bâtiments ? Les bâtiments du pack sont creux avec un plancher, donc c'est possible avec des collisions et des portes ouvertes.</li><li>Pas encore faits : les 25 éléments de faune (aucun animal dans les packs).</li></ul></section>
   <section class="bloc"><h2>Vue d'ensemble</h2><a href="${A}planche-59-remplacants.webp" target="_blank" rel="noopener"><img loading="lazy" src="${A}planche-59-remplacants.webp" style="width:100%;border-radius:8px" alt="Planche des remplaçants"></a></section>

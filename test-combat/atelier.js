@@ -332,7 +332,7 @@ export function creerAtelier(G, K) {
     $('#hud').appendChild(box); rezMonde = null;
     const rond = (id, qui) => box.querySelector(id).addEventListener('pointerdown', (e) => {
       e.preventDefault(); e.stopPropagation(); if (G.pause) return;
-      if (!G.mission || !G.mission.rvr) return toutDUnCoup(qui); // hors zone de combat : tout part d'un coup
+      if (!G.mission || !G.mission.zoneCombat) return toutDUnCoup(qui); // hors zone de combat : tout part d'un coup
       if (AT.chaine === qui) { AT.chaine = null; return; }
       AT.chaine = qui; suivant(qui);
     });
@@ -469,7 +469,7 @@ export function creerAtelier(G, K) {
     },
   };
   const COMBAT = {
-    cle: 'at_combat', titre: 'Combat de groupe', get rvr() { return this.vague > 0; },
+    cle: 'at_combat', titre: 'Combat de groupe', get zoneCombat() { return this.vague > 0; },
     briefing: `<p>Tu es dans un <b>groupe de 8</b>. Les ennemis arrivent par <b>vagues</b>, sans fin. Tes alliés se battent seuls.</p>
       <p>Avant la première vague, touche le rond <b>✨ Buffs</b> à côté de la liste du groupe s'il pulse : tant que le combat n'a pas commencé, un appui pose tout. Une fois la première vague arrivée, tu es <b>en zone de combat</b> : le rond lance les buffs manquants <b>un par un</b>, avec leur incantation, et tu dois rester immobile. Les alliés morts restent morts tant que personne ne les relève.</p>
       <p>Le combat s'arrête si tu meurs. Le bouton <b>Menu</b> en haut à gauche te ramène aux réglages.</p>`,
@@ -645,7 +645,7 @@ export function creerAtelier(G, K) {
     'Réserve sur un 2e anneau du même éventail, jouable en combat (n°2).',
     'Points de spécialité limités, ou tout à 50 pour comparer (n°3).',
     'Résurrections hors de la roue (règle d\'Emmanuel) : un mini-bouton par résurrection à côté du nom de l\'allié mort, du plus faible au plus fort ; toucher un corps au sol donne le même choix.',
-    'Places vides réservées aux 2 potions, pas de capacités de royaume (n°4).',
+    'Places vides réservées aux 2 potions, pas d\'atouts (n°4).',
     'Ronds Buffs et Familier. Hors zone de combat (Mannequins) : un appui pose tout. En zone de combat (Combat de groupe) : les buffs partent un par un avec leur incantation, bouger arrête (n°5, avec la règle d\'Emmanuel).',
     '7 familles de boutons, plus Tir pour les classes de tir (n°6 et n°9).',
     'Carte Opportunité à place fixe : la plus récente dessus, les autres dans son éventail (n°7).',

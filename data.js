@@ -6,33 +6,27 @@ window.DONNEES = {
    "id": "house",
    "nom": "The House",
    "fr": "La Maison",
-   "daoc": "Albion",
    "drive": "https://drive.google.com/drive/folders/1OMasd3z1znlibTbRfOgT9Ehh23BghGkk",
    "armures": [
     {
      "niveau": 1,
-     "nom": "Tissu",
-     "daoc": "Cloth"
+     "nom": "Tissu"
     },
     {
      "niveau": 2,
-     "nom": "Cuir",
-     "daoc": "Leather"
+     "nom": "Cuir"
     },
     {
      "niveau": 3,
-     "nom": "Cuir clouté",
-     "daoc": "Studded"
+     "nom": "Cuir clouté"
     },
     {
      "niveau": 4,
-     "nom": "Plaques rivetées",
-     "daoc": "Chain"
+     "nom": "Plaques rivetées"
     },
     {
      "niveau": 5,
-     "nom": "Cuirasse",
-     "daoc": "Plate"
+     "nom": "Cuirasse"
     }
    ]
   },
@@ -40,28 +34,23 @@ window.DONNEES = {
    "id": "river",
    "nom": "The River",
    "fr": "La Rivière",
-   "daoc": "Hibernia",
    "drive": "https://drive.google.com/drive/folders/1iyBfqqdwwdDo63eVABAsPebKxplfvEih",
    "armures": [
     {
      "niveau": 1,
-     "nom": "Tissu",
-     "daoc": "Cloth"
+     "nom": "Tissu"
     },
     {
      "niveau": 2,
-     "nom": "Cuir",
-     "daoc": "Leather"
+     "nom": "Cuir"
     },
     {
      "niveau": 3,
-     "nom": "Cuir renforcé",
-     "daoc": "Reinforced"
+     "nom": "Cuir renforcé"
     },
     {
      "niveau": 4,
-     "nom": "Écailles",
-     "daoc": "Scale"
+     "nom": "Écailles"
     }
    ]
   },
@@ -69,28 +58,23 @@ window.DONNEES = {
    "id": "burned",
    "nom": "The Burned",
    "fr": "Les Brûlés",
-   "daoc": "Midgard",
    "drive": "https://drive.google.com/drive/folders/1tziNgDD_PA9wx6cIptMbLLcBpQlri-g0",
    "armures": [
     {
      "niveau": 1,
-     "nom": "Tissu",
-     "daoc": "Cloth"
+     "nom": "Tissu"
     },
     {
      "niveau": 2,
-     "nom": "Cuir",
-     "daoc": "Leather"
+     "nom": "Cuir"
     },
     {
      "niveau": 3,
-     "nom": "Cuir clouté",
-     "daoc": "Studded"
+     "nom": "Cuir clouté"
     },
     {
      "niveau": 4,
-     "nom": "Tôle boulonnée",
-     "daoc": "Chain"
+     "nom": "Tôle boulonnée"
     }
    ]
   }
@@ -100,7 +84,6 @@ window.DONNEES = {
    "id": "H-HUM",
    "faction": "house",
    "nom": "Humains",
-   "daoc": "Briton",
    "taille": "1,75 m",
    "particularites": [],
    "corps": [
@@ -135,7 +118,6 @@ window.DONNEES = {
    "id": "H-ECA",
    "faction": "house",
    "nom": "Écaillés",
-   "daoc": "Highlander",
    "taille": "2,00 m",
    "particularites": [
     "Taille en jeu : 2,00 m. Le fichier est modélisé à environ 1,75 m, c'est le moteur qui met à l'échelle.",
@@ -175,7 +157,6 @@ window.DONNEES = {
    "id": "H-VIF",
    "faction": "house",
    "nom": "Vif-Argent",
-   "daoc": "Saracen",
    "taille": "1,50 m",
    "particularites": [
     "Taille en jeu : 1,50 m. Le fichier est modélisé à environ 1,75 m, c'est le moteur qui met à l'échelle."
@@ -213,7 +194,6 @@ window.DONNEES = {
    "id": "H-FDF",
    "faction": "house",
    "nom": "Fils-de-Fer",
-   "daoc": "Avalonian",
    "taille": "2,00 m",
    "particularites": [
     "Taille en jeu : 2,00 m. Le fichier est modélisé à environ 1,75 m, c'est le moteur qui met à l'échelle.",
@@ -252,7 +232,6 @@ window.DONNEES = {
    "id": "R-HUM",
    "faction": "river",
    "nom": "Humains",
-   "daoc": "Celt",
    "taille": "1,75 m",
    "particularites": [],
    "corps": [
@@ -288,7 +267,6 @@ window.DONNEES = {
    "id": "R-RAM",
    "faction": "river",
    "nom": "Ramures",
-   "daoc": "Firbolg",
    "taille": "2,00 m",
    "particularites": [
     "Taille en jeu : 2,00 m. Le fichier mesure environ 2,00 m bois compris (corps vers 1,75 m) : à mettre à l'échelle dans le moteur.",
@@ -328,7 +306,6 @@ window.DONNEES = {
    "id": "R-OND",
    "faction": "river",
    "nom": "Ondins",
-   "daoc": "Elf",
    "taille": "1,75 m",
    "particularites": [
     "Oreilles en nageoire : capuches et chapeaux fendus sur les côtés."
@@ -366,7 +343,6 @@ window.DONNEES = {
    "id": "R-ORE",
    "faction": "river",
    "nom": "Oreillards",
-   "daoc": "Lurikeen",
    "taille": "1,37 m",
    "particularites": [
     "Taille en jeu : 1,37 m. Le fichier est modélisé à environ 1,75 m, c'est le moteur qui met à l'échelle.",
@@ -406,7 +382,6 @@ window.DONNEES = {
    "id": "B-HUM",
    "faction": "burned",
    "nom": "Humains",
-   "daoc": "Norseman",
    "taille": "1,75 m",
    "particularites": [],
    "corps": [
@@ -442,7 +417,6 @@ window.DONNEES = {
    "id": "B-VDG",
    "faction": "burned",
    "nom": "Vert-de-Gris",
-   "daoc": "Troll",
    "taille": "2,00 m",
    "particularites": [
     "Taille en jeu : 2,00 m. Le fichier est modélisé à environ 1,75 m, c'est le moteur qui met à l'échelle.",
@@ -475,7 +449,6 @@ window.DONNEES = {
    "id": "B-FOU",
    "faction": "burned",
    "nom": "Fouisseurs",
-   "daoc": "Dwarf",
    "taille": "1,60 m",
    "particularites": [
     "Taille en jeu : 1,60 m. Le fichier est modélisé à environ 1,75 m, c'est le moteur qui met à l'échelle.",
@@ -514,7 +487,6 @@ window.DONNEES = {
    "id": "B-ESC",
    "faction": "burned",
    "nom": "Escarbilles",
-   "daoc": "Kobold",
    "taille": "1,40 m",
    "particularites": [
     "Taille en jeu : 1,40 m. Le fichier est modélisé à environ 1,75 m, c'est le moteur qui met à l'échelle.",
@@ -555,7 +527,6 @@ window.DONNEES = {
    "faction": "house",
    "num": 1,
    "nom": "Cuirassier",
-   "daoc": "Armsman",
    "role": "Tank",
    "armureMax": 5,
    "peuples": [
@@ -569,7 +540,6 @@ window.DONNEES = {
    "faction": "house",
    "num": 2,
    "nom": "Porte-Étendard",
-   "daoc": "Paladin",
    "role": "Tank",
    "armureMax": 5,
    "peuples": [
@@ -583,7 +553,6 @@ window.DONNEES = {
    "faction": "house",
    "num": 3,
    "nom": "Sabreur",
-   "daoc": "Mercenary",
    "role": "Mêlée",
    "armureMax": 4,
    "peuples": [
@@ -597,7 +566,6 @@ window.DONNEES = {
    "faction": "house",
    "num": 4,
    "nom": "Tireur d'élite",
-   "daoc": "Scout",
    "role": "Tireur",
    "armureMax": 3,
    "peuples": [
@@ -610,7 +578,6 @@ window.DONNEES = {
    "faction": "house",
    "num": 5,
    "nom": "Espion",
-   "daoc": "Infiltrator",
    "role": "Assassin",
    "armureMax": 2,
    "peuples": [
@@ -622,7 +589,6 @@ window.DONNEES = {
    "faction": "house",
    "num": 6,
    "nom": "Artilleur",
-   "daoc": "Wizard",
    "role": "Mage",
    "armureMax": 1,
    "peuples": [
@@ -634,7 +600,6 @@ window.DONNEES = {
    "faction": "house",
    "num": 7,
    "nom": "Ingénieur",
-   "daoc": "Theurgist",
    "role": "Mage",
    "armureMax": 1,
    "peuples": [
@@ -646,7 +611,6 @@ window.DONNEES = {
    "faction": "house",
    "num": 8,
    "nom": "Chimiste",
-   "daoc": "Sorcerer",
    "role": "Mage",
    "armureMax": 1,
    "peuples": [
@@ -659,7 +623,6 @@ window.DONNEES = {
    "faction": "house",
    "num": 9,
    "nom": "Spirite",
-   "daoc": "Cabalist",
    "role": "Mage",
    "armureMax": 1,
    "peuples": [
@@ -672,7 +635,6 @@ window.DONNEES = {
    "faction": "house",
    "num": 10,
    "nom": "Chirurgien",
-   "daoc": "Cleric",
    "role": "Soin",
    "armureMax": 4,
    "peuples": [
@@ -685,7 +647,6 @@ window.DONNEES = {
    "faction": "house",
    "num": 11,
    "nom": "Brancardier",
-   "daoc": "Friar",
    "role": "Soin",
    "armureMax": 2,
    "peuples": [
@@ -696,7 +657,6 @@ window.DONNEES = {
    "faction": "house",
    "num": 12,
    "nom": "Clairon",
-   "daoc": "Minstrel",
    "role": "Soutien",
    "armureMax": 4,
    "peuples": [
@@ -709,7 +669,6 @@ window.DONNEES = {
    "faction": "river",
    "num": 13,
    "nom": "Gardien du Gué",
-   "daoc": "Hero",
    "role": "Tank",
    "armureMax": 4,
    "peuples": [
@@ -722,7 +681,6 @@ window.DONNEES = {
    "faction": "river",
    "num": 14,
    "nom": "Bûcheron",
-   "daoc": "Champion",
    "role": "Mêlée",
    "armureMax": 4,
    "peuples": [
@@ -735,7 +693,6 @@ window.DONNEES = {
    "faction": "river",
    "num": 15,
    "nom": "Coureur des Bois",
-   "daoc": "Blademaster",
    "role": "Mêlée",
    "armureMax": 3,
    "peuples": [
@@ -748,7 +705,6 @@ window.DONNEES = {
    "faction": "river",
    "num": 16,
    "nom": "Trappeur",
-   "daoc": "Ranger",
    "role": "Tireur",
    "armureMax": 3,
    "peuples": [
@@ -761,7 +717,6 @@ window.DONNEES = {
    "faction": "river",
    "num": 17,
    "nom": "Ombre",
-   "daoc": "Nightshade",
    "role": "Assassin",
    "armureMax": 2,
    "peuples": [
@@ -773,7 +728,6 @@ window.DONNEES = {
    "faction": "river",
    "num": 18,
    "nom": "Cartomancien",
-   "daoc": "Eldritch",
    "role": "Mage",
    "armureMax": 1,
    "peuples": [
@@ -785,7 +739,6 @@ window.DONNEES = {
    "faction": "river",
    "num": 19,
    "nom": "Lanternier",
-   "daoc": "Enchanter",
    "role": "Mage",
    "armureMax": 1,
    "peuples": [
@@ -797,7 +750,6 @@ window.DONNEES = {
    "faction": "river",
    "num": 20,
    "nom": "Herboriste",
-   "daoc": "Mentalist",
    "role": "Mage",
    "armureMax": 1,
    "peuples": [
@@ -810,7 +762,6 @@ window.DONNEES = {
    "faction": "river",
    "num": 21,
    "nom": "Guérisseur",
-   "daoc": "Druid",
    "role": "Soin",
    "armureMax": 4,
    "peuples": [
@@ -822,7 +773,6 @@ window.DONNEES = {
    "faction": "river",
    "num": 22,
    "nom": "Conteur",
-   "daoc": "Bard",
    "role": "Soutien",
    "armureMax": 3,
    "peuples": [
@@ -834,7 +784,6 @@ window.DONNEES = {
    "faction": "river",
    "num": 23,
    "nom": "Veilleur",
-   "daoc": "Warden",
    "role": "Soutien",
    "armureMax": 4,
    "peuples": [
@@ -846,7 +795,6 @@ window.DONNEES = {
    "faction": "burned",
    "num": 24,
    "nom": "Cogneur",
-   "daoc": "Warrior",
    "role": "Tank",
    "armureMax": 4,
    "peuples": [
@@ -860,7 +808,6 @@ window.DONNEES = {
    "faction": "burned",
    "num": 25,
    "nom": "Briseur de Rails",
-   "daoc": "Thane",
    "role": "Tank",
    "armureMax": 4,
    "peuples": [
@@ -873,7 +820,6 @@ window.DONNEES = {
    "faction": "burned",
    "num": 26,
    "nom": "Enragé",
-   "daoc": "Berserker",
    "role": "Mêlée",
    "armureMax": 3,
    "peuples": [
@@ -886,7 +832,6 @@ window.DONNEES = {
    "faction": "burned",
    "num": 27,
    "nom": "Chasseur de primes",
-   "daoc": "Hunter",
    "role": "Tireur",
    "armureMax": 3,
    "peuples": [
@@ -899,7 +844,6 @@ window.DONNEES = {
    "faction": "burned",
    "num": 28,
    "nom": "Coupe-Gorge",
-   "daoc": "Shadowblade",
    "role": "Assassin",
    "armureMax": 2,
    "peuples": [
@@ -911,7 +855,6 @@ window.DONNEES = {
    "faction": "burned",
    "num": 29,
    "nom": "Dynamiteur",
-   "daoc": "Runemaster",
    "role": "Mage",
    "armureMax": 1,
    "peuples": [
@@ -924,7 +867,6 @@ window.DONNEES = {
    "faction": "burned",
    "num": 30,
    "nom": "Fossoyeur",
-   "daoc": "Spiritmaster",
    "role": "Mage",
    "armureMax": 1,
    "peuples": [
@@ -936,7 +878,6 @@ window.DONNEES = {
    "faction": "burned",
    "num": 31,
    "nom": "Charlatan",
-   "daoc": "Healer",
    "role": "Soin",
    "armureMax": 4,
    "peuples": [
@@ -948,7 +889,6 @@ window.DONNEES = {
    "faction": "burned",
    "num": 32,
    "nom": "Distillateur",
-   "daoc": "Shaman",
    "role": "Soin",
    "armureMax": 4,
    "peuples": [
@@ -960,7 +900,6 @@ window.DONNEES = {
    "faction": "burned",
    "num": 33,
    "nom": "Meneur",
-   "daoc": "Skald",
    "role": "Soutien",
    "armureMax": 4,
    "peuples": [
@@ -978,31 +917,24 @@ window.DONNEES = {
    "num": 1,
    "nom": "Sabre de cavalerie",
    "groupe": "Arme une main",
-   "daoc": "Épée à une main (Slash)",
    "classes": [
     {
-     "nom": "Cuirassier",
-     "daoc": "Armsman"
+     "nom": "Cuirassier"
     },
     {
-     "nom": "Porte-Étendard",
-     "daoc": "Paladin"
+     "nom": "Porte-Étendard"
     },
     {
-     "nom": "Sabreur",
-     "daoc": "Mercenary"
+     "nom": "Sabreur"
     },
     {
-     "nom": "Espion",
-     "daoc": "Infiltrator"
+     "nom": "Espion"
     },
     {
-     "nom": "Tireur d'élite",
-     "daoc": "Scout"
+     "nom": "Tireur d'élite"
     },
     {
-     "nom": "Clairon",
-     "daoc": "Minstrel"
+     "nom": "Clairon"
     }
    ],
    "etat": "pret",
@@ -1052,31 +984,24 @@ window.DONNEES = {
    "num": 2,
    "nom": "Épée d'estoc (rapière d'officier)",
    "groupe": "Arme une main",
-   "daoc": "Rapière (Thrust)",
    "classes": [
     {
-     "nom": "Cuirassier",
-     "daoc": "Armsman"
+     "nom": "Cuirassier"
     },
     {
-     "nom": "Porte-Étendard",
-     "daoc": "Paladin"
+     "nom": "Porte-Étendard"
     },
     {
-     "nom": "Sabreur",
-     "daoc": "Mercenary"
+     "nom": "Sabreur"
     },
     {
-     "nom": "Espion",
-     "daoc": "Infiltrator"
+     "nom": "Espion"
     },
     {
-     "nom": "Tireur d'élite",
-     "daoc": "Scout"
+     "nom": "Tireur d'élite"
     },
     {
-     "nom": "Clairon",
-     "daoc": "Minstrel"
+     "nom": "Clairon"
     }
    ],
    "etat": "pret",
@@ -1126,23 +1051,18 @@ window.DONNEES = {
    "num": 3,
    "nom": "Matraque (casse-tête cerclé de laiton)",
    "groupe": "Arme une main",
-   "daoc": "Masse (Crush)",
    "classes": [
     {
-     "nom": "Cuirassier",
-     "daoc": "Armsman"
+     "nom": "Cuirassier"
     },
     {
-     "nom": "Porte-Étendard",
-     "daoc": "Paladin"
+     "nom": "Porte-Étendard"
     },
     {
-     "nom": "Sabreur",
-     "daoc": "Mercenary"
+     "nom": "Sabreur"
     },
     {
-     "nom": "Chirurgien",
-     "daoc": "Cleric"
+     "nom": "Chirurgien"
     }
    ],
    "etat": "pret",
@@ -1192,15 +1112,12 @@ window.DONNEES = {
    "num": 5,
    "nom": "Masse de sapeur à deux mains",
    "groupe": "Arme deux mains",
-   "daoc": "Arme à deux mains (Two Handed)",
    "classes": [
     {
-     "nom": "Cuirassier",
-     "daoc": "Armsman"
+     "nom": "Cuirassier"
     },
     {
-     "nom": "Porte-Étendard",
-     "daoc": "Paladin"
+     "nom": "Porte-Étendard"
     }
    ],
    "etat": "pret",
@@ -1250,11 +1167,9 @@ window.DONNEES = {
    "num": 6,
    "nom": "Lance de cavalerie avec fanion",
    "groupe": "Arme deux mains",
-   "daoc": "Arme d'hast (Polearm)",
    "classes": [
     {
-     "nom": "Cuirassier",
-     "daoc": "Armsman"
+     "nom": "Cuirassier"
     }
    ],
    "etat": "pret",
@@ -1304,27 +1219,21 @@ window.DONNEES = {
    "num": 7,
    "nom": "Bâton de mage (aigle et cristal)",
    "groupe": "Bâton",
-   "daoc": "Bâton (Staff)",
    "classes": [
     {
-     "nom": "Artilleur",
-     "daoc": "Wizard"
+     "nom": "Artilleur"
     },
     {
-     "nom": "Ingénieur",
-     "daoc": "Theurgist"
+     "nom": "Ingénieur"
     },
     {
-     "nom": "Chimiste",
-     "daoc": "Sorcerer"
+     "nom": "Chimiste"
     },
     {
-     "nom": "Spirite",
-     "daoc": "Cabalist"
+     "nom": "Spirite"
     },
     {
-     "nom": "Brancardier",
-     "daoc": "Friar"
+     "nom": "Brancardier"
     }
    ],
    "etat": "pret",
@@ -1374,23 +1283,18 @@ window.DONNEES = {
    "num": 8,
    "nom": "Couteau de lancer (dague)",
    "groupe": "Arme une main",
-   "daoc": "Dague (Thrust) et arme de jet",
    "classes": [
     {
-     "nom": "Espion",
-     "daoc": "Infiltrator"
+     "nom": "Espion"
     },
     {
-     "nom": "Sabreur",
-     "daoc": "Mercenary"
+     "nom": "Sabreur"
     },
     {
-     "nom": "Tireur d'élite",
-     "daoc": "Scout"
+     "nom": "Tireur d'élite"
     },
     {
-     "nom": "Clairon",
-     "daoc": "Minstrel"
+     "nom": "Clairon"
     }
    ],
    "etat": "pret",
@@ -1440,11 +1344,9 @@ window.DONNEES = {
    "num": 9,
    "nom": "Revolvers (portés en paire)",
    "groupe": "Arme à distance",
-   "daoc": "Arc long (Longbow)",
    "classes": [
     {
-     "nom": "Tireur d'élite",
-     "daoc": "Scout"
+     "nom": "Tireur d'élite"
     }
    ],
    "etat": "pret",
@@ -1502,31 +1404,24 @@ window.DONNEES = {
    "num": 10,
    "nom": "Petit bouclier rond",
    "groupe": "Bouclier",
-   "daoc": "Petit bouclier (Small)",
    "classes": [
     {
-     "nom": "Cuirassier",
-     "daoc": "Armsman"
+     "nom": "Cuirassier"
     },
     {
-     "nom": "Porte-Étendard",
-     "daoc": "Paladin"
+     "nom": "Porte-Étendard"
     },
     {
-     "nom": "Sabreur",
-     "daoc": "Mercenary"
+     "nom": "Sabreur"
     },
     {
-     "nom": "Chirurgien",
-     "daoc": "Cleric"
+     "nom": "Chirurgien"
     },
     {
-     "nom": "Tireur d'élite",
-     "daoc": "Scout"
+     "nom": "Tireur d'élite"
     },
     {
-     "nom": "Clairon",
-     "daoc": "Minstrel"
+     "nom": "Clairon"
     }
    ],
    "etat": "pret",
@@ -1576,23 +1471,18 @@ window.DONNEES = {
    "num": 11,
    "nom": "Bouclier moyen",
    "groupe": "Bouclier",
-   "daoc": "Bouclier moyen (Medium)",
    "classes": [
     {
-     "nom": "Cuirassier",
-     "daoc": "Armsman"
+     "nom": "Cuirassier"
     },
     {
-     "nom": "Porte-Étendard",
-     "daoc": "Paladin"
+     "nom": "Porte-Étendard"
     },
     {
-     "nom": "Chirurgien",
-     "daoc": "Cleric"
+     "nom": "Chirurgien"
     },
     {
-     "nom": "Clairon",
-     "daoc": "Minstrel"
+     "nom": "Clairon"
     }
    ],
    "etat": "pret",
@@ -1642,15 +1532,12 @@ window.DONNEES = {
    "num": 12,
    "nom": "Grand bouclier pavois",
    "groupe": "Bouclier",
-   "daoc": "Grand bouclier (Large)",
    "classes": [
     {
-     "nom": "Cuirassier",
-     "daoc": "Armsman"
+     "nom": "Cuirassier"
     },
     {
-     "nom": "Porte-Étendard",
-     "daoc": "Paladin"
+     "nom": "Porte-Étendard"
     }
    ],
    "etat": "pret",
@@ -1700,11 +1587,9 @@ window.DONNEES = {
    "num": 13,
    "nom": "Clairon de cavalerie",
    "groupe": "Instrument",
-   "daoc": "Instrument du Minstrel (luth, flûte, tambour)",
    "classes": [
     {
-     "nom": "Clairon",
-     "daoc": "Minstrel"
+     "nom": "Clairon"
     }
    ],
    "etat": "pret",
@@ -1754,11 +1639,9 @@ window.DONNEES = {
    "num": 14,
    "nom": "Étendard dorsal",
    "groupe": "Dans le dos",
-   "daoc": "Bannière",
    "classes": [
     {
-     "nom": "Porte-Étendard",
-     "daoc": "Paladin"
+     "nom": "Porte-Étendard"
     }
    ],
    "etat": "pret",
@@ -1808,11 +1691,9 @@ window.DONNEES = {
    "num": 15,
    "nom": "Cape courte (dos seulement)",
    "groupe": "Cape",
-   "daoc": "Cape",
    "classes": [
     {
-     "nom": "Toutes les classes",
-     "daoc": ""
+     "nom": "Toutes les classes"
     }
    ],
    "etat": "pret",
@@ -1862,35 +1743,27 @@ window.DONNEES = {
    "num": 1,
    "nom": "Coutelas forgé",
    "groupe": "Arme une main",
-   "daoc": "Lame (Blades)",
    "classes": [
     {
-     "nom": "Gardien du Gué",
-     "daoc": "Hero"
+     "nom": "Gardien du Gué"
     },
     {
-     "nom": "Bûcheron",
-     "daoc": "Champion"
+     "nom": "Bûcheron"
     },
     {
-     "nom": "Coureur des Bois",
-     "daoc": "Blademaster"
+     "nom": "Coureur des Bois"
     },
     {
-     "nom": "Trappeur",
-     "daoc": "Ranger"
+     "nom": "Trappeur"
     },
     {
-     "nom": "Ombre",
-     "daoc": "Nightshade"
+     "nom": "Ombre"
     },
     {
-     "nom": "Conteur",
-     "daoc": "Bard"
+     "nom": "Conteur"
     },
     {
-     "nom": "Veilleur",
-     "daoc": "Warden"
+     "nom": "Veilleur"
     }
    ],
    "etat": "pret",
@@ -1940,27 +1813,21 @@ window.DONNEES = {
    "num": 2,
    "nom": "Couteau de chasse",
    "groupe": "Arme une main",
-   "daoc": "Arme perçante (Piercing)",
    "classes": [
     {
-     "nom": "Gardien du Gué",
-     "daoc": "Hero"
+     "nom": "Gardien du Gué"
     },
     {
-     "nom": "Bûcheron",
-     "daoc": "Champion"
+     "nom": "Bûcheron"
     },
     {
-     "nom": "Coureur des Bois",
-     "daoc": "Blademaster"
+     "nom": "Coureur des Bois"
     },
     {
-     "nom": "Trappeur",
-     "daoc": "Ranger"
+     "nom": "Trappeur"
     },
     {
-     "nom": "Ombre",
-     "daoc": "Nightshade"
+     "nom": "Ombre"
     }
    ],
    "etat": "pret",
@@ -2010,19 +1877,15 @@ window.DONNEES = {
    "num": 3,
    "nom": "Hachette de fer",
    "groupe": "Main gauche",
-   "daoc": "Arme main gauche (Celtic Dual)",
    "classes": [
     {
-     "nom": "Coureur des Bois",
-     "daoc": "Blademaster"
+     "nom": "Coureur des Bois"
     },
     {
-     "nom": "Trappeur",
-     "daoc": "Ranger"
+     "nom": "Trappeur"
     },
     {
-     "nom": "Ombre",
-     "daoc": "Nightshade"
+     "nom": "Ombre"
     }
    ],
    "etat": "pret",
@@ -2072,31 +1935,24 @@ window.DONNEES = {
    "num": 4,
    "nom": "Massue cerclée de fer",
    "groupe": "Arme une main",
-   "daoc": "Contondant (Blunt)",
    "classes": [
     {
-     "nom": "Gardien du Gué",
-     "daoc": "Hero"
+     "nom": "Gardien du Gué"
     },
     {
-     "nom": "Bûcheron",
-     "daoc": "Champion"
+     "nom": "Bûcheron"
     },
     {
-     "nom": "Coureur des Bois",
-     "daoc": "Blademaster"
+     "nom": "Coureur des Bois"
     },
     {
-     "nom": "Conteur",
-     "daoc": "Bard"
+     "nom": "Conteur"
     },
     {
-     "nom": "Guérisseur",
-     "daoc": "Druid"
+     "nom": "Guérisseur"
     },
     {
-     "nom": "Veilleur",
-     "daoc": "Warden"
+     "nom": "Veilleur"
     }
    ],
    "etat": "pret",
@@ -2146,15 +2002,12 @@ window.DONNEES = {
    "num": 5,
    "nom": "Cognée à deux mains",
    "groupe": "Arme deux mains",
-   "daoc": "Grande arme (Large Weapons)",
    "classes": [
     {
-     "nom": "Gardien du Gué",
-     "daoc": "Hero"
+     "nom": "Gardien du Gué"
     },
     {
-     "nom": "Bûcheron",
-     "daoc": "Champion"
+     "nom": "Bûcheron"
     }
    ],
    "etat": "pret",
@@ -2204,15 +2057,12 @@ window.DONNEES = {
    "num": 6,
    "nom": "Grande épée à deux mains",
    "groupe": "Arme deux mains",
-   "daoc": "Grande arme (Large Weapons)",
    "classes": [
     {
-     "nom": "Gardien du Gué",
-     "daoc": "Hero"
+     "nom": "Gardien du Gué"
     },
     {
-     "nom": "Bûcheron",
-     "daoc": "Champion"
+     "nom": "Bûcheron"
     }
    ],
    "etat": "pret",
@@ -2262,11 +2112,9 @@ window.DONNEES = {
    "num": 8,
    "nom": "Épieu de chasse à lame d'acier",
    "groupe": "Arme deux mains",
-   "daoc": "Lance celtique (Celtic Spear)",
    "classes": [
     {
-     "nom": "Gardien du Gué",
-     "daoc": "Hero"
+     "nom": "Gardien du Gué"
     }
    ],
    "etat": "pret",
@@ -2316,19 +2164,15 @@ window.DONNEES = {
    "num": 9,
    "nom": "Bâton vivant feuillu",
    "groupe": "Bâton",
-   "daoc": "Bâton (Staff)",
    "classes": [
     {
-     "nom": "Cartomancien",
-     "daoc": "Eldritch"
+     "nom": "Cartomancien"
     },
     {
-     "nom": "Lanternier",
-     "daoc": "Enchanter"
+     "nom": "Lanternier"
     },
     {
-     "nom": "Herboriste",
-     "daoc": "Mentalist"
+     "nom": "Herboriste"
     }
    ],
    "etat": "pret",
@@ -2378,11 +2222,9 @@ window.DONNEES = {
    "num": 10,
    "nom": "Revolvers (portés en paire)",
    "groupe": "Arme à distance",
-   "daoc": "Arc recourbé (Recurve Bow)",
    "classes": [
     {
-     "nom": "Trappeur",
-     "daoc": "Ranger"
+     "nom": "Trappeur"
     }
    ],
    "etat": "pret",
@@ -2440,31 +2282,24 @@ window.DONNEES = {
    "num": 13,
    "nom": "Petit bouclier",
    "groupe": "Bouclier",
-   "daoc": "Petit bouclier (Small)",
    "classes": [
     {
-     "nom": "Gardien du Gué",
-     "daoc": "Hero"
+     "nom": "Gardien du Gué"
     },
     {
-     "nom": "Bûcheron",
-     "daoc": "Champion"
+     "nom": "Bûcheron"
     },
     {
-     "nom": "Coureur des Bois",
-     "daoc": "Blademaster"
+     "nom": "Coureur des Bois"
     },
     {
-     "nom": "Conteur",
-     "daoc": "Bard"
+     "nom": "Conteur"
     },
     {
-     "nom": "Guérisseur",
-     "daoc": "Druid"
+     "nom": "Guérisseur"
     },
     {
-     "nom": "Veilleur",
-     "daoc": "Warden"
+     "nom": "Veilleur"
     }
    ],
    "etat": "pret",
@@ -2514,19 +2349,15 @@ window.DONNEES = {
    "num": 14,
    "nom": "Bouclier rond cerclé de fer",
    "groupe": "Bouclier",
-   "daoc": "Bouclier moyen (Medium)",
    "classes": [
     {
-     "nom": "Gardien du Gué",
-     "daoc": "Hero"
+     "nom": "Gardien du Gué"
     },
     {
-     "nom": "Bûcheron",
-     "daoc": "Champion"
+     "nom": "Bûcheron"
     },
     {
-     "nom": "Veilleur",
-     "daoc": "Warden"
+     "nom": "Veilleur"
     }
    ],
    "etat": "pret",
@@ -2576,11 +2407,9 @@ window.DONNEES = {
    "num": 15,
    "nom": "Grand bouclier",
    "groupe": "Bouclier",
-   "daoc": "Grand bouclier (Large)",
    "classes": [
     {
-     "nom": "Gardien du Gué",
-     "daoc": "Hero"
+     "nom": "Gardien du Gué"
     }
    ],
    "etat": "pret",
@@ -2630,11 +2459,9 @@ window.DONNEES = {
    "num": 16,
    "nom": "Banjo",
    "groupe": "Instrument",
-   "daoc": "Harpe du Bard (Instruments)",
    "classes": [
     {
-     "nom": "Conteur",
-     "daoc": "Bard"
+     "nom": "Conteur"
     }
    ],
    "etat": "pret",
@@ -2684,11 +2511,9 @@ window.DONNEES = {
    "num": 17,
    "nom": "Cape courte (dos seulement)",
    "groupe": "Cape",
-   "daoc": "Cape",
    "classes": [
     {
-     "nom": "Toutes les classes",
-     "daoc": ""
+     "nom": "Toutes les classes"
     }
    ],
    "etat": "pret",
@@ -2738,31 +2563,24 @@ window.DONNEES = {
    "num": 1,
    "nom": "Machette",
    "groupe": "Arme une main",
-   "daoc": "Épée (Sword)",
    "classes": [
     {
-     "nom": "Cogneur",
-     "daoc": "Warrior"
+     "nom": "Cogneur"
     },
     {
-     "nom": "Enragé",
-     "daoc": "Berserker"
+     "nom": "Enragé"
     },
     {
-     "nom": "Briseur de Rails",
-     "daoc": "Thane"
+     "nom": "Briseur de Rails"
     },
     {
-     "nom": "Meneur",
-     "daoc": "Skald"
+     "nom": "Meneur"
     },
     {
-     "nom": "Chasseur de primes",
-     "daoc": "Hunter"
+     "nom": "Chasseur de primes"
     },
     {
-     "nom": "Coupe-Gorge",
-     "daoc": "Shadowblade"
+     "nom": "Coupe-Gorge"
     }
    ],
    "etat": "pret",
@@ -2812,27 +2630,21 @@ window.DONNEES = {
    "num": 2,
    "nom": "Hache",
    "groupe": "Arme une main",
-   "daoc": "Hache (Axe)",
    "classes": [
     {
-     "nom": "Cogneur",
-     "daoc": "Warrior"
+     "nom": "Cogneur"
     },
     {
-     "nom": "Enragé",
-     "daoc": "Berserker"
+     "nom": "Enragé"
     },
     {
-     "nom": "Briseur de Rails",
-     "daoc": "Thane"
+     "nom": "Briseur de Rails"
     },
     {
-     "nom": "Meneur",
-     "daoc": "Skald"
+     "nom": "Meneur"
     },
     {
-     "nom": "Coupe-Gorge",
-     "daoc": "Shadowblade"
+     "nom": "Coupe-Gorge"
     }
    ],
    "etat": "pret",
@@ -2882,15 +2694,12 @@ window.DONNEES = {
    "num": 3,
    "nom": "Hachette",
    "groupe": "Main gauche",
-   "daoc": "Hache main gauche (Left Axe)",
    "classes": [
     {
-     "nom": "Enragé",
-     "daoc": "Berserker"
+     "nom": "Enragé"
     },
     {
-     "nom": "Coupe-Gorge",
-     "daoc": "Shadowblade"
+     "nom": "Coupe-Gorge"
     }
    ],
    "etat": "pret",
@@ -2940,31 +2749,24 @@ window.DONNEES = {
    "num": 4,
    "nom": "Masse",
    "groupe": "Arme une main",
-   "daoc": "Marteau (Hammer)",
    "classes": [
     {
-     "nom": "Cogneur",
-     "daoc": "Warrior"
+     "nom": "Cogneur"
     },
     {
-     "nom": "Enragé",
-     "daoc": "Berserker"
+     "nom": "Enragé"
     },
     {
-     "nom": "Briseur de Rails",
-     "daoc": "Thane"
+     "nom": "Briseur de Rails"
     },
     {
-     "nom": "Meneur",
-     "daoc": "Skald"
+     "nom": "Meneur"
     },
     {
-     "nom": "Charlatan",
-     "daoc": "Healer"
+     "nom": "Charlatan"
     },
     {
-     "nom": "Distillateur",
-     "daoc": "Shaman"
+     "nom": "Distillateur"
     }
    ],
    "etat": "pret",
@@ -3014,15 +2816,12 @@ window.DONNEES = {
    "num": 5,
    "nom": "Marteau à boule",
    "groupe": "Arme une main",
-   "daoc": "Marteau léger des soigneurs",
    "classes": [
     {
-     "nom": "Charlatan",
-     "daoc": "Healer"
+     "nom": "Charlatan"
     },
     {
-     "nom": "Distillateur",
-     "daoc": "Shaman"
+     "nom": "Distillateur"
     }
    ],
    "etat": "pret",
@@ -3072,27 +2871,21 @@ window.DONNEES = {
    "num": 7,
    "nom": "Grande hache",
    "groupe": "Arme deux mains",
-   "daoc": "Hache à deux mains",
    "classes": [
     {
-     "nom": "Cogneur",
-     "daoc": "Warrior"
+     "nom": "Cogneur"
     },
     {
-     "nom": "Enragé",
-     "daoc": "Berserker"
+     "nom": "Enragé"
     },
     {
-     "nom": "Briseur de Rails",
-     "daoc": "Thane"
+     "nom": "Briseur de Rails"
     },
     {
-     "nom": "Meneur",
-     "daoc": "Skald"
+     "nom": "Meneur"
     },
     {
-     "nom": "Coupe-Gorge",
-     "daoc": "Shadowblade"
+     "nom": "Coupe-Gorge"
     }
    ],
    "etat": "pret",
@@ -3142,23 +2935,18 @@ window.DONNEES = {
    "num": 8,
    "nom": "Grand marteau",
    "groupe": "Arme deux mains",
-   "daoc": "Marteau à deux mains",
    "classes": [
     {
-     "nom": "Cogneur",
-     "daoc": "Warrior"
+     "nom": "Cogneur"
     },
     {
-     "nom": "Enragé",
-     "daoc": "Berserker"
+     "nom": "Enragé"
     },
     {
-     "nom": "Briseur de Rails",
-     "daoc": "Thane"
+     "nom": "Briseur de Rails"
     },
     {
-     "nom": "Meneur",
-     "daoc": "Skald"
+     "nom": "Meneur"
     }
    ],
    "etat": "pret",
@@ -3208,27 +2996,21 @@ window.DONNEES = {
    "num": 9,
    "nom": "Grande lame en rail",
    "groupe": "Arme deux mains",
-   "daoc": "Épée à deux mains",
    "classes": [
     {
-     "nom": "Cogneur",
-     "daoc": "Warrior"
+     "nom": "Cogneur"
     },
     {
-     "nom": "Enragé",
-     "daoc": "Berserker"
+     "nom": "Enragé"
     },
     {
-     "nom": "Briseur de Rails",
-     "daoc": "Thane"
+     "nom": "Briseur de Rails"
     },
     {
-     "nom": "Meneur",
-     "daoc": "Skald"
+     "nom": "Meneur"
     },
     {
-     "nom": "Chasseur de primes",
-     "daoc": "Hunter"
+     "nom": "Chasseur de primes"
     }
    ],
    "etat": "pret",
@@ -3278,11 +3060,9 @@ window.DONNEES = {
    "num": 10,
    "nom": "Pique",
    "groupe": "Arme deux mains",
-   "daoc": "Lance (Spear)",
    "classes": [
     {
-     "nom": "Chasseur de primes",
-     "daoc": "Hunter"
+     "nom": "Chasseur de primes"
     }
    ],
    "etat": "pret",
@@ -3332,15 +3112,12 @@ window.DONNEES = {
    "num": 11,
    "nom": "Bâton à lanterne",
    "groupe": "Bâton",
-   "daoc": "Bâton (Staff)",
    "classes": [
     {
-     "nom": "Dynamiteur",
-     "daoc": "Runemaster"
+     "nom": "Dynamiteur"
     },
     {
-     "nom": "Fossoyeur",
-     "daoc": "Spiritmaster"
+     "nom": "Fossoyeur"
     }
    ],
    "etat": "pret",
@@ -3390,11 +3167,9 @@ window.DONNEES = {
    "num": 12,
    "nom": "Revolvers (portés en paire)",
    "groupe": "Arme à distance",
-   "daoc": "Arc composite (Composite Bow)",
    "classes": [
     {
-     "nom": "Chasseur de primes",
-     "daoc": "Hunter"
+     "nom": "Chasseur de primes"
     }
    ],
    "etat": "pret",
@@ -3452,27 +3227,21 @@ window.DONNEES = {
    "num": 13,
    "nom": "Petit bouclier",
    "groupe": "Bouclier",
-   "daoc": "Petit bouclier (Small)",
    "classes": [
     {
-     "nom": "Cogneur",
-     "daoc": "Warrior"
+     "nom": "Cogneur"
     },
     {
-     "nom": "Briseur de Rails",
-     "daoc": "Thane"
+     "nom": "Briseur de Rails"
     },
     {
-     "nom": "Meneur",
-     "daoc": "Skald"
+     "nom": "Meneur"
     },
     {
-     "nom": "Charlatan",
-     "daoc": "Healer"
+     "nom": "Charlatan"
     },
     {
-     "nom": "Distillateur",
-     "daoc": "Shaman"
+     "nom": "Distillateur"
     }
    ],
    "etat": "pret",
@@ -3522,27 +3291,21 @@ window.DONNEES = {
    "num": 14,
    "nom": "Bouclier roue de locomotive",
    "groupe": "Bouclier",
-   "daoc": "Bouclier moyen (Medium)",
    "classes": [
     {
-     "nom": "Cogneur",
-     "daoc": "Warrior"
+     "nom": "Cogneur"
     },
     {
-     "nom": "Briseur de Rails",
-     "daoc": "Thane"
+     "nom": "Briseur de Rails"
     },
     {
-     "nom": "Meneur",
-     "daoc": "Skald"
+     "nom": "Meneur"
     },
     {
-     "nom": "Charlatan",
-     "daoc": "Healer"
+     "nom": "Charlatan"
     },
     {
-     "nom": "Distillateur",
-     "daoc": "Shaman"
+     "nom": "Distillateur"
     }
    ],
    "etat": "pret",
@@ -3592,15 +3355,12 @@ window.DONNEES = {
    "num": 15,
    "nom": "Grand bouclier porte de coffre-fort",
    "groupe": "Bouclier",
-   "daoc": "Grand bouclier (Large)",
    "classes": [
     {
-     "nom": "Cogneur",
-     "daoc": "Warrior"
+     "nom": "Cogneur"
     },
     {
-     "nom": "Briseur de Rails",
-     "daoc": "Thane"
+     "nom": "Briseur de Rails"
     }
    ],
    "etat": "pret",
@@ -3650,11 +3410,9 @@ window.DONNEES = {
    "num": 16,
    "nom": "Cape courte (dos seulement)",
    "groupe": "Cape",
-   "daoc": "Cape",
    "classes": [
     {
-     "nom": "Toutes les classes",
-     "daoc": ""
+     "nom": "Toutes les classes"
     }
    ],
    "etat": "pret",
@@ -3704,11 +3462,9 @@ window.DONNEES = {
    "num": 17,
    "nom": "Accordéon (concertina)",
    "groupe": "Instrument",
-   "daoc": "Instrument (Midgard n'en a pas, le Skald chante)",
    "classes": [
     {
-     "nom": "Meneur",
-     "daoc": "Skald"
+     "nom": "Meneur"
     }
    ],
    "etat": "pret",
