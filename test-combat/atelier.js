@@ -1,7 +1,7 @@
 // Vraies classes (v14) : camp, classe, spécialités, roues, puis combat avec les vrais sorts.
 // Intègre les retours d'Aylic du 12 déc. Les données viennent de classes/<id>.json (scripts/construire_classes.py).
 // Ce qui est simplifié est dit dans la carte de chaque sort (ligne « note »).
-import { CLASSES } from './classes/index.js?v=18';
+import { CLASSES } from './classes/index.js?v=19';
 
 const NIVEAU = 50;
 // [FAIT SOURCÉ] points de spécialité : niv. 2 à 5 = L points, puis floor(L × mult), demi-niveaux 40,5 à 49,5.
@@ -540,7 +540,7 @@ export function creerAtelier(G, K) {
   }
   function charger(id, reprendre, pire) {
     E.montrerEcran('<p>Chargement de la classe...</p>');
-    fetch(`classes/${id}.json?v=18`).then((r) => r.json()).then((C) => {
+    fetch(`classes/${id}.json?v=19`).then((r) => r.json()).then((C) => {
       AT.classe = C; const s = lire();
       if (pire) { AT.spe = {}; AT.roues = {}; AT.fav = {}; AT.fond = true; AT.arme = null; C.lignes.forEach((l) => { AT.spe[l.k] = 50; }); }
       else if (s && s.id === id) { AT.spe = s.spe || {}; AT.arme = s.arme; AT.fond = !!s.fond; AT.court = s.court || 'favori'; AT.roues = s.roues || {}; AT.fav = s.fav || {}; }
