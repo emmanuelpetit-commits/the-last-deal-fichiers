@@ -10,7 +10,7 @@ Le comportement des boutons est décrit dans `BRIEF-SYSTEME-DE-COMBAT.md`. Ici :
 - Un emplacement par sort. Deux sorts différents ne sont jamais fusionnés, même proches (version une cible et version de zone, par exemple).
 - Seuls les rangs d'un même sort se remplacent : le meilleur rang appris s'affiche par défaut, les rangs inférieurs restent récupérables dans le menu Raccourcis.
 - Les boutons sont des raccourcis. Au départ le jeu y range tous les sorts appris ; le joueur enlève ceux qu'il ne veut pas voir. Un sort enlevé reste dans le menu, il n'est jamais supprimé.
-- Aucune limite de nombre par bouton. Au-delà de 5 sorts, l'éventail ouvre un anneau de plus.
+- Aucune limite de nombre par bouton. L'éventail ouvre autant d'anneaux que nécessaire.
 - Appui court = le favori (fixe, choisi par le joueur). Appui long = l'éventail.
 - Les buffs longs ne sont pas dans les boutons : rond « Buffer » à côté du groupe.
 - Le familier n'est pas dans les boutons : sa ligne et son rond, sous le groupe.

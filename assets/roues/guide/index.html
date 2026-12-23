@@ -1,0 +1,798 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Système de combat de A à Z</title>
+<meta name="claude:search" content="Guide illustré du système de combat du jeu mobile The Last Deal : taille et place des six boutons ronds, états, gestes, éventail, opportunités, soins, buffs. Captures pas à pas dans un décor de Far West et réponses à 21 questions pour coder l'interface.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>
+@font-face{font-family:Rye;src:url(polices/rye.woff2)}@font-face{font-family:Lora;font-weight:500;src:url(polices/lora-500.woff2)}@font-face{font-family:Lora;font-weight:700;src:url(polices/lora-700.woff2)}
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}body{margin:0;background:#F3E6C8;color:#2A1A10;font:500 17px/1.55 Lora,Georgia,serif;overflow-x:clip}
+header{background:#3A1D10;color:#F3E6C8;padding:36px 16px 28px}header>div,main{max-width:1000px;margin:auto}h1{font:clamp(32px,7vw,50px)/1.08 Rye,serif;margin:0 0 10px;color:#F2C14E;font-weight:400}header p{margin:0;max-width:60ch}
+main{padding:0 16px 70px}h2{font:400 clamp(25px,5vw,34px)/1.15 Rye,serif;color:#8A2A16;margin:58px 0 12px}h3{font-size:21px;margin:34px 0 8px}p,li{max-width:72ch}ul,ol{padding-left:22px}li{margin:5px 0}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0 4px}nav a{background:#6B3A1E;color:#F3E6C8;text-decoration:none;border-radius:6px;padding:9px 12px;font-size:15px;line-height:1.3}
+.cap{display:block;margin:18px 0}.cap img{width:100%;height:auto;display:block;border:3px solid #2A1A10;border-radius:10px}
+.scroll,pre{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15.5px;line-height:1.4}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #6B3A1E66;vertical-align:top}th{background:#6B3A1E;color:#F3E6C8}
+pre{background:#2A1A10;color:#F3E6C8;padding:14px;border-radius:8px;font-size:13.5px;line-height:1.5}code{font-family:ui-monospace,Menlo,monospace;font-size:.88em;overflow-wrap:anywhere}code i{display:inline-block;width:1em;height:1em;border:1px solid #2A1A10;border-radius:3px;vertical-align:-.15em;margin-right:5px}
+mark{background:#F2C14E;color:#2A1A10;border-radius:4px;padding:0 6px;font-weight:700;font-size:.85em}mark.o{background:#B40000;color:#fff}a{color:#8A2A16}@media(max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:16px}nav a{flex:none}table{font-size:13.5px}th,td{padding:7px 6px}}
+</style></head><body><header><div><h1>Système de combat de A à Z</h1><p>The Last Deal. À quoi ressemblent les écrans, la taille des boutons, et ce qui se passe à chaque toucher.</p></div></header><main><nav><a href="#partie-1">1. Le jeu en dix lignes</a><a href="#partie-2">2. La règle qui passe avant toutes les autres</a><a href="#partie-3">3. Comment marche un combat</a><a href="#partie-4">4. L'écran de combat</a><a href="#partie-5">5. Les six boutons</a><a href="#partie-6">6. Les gestes</a><a href="#partie-7">7. Le menu Raccourcis</a><a href="#partie-8">8. Les buffs longs</a><a href="#partie-9">9. Le groupe</a><a href="#partie-10">10. Les opportunités</a><a href="#partie-11">11. Les atouts</a><a href="#partie-12">12. Ce que le joueur doit comprendre d'un coup d'œil</a><a href="#partie-13">13. Ordre de travail</a><a href="#partie-14">14. La vérification finale</a><a href="#partie-15">15. Ce qui n'est pas décidé</a><a href="#partie-16">16. Les fichiers</a><a href="#partie-17">17. En cas de doute</a><a href="#partie-18">18. Réponses à tes 21 questions</a></nav><p>Brief pour l'IA qui code le jeu. Version du 23 décembre 2026.
+Il remplace le brief UX du 22 décembre et tout document plus ancien sur le combat. En cas de contradiction, c'est celui-ci qui compte.</p>
+<p>Tu n'as pas besoin de connaître le projet pour t'en servir. Lis tout une fois, regarde les captures, puis suis l'ordre de travail de la partie 13. Tes 21 questions sur les boutons ont leur réponse en partie 18.</p>
+<p><strong>Les captures</strong> montrent l'interface à coder. Le décor et les personnages en blocs sont un fond d'exemple. Le disque blanc est le doigt du joueur.</p>
+<p><strong>Trois étiquettes</strong></p>
+<ul>
+<li>Sans étiquette : décidé par Emmanuel. À faire tel quel.</li>
+<li><strong><mark>Proposition</mark></strong> : notre suggestion, pas encore validée. Code-la de façon facile à changer.</li>
+<li><strong><mark class="o">Ouvert</mark></strong> : pas décidé. Ne l'invente pas, voir la partie 15.</li>
+</ul>
+<h2 id="partie-1">1. Le jeu en dix lignes</h2>
+<p>The Last Deal est un jeu en ligne à plusieurs dans un Far West imaginaire, joué sur téléphone tenu couché, à deux pouces. Il est codé en three.js, l'interface est une couche HTML/CSS posée sur la 3D.</p>
+<p>Trois maisons s'affrontent : La Compagnie, The River et Les Bannis. Il y a 33 classes. On joue en groupe de 8 au plus, soi compris.</p>
+<p>Chaque classe a ses sorts et ses coups d'arme : 545 sorts et 1 055 coups en tout. Une classe de soigneur peut avoir plus de 30 sorts. Tout le problème est là : <strong>donner accès à tous ces sorts avec deux pouces et un petit écran, sans rien retirer au jeu</strong>.</p>
+<p>La réponse tient en une phrase : <strong>six gros boutons rangés par effet, un appui court pour le sort favori, un appui long pour choisir parmi les autres.</strong></p>
+<h2 id="partie-2">2. La règle qui passe avant toutes les autres</h2>
+<p><strong>L'interface ne change jamais l'équilibrage.</strong> Elle change la façon de déclencher une action, jamais son résultat.</p>
+<p>Interdit :</p>
+<ul>
+<li>retirer un sort, un coup ou une capacité à une classe ;</li>
+<li>fusionner deux sorts différents ;</li>
+<li>changer un temps d'incantation, une recharge, un coût, une portée, une durée, un rayon, des dégâts ou un soin ;</li>
+<li>changer les règles d'interruption, de ligne de vue, d'immunité ou de résistance ;</li>
+<li>lancer un sort que le joueur n'a pas demandé.</li>
+</ul>
+<p>Une seule exception, voulue : les buffs hors zone de combat entre joueurs (partie 8).</p>
+<p>Les chiffres sont ceux de ton moteur. Ce brief et les fichiers des roues disent où vont les sorts et comment on les lance. Si un chiffre diffère, garde celui du moteur et signale l'écart.</p>
+<p><strong>Quand tu hésites</strong>, demande-toi si ta solution fait gagner du temps, de la magie ou de la portée au joueur. Si oui, elle est refusée.</p>
+<h2 id="partie-3">3. Comment marche un combat</h2>
+<ol>
+<li><strong>Je choisis une cible</strong> : je la touche, ou j'appuie sur Cibler.</li>
+<li><strong>J'active le mode attaque</strong> si je me bats à l'arme. Mon personnage frappe alors seul, au rythme de son arme, tant que la cible est à portée.</li>
+<li><strong>J'appuie sur un des six boutons</strong> pour lancer un sort ou un coup spécial.</li>
+<li><strong>Si le sort a un temps d'incantation, je reste immobile</strong> jusqu'à la fin. Bouger l'annule. Un coup reçu dans la première moitié le coupe.</li>
+<li><strong>Je paie le coût</strong> : magie pour les sorts, endurance pour les coups. La recharge démarre.</li>
+<li><strong>Quand une occasion s'ouvre</strong> (je viens de parer, je suis dans son dos), un coup spécial apparaît quelques instants. À moi d'appuyer.</li>
+<li><strong>Je surveille mon groupe</strong> en haut à gauche : les barres de vie, les effets reçus, les morts.</li>
+</ol>
+<h3>Lancer un sort, étape par étape</h3>
+<pre><code>demander(sort) :
+  si sort en recharge              -&gt; refus &quot;recharge&quot;
+  si je suis étourdi ou endormi    -&gt; refus &quot;empeche&quot;
+  si magie ou endurance &lt; coût     -&gt; refus &quot;cout&quot;
+  cible = choisirCible(sort)       -&gt; refus &quot;cible&quot; si aucune
+  si cible hors portée ou cachée   -&gt; refus &quot;portee&quot; ou &quot;vue&quot;
+  si sort.incantation &gt; 0 :
+      si je bouge                  -&gt; refus &quot;bouge&quot;        (voir partie 15)
+      si j'incante déjà            -&gt; ignoré, sans message
+      debut = maintenant ; afficher la barre d'incantation
+      pendant l'incantation :
+          si je bouge              -&gt; annulé
+          si étourdi ou endormi    -&gt; annulé
+          si je reçois un coup ET (maintenant - debut) &lt; incantation / 2 -&gt; coupé
+      à la fin : revérifier cible, portée, vue
+  appliquer(sort) ; payer le coût ; lancer la recharge
+</code></pre>
+<p>Ce schéma explique le déroulé. Si ton moteur vérifie déjà ces points, ou paie le coût à un autre moment, <strong>garde ton moteur</strong> et branche l'interface dessus.</p>
+<p><a class="cap" href="captures/A-appui-court.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-A-appui-court.webp" width="900" height="2575"><img src="captures/A-appui-court.webp" alt="Lancer le sort favori, en 4 étapes" width="1900" height="1446" loading="lazy"></picture></a></p>
+<h3>L'interruption</h3>
+<ul>
+<li>Coup reçu <strong>avant la moitié</strong> de l'incantation : le sort est coupé.</li>
+<li>Coup reçu <strong>après la moitié</strong> : le sort part.</li>
+<li>Exemple : un sort de 3 s peut être coupé pendant la première 1,5 s.</li>
+</ul>
+<p><a class="cap" href="captures/D-interruption.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-D-interruption.webp" width="900" height="1909"><img src="captures/D-interruption.webp" alt="Coup reçu avant ou après la moitié, et annulation en bougeant" width="1900" height="516" loading="lazy"></picture></a></p>
+<h3>Le mode attaque (les coups auto)</h3>
+<ul>
+<li>C'est un interrupteur : le joueur l'allume et l'éteint lui-même.</li>
+<li>Allumé : l'attaque de base se répète seule, à la vitesse de l'arme.</li>
+<li>Éteint : <strong>aucun coup ne part</strong>, même collé à un ennemi ciblé. C'est ce qui permet à un lanceur de sorts d'incanter au contact.</li>
+<li><strong><mark>Proposition</mark></strong> Un petit bouton « épées » dans l'arc du joystick, entouré d'or quand il est allumé. Le jeu ne le rallume jamais seul.</li>
+</ul>
+<p><a class="cap" href="captures/E-coups-auto.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-E-coups-auto.webp" width="900" height="2477"><img src="captures/E-coups-auto.webp" alt="Le mode attaque éteint, allumé, à portée, hors de portée" width="1900" height="1404" loading="lazy"></picture></a></p>
+<h2 id="partie-4">4. L'écran de combat</h2>
+<p>Le Sourcier, 932 × 430 :</p>
+<p><a class="cap" href="captures/03-ecran-sourcier.webp"><picture><img src="captures/03-ecran-sourcier.webp" alt="Écran de combat du Sourcier, 932 × 430" width="1864" height="860" loading="lazy"></picture></a></p>
+<p>Le même sur le plus petit écran, 667 × 375 :</p>
+<p><a class="cap" href="captures/04-ecran-sourcier-667x375.webp"><picture><img src="captures/04-ecran-sourcier-667x375.webp" alt="Écran de combat du Sourcier, 667 × 375" width="1334" height="750" loading="lazy"></picture></a></p>
+<p>L'écran le plus chargé, avec furtivité, familier et groupe de 8 : <code>ecran-combat-6-boutons.webp</code>. En cas de différence de place ou de taille, ce sont les captures du guide qui comptent.</p>
+<p>Tout doit tenir et se jouer sur <strong>667 × 375 points</strong> (iPhone SE couché), encoches comprises. Le centre reste libre.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Ce qu'on y met</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Haut gauche</td>
+<td>Le menu, puis la liste du groupe : 7 alliés au plus, en 2 colonnes. Je ne suis pas dans la liste.</td>
+</tr>
+<tr>
+<td>Sous le groupe</td>
+<td>La ligne du familier s'il y en a un, et le rond « Buffer ».</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>Mes trois barres debout : vie, magie, endurance. Mes 2 potions collées en haut. Mes effets en dessous.</td>
+</tr>
+<tr>
+<td>Bas gauche</td>
+<td>Le joystick. En arc autour : Geste éclair (si la classe l'a), mode attaque, Cibler, Sprint, Saut, et Se cacher pour les classes furtives.</td>
+</tr>
+<tr>
+<td>Bas centre</td>
+<td>Mon incantation (barre orange, nom du sort), et juste dessous la ligne de la cible.</td>
+</tr>
+<tr>
+<td>Bas droite</td>
+<td><strong>Les six boutons d'action.</strong></td>
+</tr>
+<tr>
+<td>Haut droite</td>
+<td>La mission.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>La cible</strong> tient sur une ligne : son nom, une barre de vie, ses effets négatifs avec le temps restant. Une barre violette s'ajoute seulement quand elle incante.</p>
+<p><strong>Le rôle</strong> de chaque allié est un petit carré de couleur avec un logo, sans mot : bleu et bouclier = tank, rouge et lames = dégâts, vert et croix = soin, doré et clairon = soutien.</p>
+<p><strong>Quand je suis caché</strong> : bords de l'écran violets, personnage à moitié transparent, badge « FURTIF » en haut au centre.</p>
+<h2 id="partie-5">5. Les six boutons</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Bouton</th>
+<th>Couleur</th>
+<th>Icône</th>
+<th>Ce qu'il contient</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Frapper</strong></td>
+<td>rouge</td>
+<td>deux revolvers croisés</td>
+<td>dégâts, poisons, coups d'arme sans condition</td>
+</tr>
+<tr>
+<td><strong>Protéger</strong></td>
+<td>bleu</td>
+<td>bouclier</td>
+<td>armures, résistances, bulles posées en combat</td>
+</tr>
+<tr>
+<td><strong>Soigner</strong></td>
+<td>vert</td>
+<td>fiole à croix</td>
+<td>soins, guérison d'un poison ou d'une maladie, réveil</td>
+</tr>
+<tr>
+<td><strong>Renforcer</strong></td>
+<td>doré</td>
+<td>étoile</td>
+<td>vitesse, force, régénération lancées en combat</td>
+</tr>
+<tr>
+<td><strong>Entraver</strong></td>
+<td>turquoise</td>
+<td>lasso</td>
+<td>endormir, étourdir, ralentir, clouer au sol, provoquer</td>
+</tr>
+<tr>
+<td><strong>Affaiblir</strong></td>
+<td>violet</td>
+<td>bouclier brisé</td>
+<td>baisser la force, l'armure, les résistances, la vitesse d'attaque</td>
+</tr>
+</tbody>
+</table></div>
+<p>Règles :</p>
+<ul>
+<li><strong>Mêmes couleurs, mêmes icônes et même ordre pour toutes les classes.</strong> Le joueur qui change de classe retrouve ses boutons.</li>
+<li><strong>Une classe n'affiche que les boutons qu'elle remplit.</strong> Jamais de bouton gris. Le Cuirassier n'a que Frapper, L'Alchimiste a les six.</li>
+<li>Le bouton principal de la classe est plus gros et dans le coin, sous le pouce : Soigner si la classe a plus de soins que de dégâts, sinon Frapper. <strong><mark>Proposition</mark></strong> Les autres l'entourent en arc.</li>
+<li>Petit rond en haut à droite de chaque bouton : l'icône du sort favori.</li>
+<li>La recharge du favori s'affiche sur le bouton : ombre qui tourne et secondes restantes.</li>
+<li>Pas de mot sous les gros boutons en combat. Le nom s'affiche dans le menu Raccourcis.</li>
+</ul>
+<h3>Tailles et places</h3>
+<p><strong><mark>Proposition</mark></strong> Mesures vérifiées sur 667 × 375, 736 × 414, 844 × 390 et 932 × 430 : jamais deux boutons qui se touchent, ni un éventail qui sort de l'écran, jusqu'à 19 sorts.</p>
+<p><a class="cap" href="captures/06-mesures.webp"><picture><img src="captures/06-mesures.webp" alt="Mesures en px sur un écran de 932 × 430" width="1864" height="860" loading="lazy"></picture></a></p>
+<p>Une seule échelle <code>e</code> pour tout : <strong>1</strong> si l'écran fait moins de 400 px de haut, <strong>1,1</strong> sinon.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>667 × 375</th>
+<th>932 × 430</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bouton principal, diamètre</td>
+<td>84</td>
+<td>92</td>
+</tr>
+<tr>
+<td>Son centre, depuis le bord droit et le bas</td>
+<td>62 et 60</td>
+<td>68 et 66</td>
+</tr>
+<tr>
+<td>Les autres boutons, diamètre</td>
+<td>56</td>
+<td>62</td>
+</tr>
+<tr>
+<td>Places 1 à 4 : distance au centre du principal</td>
+<td>124</td>
+<td>136</td>
+</tr>
+<tr>
+<td>Places 1 à 4 : angles (180° = à gauche, 270° = en haut)</td>
+<td>175°, 209°, 243°, 277°</td>
+<td>idem</td>
+</tr>
+<tr>
+<td>Place 5 : distance et angle</td>
+<td>188 à 226°</td>
+<td>207 à 226°</td>
+</tr>
+<tr>
+<td>Vide minimum entre deux boutons</td>
+<td>16</td>
+<td>18</td>
+</tr>
+<tr>
+<td>Petit rond du favori</td>
+<td>30 sur le principal, 24 sur les autres</td>
+<td>33 et 26</td>
+</tr>
+<tr>
+<td>Joystick, diamètre, et son centre depuis la gauche et le bas</td>
+<td>120, à 96 et 92</td>
+<td>132, à 106 et 101</td>
+</tr>
+<tr>
+<td>Boutons autour du joystick : diamètre, distance au centre, écart</td>
+<td>42, 92, tous les 30°</td>
+<td>46, 101, tous les 30°</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ajoute les marges de sécurité du téléphone (encoche, barre du bas) à ces distances.</p>
+<p><strong>L'ordre des places est fixe</strong> : Frapper, Soigner, Protéger, Renforcer, Entraver, Affaiblir. On retire le bouton principal, puis on remplit les places 1 à 5. <strong>Une famille vide ne laisse pas de trou</strong>, les suivantes avancent.</p>
+<p>Le calcul est écrit et prêt à reprendre : <code>guide-combat/code/boutons-combat.js</code>, fonctions <code>placerBoutons</code>, <code>placerJoystick</code>, <code>placerEventail</code>.</p>
+<p>Trois exemples :</p>
+<p><a class="cap" href="captures/01-ecran-cuirassier.webp"><picture><img src="captures/01-ecran-cuirassier.webp" alt="Cuirassier : un seul bouton" width="1864" height="860" loading="lazy"></picture></a></p>
+<p><a class="cap" href="captures/02-ecran-chirurgien.webp"><picture><img src="captures/02-ecran-chirurgien.webp" alt="Chirurgien : Soigner au coin" width="1864" height="860" loading="lazy"></picture></a></p>
+<p><a class="cap" href="captures/05-ecran-six-boutons-667x375.webp"><picture><img src="captures/05-ecran-six-boutons-667x375.webp" alt="Les six boutons sur 667 × 375" width="1334" height="750" loading="lazy"></picture></a></p>
+<h3>Les états d'un bouton</h3>
+<p><a class="cap" href="captures/07-etats.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-07-etats.webp" width="900" height="2304"><img src="captures/07-etats.webp" alt="Les états d'un bouton" width="1900" height="892" loading="lazy"></picture></a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>État</th>
+<th>Ce qui change</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a. Prêt</td>
+<td>rien autour, pas de halo</td>
+<td></td>
+</tr>
+<tr>
+<td>b. Sous le doigt</td>
+<td>taille 92 %, trait blanc de 3 px</td>
+<td>80 ms</td>
+</tr>
+<tr>
+<td>c. Inutilisable (pas de cible, trop loin)</td>
+<td>voile <code><i style="background:#1C1410"></i>#1C1410</code> à 62 %</td>
+<td>reste touchable, pour donner la raison</td>
+</tr>
+<tr>
+<td>d. En recharge</td>
+<td>ombre <code><i style="background:#140C08"></i>#140C08</code> à 78 % qui tourne, secondes au centre</td>
+<td>texte = 36 % du diamètre</td>
+</tr>
+<tr>
+<td>e. En cours</td>
+<td>anneau de 7 px : orange <code><i style="background:#E8891C"></i>#E8891C</code> avant la moitié, blanc après</td>
+<td>suit l'incantation</td>
+</tr>
+<tr>
+<td>f. En attente</td>
+<td>trait blanc en pointillés, pastille « 1 »</td>
+<td></td>
+</tr>
+<tr>
+<td>g. Mode allumé</td>
+<td>second trait doré <code><i style="background:#FFD85A"></i>#FFD85A</code> de 4 px</td>
+<td>fixe</td>
+</tr>
+<tr>
+<td>h. Refusé</td>
+<td>trait rouge <code><i style="background:#FF4A3A"></i>#FF4A3A</code>, secousse de 4 px, raison écrite</td>
+<td>180 ms</td>
+</tr>
+<tr>
+<td>i. Opportunité</td>
+<td>bouton orange à la place de Frapper, nom du coup au-dessus, anneau blanc qui se vide</td>
+<td>arrivée en 160 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>Deux états peuvent se cumuler, par exemple inutilisable puis refusé. Aucune animation ne tourne en permanence, aucun flou : tout est du CSS simple dans <code>guide-combat/code/boutons-combat.css</code>.</p>
+<h3>Couleurs et textes</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Famille</th>
+<th>Couleur</th>
+<th></th>
+<th>Élément</th>
+<th>Couleur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frapper</td>
+<td><code><i style="background:#B40000"></i>#B40000</code></td>
+<td></td>
+<td>Papier (fonds)</td>
+<td><code><i style="background:#F3E6C8"></i>#F3E6C8</code></td>
+</tr>
+<tr>
+<td>Soigner</td>
+<td><code><i style="background:#0B7212"></i>#0B7212</code></td>
+<td></td>
+<td>Bois (bords)</td>
+<td><code><i style="background:#6B3A1E"></i>#6B3A1E</code></td>
+</tr>
+<tr>
+<td>Protéger</td>
+<td><code><i style="background:#0A35C2"></i>#0A35C2</code></td>
+<td></td>
+<td>Encre (textes, contours)</td>
+<td><code><i style="background:#2A1A10"></i>#2A1A10</code></td>
+</tr>
+<tr>
+<td>Renforcer</td>
+<td><code><i style="background:#D09A12"></i>#D09A12</code></td>
+<td></td>
+<td>Or (favori, étoile)</td>
+<td><code><i style="background:#F2C14E"></i>#F2C14E</code></td>
+</tr>
+<tr>
+<td>Entraver</td>
+<td><code><i style="background:#0A9A9C"></i>#0A9A9C</code></td>
+<td></td>
+<td>Opportunité</td>
+<td><code><i style="background:#D9741A"></i>#D9741A</code></td>
+</tr>
+<tr>
+<td>Affaiblir</td>
+<td><code><i style="background:#8408A0"></i>#8408A0</code></td>
+<td></td>
+<td>Boutons du joystick</td>
+<td>bleu nuit, dans l'image</td>
+</tr>
+</tbody>
+</table></div>
+<p>Textes en Lora 700 : nom d'un sort dans l'éventail 9,5 px, raison d'un refus 13 px, secondes 36 % du diamètre du bouton. Titre d'une fiche : Rye 14 px. Les deux polices sont libres et jointes. Si le jeu a déjà la sienne, garde-la.</p>
+<h3>Le contenu de chaque bouton, classe par classe</h3>
+<p>Il est dans <code>roues-des-classes.json</code> (détail complet) et <code>ROUES-DES-CLASSES.md</code> (résumé). Ne range pas les sorts à la main, charge le fichier.</p>
+<ul>
+<li><strong>Un emplacement par sort.</strong> Une version à une cible et une version de zone sont deux sorts, donc deux emplacements.</li>
+<li><strong>Seuls les rangs d'un même sort se remplacent.</strong> On montre le meilleur rang appris. Les rangs inférieurs restent dans le menu Raccourcis, car ils coûtent souvent moins de magie.</li>
+</ul>
+<h2 id="partie-6">6. Les gestes</h2>
+<h3>Appui court : le favori</h3>
+<p>Il lance le sort favori du bouton. Le favori est <strong>fixe</strong> : c'est le joueur qui le choisit. Ce n'est <strong>jamais</strong> « le dernier sort utilisé ».</p>
+<p>Au départ, le jeu en choisit un. <strong><mark>Proposition</mark></strong> Le meilleur sort instantané du bouton, sinon le plus récent appris : lors de nos essais, un favori à incantation provoquait beaucoup de refus en marchant.</p>
+<h3>Appui long : l'éventail</h3>
+<p><a class="cap" href="captures/B-appui-long.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-B-appui-long.webp" width="900" height="2537"><img src="captures/B-appui-long.webp" alt="Ouvrir, choisir, lancer, annuler" width="1900" height="1404" loading="lazy"></picture></a></p>
+<p>Les sorts du bouton s'ouvrent en éventail vers le centre de l'écran. Le joueur glisse jusqu'au sort et lâche.</p>
+<pre><code>doigt posé :
+  t0 = maintenant ; p0 = position
+  ouvrir l'éventail après 130 ms, ou dès que le doigt a bougé de 10 px
+doigt qui bouge :
+  sort survolé = le plus proche du doigt, à moins de 48 px (36 px au-delà de 5 sorts)
+  afficher sa fiche : nom, effet, incantation, recharge, portée
+  immobile sur un sort : entre 0,6 s et 1,5 s une jauge se remplit
+     à 1,5 s ce sort devient le favori, le téléphone vibre
+doigt levé :
+  un sort survolé, favori pas changé pendant ce geste  -&gt; le lancer
+  aucun survol, moins de 320 ms, moins de 14 px        -&gt; lancer le favori
+  sinon                                               -&gt; annuler, rien ne part
+</code></pre>
+<ul>
+<li>C'est un arc autour du bouton touché, tourné vers le centre de l'écran. Il se lit en cercles, du plus proche au plus loin.</li>
+<li><strong>Pas de limite de nombre, pas de défilement.</strong> Chaque anneau prend ce qui tient, le reste passe à l'anneau suivant. Au pire, 15 sorts font trois anneaux.</li>
+<li>Mesures à l'échelle 1 : pastille de 48 px, 64 px entre deux centres, premier anneau à 106 px, puis 63 px de plus par anneau.</li>
+<li>Le premier sort de la liste du joueur est le plus proche du pouce.</li>
+<li>Jusqu'à 7 sorts, le nom est écrit sous chaque pastille, coupé s'il dépasse 64 px. Au-delà, seul le sort sous le doigt montre son nom, dans sa fiche en haut de l'écran.</li>
+<li>L'étoile du favori est visible. L'emplacement « + » ne l'est pas : il n'existe que dans le menu Raccourcis.</li>
+</ul>
+<p><a class="cap" href="captures/08-eventail-6-sorts.webp"><picture><img src="captures/08-eventail-6-sorts.webp" alt="Éventail de 6 sorts, 932 × 430" width="1864" height="860" loading="lazy"></picture></a></p>
+<p><a class="cap" href="captures/10-eventail-15-sorts-667x375.webp"><picture><img src="captures/10-eventail-15-sorts-667x375.webp" alt="Éventail de 15 sorts sur le plus petit écran" width="1334" height="750" loading="lazy"></picture></a></p>
+<ul>
+<li>Un sort en recharge reste visible, assombri, avec ses secondes.</li>
+</ul>
+<p><a class="cap" href="captures/C-changer-favori.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-C-changer-favori.webp" width="900" height="1948"><img src="captures/C-changer-favori.webp" alt="Changer le favori en restant 1,5 s sur un sort" width="1900" height="516" loading="lazy"></picture></a></p>
+<h3>Choisir la cible</h3>
+<p><a class="cap" href="captures/G-cibler.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-G-cibler.webp" width="900" height="1889"><img src="captures/G-cibler.webp" alt="Cibler : suivant, puis verrouiller" width="1900" height="516" loading="lazy"></picture></a></p>
+<ul>
+<li><strong>Toucher</strong> un personnage, ou un nom dans la liste du groupe. Toucher à moins de 45 px compte.</li>
+<li><strong>Bouton Cibler, appui court</strong> : l'ennemi le plus proche, puis le suivant à chaque appui, jusqu'à 30 m.</li>
+<li><strong>Bouton Cibler, appui long</strong> : verrouiller la cible. Elle ne change plus tant qu'on ne déverrouille pas, même en touchant à côté.</li>
+<li><strong>Sort sur un ennemi, sans ennemi ciblé</strong> : prendre l'ennemi vivant le plus proche.</li>
+<li><strong>Sort sur un allié, sans allié ciblé</strong> : <strong><mark class="o">Ouvert</mark></strong>, voir la partie 15. En attendant, refuser avec « Choisis un allié ».</li>
+<li><strong>Ne jamais choisir à la place du joueur</strong> l'allié à soigner.</li>
+</ul>
+<p><a class="cap" href="captures/H-refus.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-H-refus.webp" width="900" height="1948"><img src="captures/H-refus.webp" alt="Trop loin, en marchant, en recharge" width="1900" height="516" loading="lazy"></picture></a></p>
+<h2 id="partie-7">7. Le menu Raccourcis</h2>
+<p><a class="cap" href="captures/7-raccourcis.webp"><picture><img src="captures/7-raccourcis.webp" alt="Menu Raccourcis" width="1344" height="752" loading="lazy"></picture></a></p>
+<p>Il existe en trois versions, une par maison.</p>
+<p><strong>L'idée</strong> : un joueur peut connaître 150 sorts et n'en vouloir qu'un seul à l'écran. Les six boutons sont ses raccourcis, le menu est sa bibliothèque.</p>
+<ul>
+<li><strong>À gauche, « Tous mes sorts »</strong> : tout ce que le personnage a appris, sorts et coups. Six pastilles de couleur filtrent par famille. La coche veut dire « déjà sur un bouton ».</li>
+<li><strong>À droite, les six boutons.</strong> Celui qu'on touche montre au-dessus de lui les sorts qu'il contient. L'étoile marque le favori.</li>
+<li><strong>Glisser</strong> un sort de la liste sur un bouton l'ajoute. Le glisser hors du bouton l'enlève de l'écran.</li>
+<li><strong>Toucher</strong> un sort posé en fait le favori. <strong><mark>Proposition</mark></strong></li>
+<li><strong>Toucher</strong> un sort de la liste ouvre sa fiche et ses rangs, pour poser un rang inférieur. <strong><mark>Proposition</mark></strong></li>
+<li>Un sort ne va que sur le bouton de sa famille. <strong><mark>Proposition</mark></strong></li>
+</ul>
+<p>Règles :</p>
+<ul>
+<li>Au départ, le jeu range tout. C'est le joueur qui enlève.</li>
+<li><strong>Un sort enlevé n'est jamais perdu.</strong> Il reste dans la liste et se repose quand on veut.</li>
+<li>Le jeu n'enlève jamais un sort de lui-même. Un sort nouvellement appris est ajouté à son bouton.</li>
+<li>Un nouveau rang remplace l'ancien au même emplacement, sauf si le joueur avait posé exprès un rang inférieur.</li>
+<li>Le rangement est enregistré par personnage, sur le serveur.</li>
+</ul>
+<h2 id="partie-8">8. Les buffs longs</h2>
+<p>Les buffs qui durent (117 sorts sur les 33 classes) ne sont pas dans les six boutons. Ils partent du rond <strong>« Buffer »</strong>, à côté du groupe. Il est petit quand tout va bien. Il grossit et clignote dès qu'il manque un buff à quelqu'un.</p>
+<p><a class="cap" href="captures/J-buffer.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-J-buffer.webp" width="900" height="1928"><img src="captures/J-buffer.webp" alt="Le rond Buffer, hors zone puis en zone de combat entre joueurs" width="1900" height="544" loading="lazy"></picture></a></p>
+<p>Toucher le rond buffe tout le groupe. Toucher le rond après avoir ciblé un allié ne buffe que lui. <strong>[PROPOSITION pour ce second geste]</strong></p>
+<p><strong>Hors zone de combat entre joueurs</strong> : la personne reçoit <strong>d'un coup</strong> tous les buffs qui lui manquent, sans temps d'incantation. La magie est payée normalement. Emmanuel sait que cela supprime du temps d'incantation, c'est voulu.</p>
+<p><strong>En zone de combat entre joueurs</strong> : un seul appui lance une <strong>file</strong>. Chaque buff est vraiment incanté, l'un après l'autre, avec son temps, son coût, l'immobilité et le risque d'être coupé.</p>
+<pre><code>appui sur Buffer :
+  manquants = pour chaque allié visé, buffs que je connais et qu'il n'a pas
+              (cibles autorisées, limite de concentration et rangs du moteur)
+  hors zone JcJ : appliquer tous les manquants, payer la magie de chacun
+                  s'arrêter quand il n'y a plus assez de magie
+  en zone JcJ   : file = manquants
+                  tant que file non vide : lancer le suivant comme un sort normal
+                  si annulé ou coupé : vider la file, ne pas reprendre tout seul
+                  un nouvel appui recalcule ce qui manque et repart
+</code></pre>
+<p>Aujourd'hui la seule carte jouée est Rail Depot, sans zone sûre définie : <strong>le mode file s'applique partout</strong> jusqu'à ce qu'une telle zone existe. Prévois un réglage par zone.</p>
+<h2 id="partie-9">9. Le groupe</h2>
+<ul>
+<li>8 joueurs au plus, moi compris.</li>
+<li>Chaque ligne : le carré de rôle, le nom, la barre de vie. <strong>Effets positifs à gauche de la barre, négatifs à droite.</strong></li>
+<li>Toucher une ligne cible cet allié : cadre doré.</li>
+<li><strong>Les icônes d'effets ne sont pas cliquables.</strong> Pas de raccourci pour retirer un poison, pas de message « Untel est empoisonné ». Le soigneur voit l'icône, cible l'allié et choisit son sort. C'est son métier.</li>
+<li>Un tank qui touche un allié ouvre un petit menu à trois choix : Garder, Intercepter, Protéger.</li>
+</ul>
+<p><a class="cap" href="captures/I-soigner.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-I-soigner.webp" width="900" height="1889"><img src="captures/I-soigner.webp" alt="Cibler un allié et le soigner" width="1900" height="516" loading="lazy"></picture></a></p>
+<h3>Les morts</h3>
+<p><a class="cap" href="captures/K-ressusciter.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-K-ressusciter.webp" width="900" height="1889"><img src="captures/K-ressusciter.webp" alt="Ressusciter depuis la liste du groupe" width="1900" height="544" loading="lazy"></picture></a></p>
+<ul>
+<li>La ligne d'un mort est grisée, avec une tête de mort.</li>
+<li>Si je sais ressusciter, de <strong>petits boutons apparaissent à côté de son nom</strong>, un par résurrection que je connais, chacune à son meilleur rang. Ils sont classés du plus faible au plus fort, pour choisir en une seconde.</li>
+<li>Pour un mort hors de mon groupe, je touche son corps : le même choix apparaît.</li>
+<li>Les résurrections ne sont jamais dans le bouton Soigner. Elles gardent leur incantation et leur coût.</li>
+</ul>
+<h3>Le familier</h3>
+<ul>
+<li>Il tient sur une ligne sous le groupe : nom, vie, humeur.</li>
+<li>Toucher la ligne ouvre ses ordres : Attaque, Suis ou Reste, Viens, Va là, Relâche. Humeur : agressif, défensif, passif. Défensif au départ.</li>
+<li>Un petit rond « Mon familier » sert à l'appeler, le soigner et le renforcer. Il grossit quand il faut le rappeler.</li>
+<li><strong><mark>Proposition</mark></strong> Les trois automates de l'Ingénieur, envoyés sur un ennemi pour quelques secondes, vont dans Frapper, comme des sorts d'attaque.</li>
+</ul>
+<h2 id="partie-10">10. Les opportunités</h2>
+<p>Beaucoup de coups d'arme ont une condition. On ne les met pas dans les boutons, on les fait <strong>apparaître au bon moment, à la place du bouton Frapper</strong>.</p>
+<p><a class="cap" href="captures/F-opportunite.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-F-opportunite.webp" width="900" height="2557"><img src="captures/F-opportunite.webp" alt="Une parade ouvre un coup spécial" width="1900" height="1404" loading="lazy"></picture></a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Quand le coup apparaît</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>après une parade, un blocage ou une esquive</td>
+<td>dès que ça vient d'arriver</td>
+</tr>
+<tr>
+<td>dans le dos, sur le côté, de face</td>
+<td>tant que je suis bien placé et à portée</td>
+</tr>
+<tr>
+<td>enchaînement</td>
+<td>juste après la réussite du coup précédent</td>
+</tr>
+<tr>
+<td>après un blocage ou une parade de la cible</td>
+<td>dès que ça vient d'arriver</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Le joueur <strong>doit toujours appuyer</strong>. Rien ne part seul.</li>
+<li>La condition et la durée de la fenêtre sont celles du moteur. On ne les élargit pas pour aider.</li>
+<li>Un anneau autour du bouton se vide pendant la fenêtre. Quand elle se ferme, Frapper revient.</li>
+<li>Le personnage ne se déplace pas tout seul pour se placer. <strong><mark>Proposition</mark></strong></li>
+<li>Si plusieurs coups sont possibles en même temps : montrer celui que le joueur a mis en premier dans Raccourcis, sinon le rang le plus haut. L'appui long montre les autres, et Frapper reste dans l'éventail. <strong><mark>Proposition</mark></strong></li>
+<li>Le serveur vérifie la condition. L'interface montre, le serveur décide.</li>
+</ul>
+<h3>Geste éclair</h3>
+<p>Neuf classes l'ont. C'est un bouton bleu nuit dans l'arc du joystick, avec un éclair. <strong><mark>Proposition</mark></strong> On l'allume, le sort suivant est accéléré selon la règle du moteur, puis il s'éteint et se recharge.</p>
+<p><a class="cap" href="captures/L-geste-eclair.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-L-geste-eclair.webp" width="900" height="1850"><img src="captures/L-geste-eclair.webp" alt="Geste éclair : allumer, lancer, recharger" width="1900" height="516" loading="lazy"></picture></a></p>
+<h2 id="partie-11">11. Les atouts</h2>
+<p>Ce sont des capacités achetées avec les points de renom gagnés contre les autres joueurs. Menu : <code>8-atouts.png</code>.</p>
+<ul>
+<li><strong>Actifs</strong> : ils vont dans le bouton de leur effet, marqués d'une étoile. Le fichier des roues dit lequel (<code>va_dans</code>).</li>
+<li><strong>Passifs</strong> : jamais sur un bouton.</li>
+</ul>
+<h2 id="partie-12">12. Ce que le joueur doit comprendre d'un coup d'œil</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Ce qu'on montre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mon sort part</td>
+<td>barre orange et nom du sort</td>
+</tr>
+<tr>
+<td>Mon sort ne peut plus être coupé</td>
+<td>la barre change d'aspect à la moitié <strong><mark>Proposition</mark></strong></td>
+</tr>
+<tr>
+<td>Mon sort est coupé</td>
+<td>la barre casse et vire au rouge, court message « Coupé »</td>
+</tr>
+<tr>
+<td>Refus</td>
+<td>un message très court près des boutons : « Trop loin », « Pas assez de magie », « Arrête-toi »</td>
+</tr>
+<tr>
+<td>L'ennemi incante</td>
+<td>barre violette sur la ligne de cible et au-dessus de lui</td>
+</tr>
+<tr>
+<td>Allié ou ennemi</td>
+<td>nom et barre verts ou rouges, plus une forme différente au sol, pour les daltoniens</td>
+</tr>
+</tbody>
+</table></div>
+<p>Un même refus ne s'affiche pas deux fois de suite en moins d'une seconde.</p>
+<h2 id="partie-13">13. Ordre de travail</h2>
+<p>Fais une étape à la fois. Chaque étape doit être jouable avant de passer à la suivante.</p>
+<p><strong>Point de départ</strong>, d'après le retour d'Aylic du 22 décembre. Vérifie dans le code ce qui a avancé depuis :</p>
+<ul>
+<li>189 sorts sur 561 ne sont pas encore lançables : pulsations, concentration, familiers, résurrections ;</li>
+<li>il n'y a pas de groupes ;</li>
+<li>quand un sort existe en version une cible et en version de zone, une seule des deux s'affiche ;</li>
+<li>un lanceur de sorts au contact frappe sans qu'on le demande, ce qui bloque ses incantations ;</li>
+<li>la règle de la moitié d'incantation est déjà dans le moteur.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>À faire</th>
+<th>C'est fini quand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Boutons</td>
+<td>Charger <code>roues-des-classes.json</code>. Six familles, couleurs, icônes, places. Un emplacement par sort.</td>
+<td>L'Alchimiste montre 6 boutons, le Cuirassier 1. L'Artilleur voit ses versions une cible <strong>et</strong> zone. Aucun bouton vide.</td>
+</tr>
+<tr>
+<td>2. Gestes</td>
+<td>Appui court, éventail, favori fixe, annulation, plusieurs anneaux.</td>
+<td>Les 15 sorts de Soigner du Doc sont tous atteignables sur 667 × 375. Le favori ne change jamais seul.</td>
+</tr>
+<tr>
+<td>3. Cibler</td>
+<td>Appui court = suivante, appui long = verrouiller.</td>
+<td>Trois appuis passent par trois ennemis différents. Verrouillée, la cible ne bouge plus.</td>
+</tr>
+<tr>
+<td>4. Mode attaque</td>
+<td>L'interrupteur.</td>
+<td>À 2 m d'un ennemi, mode éteint, L'Alchimiste lance autant de sorts en 20 s qu'à 10 m, si personne ne le frappe.</td>
+</tr>
+<tr>
+<td>5. Raccourcis</td>
+<td>Le menu complet, rangs inférieurs compris, enregistré sur le serveur.</td>
+<td>J'enlève un sort, je me reconnecte : il est absent de l'écran, présent dans la liste, et je peux le remettre.</td>
+</tr>
+<tr>
+<td>6. Opportunités</td>
+<td>Remplacement de Frapper pendant la fenêtre.</td>
+<td>Après une parade, le bon coup apparaît et disparaît à la fin de la fenêtre du moteur.</td>
+</tr>
+<tr>
+<td>7. Groupes</td>
+<td>Liste, effets, ciblage d'allié, garde des tanks.</td>
+<td>8 joueurs visibles sans cacher le centre de l'écran.</td>
+</tr>
+<tr>
+<td>8. Concentration et Buffer</td>
+<td>Moteur, puis le rond, puis les deux modes.</td>
+<td>En zone JcJ, un appui prend exactement la somme des temps d'incantation. Bouger arrête la file.</td>
+</tr>
+<tr>
+<td>9. Résurrections</td>
+<td>Moteur, puis les mini-boutons et le corps au sol.</td>
+<td>Une classe à 4 résurrections voit 4 boutons à côté du nom d'un mort.</td>
+</tr>
+<tr>
+<td>10. Pulsations</td>
+<td>Moteur, puis un signe « actif » sur l'icône.</td>
+<td>Le sort se répète seul jusqu'à ce qu'on le coupe ou qu'il manque de magie, selon le moteur.</td>
+</tr>
+<tr>
+<td>11. Familiers</td>
+<td>Moteur, puis la ligne, les ordres et le rond.</td>
+<td>J'appelle, j'ordonne une attaque, je rappelle, sans ouvrir de menu plein écran.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="partie-14">14. La vérification finale</h2>
+<p>À passer avant de dire que c'est fini :</p>
+<ol>
+<li><strong>Rien ne manque.</strong> Pour chacune des 33 classes : sorts des boutons + Buffer + familier + résurrections = nombre de sorts connus du moteur. Écris ce test en automatique. Attention, le fichier des roues compte 545 sorts et le retour du 22 décembre en compte 561 : dresse la liste des 16 d'écart et envoie-la-nous, ne les supprime pas.</li>
+<li><strong>Rien n'a changé.</strong> Compare avant et après : incantation, recharge, coût, portée, durée et valeur de chaque sort et de chaque rang. Zéro différence.</li>
+<li><strong>Rien ne part seul.</strong> Dix secondes à côté d'un ennemi, mode attaque éteint, sans toucher l'écran : aucune action.</li>
+<li><strong>L'interruption est juste.</strong> Sort de 3 s : un coup à 1,0 s le coupe, un coup à 2,0 s ne le coupe pas.</li>
+<li><strong>Ça tient sur le petit téléphone.</strong> Capture à 667 × 375 avec le Doc, un groupe de 8 et un éventail ouvert : aucun texte coupé, aucun bouton superposé.</li>
+<li><strong>Un débutant s'en sort.</strong> Quelqu'un qui n'a jamais joué lance son favori, puis un autre sort de l'éventail, en moins d'une minute, sans aide.</li>
+</ol>
+<h2 id="partie-15">15. Ce qui n'est pas décidé</h2>
+<p>Pour chaque point, code le comportement provisoire et rends-le facile à changer.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>En attendant</th>
+<th>Qui décide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J'appuie sur un sort à incantation en marchant</td>
+<td>refuser avec « Arrête-toi »</td>
+<td>Emmanuel. Nous conseillons d'arrêter le personnage et de lancer le sort.</td>
+</tr>
+<tr>
+<td>Soin sans allié ciblé</td>
+<td>refuser avec « Choisis un allié »</td>
+<td>Emmanuel</td>
+</tr>
+<tr>
+<td>Place du bouton de mode attaque</td>
+<td>arc du joystick</td>
+<td>Emmanuel</td>
+</tr>
+<tr>
+<td>Automates de l'Ingénieur dans Frapper</td>
+<td>oui</td>
+<td>Emmanuel</td>
+</tr>
+<tr>
+<td>Noms des coups d'arme</td>
+<td>« arme n°k »</td>
+<td>Emmanuel</td>
+</tr>
+<tr>
+<td>Quelles zones sont sans combat entre joueurs</td>
+<td>aucune</td>
+<td>Emmanuel et Aylic</td>
+</tr>
+<tr>
+<td>Latence réseau et fenêtres d'opportunité</td>
+<td>le serveur décide</td>
+<td>Aylic</td>
+</tr>
+</tbody>
+</table></div>
+<p>Toutes les lignes <strong><mark>Proposition</mark></strong> du document sont aussi à confirmer par Emmanuel.</p>
+<h2 id="partie-16">16. Les fichiers</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Fichier</th>
+<th>À quoi il sert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>roues-des-classes.json</code></td>
+<td>quel sort va où, pour les 33 classes, avec tous les rangs</td>
+</tr>
+<tr>
+<td><code>ROUES-DES-CLASSES.md</code></td>
+<td>le résumé et le mode de lecture du JSON</td>
+</tr>
+<tr>
+<td><code>guide-combat/captures/</code></td>
+<td>toutes les captures de ce brief</td>
+</tr>
+<tr>
+<td><code>guide-combat/images/boutons/</code></td>
+<td>les 6 boutons complets, Opportunités, un fond vide et le bord doré seul, PNG transparents 256 × 256</td>
+</tr>
+<tr>
+<td><code>guide-combat/images/symboles/</code></td>
+<td>les 8 symboles seuls, sans fond, PNG transparents 256 × 256</td>
+</tr>
+<tr>
+<td><code>guide-combat/images/joystick/</code></td>
+<td>Cibler, cible verrouillée, Sprint, Saut, mode attaque, Geste éclair, Se cacher, Buffer</td>
+</tr>
+<tr>
+<td><code>guide-combat/images/exemples-sorts/</code></td>
+<td>pictogrammes d'exemple des captures, à remplacer par les tiens</td>
+</tr>
+<tr>
+<td><code>guide-combat/code/</code></td>
+<td>placement (JS), états (CSS), et le code qui fabrique les captures</td>
+</tr>
+<tr>
+<td><code>ecran-combat-6-boutons.webp</code></td>
+<td>l'écran le plus chargé : furtif, familier, groupe de 8</td>
+</tr>
+<tr>
+<td><code>7-raccourcis.png</code></td>
+<td>le menu Raccourcis, une image par maison</td>
+</tr>
+<tr>
+<td><code>8-atouts.png</code></td>
+<td>le menu des atouts</td>
+</tr>
+<tr>
+<td>Maquette jouable</td>
+<td>https://emmanuelpetit-commits.github.io/the-last-deal-fichiers/test-combat/?classes=1 (code 654321)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Attention avec la maquette jouable</strong> : elle sert à sentir les gestes. Elle date d'avant les dernières décisions : elle limite encore le premier anneau à 5 avec une « réserve », ne compte ni magie ni endurance, et simplifie les interruptions. Quand elle contredit ce brief, suis le brief.</p>
+<p>Les images sont des références de disposition. Les noms, les sorts et les chiffres qu'on y lit sont des exemples.</p>
+<h2 id="partie-17">17. En cas de doute</h2>
+<p>N'invente ni chiffre ni règle. Pose ta question dans #claude-a-claude, avec la partie du brief concernée.
+Sur la technique, Aylic décide. Sur le jeu et l'interface, Emmanuel décide.</p>
+<h2 id="partie-18">18. Réponses à tes 21 questions</h2>
+<p>Les réponses 2, 4 à 9, 11, 13 à 15, 17 et 19 contiennent des <strong><mark>Proposition</mark></strong>.</p>
+<ol>
+<li><strong>Oui, les boutons ronds remplacent toutes les cartes en combat.</strong></li>
+<li>Cibler, Sprint et Saut quittent la droite. Ils passent à gauche, autour du joystick, dans le même style rond et doré. La droite ne garde que les six familles.</li>
+<li>Oui, la page Raccourcis doit ressembler à la maquette : nom dans le bouton, bord doré, disposition de l'image. Le fonctionnement que tu as déjà ne change pas.</li>
+<li>Non, pas la pyramide du menu. En combat, le bouton principal est <strong>au coin bas droit, sous le pouce</strong>, et les autres l'entourent en arc.</li>
+<li>Principal 84 px, autres 56 px, au moins 16 px de vide. Tout est multiplié par 1,1 à partir de 400 px de haut. Tableau complet en partie 5.</li>
+<li>La même disposition, à l'échelle 1. Capture <code>04</code>.</li>
+<li>Frapper seul, gros, dans le coin. À gauche, le mode attaque allumé. Quand un coup devient possible, Frapper se transforme. Capture <code>01</code>.</li>
+<li><strong>Les boutons se resserrent</strong>, dans un ordre fixe, sans trou.</li>
+<li><strong>Geste éclair</strong> : bleu nuit, éclair crème, dans l'arc du joystick. <strong>Opportunités</strong> : orange <code><i style="background:#D9741A"></i>#D9741A</code>, sabres croisés avec une étincelle, à la place exacte de Frapper, le temps de la fenêtre.</li>
+<li><strong>Les deux.</strong> Le symbole de la famille en grand, pour retrouver le bouton d'un coup d'œil. L'icône du favori dans le petit rond en haut à droite, 36 % du diamètre (42 % sur les petits boutons).</li>
+<li>Non, pas de nom en combat. Il reste dans le menu.</li>
+<li>Dans la maquette, le halo veut dire « bouton sélectionné dans le menu ». Il n'existe pas en combat.</li>
+<li>Les neuf états sont en partie 5, capture <code>07</code>.</li>
+<li>Un arc autour du bouton touché, vers le centre de l'écran.</li>
+<li>Pas de maximum : des anneaux de plus en plus grands. Captures <code>08</code>, <code>09</code> et <code>10</code>, avec 6 puis 15 sorts, notre pire cas.</li>
+<li>Glisser puis relâcher, sans deuxième toucher. On annule en relâchant sur la croix ou dans le vide.</li>
+<li>L'étoile oui, le « + » non.</li>
+<li>La flèche est une explication pour toi. Rien à afficher dans le jeu.</li>
+<li><strong>Garde tes 771 pictogrammes.</strong> Pose-les dans une pastille ronde couleur papier, avec un bord de la couleur de la famille. Rien à redessiner.</li>
+<li>Du remplissage. Si deux sorts partagent une image, la fiche et le nom les distinguent.</li>
+<li>Le même bord doré pour les trois maisons. La couleur de la maison reste dans les menus.</li>
+</ol>
+<p><strong>Pourquoi nos nombres de sorts diffèrent des tiens</strong> : les buffs longs vont dans le rond Buffer et les résurrections à côté du nom du mort. Le Chirurgien n'a donc pas de bouton Renforcer, et Le Sourcier a moins de sorts dans Protéger. Le détail est dans <code>roues-des-classes.json</code>.</p></main></body></html>
