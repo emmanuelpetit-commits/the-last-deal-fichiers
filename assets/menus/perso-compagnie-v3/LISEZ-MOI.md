@@ -23,4 +23,5 @@
   - le joueur glisse un sort sur un bouton. Il met à l'écran seulement ceux qu'il veut. Un sort pas posé reste dans la liste, jamais supprimé ;
   - la coche = déjà posé sur un bouton ; l'étoile sur le premier rond = le favori (appui court) ; appui long = l'éventail.
 - Couleurs des boutons : rouge Frapper, bleu Protéger, vert Soigner, doré Renforcer. Turquoise Entraver et violet Affaiblir sont une proposition, pas encore fixée.
-- Les mêmes menus arrivent pour The River et Les Bannis : même mise en page, seuls le décor, le perso et la couleur d'accent changent. Prévoir un thème par maison.
+- Un thème par maison, même mise en page : La Compagnie (accent or, camp militaire au crépuscule), The River (accent turquoise #6FD6B5, marais de nuit), Les Bannis (accent orange #F47A3C, désert au couchant). Seuls changent le décor, le perso et la couleur d'accent. Les 6 couleurs des boutons de sorts restent les mêmes partout.
+- Les spécialités, les coups et les objets affichés sont ceux d'un exemple, le Cuirassier, dans les trois maisons. Ne pas les recopier : en jeu ils viennent de la classe du joueur.
