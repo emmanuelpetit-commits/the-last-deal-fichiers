@@ -199,7 +199,18 @@ function blocDessins3D(){
   #dessins3d .d3-ok-msg{display:block;font-size:13px;margin-top:4px;color:#2f855a;font-weight:600}
   #dessins3d .d3-aide{background:#f0f7ff;border:1px solid #bcd;border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}
   #dessins3d .d3-aide code{background:#fff;padding:1px 4px;border-radius:4px}
-  </style><section class="bloc" id="dessins3d"><h2>🎨 Dessins pour la 3D · ${prets} / ${F.length} prêts</h2>
+  </style><section class="bloc" id="dessins3d"><div style="border:3px solid #2f855a;border-radius:12px;padding:10px 12px;margin:0 0 14px;background:#f3fbf6">
+  <h3 style="margin:0 0 6px">🧪 Test 3D : Gardien du Gué · Humains · homme (23 déc.)</h3>
+  <p style="margin:4px 0;font-size:14px">Un seul perso à essayer dans ton jeu, avant d'en faire d'autres. Modelé de zéro par script d'après le dessin en T, sans générateur ni corps du kit. 2 950 triangles, 4 813 sommets, 18 couleurs, les 42 os du kit avec nos poids, aucune animation. Jupe arrêtée à mi-cuisse.</p>
+  <p style="margin:4px 0;font-size:14px">Les 16 animations ci-dessous ont été essayées chez nous dans three.js, <b>pas dans ton jeu</b>. Le fichier .glb et son LISEZ-MOI (défauts connus) sont dans le lien Drive envoyé sur Discord.</p>
+  <div class="d3-imgs" style="grid-template-columns:1fr;gap:8px">
+   <a href="assets/western/test-3d-gardien-23dec/comparaison-dessin-3d.jpg" target="_blank" rel="noopener"><img src="assets/western/test-3d-gardien-23dec/comparaison-dessin-3d.jpg" alt="Le dessin validé et le fichier 3D, face, profil, dos" loading="lazy" style="width:100%;height:auto;border-radius:8px"></a>
+   <a href="assets/western/test-3d-gardien-23dec/16-animations-3-angles.jpg" target="_blank" rel="noopener"><img src="assets/western/test-3d-gardien-23dec/16-animations-3-angles.jpg" alt="16 animations sous 3 angles" loading="lazy" style="width:100%;height:auto;border-radius:8px"></a>
+   <video src="assets/western/test-3d-gardien-23dec/gardien-en-mouvement.mp4" controls playsinline preload="metadata" style="width:100%;border-radius:8px;background:#000"></video>
+  </div>
+  <p style="margin:6px 0 0;font-size:14px"><b>Ce qu'on aimerait savoir</b> : 1. s'importe-t-il et s'anime-t-il bien avec nos poids ? 2. qu'est-ce qui gêne en jeu ?</p>
+  ${ret("test3d:gardien-du-gue-humains-homme", "le test 3D du Gardien du Gué")}
+</div><h2>🎨 Dessins pour la 3D · ${prets} / ${F.length} prêts</h2>
   <p>Une fiche par classe, race et genre (${F.length} en tout, d'après le tableau des races ouvertes à chaque classe). Les fichiers 3D sont toujours faits avec le crâne à 1,75 m : c'est le jeu qui applique la taille de la race, indiquée sur chaque fiche.</p>
   <div class="d3-barre">${zbtn(Z.tout, "Tout télécharger d'un coup", "gros")}${DD.lisezmoi ? `<a class="d3-dl" href="${DD.lisezmoi}" download>📄 LISEZ-MOI pour ton IA</a>` : ""}</div>
   <div class="d3-aide"><b>Télécharger</b> : tout d'un coup (bouton bleu), une maison (à côté de son nom), une classe (en haut de chaque classe) ou un fichier (sous chaque dessin). Les fichiers sont en JPG pleine taille, rangés maison / classe. Chaque zip contient le LISEZ-MOI avec les tailles et les règles.<br><br>
