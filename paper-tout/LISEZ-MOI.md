@@ -1,3 +1,5 @@
+> ⚠️ 22 déc. 2026 : les menus perso de ce fichier (et de la maquette cliquable) sont ARCHIVÉS. Nouvelle version : onglet Menus de la page, `assets/menus/perso-compagnie-v3/`.
+
 # Interface du jeu dans Paper : mode d'emploi pour Aylic
 
 Id : `ui-paper:v1` (12 déc. 2026). Tout ce qui est ici a été validé par Emmanuel dans la Factory UI.
@@ -63,7 +65,7 @@ Les noms et les messages sont des exemples.
 2. **Les textes de `fiches-info.json` font foi.** Si un accent ou un point de jauge diffère sur une image, c'est le JSON qui a raison.
 3. **Le code de départ existe déjà.** Chaque artboard vient d'un fichier HTML/CSS (flexbox, styles en ligne, `data-name` = nom du calque) :
    - `paper-tout/html/*.html` : camp, factions, création, classes, peuples ;
-   - `paper-menus-perso/html/*.html` : les 8 menus perso.
+   - ~~`paper-menus-perso/html/*.html` : les 8 menus perso.~~ ARCHIVÉ le 22 déc. : remplacé par les menus perso en vrais dessins (onglet Menus de la page, `assets/menus/perso-compagnie-v3/`).
 
    Tu peux aussi demander le code d'un artboard directement à Paper, par exemple avec l'outil `get_jsx` de son serveur MCP si ton IA y est branchée (export JSX ou Tailwind).
 4. **Taille.** Tout est mesuré à 667×375. Sur un plus grand écran, on agrandit à l'échelle et on ne rajoute rien. Les zones à toucher font au moins 20 px à cette taille.
