@@ -46,7 +46,7 @@ Les buffs longs ne sont pas dans les boutons de sorts. Un petit rond « Buffer �
 
 - **Hors zone PvP (PvE)** : comme une macro. Le joueur touche une personne (ou le rond), elle reçoit d'un coup tous les buffs qui lui manquent. Les coûts en magie sont payés normalement.
 - Décision d'Emmanuel maintenue le 22 déc. au soir, après l'objection d'Aylic (« l'instantané en PvE supprime du temps d'incantation ») : c'est voulu, c'est le comportement des macros de buffs du serveur de référence hors combat de joueurs. Tant qu'aucune zone PvE n'existe (seule carte : Rail Depot), tout est donc en mode file incantée.
-- **En zone PvP** : comme un « recorder ». Un seul appui lance la file, mais chaque buff est VRAIMENT incanté, l'un après l'autre, avec son temps d'incantation, son coût en magie, l'immobilité et le risque d'interruption. Si la file est coupée, elle s'arrête ; un nouvel appui reprend ce qui manque.
+- **En zone PvP** : un seul appui lance la file, mais chaque buff est VRAIMENT incanté, l'un après l'autre, avec son temps d'incantation, son coût en magie, l'immobilité et le risque d'interruption. Si la file est coupée, elle s'arrête ; un nouvel appui reprend ce qui manque.
 
 Dans les deux cas : mêmes sorts, mêmes cibles autorisées, mêmes limites de concentration que dans les données.
 
