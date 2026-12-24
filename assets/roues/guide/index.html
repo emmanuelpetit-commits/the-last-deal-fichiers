@@ -10,8 +10,8 @@ nav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0 4px}nav a{background:#6B3
 .scroll,pre{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15.5px;line-height:1.4}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #6B3A1E66;vertical-align:top}th{background:#6B3A1E;color:#F3E6C8}
 pre{background:#2A1A10;color:#F3E6C8;padding:14px;border-radius:8px;font-size:13.5px;line-height:1.5}code{font-family:ui-monospace,Menlo,monospace;font-size:.88em;overflow-wrap:anywhere}code i{display:inline-block;width:1em;height:1em;border:1px solid #2A1A10;border-radius:3px;vertical-align:-.15em;margin-right:5px}
 mark{background:#F2C14E;color:#2A1A10;border-radius:4px;padding:0 6px;font-weight:700;font-size:.85em}mark.o{background:#B40000;color:#fff}a{color:#8A2A16}@media(max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:16px}nav a{flex:none}table{font-size:13.5px}th,td{padding:7px 6px}}
-</style></head><body><header><div><h1>Système de combat de A à Z</h1><p>The Last Deal. À quoi ressemblent les écrans, la taille des boutons, et ce qui se passe à chaque toucher.</p></div></header><main><nav><a href="#partie-1">1. Le jeu en dix lignes</a><a href="#partie-2">2. La règle qui passe avant toutes les autres</a><a href="#partie-3">3. Comment marche un combat</a><a href="#partie-4">4. L'écran de combat</a><a href="#partie-5">5. Les six boutons</a><a href="#partie-6">6. Les gestes</a><a href="#partie-7">7. Le menu Raccourcis</a><a href="#partie-8">8. Les buffs longs</a><a href="#partie-9">9. Le groupe</a><a href="#partie-10">10. Les opportunités</a><a href="#partie-11">11. Les atouts</a><a href="#partie-12">12. Ce que le joueur doit comprendre d'un coup d'œil</a><a href="#partie-13">13. Ordre de travail</a><a href="#partie-14">14. La vérification finale</a><a href="#partie-15">15. Ce qui n'est pas décidé</a><a href="#partie-16">16. Les fichiers</a><a href="#partie-17">17. En cas de doute</a><a href="#partie-18">18. Réponses à tes 21 questions</a></nav><p>Brief pour l'IA qui code le jeu. Version du 23 décembre 2026.
-Il remplace le brief UX du 22 décembre et tout document plus ancien sur le combat. En cas de contradiction, c'est celui-ci qui compte.</p>
+</style></head><body><header><div><h1>Système de combat de A à Z</h1><p>The Last Deal. À quoi ressemblent les écrans, la taille des boutons, et ce qui se passe à chaque toucher.</p></div></header><main><nav><a href="#partie-1">1. Le jeu en dix lignes</a><a href="#partie-2">2. La règle qui passe avant toutes les autres</a><a href="#partie-3">3. Comment marche un combat</a><a href="#partie-4">4. L'écran de combat</a><a href="#partie-5">5. Les six boutons</a><a href="#partie-6">6. Les gestes</a><a href="#partie-7">7. Le menu Raccourcis</a><a href="#partie-8">8. Les buffs longs</a><a href="#partie-9">9. Le groupe</a><a href="#partie-10">10. Les opportunités</a><a href="#partie-11">11. Les atouts</a><a href="#partie-12">12. Ce que le joueur doit comprendre d'un coup d'œil</a><a href="#partie-13">13. Ordre de travail</a><a href="#partie-14">14. La vérification finale</a><a href="#partie-15">15. Ce qui n'est pas décidé</a><a href="#partie-16">16. Les fichiers</a><a href="#partie-17">17. En cas de doute</a><a href="#partie-18">18. Réponses à tes 21 questions</a></nav><p>Brief pour l'IA qui code le jeu. Version du 25 décembre 2026.
+Il contient tous les « Retours du 24 décembre ». Il remplace le guide du 23 décembre, le brief UX du 22 décembre et tout document plus ancien sur le combat. En cas de contradiction, c'est celui-ci qui compte.</p>
 <p>Tu n'as pas besoin de connaître le projet pour t'en servir. Lis tout une fois, regarde les captures, puis suis l'ordre de travail de la partie 13. Tes 21 questions sur les boutons ont leur réponse en partie 18.</p>
 <p><strong>Les captures</strong> montrent l'interface à coder. Le décor et les personnages en blocs sont un fond d'exemple. Le disque blanc est le doigt du joueur.</p>
 <p><strong>Trois étiquettes</strong></p>
@@ -40,7 +40,7 @@ Il remplace le brief UX du 22 décembre et tout document plus ancien sur le comb
 <p><strong>Quand tu hésites</strong>, demande-toi si ta solution fait gagner du temps, de la magie ou de la portée au joueur. Si oui, elle est refusée.</p>
 <h2 id="partie-3">3. Comment marche un combat</h2>
 <ol>
-<li><strong>Je choisis une cible</strong> : je la touche, ou j'appuie sur Cibler.</li>
+<li><strong>Je choisis une cible</strong> : je la touche, ou je passe d'un ennemi à l'autre avec le barillet, sous le pouce droit.</li>
 <li><strong>J'active le mode attaque</strong> si je me bats à l'arme. Mon personnage frappe alors seul, au rythme de son arme, tant que la cible est à portée.</li>
 <li><strong>J'appuie sur un des six boutons</strong> pour lancer un sort ou un coup spécial.</li>
 <li><strong>Si le sort a un temps d'incantation, je reste immobile</strong> jusqu'à la fin. Bouger l'annule. Un coup reçu dans la première moitié le coupe.</li>
@@ -88,7 +88,7 @@ Il remplace le brief UX du 22 décembre et tout document plus ancien sur le comb
 <p><a class="cap" href="captures/03-ecran-sourcier.webp"><picture><img src="captures/03-ecran-sourcier.webp" alt="Écran de combat du Sourcier, 932 × 430" width="1864" height="860" loading="lazy"></picture></a></p>
 <p>Le même sur le plus petit écran, 667 × 375 :</p>
 <p><a class="cap" href="captures/04-ecran-sourcier-667x375.webp"><picture><img src="captures/04-ecran-sourcier-667x375.webp" alt="Écran de combat du Sourcier, 667 × 375" width="1334" height="750" loading="lazy"></picture></a></p>
-<p>L'écran le plus chargé, avec furtivité, familier et groupe de 8 : <code>ecran-combat-6-boutons.webp</code>. En cas de différence de place ou de taille, ce sont les captures du guide qui comptent.</p>
+<p>L'écran le plus chargé, avec furtivité, familier et groupe de 8 : <code>ecran-combat-6-boutons.webp</code>. Elle est plus ancienne : elle n'a ni le barillet, ni les signes, ni la nouvelle place de Sprint, Saut et mes barres. En cas de différence de place ou de taille, ce sont les captures du guide qui comptent.</p>
 <p>Tout doit tenir et se jouer sur <strong>667 × 375 points</strong> (iPhone SE couché), encoches comprises. Le centre reste libre.</p>
 <div class="scroll"><table>
 <thead>
@@ -100,37 +100,145 @@ Il remplace le brief UX du 22 décembre et tout document plus ancien sur le comb
 <tbody>
 <tr>
 <td>Haut gauche</td>
-<td>Le menu, puis la liste du groupe : 7 alliés au plus, en 2 colonnes. Je ne suis pas dans la liste.</td>
+<td>Le menu, <strong>la bulle du chat, le micro</strong>, puis dessous la liste du groupe : 7 alliés au plus, en 2 colonnes. Je ne suis pas dans la liste.</td>
 </tr>
 <tr>
 <td>Sous le groupe</td>
 <td>La ligne du familier s'il y en a un, et le rond « Buffer ».</td>
 </tr>
 <tr>
-<td>Gauche</td>
-<td>Mes trois barres debout : vie, magie, endurance. Mes 2 potions collées en haut. Mes effets en dessous.</td>
+<td>Gauche, sous le groupe</td>
+<td>Mes 2 potions, puis mes effets. <strong><mark>Proposition</mark></strong></td>
 </tr>
 <tr>
 <td>Bas gauche</td>
-<td>Le joystick. En arc autour : Geste éclair (si la classe l'a), mode attaque, Cibler, Sprint, Saut, et Se cacher pour les classes furtives.</td>
+<td>Le joystick. En arc autour : Geste éclair (si la classe l'a), mode attaque, et Se cacher pour les classes furtives.</td>
 </tr>
 <tr>
 <td>Bas centre</td>
-<td>Mon incantation (barre orange, nom du sort), et juste dessous la ligne de la cible.</td>
+<td>Mon incantation (barre orange, nom du sort), dessous <strong>mes trois barres couchées : vie, magie, endurance</strong>, et tout en bas la ligne de la cible.</td>
 </tr>
 <tr>
 <td>Bas droite</td>
-<td><strong>Les six boutons d'action.</strong></td>
+<td><strong>Les six boutons d'action</strong>, et <strong>le barillet</strong> pour cibler, collé au plus gros.</td>
 </tr>
 <tr>
 <td>Haut droite</td>
-<td>La mission.</td>
+<td><strong>Sprint, et Saut juste dessous.</strong> La boussole et la mission se décalent à leur gauche.</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>La cible</strong> tient sur une ligne : son nom, une barre de vie, ses effets négatifs avec le temps restant. Une barre violette s'ajoute seulement quand elle incante.</p>
-<p><strong>Le rôle</strong> de chaque allié est un petit carré de couleur avec un logo, sans mot : bleu et bouclier = tank, rouge et lames = dégâts, vert et croix = soin, doré et clairon = soutien.</p>
+<p><strong>Sprint et Saut sont en haut à droite.</strong> Le pouce gauche est pris par le joystick : autour de lui, on ne peut pas diriger et sprinter ou sauter en même temps. À droite, l'autre pouce s'en charge.</p>
+<ul>
+<li>Les deux doigts marchent ensemble : toucher Sprint ou Saut ne coupe jamais le joystick.</li>
+<li><strong><mark>Proposition</mark></strong> Un appui allume Sprint, un autre l'éteint, sans garder le doigt dessus. Allumé, il a le double trait doré.</li>
+<li>La durée, le coût et les effets de Sprint et de Saut restent ceux du moteur.</li>
+<li>Quand un éventail est ouvert, ils pâlissent et ne répondent plus.</li>
+</ul>
+<p><a class="cap" href="captures/M-sprint-saut.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-M-sprint-saut.webp" width="900" height="1300"><img src="captures/M-sprint-saut.webp" alt="Courir et sauter en dirigeant" width="1900" height="768" loading="lazy"></picture></a></p>
+<p><strong>La course auto s'enclenche dans toutes les directions du joystick</strong> : devant, derrière, sur les côtés, en diagonale. Aujourd'hui elle ne marche que tout droit, à 30° près : enlève cette condition. Le geste ne change pas : je pousse, je garde 3 secondes, je lâche et le perso continue. Je retouche le joystick, il s'arrête.</p>
+<ul>
+<li><strong><mark>Proposition</mark></strong> Pendant que l'anneau se remplit, le compte repart de zéro si la direction change de plus de 30°.</li>
+</ul>
+<p><a class="cap" href="captures/R-course-auto.webp"><picture><img src="captures/R-course-auto.webp" alt="La course auto dans toutes les directions" width="1700" height="1263" loading="lazy"></picture></a></p>
+<p><strong>La cible</strong> : son nom, sa barre de vie, sa distance, et dessous une rangée de petites icônes pour ses effets. Une barre violette s'ajoute seulement quand elle incante.</p>
+<p><a class="cap" href="captures/P-effets-cible.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-P-effets-cible.webp" width="900" height="2575"><img src="captures/P-effets-cible.webp" alt="Les effets et les buffs de la cible" width="1900" height="1446" loading="lazy"></picture></a></p>
+<ul>
+<li><strong>Ses buffs à gauche, bord vert. Ses effets négatifs à droite, bord rouge</strong>, avec les secondes restantes. Même sens que dans la liste du groupe.</li>
+<li>Pareil pour un ennemi et pour un allié.</li>
+<li><strong><mark>Proposition</mark></strong> 7 cases au plus. Les effets négatifs en ont 4 garanties, les buffs 3, et une case libre d'un côté sert à l'autre. Au-delà, la dernière case devient « +3 ». Calcul prêt : <code>partagerEffets</code>.</li>
+<li><strong><mark>Proposition</mark></strong> L'ordre des négatifs : étourdi, endormi, immobilisé, ralenti, puis poison et saignement, puis le reste.</li>
+<li><strong><mark>Proposition</mark></strong> Toucher la barre de la cible ouvre la liste complète, avec les noms et les temps. Les icônes seules ne sont pas cliquables.</li>
+<li>Sans effet, la rangée disparaît, et rien d'autre ne bouge.</li>
+<li>Les effets que je peux voir sur un ennemi sont ceux que ton moteur envoie.</li>
+<li><strong>Les icônes d'effets sont définitives</strong> : dossier <code>effets/</code> du paquet « Les icônes des sorts ».</li>
+</ul>
+<p><strong>Mes barres</strong> sont à l'horizontale, l'une sous l'autre, juste au-dessus de la ligne de la cible : ma vie et celle de ma cible se lisent d'un seul coup d'œil. Vie en vert et plus épaisse, magie en bleu, endurance en jaune. Elles restent à la même place quand je n'ai pas de cible.</p>
+<h3>Un signe par type de classe</h3>
+<p><strong>Un petit signe au-dessus de chaque joueur montre son type de classe.</strong> On sait qui on va cibler avant de le faire. Le même signe est sur son rond du barillet et devant son nom dans la liste du groupe.</p>
+<p><strong>Quand je cible quelqu'un, une petite flèche rouge au-dessus de lui montre que c'est lui.</strong></p>
+<p><a class="cap" href="captures/T-legende.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-T-legende.webp" width="900" height="187"><img src="captures/T-legende.webp" alt="Les quatre signes" width="1900" height="394" loading="lazy"></picture></a></p>
+<p><a class="cap" href="captures/T-signes.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-T-signes.webp" width="900" height="2477"><img src="captures/T-signes.webp" alt="Voir, toucher, cibler" width="1900" height="1404" loading="lazy"></picture></a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Signe</th>
+<th>Classes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Soigneur</strong> (5)</td>
+<td>croix blanche, rond bleu</td>
+<td>Chirurgien, Brancardier, Guérisseur, Le Doc, Le Contrebandier</td>
+</tr>
+<tr>
+<td><strong>Tank</strong> (5)</td>
+<td>bouclier gris acier</td>
+<td>Cuirassier, Porte-Étendard, Gardien du Gué, Cogneur, Le Saboteur</td>
+</tr>
+<tr>
+<td><strong>Soutien</strong> (4)</td>
+<td>drapeau violet</td>
+<td>Le Crieur, Conteur, Le Protecteur, Le Gueulard</td>
+</tr>
+<tr>
+<td><strong>Dégâts</strong> (19)</td>
+<td>losange orange</td>
+<td>Ingénieur, L'Alchimiste, L'Occultiste, Artilleur, L'Agent, Le Fusilier, Le Duelliste, Le Feu-Follet, Le Sourcier, La Nuit, Le Pisteur, Cartomancien, Bûcheron, Le Lame-Double, Chasseur de primes, Fossoyeur, La Mèche, Coupe-Gorge, Enragé</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Tout est prêt dans <code>guide-combat/code/signes-de-classe.js</code> : les signes en SVG, la flèche, et le type des 33 classes.</li>
+<li>Chaque type a sa forme et sa couleur, pour rester lisible en tout petit et pour les daltoniens. Jamais plus petit que 14 px, même de loin.</li>
+<li><strong><mark>Proposition</mark></strong> Le type « tank », les formes, les couleurs sauf le bleu du soigneur, et ce classement. C'est le même que sur les fiches de classe.</li>
+<li><strong><mark>Proposition</mark></strong> La flèche est rouge sur un ennemi et verte sur un allié. Elle monte et descend un peu.</li>
+<li><strong><mark>Proposition</mark></strong> Un joueur caché n'a ni signe, ni nom, ni flèche, ni rond dans le barillet. Si ma cible se cache, je la perds.</li>
+</ul>
 <p><strong>Quand je suis caché</strong> : bords de l'écran violets, personnage à moitié transparent, badge « FURTIF » en haut au centre.</p>
+<h3>Le chat</h3>
+<p><a class="cap" href="captures/O-chat.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-O-chat.webp" width="900" height="2594"><img src="captures/O-chat.webp" alt="Le chat fermé, en aperçu, grand ouvert" width="1900" height="1488" loading="lazy"></picture></a></p>
+<ul>
+<li><strong>Fermé</strong> : une bulle à côté du menu, avec le nombre de messages non lus. À sa droite, le micro : vert quand je suis dans le vocal, barré quand il est coupé.</li>
+<li><strong>Aperçu</strong> : un appui sur la bulle. Un bandeau à moitié transparent montre les 3 derniers messages des autres, 3 réponses toutes prêtes (OK !, Aide-moi, J'arrive), le micro à garder appuyé pour parler, le clavier et agrandir. Le combat reste jouable.</li>
+<li><strong>Grand ouvert</strong> : le clavier ou la flèche. Le panneau prend la gauche, par-dessus le groupe et le joystick. Mes barres et la cible se rangent à sa droite, les boutons d'action restent jouables. La croix referme.</li>
+<li>Les canaux : Tout, Groupe (bleu), Bande (vert), Maison (rouge), Privé (violet).</li>
+<li><strong><mark>Proposition</mark></strong> L'aperçu se ferme seul après 8 s sans nouveau message. Il se cache aussi quand j'ouvre un éventail.</li>
+<li>Les écrans complets, avec les filtres et l'onglet Bande, sont déjà sur ta page depuis le 12 décembre, dans « Chat et Ma Bande ». Pour la place des éléments, ce sont ces nouvelles captures qui comptent.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Mesure</th>
+<th>667 × 375</th>
+<th>932 × 430</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menu, bulle, micro : largeur, hauteur, écart</td>
+<td>34, 27, 6</td>
+<td>37, 30, 7</td>
+</tr>
+<tr>
+<td>Liste du groupe : distance au haut</td>
+<td>36</td>
+<td>40</td>
+</tr>
+<tr>
+<td>Aperçu : largeur, distance au bord droit et au haut</td>
+<td>292, 76 et 32</td>
+<td>321, 84 et 35</td>
+</tr>
+<tr>
+<td>Grand ouvert : largeur</td>
+<td>300</td>
+<td>330</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="partie-5">5. Les six boutons</h2>
 <div class="scroll"><table>
 <thead>
@@ -223,6 +331,31 @@ Il remplace le brief UX du 22 décembre et tout document plus ancien sur le comb
 <td>136</td>
 </tr>
 <tr>
+<td>Barillet : rayon au milieu, épaisseur</td>
+<td>69,5 et 30</td>
+<td>76 et 33</td>
+</tr>
+<tr>
+<td>Barillet : du bas gauche au haut</td>
+<td>164° à 262°</td>
+<td>164° à 262°</td>
+</tr>
+<tr>
+<td>Barillet : zone touchable, distance au centre du principal</td>
+<td>45 à 96</td>
+<td>50 à 106</td>
+</tr>
+<tr>
+<td>Barillet : signe d'un ennemi, rond de la cible</td>
+<td>18 et 28</td>
+<td>20 et 31</td>
+</tr>
+<tr>
+<td>Signe au-dessus d'un joueur, flèche de cible : largeur</td>
+<td>18 et 20</td>
+<td>20 et 22</td>
+</tr>
+<tr>
 <td>Places 1 à 4 : angles (180° = à gauche, 270° = en haut)</td>
 <td>175°, 209°, 243°, 277°</td>
 <td>idem</td>
@@ -252,11 +385,56 @@ Il remplace le brief UX du 22 décembre et tout document plus ancien sur le comb
 <td>42, 92, tous les 30°</td>
 <td>46, 101, tous les 30°</td>
 </tr>
+<tr>
+<td>Sprint et Saut, diamètre</td>
+<td>48</td>
+<td>53</td>
+</tr>
+<tr>
+<td>Centre de Sprint, depuis le bord droit et le haut</td>
+<td>40 et 44</td>
+<td>44 et 48</td>
+</tr>
+<tr>
+<td>Centre de Saut, depuis le bord droit et le haut</td>
+<td>40 et 102</td>
+<td>44 et 112</td>
+</tr>
+<tr>
+<td>Mes trois barres : largeur, hauteur du bloc, distance au bas</td>
+<td>184, 33, 60</td>
+<td>202, 36, 66</td>
+</tr>
+<tr>
+<td>Épaisseur : vie, magie, endurance</td>
+<td>10, 6, 6</td>
+<td>11, 7, 7</td>
+</tr>
+<tr>
+<td>Bloc de la cible : largeur, hauteur avec effets, distance au bas</td>
+<td>184, 49, 8</td>
+<td>202, 54, 9</td>
+</tr>
+<tr>
+<td>Icône d'effet : côté, écart</td>
+<td>21,5, 2</td>
+<td>24, 2</td>
+</tr>
+<tr>
+<td>Barre d'incantation : distance au bas</td>
+<td>97</td>
+<td>107</td>
+</tr>
+<tr>
+<td>Boussole et mission : place libre à partir du bord droit</td>
+<td>76</td>
+<td>84</td>
+</tr>
 </tbody>
 </table></div>
 <p>Ajoute les marges de sécurité du téléphone (encoche, barre du bas) à ces distances.</p>
 <p><strong>L'ordre des places est fixe</strong> : Frapper, Soigner, Protéger, Renforcer, Entraver, Affaiblir. On retire le bouton principal, puis on remplit les places 1 à 5. <strong>Une famille vide ne laisse pas de trou</strong>, les suivantes avancent.</p>
-<p>Le calcul est écrit et prêt à reprendre : <code>guide-combat/code/boutons-combat.js</code>, fonctions <code>placerBoutons</code>, <code>placerJoystick</code>, <code>placerEventail</code>.</p>
+<p>Le calcul est écrit et prêt à reprendre : <code>guide-combat/code/boutons-combat.js</code>, fonctions <code>placerBoutons</code>, <code>placerJoystick</code>, <code>placerHautDroite</code>, <code>placerEventail</code>.</p>
 <p>Trois exemples :</p>
 <p><a class="cap" href="captures/01-ecran-cuirassier.webp"><picture><img src="captures/01-ecran-cuirassier.webp" alt="Cuirassier : un seul bouton" width="1864" height="860" loading="lazy"></picture></a></p>
 <p><a class="cap" href="captures/02-ecran-chirurgien.webp"><picture><img src="captures/02-ecran-chirurgien.webp" alt="Chirurgien : Soigner au coin" width="1864" height="860" loading="lazy"></picture></a></p>
@@ -418,13 +596,21 @@ doigt levé :
 </ul>
 <p><a class="cap" href="captures/C-changer-favori.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-C-changer-favori.webp" width="900" height="1948"><img src="captures/C-changer-favori.webp" alt="Changer le favori en restant 1,5 s sur un sort" width="1900" height="516" loading="lazy"></picture></a></p>
 <h3>Choisir la cible</h3>
-<p><a class="cap" href="captures/G-cibler.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-G-cibler.webp" width="900" height="1889"><img src="captures/G-cibler.webp" alt="Cibler : suivant, puis verrouiller" width="1900" height="516" loading="lazy"></picture></a></p>
+<p><a class="cap" href="captures/G-cibler.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-G-cibler.webp" width="900" height="1948"><img src="captures/G-cibler.webp" alt="Le barillet : toucher, glisser, verrouiller" width="1900" height="516" loading="lazy"></picture></a></p>
 <ul>
 <li><strong>Toucher</strong> un personnage, ou un nom dans la liste du groupe. Toucher à moins de 45 px compte.</li>
-<li><strong>Bouton Cibler, appui court</strong> : l'ennemi le plus proche, puis le suivant à chaque appui, jusqu'à 30 m.</li>
-<li><strong>Bouton Cibler, appui long</strong> : verrouiller la cible. Elle ne change plus tant qu'on ne déverrouille pas, même en touchant à côté.</li>
+<li><strong>Le barillet</strong> remplace le bouton Cibler. C'est un croissant collé au bouton principal, sous le pouce droit : on change de cible sans lâcher le joystick. Il est là pour toutes les classes.</li>
+<li><strong>Ce qu'il montre</strong> : le signe de type de classe de chaque ennemi visible à moins de 30 m (partie 4), rangés de gauche à droite comme à l'écran. 6 au plus, les plus proches. Le rond de ma cible devient un viseur. Si ma cible sort de l'écran, son rond va au bout du croissant, du côté où elle est.</li>
+<li><strong>Appui court sur un signe</strong> : cet ennemi. Je veux le soigneur, je touche la croix bleue.</li>
+<li><strong>Deuxième appui au même endroit</strong> en moins de 1,5 s : le suivant, du plus proche au plus loin. Quand tous sont passés, on revient au premier. <strong><mark>Proposition</mark></strong></li>
+<li>Le doigt n'a pas besoin d'être précis : on prend le signe le plus proche. Calcul prêt : <code>ennemiTouche</code>.</li>
+<li><strong>Glisser</strong> : l'ennemi d'à côté, à droite ou à gauche. Un cran tous les 17°, donc environ 21 px. On peut enchaîner les crans sans lever le doigt. Petite vibration à chaque cran si le téléphone le permet.</li>
+<li><strong>Appui long (320 ms)</strong> : verrouiller la cible. Elle ne change plus tant qu'on ne déverrouille pas, même en touchant à côté.</li>
+<li>Pendant qu'un éventail est ouvert, le barillet se cache. Les boutons ronds passent devant lui pour le toucher.</li>
+<li>Il ne cible que des ennemis. Un allié se choisit dans la liste du groupe ou en le touchant.</li>
 <li><strong>Sort sur un ennemi, sans ennemi ciblé</strong> : prendre l'ennemi vivant le plus proche.</li>
 <li><strong>Sort sur un allié, sans allié ciblé</strong> : <strong><mark class="o">Ouvert</mark></strong>, voir la partie 15. En attendant, refuser avec « Choisis un allié ».</li>
+<li><strong>Un allié se cible et se soigne même s'il n'est pas dans mon groupe</strong>, voir la partie 9.</li>
 <li><strong>Ne jamais choisir à la place du joueur</strong> l'allié à soigner.</li>
 </ul>
 <p><a class="cap" href="captures/H-refus.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-H-refus.webp" width="900" height="1948"><img src="captures/H-refus.webp" alt="Trop loin, en marchant, en recharge" width="1900" height="516" loading="lazy"></picture></a></p>
@@ -433,7 +619,7 @@ doigt levé :
 <p>Il existe en trois versions, une par maison.</p>
 <p><strong>L'idée</strong> : un joueur peut connaître 150 sorts et n'en vouloir qu'un seul à l'écran. Les six boutons sont ses raccourcis, le menu est sa bibliothèque.</p>
 <ul>
-<li><strong>À gauche, « Tous mes sorts »</strong> : tout ce que le personnage a appris, sorts et coups. Six pastilles de couleur filtrent par famille. La coche veut dire « déjà sur un bouton ».</li>
+<li><strong>À gauche, « Tous mes sorts »</strong> : tout ce que le personnage a appris, sorts et coups, <strong>sauf les opportunités</strong> (partie 10). Six pastilles de couleur filtrent par famille. La coche veut dire « déjà sur un bouton ».</li>
 <li><strong>À droite, les six boutons.</strong> Celui qu'on touche montre au-dessus de lui les sorts qu'il contient. L'étoile marque le favori.</li>
 <li><strong>Glisser</strong> un sort de la liste sur un bouton l'ajoute. Le glisser hors du bouton l'enlève de l'écran.</li>
 <li><strong>Toucher</strong> un sort posé en fait le favori. <strong><mark>Proposition</mark></strong></li>
@@ -442,7 +628,8 @@ doigt levé :
 </ul>
 <p>Règles :</p>
 <ul>
-<li>Au départ, le jeu range tout. C'est le joueur qui enlève.</li>
+<li>Au départ, le jeu range tout, sauf les opportunités. C'est le joueur qui enlève.</li>
+<li><strong>Une opportunité ne se met ni en raccourci ni en favori.</strong></li>
 <li><strong>Un sort enlevé n'est jamais perdu.</strong> Il reste dans la liste et se repose quand on veut.</li>
 <li>Le jeu n'enlève jamais un sort de lui-même. Un sort nouvellement appris est ajouté à son bouton.</li>
 <li>Un nouveau rang remplace l'ancien au même emplacement, sauf si le joueur avait posé exprès un rang inférieur.</li>
@@ -451,11 +638,12 @@ doigt levé :
 <h2 id="partie-8">8. Les buffs longs</h2>
 <p>Les buffs qui durent (117 sorts sur les 33 classes) ne sont pas dans les six boutons. Ils partent du rond <strong>« Buffer »</strong>, à côté du groupe. Il est petit quand tout va bien. Il grossit et clignote dès qu'il manque un buff à quelqu'un.</p>
 <p><a class="cap" href="captures/J-buffer.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-J-buffer.webp" width="900" height="1928"><img src="captures/J-buffer.webp" alt="Le rond Buffer, hors zone puis en zone de combat entre joueurs" width="1900" height="544" loading="lazy"></picture></a></p>
-<p>Toucher le rond buffe tout le groupe. Toucher le rond après avoir ciblé un allié ne buffe que lui. <strong>[PROPOSITION pour ce second geste]</strong></p>
+<p>Toucher le rond buffe tout le groupe. Un allié hors du groupe a son propre rond Buffer, à côté de sa barre de vie : il ne buffe que lui (partie 9). Pour un allié du groupe, toucher le rond après l'avoir ciblé ne buffe que lui. <strong>[PROPOSITION pour ce dernier geste]</strong></p>
 <p><strong>Hors zone de combat entre joueurs</strong> : la personne reçoit <strong>d'un coup</strong> tous les buffs qui lui manquent, sans temps d'incantation. La magie est payée normalement. Emmanuel sait que cela supprime du temps d'incantation, c'est voulu.</p>
 <p><strong>En zone de combat entre joueurs</strong> : un seul appui lance une <strong>file</strong>. Chaque buff est vraiment incanté, l'un après l'autre, avec son temps, son coût, l'immobilité et le risque d'être coupé.</p>
 <pre><code>appui sur Buffer :
-  manquants = pour chaque allié visé, buffs que je connais et qu'il n'a pas
+  manquants = pour chaque allié visé, buffs utiles à SA classe, que je connais
+              et qu'il n'a pas déjà en aussi fort ou plus fort
               (cibles autorisées, limite de concentration et rangs du moteur)
   hors zone JcJ : appliquer tous les manquants, payer la magie de chacun
                   s'arrêter quand il n'y a plus assez de magie
@@ -464,16 +652,127 @@ doigt levé :
                   si annulé ou coupé : vider la file, ne pas reprendre tout seul
                   un nouvel appui recalcule ce qui manque et repart
 </code></pre>
+<h3>Quel buff pour qui</h3>
+<p><strong>Le bouton regarde la classe de la personne touchée et ne pose que ce qui lui sert.</strong> Un mage reçoit de l'acuité, pas de la force. Un Protecteur reçoit de la force, pas de l'acuité.</p>
+<p><a class="cap" href="captures/Q-buffs-par-classe.webp"><picture><img src="captures/Q-buffs-par-classe.webp" alt="Le même bouton, deux classes, deux séries de buffs" width="1900" height="883" loading="lazy"></picture></a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Classe touchée</th>
+<th>Essentiels, dans l'ordre</th>
+<th>En plus</th>
+<th>Jamais</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mages</strong> : Ingénieur, L'Alchimiste, L'Occultiste, Artilleur, Le Feu-Follet, Le Sourcier, Cartomancien, Fossoyeur, La Mèche</td>
+<td>acuité, dextérité, dextérité et rapidité, récupération de magie</td>
+<td>armure +, armure, récupération de vie</td>
+<td>constitution, force, force et constitution, vitesse d'attaque, dégâts ajoutés, épines, récupération d'endurance</td>
+</tr>
+<tr>
+<td><strong>Soigneurs</strong> : Chirurgien, Guérisseur, Le Doc, Le Contrebandier</td>
+<td>dextérité, dextérité et rapidité, récupération de magie, constitution</td>
+<td>armure +, armure, force et constitution, récupération de vie</td>
+<td>acuité, force, vitesse d'attaque, dégâts ajoutés, épines, récupération d'endurance</td>
+</tr>
+<tr>
+<td><strong>Soigneurs qui frappent</strong> : Conteur, Le Protecteur, Brancardier</td>
+<td>force et constitution, constitution, dextérité et rapidité, dextérité, force, récupération de magie, vitesse d'attaque</td>
+<td>armure +, armure, dégâts ajoutés, récupération d'endurance, épines, récupération de vie</td>
+<td>acuité</td>
+</tr>
+<tr>
+<td><strong>Combattants</strong> : Cuirassier, Porte-Étendard, Le Duelliste, L'Agent, Le Lame-Double, Gardien du Gué, Cogneur, Enragé, Coupe-Gorge</td>
+<td>force et constitution, constitution, force, dextérité et rapidité, dextérité, vitesse d'attaque, armure +, armure</td>
+<td>dégâts ajoutés, récupération d'endurance, épines, récupération de vie</td>
+<td>acuité, récupération de magie</td>
+</tr>
+<tr>
+<td><strong>Combattants avec des sorts</strong> : Le Crieur, La Nuit, Bûcheron, Le Saboteur, Le Gueulard</td>
+<td>comme les combattants</td>
+<td>récupération de magie d'abord, puis comme les combattants</td>
+<td>acuité</td>
+</tr>
+<tr>
+<td><strong>Tireurs</strong> : Le Fusilier, Le Pisteur, Chasseur de primes</td>
+<td>dextérité et rapidité, dextérité, constitution, dégâts ajoutés</td>
+<td>armure +, armure, force et constitution, force, récupération d'endurance, récupération de vie</td>
+<td>acuité, vitesse d'attaque, épines, récupération de magie</td>
+</tr>
+</tbody>
+</table></div>
+<p>Une exception : Le Brancardier frappe au bâton, qui dépend de la dextérité. Il ne reçoit jamais la force, et « force et constitution » passe dans « en plus ».</p>
+<p>Règles :</p>
+<ul>
+<li><strong>Les buffs simples et les buffs doubles s'ajoutent.</strong> Force et « force et constitution » se posent tous les deux. Pareil pour dextérité, et pour armure et armure +.</li>
+<li><strong>Deux buffs du même type ne s'ajoutent pas</strong>, le plus fort compte. Un mage qui a déjà mis sa propre armure ne reçoit donc pas la mienne, plus faible.</li>
+<li><strong>Mes buffs personnels</strong> (cible « soi ») ne partent que sur moi. <strong>Mes buffs de groupe</strong> (résistances, protection) partent une seule fois et servent à tous. Quelqu'un hors du groupe ne les reçoit pas.</li>
+<li><strong>Pour tout le groupe</strong> : d'abord les essentiels de chacun, ensuite le reste. La concentration est limitée par le moteur : ce qui ne passe pas est sauté. On ne retire jamais un buff déjà posé. <strong><mark>Proposition</mark></strong></li>
+<li><strong>Le chiffre sur le rond</strong> compte seulement les buffs utiles que je peux poser. S'il n'y en a aucun, pas de chiffre.</li>
+<li><strong>Rien n'est interdit.</strong> Un joueur qui veut donner un buff hors liste le lance depuis le menu Compétences. <strong><mark>Proposition</mark></strong></li>
+</ul>
+<p>Le tri est écrit et testé sur les 1 089 couples de classes : <code>guide-combat/code/buffs.js</code>, fonctions <code>buffsAPoser</code> et <code>fileDuGroupe</code>. Les données sont dans <code>roues-des-classes.json</code> : <code>buffs_utiles</code> pour la classe touchée, <code>type_de_buff</code> sur chaque sort de <code>rond_buffer</code>.</p>
+<p>L'ordre et le partage entre « essentiels » et « en plus » sont des <strong>[PROPOSITIONS]</strong>. Vérifie une chose dans ton moteur : ici, l'acuité ne renforce que les mages. Si elle compte aussi pour les soigneurs chez toi, dis-le-nous, on l'ajoutera.</p>
 <p>Aujourd'hui la seule carte jouée est Rail Depot, sans zone sûre définie : <strong>le mode file s'applique partout</strong> jusqu'à ce qu'une telle zone existe. Prévois un réglage par zone.</p>
 <h2 id="partie-9">9. Le groupe</h2>
 <ul>
 <li>8 joueurs au plus, moi compris.</li>
-<li>Chaque ligne : le carré de rôle, le nom, la barre de vie. <strong>Effets positifs à gauche de la barre, négatifs à droite.</strong></li>
+<li>Chaque ligne : le signe de son type de classe, le nom, la barre de vie. <strong>Effets positifs à gauche de la barre, négatifs à droite.</strong></li>
 <li>Toucher une ligne cible cet allié : cadre doré.</li>
 <li><strong>Les icônes d'effets ne sont pas cliquables.</strong> Pas de raccourci pour retirer un poison, pas de message « Untel est empoisonné ». Le soigneur voit l'icône, cible l'allié et choisit son sort. C'est son métier.</li>
 <li>Un tank qui touche un allié ouvre un petit menu à trois choix : Garder, Intercepter, Protéger.</li>
 </ul>
 <p><a class="cap" href="captures/I-soigner.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-I-soigner.webp" width="900" height="1889"><img src="captures/I-soigner.webp" alt="Cibler un allié et le soigner" width="1900" height="516" loading="lazy"></picture></a></p>
+<h3>Buffer un allié hors du groupe</h3>
+<p><strong>Le problème à corriger</strong> : le bouton Buffer pose d'un appui les buffs de ma classe qui manquent à la personne. Aujourd'hui, si elle n'est pas dans mon groupe, l'appui ne fait rien. Il doit marcher sur tout allié de ma maison que je touche.</p>
+<p>Tout joueur de ma maison peut recevoir mes soins et mes buffs, groupé ou non.</p>
+<p><a class="cap" href="captures/N-allie-hors-groupe.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-N-allie-hors-groupe.webp" width="900" height="3753"><img src="captures/N-allie-hors-groupe.webp" alt="Buffer un allié hors groupe" width="1900" height="2082" loading="lazy"></picture></a></p>
+<ul>
+<li><strong>Je touche l'allié dans le décor</strong> (moins de 45 px compte). Il devient ma cible alliée : cercle doré au sol.</li>
+<li><strong>Sa ligne s'affiche sous le groupe, comme s'il en faisait partie</strong> : rôle, nom, barre de vie, effets. Sans groupe, elle prend la place de la liste.</li>
+<li><strong>Son rond Buffer est collé à sa barre de vie</strong>, avec le nombre de buffs qui lui manquent. Il ne buffe que lui, avec les règles de la partie 8.</li>
+<li>Soigner et Protéger partent aussi sur lui. L'ennemi ciblé reste ciblé.</li>
+<li>La ligne de la cible, en bas, montre la dernière cible touchée : bord et barre verts pour un allié, rouges pour un ennemi. Ton jeu le fait déjà, garde-le.</li>
+<li>Une seule ligne de ce type à la fois. Elle reste tant qu'il est ma cible, même s'il court. Toucher un autre allié la remplace. Toucher la ligne la ferme. <strong><mark>Proposition</mark></strong></li>
+<li>Trop loin ou caché : la ligne pâlit et le sort est refusé avec « Trop loin », comme pour un allié du groupe.</li>
+<li>S'il est mort, ses boutons de résurrection apparaissent à côté de son nom.</li>
+<li>Un sort qui vise « le groupe » ne touche que le groupe. Les cibles permises, la portée et les coûts restent ceux du moteur.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Mesure</th>
+<th>667 × 375</th>
+<th>932 × 430</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sa ligne : largeur, hauteur</td>
+<td>118, 23</td>
+<td>130, 25</td>
+</tr>
+<tr>
+<td>Son rond Buffer : diamètre, zone touchable</td>
+<td>34, 44</td>
+<td>37, 48</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>À faire même sans les groupes</strong> : cette ligne n'a besoin que d'une cible alliée. C'est elle qui permet de buffer un ami dès maintenant.</p>
+<h3>Me buffer moi-même</h3>
+<p><strong>Le bouton Buffer marche aussi sur moi.</strong> Je me touche. S'il me manque des buffs, ma ligne s'affiche avec son rond Buffer, comme pour un allié. J'appuie et je les reçois, même sans groupe.</p>
+<p><a class="cap" href="captures/S-buffer-soi.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-S-buffer-soi.webp" width="900" height="2477"><img src="captures/S-buffer-soi.webp" alt="Me buffer moi-même" width="1900" height="1404" loading="lazy"></picture></a></p>
+<ul>
+<li><strong>Ce que je reçois</strong> : mes buffs personnels (cible « soi »), mes buffs de groupe, et mes buffs d'allié utiles à ma classe.</li>
+<li>Mêmes règles que dans la partie 8 : d'un coup hors zone de combat entre joueurs, un par un en zone, magie payée, un buff déjà là aussi fort n'est pas reposé.</li>
+<li><strong>En groupe</strong>, le rond du groupe me compte aussi : un appui buffe tout le monde, moi compris.</li>
+<li>13 classes n'ont aucun buff long : chez elles, pas de rond Buffer sur soi.</li>
+<li><strong>Pour me toucher</strong> : mon perso, ou mes barres en bas. L'ennemi ciblé reste ciblé. <strong><mark>Proposition</mark></strong></li>
+<li>Dans <code>buffs.js</code> : <code>buffsAPoser(table, mesBuffs, { classe: maClasse, moi: true, effets: mesEffets })</code>.</li>
+</ul>
 <h3>Les morts</h3>
 <p><a class="cap" href="captures/K-ressusciter.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-K-ressusciter.webp" width="900" height="1889"><img src="captures/K-ressusciter.webp" alt="Ressusciter depuis la liste du groupe" width="1900" height="544" loading="lazy"></picture></a></p>
 <ul>
@@ -491,6 +790,7 @@ doigt levé :
 </ul>
 <h2 id="partie-10">10. Les opportunités</h2>
 <p>Beaucoup de coups d'arme ont une condition. On ne les met pas dans les boutons, on les fait <strong>apparaître au bon moment, à la place du bouton Frapper</strong>.</p>
+<p><strong>Une opportunité n'apparaît à l'écran que quand elle est jouable, donc quand ses conditions sont remplies. C'est pour cela qu'on ne peut la mettre ni en favori ni en raccourci.</strong> Elle n'est donc jamais dans l'éventail en dehors de sa fenêtre, et le menu Raccourcis ne la propose pas. Le joueur la retrouve avec sa condition dans le menu Compétences, pour la lire. <strong><mark>Proposition</mark></strong></p>
 <p><a class="cap" href="captures/F-opportunite.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-F-opportunite.webp" width="900" height="2557"><img src="captures/F-opportunite.webp" alt="Une parade ouvre un coup spécial" width="1900" height="1404" loading="lazy"></picture></a></p>
 <div class="scroll"><table>
 <thead>
@@ -523,7 +823,7 @@ doigt levé :
 <li>La condition et la durée de la fenêtre sont celles du moteur. On ne les élargit pas pour aider.</li>
 <li>Un anneau autour du bouton se vide pendant la fenêtre. Quand elle se ferme, Frapper revient.</li>
 <li>Le personnage ne se déplace pas tout seul pour se placer. <strong><mark>Proposition</mark></strong></li>
-<li>Si plusieurs coups sont possibles en même temps : montrer celui que le joueur a mis en premier dans Raccourcis, sinon le rang le plus haut. L'appui long montre les autres, et Frapper reste dans l'éventail. <strong><mark>Proposition</mark></strong></li>
+<li>Si plusieurs coups sont possibles en même temps : montrer celui du niveau le plus haut. L'appui long montre les autres coups possibles à cet instant, et Frapper reste dans l'éventail. <strong><mark>Proposition</mark></strong></li>
 <li>Le serveur vérifie la condition. L'interface montre, le serveur décide.</li>
 </ul>
 <h3>Geste éclair</h3>
@@ -601,9 +901,29 @@ doigt levé :
 <td>Les 15 sorts de Soigner du Doc sont tous atteignables sur 667 × 375. Le favori ne change jamais seul.</td>
 </tr>
 <tr>
-<td>3. Cibler</td>
-<td>Appui court = suivante, appui long = verrouiller.</td>
-<td>Trois appuis passent par trois ennemis différents. Verrouillée, la cible ne bouge plus.</td>
+<td>3. Le barillet</td>
+<td>Appui court = l'ennemi touché, glisser = celui d'à côté, appui long = verrouiller.</td>
+<td>En gardant le joystick poussé : je touche la croix bleue et le soigneur est ciblé, trois appuis au même endroit passent par trois ennemis différents, un glissé passe à celui d'à côté, et le perso n'arrête jamais de courir. Verrouillée, la cible ne bouge plus.</td>
+</tr>
+<tr>
+<td>3 a. Signes et flèche</td>
+<td>Un signe au-dessus de chaque joueur, le même dans le barillet, la flèche sur ma cible.</td>
+<td>Un ennemi soigneur arrive au loin : je vois sa croix bleue avant de le cibler. La flèche est sur ma cible et sur personne d'autre.</td>
+</tr>
+<tr>
+<td>3 bis. Allié hors groupe</td>
+<td>Toucher un joueur de ma maison, sa ligne, son rond Buffer. Ne dépend pas des groupes.</td>
+<td>Deux joueurs sans groupe : je touche l'autre, puis son rond Buffer. Il reçoit les buffs de ma classe qui lui manquent, et rien d'autre. Ses effets changent sur nos deux écrans. Un soin part aussi sur lui.</td>
+</tr>
+<tr>
+<td>3 ter. Course auto</td>
+<td>Toutes les directions du joystick.</td>
+<td>Je l'enclenche dans les 8 directions. Je lâche, le perso garde la bonne direction. Je retouche le joystick, il s'arrête.</td>
+</tr>
+<tr>
+<td>3 quater. Me buffer moi-même</td>
+<td>Me toucher, ma ligne, mon rond Buffer. Ne dépend pas des groupes.</td>
+<td>Seul et sans aucun buff : Le Sourcier s'en pose 3, un Chirurgien 13, un Bûcheron 1. Un Cuirassier n'a pas de rond.</td>
 </tr>
 <tr>
 <td>4. Mode attaque</td>
@@ -618,7 +938,12 @@ doigt levé :
 <tr>
 <td>6. Opportunités</td>
 <td>Remplacement de Frapper pendant la fenêtre.</td>
-<td>Après une parade, le bon coup apparaît et disparaît à la fin de la fenêtre du moteur.</td>
+<td>Après une parade, le bon coup apparaît et disparaît à la fin de la fenêtre du moteur. Aucune opportunité ne peut être posée sur un bouton ni choisie comme favori.</td>
+</tr>
+<tr>
+<td>6 bis. Chat</td>
+<td>La bulle, l'aperçu, le grand ouvert, au-dessus du combat.</td>
+<td>Je lis un message et je réponds « J'arrive » sans arrêter de me battre.</td>
 </tr>
 <tr>
 <td>7. Groupes</td>
@@ -627,8 +952,8 @@ doigt levé :
 </tr>
 <tr>
 <td>8. Concentration et Buffer</td>
-<td>Moteur, puis le rond, puis les deux modes.</td>
-<td>En zone JcJ, un appui prend exactement la somme des temps d'incantation. Bouger arrête la file.</td>
+<td>Moteur, puis le rond, le tri par classe, puis les deux modes.</td>
+<td>Un Chirurgien touche un Artilleur : 6 buffs, dont l'acuité, sans force ni constitution. Il touche un Cuirassier : 8 buffs, sans acuité. En zone JcJ, un appui prend exactement la somme des temps d'incantation. Bouger arrête la file.</td>
 </tr>
 <tr>
 <td>9. Résurrections</td>
@@ -741,11 +1066,11 @@ doigt levé :
 </tr>
 <tr>
 <td><code>guide-combat/images/exemples-sorts/</code></td>
-<td>pictogrammes d'exemple des captures, à remplacer par les tiens</td>
+<td>anciennes images provisoires, remplacées par le paquet « Les icônes des sorts »</td>
 </tr>
 <tr>
 <td><code>guide-combat/code/</code></td>
-<td>placement (JS), états (CSS), et le code qui fabrique les captures</td>
+<td>placement (JS), états (CSS), signes de type de classe, tri des buffs, et le code qui fabrique les captures</td>
 </tr>
 <tr>
 <td><code>ecran-combat-6-boutons.webp</code></td>
@@ -774,7 +1099,7 @@ Sur la technique, Aylic décide. Sur le jeu et l'interface, Emmanuel décide.</p
 <p>Les réponses 2, 4 à 9, 11, 13 à 15, 17 et 19 contiennent des <strong><mark>Proposition</mark></strong>.</p>
 <ol>
 <li><strong>Oui, les boutons ronds remplacent toutes les cartes en combat.</strong></li>
-<li>Cibler, Sprint et Saut quittent la droite. Ils passent à gauche, autour du joystick, dans le même style rond et doré. La droite ne garde que les six familles.</li>
+<li><strong>Réponse changée le 24 décembre.</strong> Le bouton Cibler disparaît : <strong>le barillet</strong>, collé au bouton principal, le remplace (partie 6). <strong>Sprint et Saut vont en haut à droite</strong>, l'un sous l'autre, dans le même style rond et doré. Le bas droit ne garde que les six familles et le barillet.</li>
 <li>Oui, la page Raccourcis doit ressembler à la maquette : nom dans le bouton, bord doré, disposition de l'image. Le fonctionnement que tu as déjà ne change pas.</li>
 <li>Non, pas la pyramide du menu. En combat, le bouton principal est <strong>au coin bas droit, sous le pouce</strong>, et les autres l'entourent en arc.</li>
 <li>Principal 84 px, autres 56 px, au moins 16 px de vide. Tout est multiplié par 1,1 à partir de 400 px de haut. Tableau complet en partie 5.</li>
@@ -791,7 +1116,7 @@ Sur la technique, Aylic décide. Sur le jeu et l'interface, Emmanuel décide.</p
 <li>Glisser puis relâcher, sans deuxième toucher. On annule en relâchant sur la croix ou dans le vide.</li>
 <li>L'étoile oui, le « + » non.</li>
 <li>La flèche est une explication pour toi. Rien à afficher dans le jeu.</li>
-<li><strong>Garde tes 771 pictogrammes.</strong> Pose-les dans une pastille ronde couleur papier, avec un bord de la couleur de la famille. Rien à redessiner.</li>
+<li><strong>Remplace tes 771 pictogrammes par les 48 dessins du paquet « Les icônes des sorts ».</strong> Tout est prêt à poser, mode d’emploi dans son LISEZ-MOI.</li>
 <li>Du remplissage. Si deux sorts partagent une image, la fiche et le nom les distinguent.</li>
 <li>Le même bord doré pour les trois maisons. La couleur de la maison reste dans les menus.</li>
 </ol>
