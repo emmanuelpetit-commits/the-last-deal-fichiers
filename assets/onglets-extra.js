@@ -146,9 +146,15 @@ function ficheMusique(){
 
 function ficheWestern(){
   const nomsPris = pris["nomsia:v1"];
-  $("#fiche").innerHTML = `<div class="tete"><h1>Dessins pour la 3D des persos</h1>
-    <div class="tags"><span class="tag" style="background:#2e7d32;color:#fff">🎨 Une fiche par classe, race et genre</span><span class="tag">Dessin d'inspiration + dessin en T</span><span class="tag">Taille de la race</span></div>
-    <p style="background:#fff8e1;border-left:4px solid #f5b301;padding:8px 10px;border-radius:6px;margin:8px 0"><b>Mis à jour le 21 déc. : les persos 3D sont retirés de la page.</b> Ici, pour chaque perso, le dessin d'inspiration et le dessin en T qui servent de modèle pour la 3D. Une fiche apparaît dès que son dessin est validé par Emmanuel ; les autres disent « dessin à venir ».</p>
+  const pdfPris = pris["persos3d-pdf:v1"];
+  $("#fiche").innerHTML = `<div class="tete"><div style="border:4px solid #c62828;background:#fdecea;color:#7f0000;border-radius:12px;padding:14px 16px;margin:0 0 14px">
+      <p style="margin:0 0 8px;font-size:18px"><b>🚨 À LIRE AVANT TOUT : les persos en 3D sont là (24 déc.)</b></p>
+      <p style="margin:0 0 10px;font-size:15px"><b>Télécharge ce PDF et fais-le lire à ton IA avant d'importer quoi que ce soit.</b> Il explique tout : tailles des races, noms des fichiers, squelette et poids, triangles, nuancier, Alchimiste en deux versions, limites connues, classes et races, où télécharger, comment faire un retour.</p>
+      <a class="btn pri" style="background:#c62828;border-color:#c62828;font-size:17px;padding:12px 18px" href="assets/western/persos-3d/PERSOS-3D-A-LIRE-PAR-TON-IA.pdf" download data-pris="persos3d-pdf:v1">⬇ Le PDF à faire lire à ton IA</a>
+      ${pdfPris?`<span class="etat">✓ Téléchargé le ${dateCourte(pdfPris)}</span>`:""}
+    </div><h1>Dessins et persos 3D</h1>
+    <div class="tags"><span class="tag" style="background:#2e7d32;color:#fff">🎨 Une fiche par classe, race et genre</span><span class="tag">Dessin d'inspiration + dessin en T + 3D</span><span class="tag">Taille de la race</span></div>
+    <p style="background:#fff8e1;border-left:4px solid #f5b301;padding:8px 10px;border-radius:6px;margin:8px 0"><b>Mis à jour le 24 déc. : les 184 persos en 3D validés par Emmanuel.</b> Pour chaque perso : le dessin d'inspiration, le dessin en T, et en dessous la 3D livrée (face, dos, profil). Les fichiers .glb sont sur le Drive privé du jeu (gros boutons plus bas).</p>
     <div id="alerteNoms" style="border:3px solid #c62828;background:#fdecea;color:#7f0000;border-radius:var(--r);padding:12px 14px;margin:10px 0">
       <p style="margin:0 0 6px"><b>⚠️ Les noms des maisons, des races et des classes ont changé.</b> Donne d'abord ce LISEZ-MOI à ton IA : ancien nom → nouveau nom, quelle race joue quelle classe. Tes <code>id_code</code> et tes chiffres ne changent pas.</p>
       <a class="btn sm pri" style="background:#c62828;border-color:#c62828" href="assets/western/LISEZ-MOI-IA_nouveaux-noms.md" download data-pris="nomsia:v1">⬇ LISEZ-MOI des nouveaux noms pour ton IA</a>
@@ -161,17 +167,19 @@ function ficheWestern(){
 }
 
 const D3_RELAIS = "https://script.google.com/macros/s/AKfycbyFQ5YPNwOLwYAyQ-OKNrj-G7sPbjjCpOGppbQcjLdenbzUICe6vuV2oW3lbaLjduyd/exec";
+const D3G = [["Tout télécharger (184 persos)", "1wLAwkoW5gKqBXaXarHVtGUPdIRwWKsb_", "4,3 Mo", "gros"], ["Seulement La Compagnie (74)", "1P9xx12kDxGbYAwPAULxtrv__uEr8d2XX", "1,8 Mo", "gros"], ["Seulement The River (54)", "1OUf4iz3q3vFAuMZoomcoCBJPbKsYHUNi", "1,3 Mo", "gros"], ["Seulement Les Bannis (56)", "1Qfo5EG0iBhNBMKdGTL8cqvtKS9NM8ZTz", "1,7 Mo", "gros"]];
 function blocDessins3D(){
   const DD = window.DESSINS_3D || {fiches: []}, F = DD.fiches, Z = DD.zips || {maison: {}, classe: {}};
   const zbtn = (z, t, cls) => z ? `<a class="d3-dl${cls ? " " + cls : ""}" href="${z.url}" download>⬇️ ${esc(t)} <small>(${z.n} fichiers, ${String(z.mo).replace(".", ",")} Mo)</small></a>` : "";
   const img = (src, t, alt, dl) => src ? `<div class="d3-img"><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(alt)}" loading="lazy"></a><span>${esc(t)}</span>${dl ? `<a class="d3-dl1" href="${dl}" download>⬇️ Télécharger</a>` : ""}</div>`
     : `<div class="d3-img d3-vide"><span class="d3-avenir">Dessin à venir</span><span>${esc(t)}</span></div>`;
   const pret = x => !!(x.enT || x.insp || (x.var || []).some(v => v.enT || v.insp));
-  const ret = (id, titre) => `<div class="d3-ret"><button class="d3-rb" data-d3r="${esc(id)}" data-t="${esc(titre)}">💬 Faire un retour</button><div class="d3-rf" hidden><textarea rows="3" maxlength="1500" placeholder="Ton retour sur ${esc(titre)} (ce qui va, ce qui manque, ce qui gêne pour la 3D)"></textarea><button class="d3-env">Envoyer</button><span class="d3-ok-msg" aria-live="polite"></span></div></div>`;
+  const ret = (id, titre, ong, lib) => `<div class="d3-ret"><button class="d3-rb" data-d3r="${esc(id)}" data-t="${esc(titre)}" data-o="${ong || "retours-dessins"}">${lib || "💬 Faire un retour"}</button><div class="d3-rf" hidden><textarea rows="3" maxlength="1500" placeholder="Ton retour sur ${esc(titre)} (ce qui va, ce qui bugue, ce qui gêne)"></textarea><button class="d3-env">Envoyer</button><span class="d3-ok-msg" aria-live="polite"></span></div></div>`;
+  const td = (o, t) => o.td ? `<div class="d3-td"><a href="${o.td}" target="_blank" rel="noopener"><img src="${o.td}" alt="${esc(t)} : 3D" loading="lazy"></a><span>La 3D · <code>${esc(o.glb)}</code></span>${ret("3d:" + o.glb, t + " (3D, " + o.glb + ")", "retours-persos-3d", "💬 Retour sur la 3D")}</div>` : "";
   const fiche = x => { const t = `${x.cl} · ${x.ra} · ${x.ge}`, ok = pret(x), dl = x.dl || {};
-    const corps = x.var ? x.var.map(v => `<div class="d3-var"><b>${esc(v.nom)}</b><div class="d3-imgs">${img(v.insp, "Inspiration", t + ", " + v.nom + " : inspiration", dl["insp-" + v.id])}${img(v.enT, "Dessin en T", t + ", " + v.nom + " : dessin en T", dl["enT-" + v.id])}</div></div>`).join("")
-      : `<div class="d3-imgs">${img(x.insp, "Inspiration", t + " : inspiration", dl.insp)}${img(x.enT, "Dessin en T", t + " : dessin en T", dl.enT)}</div>`;
-    return `<article class="d3${ok ? " d3-ok" : ""}"><div class="d3-titre"><b>${esc(x.ra)} · ${esc(x.ge)}</b><span>Taille en jeu ${esc(x.taille)}${x.le ? " · validé le " + esc(x.le) : ""}</span></div>${corps}${ok ? ret("fiche:" + x.k, t) : ""}</article>`; };
+    const corps = x.var ? x.var.map(v => `<div class="d3-var"><b>${esc(v.nom)}</b><div class="d3-imgs">${img(v.insp, "Inspiration", t + ", " + v.nom + " : inspiration", dl["insp-" + v.id])}${img(v.enT, "Dessin en T", t + ", " + v.nom + " : dessin en T", dl["enT-" + v.id])}</div>${td(v, t + ", " + v.nom)}</div>`).join("")
+      : `<div class="d3-imgs">${img(x.insp, "Inspiration", t + " : inspiration", dl.insp)}${img(x.enT, "Dessin en T", t + " : dessin en T", dl.enT)}</div>${td(x, t)}`;
+    return `<article class="d3${ok ? " d3-ok" : ""}"><div class="d3-titre"><b>${esc(x.ra)} · ${esc(x.ge)}</b><span>Taille en jeu ${esc(x.taille)}${x.le ? " · validé le " + esc(x.le) : ""}</span></div>${corps}${ok ? ret("fiche:" + x.k, t, "", "💬 Retour sur les dessins") : ""}</article>`; };
   const prets = F.filter(pret).length, maisons = ["La Compagnie", "The River", "Les Bannis"];
   const groupe = (m, c) => { const L = F.filter(x => x.mai === m && x.cl === c), n = L.filter(pret).length, nt = L[0] && L[0].note ? `<p class="d3-note">⚠️ ${esc(L[0].note)}</p>` : "";
     return `<details class="d3-groupe"${n ? " open" : ""}><summary><b>${esc(c)}</b> <span>${L.length} fiches · ${n ? n + " dessin" + (n > 1 ? "s" : "") + " prêt" + (n > 1 ? "s" : "") : "dessins à venir"}</span></summary>${n ? `<div class="d3-barre">${zbtn(Z.classe[c], "Toute la classe " + c)}${ret("classe:" + c, "la classe " + c)}</div>` : ""}${nt}<div class="d3-grille">${L.map(fiche).join("")}</div></details>`; };
@@ -199,18 +207,17 @@ function blocDessins3D(){
   #dessins3d .d3-ok-msg{display:block;font-size:13px;margin-top:4px;color:#2f855a;font-weight:600}
   #dessins3d .d3-aide{background:#f0f7ff;border:1px solid #bcd;border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}
   #dessins3d .d3-aide code{background:#fff;padding:1px 4px;border-radius:4px}
-  </style><section class="bloc" id="dessins3d"><div style="border:3px solid #2f855a;border-radius:12px;padding:10px 12px;margin:0 0 14px;background:#f3fbf6">
-  <h3 style="margin:0 0 6px">🧪 Test 3D : Gardien du Gué · Humains · homme (23 déc.)</h3>
-  <p style="margin:4px 0;font-size:14px">Un seul perso à essayer dans ton jeu, avant d'en faire d'autres. Modelé de zéro par script d'après le dessin en T, sans générateur ni corps du kit. 2 950 triangles, 4 813 sommets, 18 couleurs, les 42 os du kit avec nos poids, aucune animation. Jupe arrêtée à mi-cuisse.</p>
-  <p style="margin:4px 0;font-size:14px">Les 16 animations ci-dessous ont été essayées chez nous dans three.js, <b>pas dans ton jeu</b>. Le fichier .glb et son LISEZ-MOI (défauts connus) sont dans le lien Drive envoyé sur Discord.</p>
-  <div class="d3-imgs" style="grid-template-columns:1fr;gap:8px">
-   <a href="assets/western/test-3d-gardien-23dec/comparaison-dessin-3d.jpg" target="_blank" rel="noopener"><img src="assets/western/test-3d-gardien-23dec/comparaison-dessin-3d.jpg" alt="Le dessin validé et le fichier 3D, face, profil, dos" loading="lazy" style="width:100%;height:auto;border-radius:8px"></a>
-   <a href="assets/western/test-3d-gardien-23dec/16-animations-3-angles.jpg" target="_blank" rel="noopener"><img src="assets/western/test-3d-gardien-23dec/16-animations-3-angles.jpg" alt="16 animations sous 3 angles" loading="lazy" style="width:100%;height:auto;border-radius:8px"></a>
-   <video src="assets/western/test-3d-gardien-23dec/gardien-en-mouvement.mp4" controls playsinline preload="metadata" style="width:100%;border-radius:8px;background:#000"></video>
-  </div>
-  <p style="margin:6px 0 0;font-size:14px"><b>Ce qu'on aimerait savoir</b> : 1. s'importe-t-il et s'anime-t-il bien avec nos poids ? 2. qu'est-ce qui gêne en jeu ?</p>
-  ${ret("test3d:gardien-du-gue-humains-homme", "le test 3D du Gardien du Gué")}
-</div><h2>🎨 Dessins pour la 3D · ${prets} / ${F.length} prêts</h2>
+  #dessins3d .d3-glb{border:3px solid #2b6cb0;border-radius:12px;padding:10px 12px;margin:0 0 14px;background:#f0f7ff}
+  #dessins3d .d3-td{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--mute);text-align:center;border-top:1px solid var(--line);padding-top:6px}
+  #dessins3d .d3-td img{width:100%;height:auto;max-height:160px;object-fit:contain;background:#dfe3e8;border-radius:8px;display:block}
+  #dessins3d .d3-td code{font-size:10px}
+  </style><section class="bloc" id="dessins3d"><div class="d3-glb">
+  <h3 style="margin:0 0 6px">🧊 Les persos en 3D · 184 fichiers .glb (24 déc.)</h3>
+  <p style="margin:4px 0;font-size:14px">178 persos (une fiche par classe, race et genre) + 6 Alchimistes avec masque à gaz. Tous validés à l'œil par Emmanuel, <b>aucun essayé dans ton jeu</b> : commence par un perso par maison. Crâne à 1,75 m, 42 os du kit avec nos poids, moins de 3 000 triangles, aucune animation. Tout le détail est dans le PDF en haut de la page.</p>
+  <div class="d3-barre">${D3G.map(([t, id, mo, cls]) => `<a class="d3-dl${cls ? " " + cls : ""}" href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener">⬇️ ${esc(t)} <small>(${mo})</small></a>`).join("")}</div>
+  <p style="margin:4px 0;font-size:13px">Archives <code>.tar.xz</code> sur le Drive privé du jeu (double-clic sur Mac et Windows 11). En secours, des .zip classiques dans le <a href="https://drive.google.com/drive/folders/16OSerrlMEuzQgZHHCzWrarRcuholNSSU" target="_blank" rel="noopener">dossier Drive des persos 3D</a>. Un bug sur un perso : bouton « 💬 Retour sur la 3D » sous sa 3D, avec le nom du fichier ; il est recopié sur Discord dans #bugs.</p>
+  ${ret("3d:tout", "les persos 3D (tous)", "retours-persos-3d", "💬 Retour général sur la 3D")}
+</div><h2>🎨 Dessins et 3D · ${prets} / ${F.length} fiches</h2>
   <p>Une fiche par classe, race et genre (${F.length} en tout, d'après le tableau des races ouvertes à chaque classe). Les fichiers 3D sont toujours faits avec le crâne à 1,75 m : c'est le jeu qui applique la taille de la race, indiquée sur chaque fiche.</p>
   <div class="d3-barre">${zbtn(Z.tout, "Tout télécharger d'un coup", "gros")}${DD.lisezmoi ? `<a class="d3-dl" href="${DD.lisezmoi}" download>📄 LISEZ-MOI pour ton IA</a>` : ""}</div>
   <div class="d3-aide"><b>Télécharger</b> : tout d'un coup (bouton bleu), une maison (à côté de son nom), une classe (en haut de chaque classe) ou un fichier (sous chaque dessin). Les fichiers sont en JPG pleine taille, rangés maison / classe. Chaque zip contient le LISEZ-MOI avec les tailles et les règles.<br><br>
@@ -225,7 +232,7 @@ function brancherDessins3D(){
     const box = env.closest(".d3-ret"), rb = box.querySelector(".d3-rb"), ta = box.querySelector("textarea"), msg = box.querySelector(".d3-ok-msg"), txt = ta.value.trim();
     if (!txt) { ta.focus(); msg.style.color = "#c53030"; msg.textContent = "Écris ton retour avant d'envoyer."; return; }
     const quand = new Date().toISOString();
-    const corps = JSON.stringify({onglet: "retours-dessins", cle: ["Id", "Quand"], ligne: {Id: rb.dataset.d3r, Sur: rb.dataset.t, Retour: txt.slice(0, 1500), Qui: "Aylic (page)", Quand: quand}});
+    const corps = JSON.stringify({onglet: rb.dataset.o || "retours-dessins", cle: ["Id", "Quand"], ligne: {Id: rb.dataset.d3r, Sur: rb.dataset.t, Retour: txt.slice(0, 1500), Qui: "Aylic (page)", Quand: quand}});
     env.disabled = true; msg.style.color = "#555"; msg.textContent = "Envoi…";
     fetch(D3_RELAIS, {method: "POST", body: corps, keepalive: true, mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"}})
       .then(() => { msg.style.color = "#2f855a"; msg.textContent = "✓ Envoyé, merci. Emmanuel le reçoit, réponse sur Discord ou ici."; ta.value = ""; })
