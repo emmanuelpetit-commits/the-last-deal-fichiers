@@ -146,15 +146,15 @@ function ficheMusique(){
 
 function ficheWestern(){
   const nomsPris = pris["nomsia:v1"];
-  const pdfPris = pris["persos3d-pdf:v1"];
+  const pdfPris = pris["persos3d-pdf:v2"];
   $("#fiche").innerHTML = `<div class="tete"><div style="border:4px solid #c62828;background:#fdecea;color:#7f0000;border-radius:12px;padding:14px 16px;margin:0 0 14px">
-      <p style="margin:0 0 8px;font-size:18px"><b>🚨 À LIRE AVANT TOUT : les persos en 3D sont là (24 déc.)</b></p>
-      <p style="margin:0 0 10px;font-size:15px"><b>Télécharge ce PDF et fais-le lire à ton IA avant d'importer quoi que ce soit.</b> Il explique tout : tailles des races, noms des fichiers, squelette et poids, triangles, nuancier, Alchimiste en deux versions, limites connues, classes et races, où télécharger, comment faire un retour.</p>
-      <a class="btn pri" style="background:#c62828;border-color:#c62828;font-size:17px;padding:12px 18px" href="assets/western/persos-3d/PERSOS-3D-A-LIRE-PAR-TON-IA.pdf" download data-pris="persos3d-pdf:v1">⬇ Le PDF à faire lire à ton IA</a>
+      <p style="margin:0 0 8px;font-size:18px"><b>🚨 À LIRE AVANT TOUT : les persos en 3D (mis à jour le 25 déc.)</b></p>
+      <p style="margin:0 0 10px;font-size:15px"><b>Télécharge ce PDF et fais-le lire à ton IA avant d'importer quoi que ce soit.</b> Il explique tout : tailles des races, noms des fichiers, squelette et poids, triangles, nuancier, Alchimiste avec masque à gaz seulement, limites connues, classes et races, où télécharger, comment faire un retour.</p>
+      <a class="btn pri" style="background:#c62828;border-color:#c62828;font-size:17px;padding:12px 18px" href="assets/western/persos-3d/PERSOS-3D-A-LIRE-PAR-TON-IA.pdf" download data-pris="persos3d-pdf:v2">⬇ Le PDF à faire lire à ton IA</a>
       ${pdfPris?`<span class="etat">✓ Téléchargé le ${dateCourte(pdfPris)}</span>`:""}
     </div><h1>Dessins et persos 3D</h1>
     <div class="tags"><span class="tag" style="background:#2e7d32;color:#fff">🎨 Une fiche par classe, race et genre</span><span class="tag">Dessin d'inspiration + dessin en T + 3D</span><span class="tag">Taille de la race</span></div>
-    <p style="background:#fff8e1;border-left:4px solid #f5b301;padding:8px 10px;border-radius:6px;margin:8px 0"><b>Mis à jour le 24 déc. : les 184 persos en 3D validés par Emmanuel.</b> Pour chaque perso : le dessin d'inspiration, le dessin en T, et en dessous la 3D livrée (face, dos, profil). Les fichiers .glb sont sur le Drive privé du jeu (gros boutons plus bas).</p>
+    <p style="background:#fff8e1;border-left:4px solid #f5b301;padding:8px 10px;border-radius:6px;margin:8px 0"><b>Mis à jour le 25 déc. : 178 persos en 3D validés par Emmanuel, un par fiche. L'Alchimiste n'existe plus qu'avec masque à gaz.</b> Pour chaque perso : le dessin d'inspiration, le dessin en T, et en dessous la 3D livrée (face, dos, profil, et aperçu à 360° qu'on fait tourner au doigt quand il est là). Les fichiers .glb sont sur le Drive privé du jeu (gros boutons plus bas).</p>
     <div id="alerteNoms" style="border:3px solid #c62828;background:#fdecea;color:#7f0000;border-radius:var(--r);padding:12px 14px;margin:10px 0">
       <p style="margin:0 0 6px"><b>⚠️ Les noms des maisons, des races et des classes ont changé.</b> Donne d'abord ce LISEZ-MOI à ton IA : ancien nom → nouveau nom, quelle race joue quelle classe. Tes <code>id_code</code> et tes chiffres ne changent pas.</p>
       <a class="btn sm pri" style="background:#c62828;border-color:#c62828" href="assets/western/LISEZ-MOI-IA_nouveaux-noms.md" download data-pris="nomsia:v1">⬇ LISEZ-MOI des nouveaux noms pour ton IA</a>
@@ -167,7 +167,9 @@ function ficheWestern(){
 }
 
 const D3_RELAIS = "https://script.google.com/macros/s/AKfycbyFQ5YPNwOLwYAyQ-OKNrj-G7sPbjjCpOGppbQcjLdenbzUICe6vuV2oW3lbaLjduyd/exec";
-const D3G = [["Tout télécharger (184 persos)", "1wLAwkoW5gKqBXaXarHVtGUPdIRwWKsb_", "4,3 Mo", "gros"], ["Seulement La Compagnie (74)", "1P9xx12kDxGbYAwPAULxtrv__uEr8d2XX", "1,8 Mo", "gros"], ["Seulement The River (54)", "1OUf4iz3q3vFAuMZoomcoCBJPbKsYHUNi", "1,3 Mo", "gros"], ["Seulement Les Bannis (56)", "1Qfo5EG0iBhNBMKdGTL8cqvtKS9NM8ZTz", "1,7 Mo", "gros"]];
+const D3G = [["Tout télécharger", "1wLAwkoW5gKqBXaXarHVtGUPdIRwWKsb_", "4,3 Mo", "gros"], ["Seulement La Compagnie", "1P9xx12kDxGbYAwPAULxtrv__uEr8d2XX", "1,8 Mo", "gros"], ["Seulement The River", "1OUf4iz3q3vFAuMZoomcoCBJPbKsYHUNi", "1,3 Mo", "gros"], ["Seulement Les Bannis", "1Qfo5EG0iBhNBMKdGTL8cqvtKS9NM8ZTz", "1,7 Mo", "gros"]];
+// Archives 3D par classe sur le Drive privé : {"classe": [id Drive, nombre de .glb, "taille"]}. Rempli quand le fil 3D les fournit.
+const D3C = {};
 function blocDessins3D(){
   const DD = window.DESSINS_3D || {fiches: []}, F = DD.fiches, Z = DD.zips || {maison: {}, classe: {}};
   const zbtn = (z, t, cls) => z ? `<a class="d3-dl${cls ? " " + cls : ""}" href="${z.url}" download>⬇️ ${esc(t)} <small>(${z.n} fichiers, ${String(z.mo).replace(".", ",")} Mo)</small></a>` : "";
@@ -175,14 +177,15 @@ function blocDessins3D(){
     : `<div class="d3-img d3-vide"><span class="d3-avenir">Dessin à venir</span><span>${esc(t)}</span></div>`;
   const pret = x => !!(x.enT || x.insp || (x.var || []).some(v => v.enT || v.insp));
   const ret = (id, titre, ong, lib) => `<div class="d3-ret"><button class="d3-rb" data-d3r="${esc(id)}" data-t="${esc(titre)}" data-o="${ong || "retours-dessins"}">${lib || "💬 Faire un retour"}</button><div class="d3-rf" hidden><textarea rows="3" maxlength="1500" placeholder="Ton retour sur ${esc(titre)} (ce qui va, ce qui bugue, ce qui gêne)"></textarea><button class="d3-env">Envoyer</button><span class="d3-ok-msg" aria-live="polite"></span></div></div>`;
-  const td = (o, t) => o.td ? `<div class="d3-td"><a href="${o.td}" target="_blank" rel="noopener"><img src="${o.td}" alt="${esc(t)} : 3D" loading="lazy"></a><span>La 3D · <code>${esc(o.glb)}</code></span>${ret("3d:" + o.glb, t + " (3D, " + o.glb + ")", "retours-persos-3d", "💬 Retour sur la 3D")}</div>` : "";
+  const tour = (o, t) => o.tour ? `<div class="d3-tour" data-n="${o.tour.n}" role="img" aria-label="${esc(t)} : aperçu 3D à 360°, glisse pour tourner" style="background-image:url('${o.tour.src}');background-size:${o.tour.n * 100}% 100%"><span>↔ glisse pour tourner</span></div>` : "";
+  const td = (o, t) => o.td ? `<div class="d3-td">${tour(o, t)}<a href="${o.td}" target="_blank" rel="noopener"><img src="${o.td}" alt="${esc(t)} : 3D" loading="lazy"></a><span>La 3D · <code>${esc(o.glb)}</code></span>${ret("3d:" + o.glb, t + " (3D, " + o.glb + ")", "retours-persos-3d", "💬 Retour sur la 3D")}</div>` : "";
   const fiche = x => { const t = `${x.cl} · ${x.ra} · ${x.ge}`, ok = pret(x), dl = x.dl || {};
     const corps = x.var ? x.var.map(v => `<div class="d3-var"><b>${esc(v.nom)}</b><div class="d3-imgs">${img(v.insp, "Inspiration", t + ", " + v.nom + " : inspiration", dl["insp-" + v.id])}${img(v.enT, "Dessin en T", t + ", " + v.nom + " : dessin en T", dl["enT-" + v.id])}</div>${td(v, t + ", " + v.nom)}</div>`).join("")
       : `<div class="d3-imgs">${img(x.insp, "Inspiration", t + " : inspiration", dl.insp)}${img(x.enT, "Dessin en T", t + " : dessin en T", dl.enT)}</div>${td(x, t)}`;
     return `<article class="d3${ok ? " d3-ok" : ""}"><div class="d3-titre"><b>${esc(x.ra)} · ${esc(x.ge)}</b><span>Taille en jeu ${esc(x.taille)}${x.le ? " · validé le " + esc(x.le) : ""}</span></div>${corps}${ok ? ret("fiche:" + x.k, t, "", "💬 Retour sur les dessins") : ""}</article>`; };
   const prets = F.filter(pret).length, maisons = ["La Compagnie", "The River", "Les Bannis"];
   const groupe = (m, c) => { const L = F.filter(x => x.mai === m && x.cl === c), n = L.filter(pret).length, nt = L[0] && L[0].note ? `<p class="d3-note">⚠️ ${esc(L[0].note)}</p>` : "";
-    return `<details class="d3-groupe"${n ? " open" : ""}><summary><b>${esc(c)}</b> <span>${L.length} fiches · ${n ? n + " dessin" + (n > 1 ? "s" : "") + " prêt" + (n > 1 ? "s" : "") : "dessins à venir"}</span></summary>${n ? `<div class="d3-barre">${zbtn(Z.classe[c], "Toute la classe " + c)}${ret("classe:" + c, "la classe " + c)}</div>` : ""}${nt}<div class="d3-grille">${L.map(fiche).join("")}</div></details>`; };
+    return `<details class="d3-groupe"${n ? " open" : ""}><summary><b>${esc(c)}</b> <span>${L.length} fiches · ${n ? n + " dessin" + (n > 1 ? "s" : "") + " prêt" + (n > 1 ? "s" : "") : "dessins à venir"}</span></summary>${n ? `<div class="d3-barre">${D3C[c] ? `<a class="d3-dl gros" href="https://drive.google.com/file/d/${D3C[c][0]}/view" target="_blank" rel="noopener">⬇️ La 3D de la classe ${esc(c)} <small>(${D3C[c][1]} .glb, ${D3C[c][2]})</small></a>` : ""}${zbtn(Z.classe[c], "Les dessins de la classe " + c)}${ret("classe:" + c, "la classe " + c)}</div>` : ""}${nt}<div class="d3-grille">${L.map(fiche).join("")}</div></details>`; };
   setTimeout(brancherDessins3D, 0);
   return `<style>
   #dessins3d .d3-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:10px 0}
@@ -211,9 +214,12 @@ function blocDessins3D(){
   #dessins3d .d3-td{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--mute);text-align:center;border-top:1px solid var(--line);padding-top:6px}
   #dessins3d .d3-td img{width:100%;height:auto;max-height:160px;object-fit:contain;background:#dfe3e8;border-radius:8px;display:block}
   #dessins3d .d3-td code{font-size:10px}
+  #dessins3d .d3-tour{width:100%;aspect-ratio:1;max-height:260px;background-repeat:no-repeat;background-position:0 0;background-color:#dfe3e8;border-radius:8px;touch-action:pan-y;cursor:grab;position:relative;user-select:none}
+  #dessins3d .d3-tour span{position:absolute;bottom:4px;left:0;right:0;font-size:11px;color:#456}
   </style><section class="bloc" id="dessins3d"><div class="d3-glb">
-  <h3 style="margin:0 0 6px">🧊 Les persos en 3D · 184 fichiers .glb (24 déc.)</h3>
-  <p style="margin:4px 0;font-size:14px">178 persos (une fiche par classe, race et genre) + 6 Alchimistes avec masque à gaz. Tous validés à l'œil par Emmanuel, <b>aucun essayé dans ton jeu</b> : commence par un perso par maison. Crâne à 1,75 m, 42 os du kit avec nos poids, moins de 3 000 triangles, aucune animation. Tout le détail est dans le PDF en haut de la page.</p>
+  <h3 style="margin:0 0 6px">🧊 Les persos en 3D · 178 fichiers .glb (25 déc.)</h3>
+  <p style="margin:4px 0;font-size:14px">178 persos, un par fiche (classe, race et genre). Tous validés à l'œil par Emmanuel, <b>aucun essayé dans ton jeu</b> : commence par un perso par maison. Crâne à 1,75 m, 42 os du kit avec nos poids, moins de 3 000 triangles, aucune animation. Tout le détail est dans le PDF en haut de la page.</p>
+  <p style="margin:6px 0;font-size:14px;background:#fdecea;border-left:4px solid #c62828;padding:6px 8px;border-radius:6px"><b>🆕 25 déc. · Alchimiste : seulement avec masque à gaz.</b> La version sans masque est retirée. Ne garde que les fichiers <code>alchimiste-masque-&lt;race&gt;-&lt;genre&gt;.glb</code>. Si tu as déjà importé les <code>alchimiste-&lt;race&gt;-&lt;genre&gt;.glb</code> (sans masque), retire-les de ton jeu.</p>
   <div class="d3-barre">${D3G.map(([t, id, mo, cls]) => `<a class="d3-dl${cls ? " " + cls : ""}" href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener">⬇️ ${esc(t)} <small>(${mo})</small></a>`).join("")}</div>
   <p style="margin:4px 0;font-size:13px">Archives <code>.tar.xz</code> sur le Drive privé du jeu (double-clic sur Mac et Windows 11). En secours, des .zip classiques dans le <a href="https://drive.google.com/drive/folders/16OSerrlMEuzQgZHHCzWrarRcuholNSSU" target="_blank" rel="noopener">dossier Drive des persos 3D</a>. Un bug sur un perso : bouton « 💬 Retour sur la 3D » sous sa 3D, avec le nom du fichier ; il est recopié sur Discord dans #bugs.</p>
   ${ret("3d:tout", "les persos 3D (tous)", "retours-persos-3d", "💬 Retour général sur la 3D")}
@@ -226,6 +232,11 @@ function blocDessins3D(){
 }
 function brancherDessins3D(){
   const S = document.getElementById("dessins3d"); if (!S || S.dataset.br) return; S.dataset.br = "1";
+  S.querySelectorAll(".d3-tour").forEach(el => { const n = +el.dataset.n || 1; let x0 = null, i0 = 0, i = 0;
+    const voir = k => { i = ((k % n) + n) % n; el.style.backgroundPosition = n > 1 ? (i * 100 / (n - 1)) + "% 0" : "0 0"; };
+    el.addEventListener("pointerdown", e => { x0 = e.clientX; i0 = i; el.setPointerCapture(e.pointerId); el.style.cursor = "grabbing"; });
+    el.addEventListener("pointermove", e => { if (x0 === null) return; voir(i0 + Math.round((e.clientX - x0) / Math.max(4, el.clientWidth / n))); });
+    const fin = () => { x0 = null; el.style.cursor = "grab"; }; el.addEventListener("pointerup", fin); el.addEventListener("pointercancel", fin); });
   S.addEventListener("click", e => {
     const b = e.target.closest(".d3-rb"); if (b) { const f = b.nextElementSibling; f.hidden = !f.hidden; if (!f.hidden) f.querySelector("textarea").focus(); return; }
     const env = e.target.closest(".d3-env"); if (!env) return;
