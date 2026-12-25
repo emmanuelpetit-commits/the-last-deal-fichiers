@@ -3,6 +3,8 @@
 Brief pour l'IA qui code le jeu. Version du 25 décembre 2026.
 Il contient tous les « Retours du 24 décembre ». Il remplace le guide du 23 décembre, le brief UX du 22 décembre et tout document plus ancien sur le combat. En cas de contradiction, c'est celui-ci qui compte.
 
+Nouveau dans cette version : une recharge est un camembert sans chiffre, les temps d'incantation s'écrivent en secondes entières, et un bouton ouvre 9 sorts au plus, sur deux rangées (parties 5, 6 et 7).
+
 Tu n'as pas besoin de connaître le projet pour t'en servir. Lis tout une fois, regarde les captures, puis suis l'ordre de travail de la partie 13. Tes 21 questions sur les boutons ont leur réponse en partie 18.
 
 **Les captures** montrent l'interface à coder. Le décor et les personnages en blocs sont un fond d'exemple. Le disque blanc est le doigt du joueur.
@@ -22,7 +24,7 @@ Trois maisons s'affrontent : La Compagnie, The River et Les Bannis. Il y a 33 cl
 
 Chaque classe a ses sorts et ses coups d'arme : 545 sorts et 1 055 coups en tout. Une classe de soigneur peut avoir plus de 30 sorts. Tout le problème est là : **donner accès à tous ces sorts avec deux pouces et un petit écran, sans rien retirer au jeu**.
 
-La réponse tient en une phrase : **six gros boutons rangés par effet, un appui court pour le sort favori, un appui long pour choisir parmi les autres.**
+La réponse tient en une phrase : **six gros boutons rangés par effet, un appui court pour le sort favori, un appui long pour choisir parmi les autres, 9 au plus par bouton.**
 
 ## 2. La règle qui passe avant toutes les autres
 
@@ -196,11 +198,11 @@ Tout doit tenir et se jouer sur **667 × 375 points** (iPhone SE couché), encoc
 | Bouton | Couleur | Icône | Ce qu'il contient |
 |---|---|---|---|
 | **Frapper** | rouge | deux revolvers croisés | dégâts, poisons, coups d'arme sans condition |
-| **Protéger** | bleu | bouclier | armures, résistances, bulles posées en combat |
-| **Soigner** | vert | fiole à croix | soins, guérison d'un poison ou d'une maladie, réveil |
+| **Protéger** | bleu | bouclier | armures, résistances, bulles posées en combat, et ce qui débarrasse un allié d'un mal : poison, maladie, sommeil, aveuglement |
+| **Soigner** | vert | fiole à croix | les soins, sur un allié ou sur le groupe |
 | **Renforcer** | doré | étoile | vitesse, force, régénération lancées en combat |
-| **Entraver** | turquoise | lasso | endormir, étourdir, ralentir, clouer au sol, provoquer |
-| **Affaiblir** | violet | bouclier brisé | baisser la force, l'armure, les résistances, la vitesse d'attaque |
+| **Entraver** | turquoise | lasso | endormir, étourdir, ralentir, clouer au sol, provoquer, dégâts qui ralentissent plusieurs ennemis |
+| **Affaiblir** | violet | bouclier brisé | baisser la force, l'armure, les résistances, la vitesse d'attaque, venin posé sur la lame |
 
 Règles :
 - **Mêmes couleurs, mêmes icônes et même ordre pour toutes les classes.** Le joueur qui change de classe retrouve ses boutons.
@@ -212,7 +214,7 @@ Règles :
 
 ### Tailles et places
 
-**[PROPOSITION]** Mesures vérifiées sur 667 × 375, 736 × 414, 844 × 390 et 932 × 430 : jamais deux boutons qui se touchent, ni un éventail qui sort de l'écran, jusqu'à 19 sorts.
+**[PROPOSITION]** Mesures vérifiées sur 667 × 375, 736 × 414, 844 × 390 et 932 × 430 : jamais deux boutons qui se touchent, ni un éventail qui sort de l'écran, avec 9 sorts, sur deux rangées au plus, à chaque place de bouton.
 
 ![Mesures en px sur un écran de 932 × 430](guide-combat/captures/06-mesures.png)
 
@@ -295,6 +297,9 @@ Textes en Lora 700 : nom d'un sort dans l'éventail 9,5 px, raison d'un refus 13
 Il est dans `roues-des-classes.json` (détail complet) et `ROUES-DES-CLASSES.md` (résumé). Ne range pas les sorts à la main, charge le fichier.
 
 - **Un emplacement par sort.** Une version à une cible et une version de zone sont deux sorts, donc deux emplacements.
+- **9 sorts au plus par bouton.** Les listes du fichier contiennent tous les sorts d'une famille, toutes spécialités mélangées, elles peuvent donc dépasser 9. Les 9 sorts posés au départ sont choisis parmi ceux que le personnage a appris.
+- **Comment choisir les 9. [PROPOSITION]** D'abord un sort de chaque sorte (même effet, une cible ou plusieurs, instantané ou non), le plus fort. Puis les autres, du plus fort au plus faible. Un deuxième coup qui provoque ou qui fait oublier passe en dernier. Le code est prêt : `sortsParDefaut` dans `code/raccourcis.js` du paquet « Les icônes des sorts ».
+- **Trois sortes de sorts changent de bouton. [PROPOSITION]** Contre un poison, une maladie, un sommeil ou un aveuglement : Protéger. Venin de crotale : Affaiblir. Des dégâts qui ralentissent plusieurs ennemis : Entraver. Sans cela, les boutons Soigner et Frapper débordent. C'est déjà fait dans le fichier.
 - **Seuls les rangs d'un même sort se remplacent.** On montre le meilleur rang appris. Les rangs inférieurs restent dans le menu Raccourcis, car ils coûtent souvent moins de magie.
 
 ## 6. Les gestes
@@ -317,7 +322,7 @@ doigt posé :
   ouvrir l'éventail après 130 ms, ou dès que le doigt a bougé de 10 px
 doigt qui bouge :
   sort survolé = le plus proche du doigt, à moins de 48 px (36 px au-delà de 5 sorts)
-  afficher sa fiche : nom, effet, incantation, recharge, portée
+  afficher sa fiche : nom, effet, incantation en secondes entières, recharge, portée
   immobile sur un sort : entre 0,6 s et 1,5 s une jauge se remplit
      à 1,5 s ce sort devient le favori, le téléphone vibre
 doigt levé :
@@ -327,15 +332,16 @@ doigt levé :
 ```
 
 - C'est un arc autour du bouton touché, tourné vers le centre de l'écran. Il se lit en cercles, du plus proche au plus loin.
-- **Pas de limite de nombre, pas de défilement.** Chaque anneau prend ce qui tient, le reste passe à l'anneau suivant. Au pire, 15 sorts font trois anneaux.
-- Mesures à l'échelle 1 : pastille de 48 px, 64 px entre deux centres, premier anneau à 106 px, puis 63 px de plus par anneau.
+- **9 sorts au plus, sur deux rangées, sans défilement.** La première rangée prend ce qui tient, le reste passe à la seconde.
+- **Le temps d'incantation s'écrit en secondes entières**, sur l'icône et dans la fiche : 3,1 s s'écrit 3. Un sort immédiat, ou sous 1 seconde, n'écrit rien sur l'icône. C'est l'affichage seulement, le vrai temps ne change pas.
+- Mesures à l'échelle 1 : pastille de 48 px, 64 px entre deux centres, première rangée à 106 px du bouton, seconde à 169 px.
 - Le premier sort de la liste du joueur est le plus proche du pouce.
 - Jusqu'à 7 sorts, le nom est écrit sous chaque pastille, coupé s'il dépasse 64 px. Au-delà, seul le sort sous le doigt montre son nom, dans sa fiche en haut de l'écran.
 - L'étoile du favori est visible. L'emplacement « + » ne l'est pas : il n'existe que dans le menu Raccourcis.
 
 ![Éventail de 6 sorts, 932 × 430](guide-combat/captures/08-eventail-6-sorts.png)
 
-![Éventail de 15 sorts sur le plus petit écran](guide-combat/captures/10-eventail-15-sorts-667x375.png)
+![Éventail plein, 9 sorts, sur le plus petit écran](guide-combat/captures/10-eventail-9-sorts-667x375.png)
 
 - Un sort en recharge reste visible, assombri, avec le même camembert qui tourne et se vide. Aucun chiffre.
 
@@ -375,16 +381,17 @@ Il existe en trois versions, une par maison.
 
 - **À gauche, « Tous mes sorts »** : tout ce que le personnage a appris, sorts et coups, **sauf les opportunités** (partie 10). Six pastilles de couleur filtrent par famille. La coche veut dire « déjà sur un bouton ».
 - **À droite, les six boutons.** Celui qu'on touche montre au-dessus de lui les sorts qu'il contient. L'étoile marque le favori.
-- **Glisser** un sort de la liste sur un bouton l'ajoute. Le glisser hors du bouton l'enlève de l'écran.
+- **Glisser** un sort de la liste sur un bouton l'ajoute. S'il y en a déjà 9, le jeu répond « Bouton plein » : on en enlève un d'abord. Le glisser hors du bouton l'enlève de l'écran.
 - **Toucher** un sort posé en fait le favori. **[PROPOSITION]**
 - **Toucher** un sort de la liste ouvre sa fiche et ses rangs, pour poser un rang inférieur. **[PROPOSITION]**
 - Un sort ne va que sur le bouton de sa famille. **[PROPOSITION]**
 
 Règles :
-- Au départ, le jeu range tout, sauf les opportunités. C'est le joueur qui enlève.
+- Au départ, le jeu pose au plus 9 sorts par bouton (partie 5), sans les opportunités. Les autres restent dans « Tous mes sorts », sans coche. Le joueur enlève et ajoute comme il veut.
 - **Une opportunité ne se met ni en raccourci ni en favori.**
 - **Un sort enlevé n'est jamais perdu.** Il reste dans la liste et se repose quand on veut.
-- Le jeu n'enlève jamais un sort de lui-même. Un sort nouvellement appris est ajouté à son bouton.
+- Le jeu n'enlève jamais un sort que le joueur a ajouté lui-même, ni son favori. Quand le joueur enlève un sort, aucun autre ne vient prendre la place.
+- Un sort nouvellement appris est ajouté à son bouton. Si le bouton est plein, les 9 du départ sont recalculés, et le plus faible peut en sortir. **[PROPOSITION]**
 - Un nouveau rang remplace l'ancien au même emplacement, sauf si le joueur avait posé exprès un rang inférieur.
 - Le rangement est enregistré par personnage, sur le serveur.
 
@@ -573,7 +580,7 @@ Fais une étape à la fois. Chaque étape doit être jouable avant de passer à 
 | Étape | À faire | C'est fini quand |
 |---|---|---|
 | 1. Boutons | Charger `roues-des-classes.json`. Six familles, couleurs, icônes, places. Un emplacement par sort. | L'Alchimiste montre 6 boutons, le Cuirassier 1. L'Artilleur voit ses versions une cible **et** zone. Aucun bouton vide. |
-| 2. Gestes | Appui court, éventail, favori fixe, annulation, plusieurs anneaux. | Les 15 sorts de Soigner du Doc sont tous atteignables sur 667 × 375. Le favori ne change jamais seul. |
+| 2. Gestes | Appui court, éventail, favori fixe, annulation, 9 sorts au plus sur deux rangées. | Frapper de l'Artilleur ouvre 9 sorts sur deux rangées sur 667 × 375, et ses autres sorts se posent depuis Raccourcis. Le favori ne change jamais seul. |
 | 3. Le barillet | Appui court = l'ennemi touché, glisser = celui d'à côté, appui long = verrouiller. | En gardant le joystick poussé : je touche la croix bleue et le soigneur est ciblé, trois appuis au même endroit passent par trois ennemis différents, un glissé passe à celui d'à côté, et le perso n'arrête jamais de courir. Verrouillée, la cible ne bouge plus. |
 | 3 a. Signes et flèche | Un signe au-dessus de chaque joueur, le même dans le barillet, la flèche sur ma cible. | Un ennemi soigneur arrive au loin : je vois sa croix bleue avant de le cibler. La flèche est sur ma cible et sur personne d'autre. |
 | 3 bis. Allié hors groupe | Toucher un joueur de ma maison, sa ligne, son rond Buffer. Ne dépend pas des groupes. | Deux joueurs sans groupe : je touche l'autre, puis son rond Buffer. Il reçoit les buffs de ma classe qui lui manquent, et rien d'autre. Ses effets changent sur nos deux écrans. Un soin part aussi sur lui. |
@@ -593,11 +600,11 @@ Fais une étape à la fois. Chaque étape doit être jouable avant de passer à 
 
 À passer avant de dire que c'est fini :
 
-1. **Rien ne manque.** Pour chacune des 33 classes : sorts des boutons + Buffer + familier + résurrections = nombre de sorts connus du moteur. Écris ce test en automatique. Attention, le fichier des roues compte 545 sorts et le retour du 22 décembre en compte 561 : dresse la liste des 16 d'écart et envoie-la-nous, ne les supprime pas.
+1. **Rien ne manque.** Pour chacune des 33 classes : sorts des boutons + Buffer + familier + résurrections = nombre de sorts connus du moteur. Compte tous les sorts de chaque famille, pas seulement les 9 posés sur le bouton. Écris ce test en automatique. Attention, le fichier des roues compte 545 sorts et le retour du 22 décembre en compte 561 : dresse la liste des 16 d'écart et envoie-la-nous, ne les supprime pas.
 2. **Rien n'a changé.** Compare avant et après : incantation, recharge, coût, portée, durée et valeur de chaque sort et de chaque rang. Zéro différence.
 3. **Rien ne part seul.** Dix secondes à côté d'un ennemi, mode attaque éteint, sans toucher l'écran : aucune action.
 4. **L'interruption est juste.** Sort de 3 s : un coup à 1,0 s le coupe, un coup à 2,0 s ne le coupe pas.
-5. **Ça tient sur le petit téléphone.** Capture à 667 × 375 avec le Doc, un groupe de 8 et un éventail ouvert : aucun texte coupé, aucun bouton superposé.
+5. **Ça tient sur le petit téléphone.** Capture à 667 × 375 avec le Doc, un groupe de 8 et un éventail ouvert : aucun texte coupé, aucun bouton superposé, jamais plus de 9 sorts ni de deux rangées.
 6. **Un débutant s'en sort.** Quelqu'un qui n'a jamais joué lance son favori, puis un autre sort de l'éventail, en moins d'une minute, sans aide.
 
 ## 15. Ce qui n'est pas décidé
@@ -633,7 +640,7 @@ Toutes les lignes **[PROPOSITION]** du document sont aussi à confirmer par Emma
 | `8-atouts.png` | le menu des atouts |
 | Maquette jouable | https://emmanuelpetit-commits.github.io/the-last-deal-fichiers/test-combat/?classes=1 (code 654321) |
 
-**Attention avec la maquette jouable** : elle sert à sentir les gestes. Elle date d'avant les dernières décisions : elle limite encore le premier anneau à 5 avec une « réserve », ne compte ni magie ni endurance, et simplifie les interruptions. Quand elle contredit ce brief, suis le brief.
+**Attention avec la maquette jouable** : elle sert à sentir les gestes. Elle date d'avant les dernières décisions : elle limite encore le premier anneau à 5 avec une « réserve », ne compte ni magie ni endurance, et simplifie les interruptions. Elle ne connaît pas non plus la limite de 9 sorts. Quand elle contredit ce brief, suis le brief.
 
 Les images sont des références de disposition. Les noms, les sorts et les chiffres qu'on y lit sont des exemples.
 
@@ -660,11 +667,11 @@ Les réponses 2, 4 à 9, 11, 13 à 15, 17 et 19 contiennent des **[PROPOSITION]*
 12. Dans la maquette, le halo veut dire « bouton sélectionné dans le menu ». Il n'existe pas en combat.
 13. Les neuf états sont en partie 5, capture `07`.
 14. Un arc autour du bouton touché, vers le centre de l'écran.
-15. Pas de maximum : des anneaux de plus en plus grands. Captures `08`, `09` et `10`, avec 6 puis 15 sorts, notre pire cas.
+15. **Réponse changée le 25 décembre.** 9 sorts au plus par bouton, sur deux rangées. Le reste se pose depuis Raccourcis. Captures `08`, `09` et `10`, avec 6 puis 9 sorts.
 16. Glisser puis relâcher, sans deuxième toucher. On annule en relâchant sur la croix ou dans le vide.
 17. L'étoile oui, le « + » non.
 18. La flèche est une explication pour toi. Rien à afficher dans le jeu.
-19. **Remplace tes 771 pictogrammes par les 48 dessins du paquet « Les icônes des sorts ».** Tout est prêt à poser, mode d’emploi dans son LISEZ-MOI.
+19. **Remplace tes 771 pictogrammes par les dessins du paquet « Les icônes des sorts ».** Tout est prêt à poser, mode d’emploi dans son `LIS-MOI-EN-PREMIER.md`.
 20. Du remplissage. Si deux sorts partagent une image, la fiche et le nom les distinguent.
 21. Le même bord doré pour les trois maisons. La couleur de la maison reste dans les menus.
 

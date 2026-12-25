@@ -1,16 +1,21 @@
 {
- "version": "2026-12-23",
+ "version": "2026-12-25",
  "regles": [
   "Six familles de boutons, toujours les mêmes : Frapper, Protéger, Soigner, Renforcer, Entraver, Affaiblir. Une classe n'affiche que les boutons qu'elle remplit.",
   "Un emplacement par sort. Deux sorts différents ne sont jamais fusionnés, même proches (version une cible et version de zone, par exemple).",
   "Seuls les rangs d'un même sort se remplacent : le meilleur rang appris s'affiche par défaut, les rangs inférieurs restent récupérables dans le menu Raccourcis.",
-  "Les boutons sont des raccourcis. Au départ le jeu y range tous les sorts appris ; le joueur enlève ceux qu'il ne veut pas voir. Un sort enlevé reste dans le menu, il n'est jamais supprimé.",
-  "Aucune limite de nombre par bouton. L'éventail ouvre autant d'anneaux que nécessaire.",
+  "Les boutons sont des raccourcis. Au départ le jeu y range les sorts appris, 9 au plus par bouton, sauf les opportunités ; le joueur en enlève et en ajoute. Un sort qui n'est pas sur un bouton reste dans le menu, il n'est jamais supprimé.",
+  "9 sorts au plus par bouton, sur deux rangées. Les listes de ce fichier montrent TOUS les sorts d'une famille, elles peuvent donc dépasser 9. Les 9 du départ sont choisis par `sortsParDefaut` (fichier `raccourcis.js` du paquet « Les icônes des sorts ») parmi les sorts appris.",
+  "Trois sortes de sorts changent de famille pour alléger les boutons pleins : enlever un poison, une maladie, un sommeil ou un aveuglement va dans Protéger ; Venin de crotale va dans Affaiblir ; des dégâts qui ralentissent plusieurs ennemis vont dans Entraver.",
   "Appui court = le favori (fixe, choisi par le joueur). Appui long = l'éventail.",
+  "Le rond Buffer ne pose que les buffs utiles à la classe de la personne touchée (`buffs_utiles`), dans l'ordre de la liste, parmi ceux que je connais et qui lui manquent.",
   "Les buffs longs ne sont pas dans les boutons : rond « Buffer » à côté du groupe.",
   "Le familier n'est pas dans les boutons : sa ligne et son rond, sous le groupe.",
   "Les résurrections ne sont pas dans les boutons : mini-boutons à côté du nom du mort, ou en touchant le corps.",
-  "Les opportunités (coups d'arme à condition) apparaissent à la place du bouton Frapper le temps de leur fenêtre. Condition et fenêtre viennent du moteur.",
+  "Les opportunités (coups d'arme à condition) apparaissent à l'écran seulement quand elles sont jouables, à la place du bouton Frapper, le temps de leur fenêtre. Elles ne se mettent ni en raccourci ni en favori. Condition et fenêtre viennent du moteur.",
+  "Cibler n'est plus autour du joystick : c'est le barillet, un croissant collé au bouton principal, sous le pouce droit, pour toutes les classes.",
+  "Sprint et Saut sont en haut à droite, pas autour du joystick : on doit pouvoir diriger en même temps.",
+  "Soins et buffs marchent sur tout allié de ma maison, même hors du groupe : sa ligne et son rond Buffer s'affichent quand on le touche.",
   "Atouts : aucun passif dans les boutons. Un atout actif acheté va dans le bouton de son effet.",
   "Ces fichiers disent OÙ va chaque sort. Pour les chiffres, le moteur fait foi : en cas d'écart, garder le moteur et le signaler."
  ],
@@ -938,7 +943,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "vitesse_attaque",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Sacs de sable",
@@ -1028,7 +1035,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "armure",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Lest de plomb",
@@ -1102,7 +1111,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "degats_ajoutes",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Gabion",
@@ -1128,16 +1139,20 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "absorption",
+     "concentration_au_dernier_rang": 0
     }
    ],
    "rond_familier": [],
    "resurrections": [],
    "coups_d_arme": [],
    "opportunites": [],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler",
+    "Saut"
+   ],
+   "anneau_du_joystick": [
     "Geste éclair"
    ],
    "atouts": [
@@ -1734,9 +1749,7 @@
         "concentration": false
        }
       ]
-     }
-    ],
-    "Soigner": [
+     },
      {
       "nom": "Sels d'ammoniac",
       "specialite": "Narcose",
@@ -1756,6 +1769,7 @@
       ]
      }
     ],
+    "Soigner": [],
     "Renforcer": [
      {
       "nom": "Sels stimulants",
@@ -2698,7 +2712,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "recup_magie",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Tête froide",
@@ -2740,7 +2756,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "endormissement_reduit",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Tablier de plomb",
@@ -2822,7 +2840,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "armure",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Masque et gants",
@@ -2848,7 +2868,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "absorption",
+     "concentration_au_dernier_rang": 0
     }
    ],
    "rond_familier": [
@@ -2906,9 +2928,11 @@
    "resurrections": [],
    "coups_d_arme": [],
    "opportunites": [],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler",
+    "Saut"
+   ],
+   "anneau_du_joystick": [
     "Geste éclair"
    ],
    "atouts": [
@@ -4169,7 +4193,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "armure",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Masque et gants",
@@ -4195,7 +4221,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "absorption",
+     "concentration_au_dernier_rang": 0
     }
    ],
    "rond_familier": [
@@ -4825,9 +4853,11 @@
    "resurrections": [],
    "coups_d_arme": [],
    "opportunites": [],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler",
+    "Saut"
+   ],
+   "anneau_du_joystick": [
     "Geste éclair"
    ],
    "atouts": [
@@ -5068,72 +5098,6 @@
         "incantation_s": 3,
         "recharge_s": 0,
         "duree_s": 24,
-        "concentration": false
-       }
-      ]
-     },
-     {
-      "nom": "Coulée de scories",
-      "specialite": "Blindage",
-      "cible": "un ennemi",
-      "portee": "zone",
-      "pulsation": false,
-      "pictogramme": "éclat et escargot",
-      "rangs": [
-       {
-        "niveau": 8,
-        "effet": "Inflige 25 dégâts à un ennemi et tout ce qui est autour et le ralentit de 35 % pendant 30 s.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 30,
-        "concentration": false
-       },
-       {
-        "niveau": 11,
-        "effet": "Inflige 31 dégâts à un ennemi et tout ce qui est autour et le ralentit de 35 % pendant 30 s.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 30,
-        "concentration": false
-       },
-       {
-        "niveau": 15,
-        "effet": "Inflige 44 dégâts à un ennemi et tout ce qui est autour et le ralentit de 35 % pendant 30 s.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 30,
-        "concentration": false
-       },
-       {
-        "niveau": 20,
-        "effet": "Inflige 56 dégâts à un ennemi et tout ce qui est autour et le ralentit de 35 % pendant 30 s.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 30,
-        "concentration": false
-       },
-       {
-        "niveau": 28,
-        "effet": "Inflige 81 dégâts à un ennemi et tout ce qui est autour et le ralentit de 35 % pendant 30 s.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 30,
-        "concentration": false
-       },
-       {
-        "niveau": 36,
-        "effet": "Inflige 102 dégâts à un ennemi et tout ce qui est autour et le ralentit de 35 % pendant 30 s.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 30,
-        "concentration": false
-       },
-       {
-        "niveau": 47,
-        "effet": "Inflige 134 dégâts à un ennemi et tout ce qui est autour et le ralentit de 35 % pendant 30 s.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 30,
         "concentration": false
        }
       ]
@@ -5989,6 +5953,72 @@
     "Renforcer": [],
     "Entraver": [
      {
+      "nom": "Coulée de scories",
+      "specialite": "Blindage",
+      "cible": "un ennemi",
+      "portee": "zone",
+      "pulsation": false,
+      "pictogramme": "éclat et escargot",
+      "rangs": [
+       {
+        "niveau": 8,
+        "effet": "Inflige 25 dégâts à un ennemi et tout ce qui est autour et le ralentit de 35 % pendant 30 s.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 30,
+        "concentration": false
+       },
+       {
+        "niveau": 11,
+        "effet": "Inflige 31 dégâts à un ennemi et tout ce qui est autour et le ralentit de 35 % pendant 30 s.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 30,
+        "concentration": false
+       },
+       {
+        "niveau": 15,
+        "effet": "Inflige 44 dégâts à un ennemi et tout ce qui est autour et le ralentit de 35 % pendant 30 s.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 30,
+        "concentration": false
+       },
+       {
+        "niveau": 20,
+        "effet": "Inflige 56 dégâts à un ennemi et tout ce qui est autour et le ralentit de 35 % pendant 30 s.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 30,
+        "concentration": false
+       },
+       {
+        "niveau": 28,
+        "effet": "Inflige 81 dégâts à un ennemi et tout ce qui est autour et le ralentit de 35 % pendant 30 s.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 30,
+        "concentration": false
+       },
+       {
+        "niveau": 36,
+        "effet": "Inflige 102 dégâts à un ennemi et tout ce qui est autour et le ralentit de 35 % pendant 30 s.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 30,
+        "concentration": false
+       },
+       {
+        "niveau": 47,
+        "effet": "Inflige 134 dégâts à un ennemi et tout ce qui est autour et le ralentit de 35 % pendant 30 s.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 30,
+        "concentration": false
+       }
+      ]
+     },
+     {
       "nom": "Tir de sape",
       "specialite": "Blindage",
       "cible": "un ennemi",
@@ -6156,7 +6186,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "epines",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Sacs de sable",
@@ -6246,7 +6278,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "armure",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Lest de plomb",
@@ -6320,7 +6354,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "degats_ajoutes",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Gabion",
@@ -6346,16 +6382,20 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "absorption",
+     "concentration_au_dernier_rang": 0
     }
    ],
    "rond_familier": [],
    "resurrections": [],
    "coups_d_arme": [],
    "opportunites": [],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler",
+    "Saut"
+   ],
+   "anneau_du_joystick": [
     "Geste éclair"
    ],
    "atouts": [
@@ -7761,9 +7801,11 @@
      "ouvre_un_enchainement": false
     }
    ],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler",
+    "Saut"
+   ],
+   "anneau_du_joystick": [
     "Garde",
     "Protection",
     "Interposition",
@@ -8795,7 +8837,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "armure",
+     "concentration_au_dernier_rang": 15
     },
     {
      "nom": "Fortifiant de l'intendance",
@@ -8861,7 +8905,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "force",
+     "concentration_au_dernier_rang": 19
     },
     {
      "nom": "Huile de foie de morue",
@@ -8919,7 +8965,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "constitution",
+     "concentration_au_dernier_rang": 16
     },
     {
      "nom": "Café noir",
@@ -8977,7 +9025,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "dexterite",
+     "concentration_au_dernier_rang": 18
     },
     {
      "nom": "Ration renforcée",
@@ -9043,7 +9093,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "force_constitution",
+     "concentration_au_dernier_rang": 33
     },
     {
      "nom": "Bandage serré",
@@ -9101,7 +9153,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "armure_plus",
+     "concentration_au_dernier_rang": 32
     },
     {
      "nom": "Piqûre d'éveil",
@@ -9159,7 +9213,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "dexterite_rapidite",
+     "concentration_au_dernier_rang": 37
     },
     {
      "nom": "Convalescence",
@@ -9201,7 +9257,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "recup_vie",
+     "concentration_au_dernier_rang": 16
     },
     {
      "nom": "Flacon de sels",
@@ -9243,7 +9301,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "acuite",
+     "concentration_au_dernier_rang": 15
     },
     {
      "nom": "Main sûre",
@@ -9277,7 +9337,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "degats_au_corps_a_corps",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Quinine",
@@ -9311,7 +9373,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "resistance_corps",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Bromure",
@@ -9345,7 +9409,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "resistance_esprit",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Gants de caoutchouc",
@@ -9379,7 +9445,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "resistance_energie",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Pansement compressif",
@@ -9413,7 +9481,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "protection_declenchee",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Lame stérilisée",
@@ -9495,7 +9565,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "degats_ajoutes",
+     "concentration_au_dernier_rang": 0
     }
    ],
    "rond_familier": [],
@@ -9557,10 +9629,11 @@
    ],
    "coups_d_arme": [],
    "opportunites": [],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler"
+    "Saut"
    ],
+   "anneau_du_joystick": [],
    "atouts": [
     {
      "nom": "Peau dure",
@@ -9658,7 +9731,44 @@
    "maison": "La Compagnie",
    "boutons": {
     "Frapper": [],
-    "Protéger": [],
+    "Protéger": [
+     {
+      "nom": "Ipéca",
+      "specialite": "Soins",
+      "cible": "un allié",
+      "portee": "une seule cible",
+      "pulsation": false,
+      "pictogramme": "fiole barrée",
+      "rangs": [
+       {
+        "niveau": 6,
+        "effet": "Enlève le poison d'un allié.",
+        "incantation_s": 3.2,
+        "recharge_s": 0,
+        "duree_s": 0,
+        "concentration": false
+       }
+      ]
+     },
+     {
+      "nom": "Quarantaine levée",
+      "specialite": "Soins",
+      "cible": "un allié",
+      "portee": "une seule cible",
+      "pulsation": false,
+      "pictogramme": "crâne barré",
+      "rangs": [
+       {
+        "niveau": 7,
+        "effet": "Guérit la maladie d'un allié.",
+        "incantation_s": 3.2,
+        "recharge_s": 0,
+        "duree_s": 0,
+        "concentration": false
+       }
+      ]
+     }
+    ],
     "Soigner": [
      {
       "nom": "Garrot",
@@ -9727,42 +9837,6 @@
        {
         "niveau": 43,
         "effet": "Soigne un allié de 396 points de vie.",
-        "incantation_s": 3.2,
-        "recharge_s": 0,
-        "duree_s": 0,
-        "concentration": false
-       }
-      ]
-     },
-     {
-      "nom": "Ipéca",
-      "specialite": "Soins",
-      "cible": "un allié",
-      "portee": "une seule cible",
-      "pulsation": false,
-      "pictogramme": "fiole barrée",
-      "rangs": [
-       {
-        "niveau": 6,
-        "effet": "Enlève le poison d'un allié.",
-        "incantation_s": 3.2,
-        "recharge_s": 0,
-        "duree_s": 0,
-        "concentration": false
-       }
-      ]
-     },
-     {
-      "nom": "Quarantaine levée",
-      "specialite": "Soins",
-      "cible": "un allié",
-      "portee": "une seule cible",
-      "pulsation": false,
-      "pictogramme": "crâne barré",
-      "rangs": [
-       {
-        "niveau": 7,
-        "effet": "Guérit la maladie d'un allié.",
         "incantation_s": 3.2,
         "recharge_s": 0,
         "duree_s": 0,
@@ -10242,7 +10316,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "armure",
+     "concentration_au_dernier_rang": 15
     },
     {
      "nom": "Fortifiant de l'intendance",
@@ -10308,7 +10384,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "force",
+     "concentration_au_dernier_rang": 19
     },
     {
      "nom": "Huile de foie de morue",
@@ -10366,7 +10444,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "constitution",
+     "concentration_au_dernier_rang": 16
     },
     {
      "nom": "Café noir",
@@ -10424,7 +10504,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "dexterite",
+     "concentration_au_dernier_rang": 18
     },
     {
      "nom": "Brassard blanc",
@@ -10498,7 +10580,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "armure_plus",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Pied sûr",
@@ -10564,7 +10648,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "dexterite_rapidite",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Souffle long",
@@ -10606,7 +10692,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "fatigue_reduite",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Linge mouillé",
@@ -10640,7 +10728,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "resistance_chaleur",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Couverture de laine",
@@ -10674,7 +10764,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "resistance_froid",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Dos large",
@@ -10708,7 +10800,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "absorption",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Foulard sur le nez",
@@ -10742,7 +10836,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "resistance_matiere",
+     "concentration_au_dernier_rang": 0
     }
    ],
    "rond_familier": [],
@@ -10938,10 +11034,11 @@
      "ouvre_un_enchainement": false
     }
    ],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler"
+    "Saut"
    ],
+   "anneau_du_joystick": [],
    "atouts": [
     {
      "nom": "Grêle de coups",
@@ -11204,6 +11301,24 @@
     ],
     "Protéger": [
      {
+      "nom": "Réveil",
+      "specialite": "Sonneries",
+      "cible": "un allié",
+      "portee": "une seule cible",
+      "pulsation": false,
+      "pictogramme": "spirale barrée",
+      "rangs": [
+       {
+        "niveau": 27,
+        "effet": "Réveille un allié endormi.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 0,
+        "concentration": false
+       }
+      ]
+     },
+     {
       "nom": "Mur de cuivre",
       "specialite": "Sonneries",
       "cible": "le groupe",
@@ -11238,26 +11353,7 @@
       ]
      }
     ],
-    "Soigner": [
-     {
-      "nom": "Réveil",
-      "specialite": "Sonneries",
-      "cible": "un allié",
-      "portee": "une seule cible",
-      "pulsation": false,
-      "pictogramme": "spirale barrée",
-      "rangs": [
-       {
-        "niveau": 27,
-        "effet": "Réveille un allié endormi.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 0,
-        "concentration": false
-       }
-      ]
-     }
-    ],
+    "Soigner": [],
     "Renforcer": [
      {
       "nom": "Sonnerie de la soupe",
@@ -12014,9 +12110,11 @@
      "ouvre_un_enchainement": false
     }
    ],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler",
+    "Saut"
+   ],
+   "anneau_du_joystick": [
     "Furtivité",
     "Escalade"
    ],
@@ -12128,106 +12226,7 @@
    "ancien_nom_de_travail": "Espion",
    "maison": "La Compagnie",
    "boutons": {
-    "Frapper": [
-     {
-      "nom": "Venin de crotale",
-      "specialite": "Poisons",
-      "cible": "un ennemi",
-      "portee": "une seule cible",
-      "pulsation": false,
-      "pictogramme": "goutte qui ronge",
-      "rangs": [
-       {
-        "niveau": 1,
-        "effet": "Poison ou brûlure : 9 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       },
-       {
-        "niveau": 5,
-        "effet": "Poison ou brûlure : 12 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       },
-       {
-        "niveau": 10,
-        "effet": "Poison ou brûlure : 16 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       },
-       {
-        "niveau": 15,
-        "effet": "Poison ou brûlure : 21 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       },
-       {
-        "niveau": 20,
-        "effet": "Poison ou brûlure : 26 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       },
-       {
-        "niveau": 25,
-        "effet": "Poison ou brûlure : 31 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       },
-       {
-        "niveau": 30,
-        "effet": "Poison ou brûlure : 37 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       },
-       {
-        "niveau": 35,
-        "effet": "Poison ou brûlure : 43 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       },
-       {
-        "niveau": 40,
-        "effet": "Poison ou brûlure : 50 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       },
-       {
-        "niveau": 45,
-        "effet": "Poison ou brûlure : 57 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       },
-       {
-        "niveau": 50,
-        "effet": "Poison ou brûlure : 64 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       }
-      ]
-     }
-    ],
+    "Frapper": [],
     "Protéger": [],
     "Soigner": [],
     "Renforcer": [
@@ -12445,6 +12444,104 @@
      }
     ],
     "Affaiblir": [
+     {
+      "nom": "Venin de crotale",
+      "specialite": "Poisons",
+      "cible": "un ennemi",
+      "portee": "une seule cible",
+      "pulsation": false,
+      "pictogramme": "goutte qui ronge",
+      "rangs": [
+       {
+        "niveau": 1,
+        "effet": "Poison ou brûlure : 9 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       },
+       {
+        "niveau": 5,
+        "effet": "Poison ou brûlure : 12 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       },
+       {
+        "niveau": 10,
+        "effet": "Poison ou brûlure : 16 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       },
+       {
+        "niveau": 15,
+        "effet": "Poison ou brûlure : 21 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       },
+       {
+        "niveau": 20,
+        "effet": "Poison ou brûlure : 26 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       },
+       {
+        "niveau": 25,
+        "effet": "Poison ou brûlure : 31 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       },
+       {
+        "niveau": 30,
+        "effet": "Poison ou brûlure : 37 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       },
+       {
+        "niveau": 35,
+        "effet": "Poison ou brûlure : 43 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       },
+       {
+        "niveau": 40,
+        "effet": "Poison ou brûlure : 50 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       },
+       {
+        "niveau": 45,
+        "effet": "Poison ou brûlure : 57 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       },
+       {
+        "niveau": 50,
+        "effet": "Poison ou brûlure : 64 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       }
+      ]
+     },
      {
       "nom": "Ciguë",
       "specialite": "Poisons",
@@ -13248,9 +13345,11 @@
      "ouvre_un_enchainement": false
     }
    ],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler",
+    "Saut"
+   ],
+   "anneau_du_joystick": [
     "Furtivité",
     "Escalade"
    ],
@@ -13419,6 +13518,24 @@
      }
     ],
     "Protéger": [
+     {
+      "nom": "Note claire",
+      "specialite": "Violon",
+      "cible": "un allié",
+      "portee": "une seule cible",
+      "pulsation": false,
+      "pictogramme": "spirale barrée",
+      "rangs": [
+       {
+        "niveau": 24,
+        "effet": "Réveille un allié endormi.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 0,
+        "concentration": false
+       }
+      ]
+     },
      {
       "nom": "Conte du chêne",
       "specialite": "Violon",
@@ -13634,27 +13751,27 @@
         "concentration": false
        }
       ]
-     }
-    ],
-    "Soigner": [
+     },
      {
-      "nom": "Note claire",
-      "specialite": "Violon",
+      "nom": "Chasse-fièvre",
+      "specialite": "Guérison",
       "cible": "un allié",
       "portee": "une seule cible",
       "pulsation": false,
-      "pictogramme": "spirale barrée",
+      "pictogramme": "crâne barré",
       "rangs": [
        {
-        "niveau": 24,
-        "effet": "Réveille un allié endormi.",
-        "incantation_s": 3,
+        "niveau": 7,
+        "effet": "Guérit la maladie d'un allié.",
+        "incantation_s": 3.2,
         "recharge_s": 0,
         "duree_s": 0,
         "concentration": false
        }
       ]
-     },
+     }
+    ],
+    "Soigner": [
      {
       "nom": "Cataplasme",
       "specialite": "Guérison",
@@ -13952,24 +14069,6 @@
        {
         "niveau": 42,
         "effet": "Soigne un allié de 387 points de vie.",
-        "incantation_s": 3.2,
-        "recharge_s": 0,
-        "duree_s": 0,
-        "concentration": false
-       }
-      ]
-     },
-     {
-      "nom": "Chasse-fièvre",
-      "specialite": "Guérison",
-      "cible": "un allié",
-      "portee": "une seule cible",
-      "pulsation": false,
-      "pictogramme": "crâne barré",
-      "rangs": [
-       {
-        "niveau": 7,
-        "effet": "Guérit la maladie d'un allié.",
         "incantation_s": 3.2,
         "recharge_s": 0,
         "duree_s": 0,
@@ -14626,7 +14725,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "armure",
+     "concentration_au_dernier_rang": 16
     },
     {
      "nom": "Force du chêne",
@@ -14692,7 +14793,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "force",
+     "concentration_au_dernier_rang": 19
     },
     {
      "nom": "Souche du chêne",
@@ -14750,7 +14853,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "constitution",
+     "concentration_au_dernier_rang": 16
     },
     {
      "nom": "Souplesse de la loutre",
@@ -14808,7 +14913,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "dexterite",
+     "concentration_au_dernier_rang": 18
     }
    ],
    "rond_familier": [],
@@ -15154,10 +15261,11 @@
      "ouvre_un_enchainement": false
     }
    ],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler"
+    "Saut"
    ],
+   "anneau_du_joystick": [],
    "atouts": [
     {
      "nom": "Second souffle",
@@ -15954,7 +16062,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "degats_ajoutes",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Manteau de lune",
@@ -16044,7 +16154,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "armure",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Couronne de lune",
@@ -16110,7 +16222,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "epines",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Nuit épaisse",
@@ -16136,7 +16250,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "absorption",
+     "concentration_au_dernier_rang": 0
     }
    ],
    "rond_familier": [
@@ -16542,9 +16658,11 @@
    "resurrections": [],
    "coups_d_arme": [],
    "opportunites": [],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler",
+    "Saut"
+   ],
+   "anneau_du_joystick": [
     "Geste éclair"
    ],
    "atouts": [
@@ -16729,7 +16847,26 @@
       ]
      }
     ],
-    "Protéger": [],
+    "Protéger": [
+     {
+      "nom": "Suce-venin",
+      "specialite": "Guérison",
+      "cible": "un allié",
+      "portee": "une seule cible",
+      "pulsation": false,
+      "pictogramme": "fiole barrée",
+      "rangs": [
+       {
+        "niveau": 6,
+        "effet": "Enlève le poison d'un allié.",
+        "incantation_s": 3.2,
+        "recharge_s": 0,
+        "duree_s": 0,
+        "concentration": false
+       }
+      ]
+     }
+    ],
     "Soigner": [
      {
       "nom": "Cataplasme",
@@ -16955,24 +17092,6 @@
         "niveau": 45,
         "effet": "Soigne tout le groupe de 93 points de vie.",
         "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 0,
-        "concentration": false
-       }
-      ]
-     },
-     {
-      "nom": "Suce-venin",
-      "specialite": "Guérison",
-      "cible": "un allié",
-      "portee": "une seule cible",
-      "pulsation": false,
-      "pictogramme": "fiole barrée",
-      "rangs": [
-       {
-        "niveau": 6,
-        "effet": "Enlève le poison d'un allié.",
-        "incantation_s": 3.2,
         "recharge_s": 0,
         "duree_s": 0,
         "concentration": false
@@ -17436,7 +17555,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "degats_ajoutes",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Peau d'épines",
@@ -17502,7 +17623,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "epines",
+     "concentration_au_dernier_rang": 7
     },
     {
      "nom": "Élan du chasseur",
@@ -17560,7 +17683,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "vitesse_attaque",
+     "concentration_au_dernier_rang": 19
     },
     {
      "nom": "Force du tronc",
@@ -17626,7 +17751,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "force_constitution",
+     "concentration_au_dernier_rang": 32
     },
     {
      "nom": "Danse du vent",
@@ -17684,7 +17811,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "dexterite_rapidite",
+     "concentration_au_dernier_rang": 36
     },
     {
      "nom": "Œil du hibou",
@@ -17726,7 +17855,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "acuite",
+     "concentration_au_dernier_rang": 15
     },
     {
      "nom": "Ombre du feuillage",
@@ -17760,7 +17891,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "resistance_chaleur",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Fourrure du blaireau",
@@ -17794,7 +17927,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "resistance_froid",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Racines profondes",
@@ -17828,7 +17963,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "resistance_matiere",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Peau d'écorce",
@@ -17918,7 +18055,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "armure",
+     "concentration_au_dernier_rang": 16
     },
     {
      "nom": "Force du chêne",
@@ -17984,7 +18123,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "force",
+     "concentration_au_dernier_rang": 19
     },
     {
      "nom": "Souche du chêne",
@@ -18042,7 +18183,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "constitution",
+     "concentration_au_dernier_rang": 16
     },
     {
      "nom": "Souplesse de la loutre",
@@ -18100,7 +18243,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "dexterite",
+     "concentration_au_dernier_rang": 18
     }
    ],
    "rond_familier": [
@@ -18211,10 +18356,11 @@
    ],
    "coups_d_arme": [],
    "opportunites": [],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler"
+    "Saut"
    ],
+   "anneau_du_joystick": [],
    "atouts": [
     {
      "nom": "Second souffle",
@@ -18796,6 +18942,24 @@
     ],
     "Protéger": [
      {
+      "nom": "Feuille de menthe",
+      "specialite": "Simples",
+      "cible": "un allié",
+      "portee": "une seule cible",
+      "pulsation": false,
+      "pictogramme": "spirale barrée",
+      "rangs": [
+       {
+        "niveau": 28,
+        "effet": "Réveille un allié endormi.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 0,
+        "concentration": false
+       }
+      ]
+     },
+     {
       "nom": "Voile de brume",
       "specialite": "Voile",
       "cible": "soi",
@@ -19023,24 +19187,6 @@
         "niveau": 42,
         "effet": "Soigne un allié de 387 points de vie.",
         "incantation_s": 3.2,
-        "recharge_s": 0,
-        "duree_s": 0,
-        "concentration": false
-       }
-      ]
-     },
-     {
-      "nom": "Feuille de menthe",
-      "specialite": "Simples",
-      "cible": "un allié",
-      "portee": "une seule cible",
-      "pulsation": false,
-      "pictogramme": "spirale barrée",
-      "rangs": [
-       {
-        "niveau": 28,
-        "effet": "Réveille un allié endormi.",
-        "incantation_s": 3,
         "recharge_s": 0,
         "duree_s": 0,
         "concentration": false
@@ -19300,7 +19446,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "recup_magie",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Manteau de lune",
@@ -19390,7 +19538,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "armure",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Couronne de lune",
@@ -19456,7 +19606,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "epines",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Nuit épaisse",
@@ -19482,7 +19634,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "absorption",
+     "concentration_au_dernier_rang": 0
     }
    ],
    "rond_familier": [
@@ -19548,9 +19702,11 @@
    "resurrections": [],
    "coups_d_arme": [],
    "opportunites": [],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler",
+    "Saut"
+   ],
+   "anneau_du_joystick": [
     "Geste éclair"
    ],
    "atouts": [
@@ -19640,104 +19796,6 @@
    "maison": "The River",
    "boutons": {
     "Frapper": [
-     {
-      "nom": "Venin de crotale",
-      "specialite": "Poisons",
-      "cible": "un ennemi",
-      "portee": "une seule cible",
-      "pulsation": false,
-      "pictogramme": "goutte qui ronge",
-      "rangs": [
-       {
-        "niveau": 1,
-        "effet": "Poison ou brûlure : 9 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       },
-       {
-        "niveau": 5,
-        "effet": "Poison ou brûlure : 12 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       },
-       {
-        "niveau": 10,
-        "effet": "Poison ou brûlure : 16 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       },
-       {
-        "niveau": 15,
-        "effet": "Poison ou brûlure : 21 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       },
-       {
-        "niveau": 20,
-        "effet": "Poison ou brûlure : 26 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       },
-       {
-        "niveau": 25,
-        "effet": "Poison ou brûlure : 31 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       },
-       {
-        "niveau": 30,
-        "effet": "Poison ou brûlure : 37 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       },
-       {
-        "niveau": 35,
-        "effet": "Poison ou brûlure : 43 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       },
-       {
-        "niveau": 40,
-        "effet": "Poison ou brûlure : 50 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       },
-       {
-        "niveau": 45,
-        "effet": "Poison ou brûlure : 57 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       },
-       {
-        "niveau": 50,
-        "effet": "Poison ou brûlure : 64 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       }
-      ]
-     },
      {
       "nom": "Trait d'ombre",
       "specialite": "Traits d'ombre",
@@ -19992,6 +20050,104 @@
      }
     ],
     "Affaiblir": [
+     {
+      "nom": "Venin de crotale",
+      "specialite": "Poisons",
+      "cible": "un ennemi",
+      "portee": "une seule cible",
+      "pulsation": false,
+      "pictogramme": "goutte qui ronge",
+      "rangs": [
+       {
+        "niveau": 1,
+        "effet": "Poison ou brûlure : 9 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       },
+       {
+        "niveau": 5,
+        "effet": "Poison ou brûlure : 12 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       },
+       {
+        "niveau": 10,
+        "effet": "Poison ou brûlure : 16 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       },
+       {
+        "niveau": 15,
+        "effet": "Poison ou brûlure : 21 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       },
+       {
+        "niveau": 20,
+        "effet": "Poison ou brûlure : 26 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       },
+       {
+        "niveau": 25,
+        "effet": "Poison ou brûlure : 31 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       },
+       {
+        "niveau": 30,
+        "effet": "Poison ou brûlure : 37 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       },
+       {
+        "niveau": 35,
+        "effet": "Poison ou brûlure : 43 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       },
+       {
+        "niveau": 40,
+        "effet": "Poison ou brûlure : 50 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       },
+       {
+        "niveau": 45,
+        "effet": "Poison ou brûlure : 57 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       },
+       {
+        "niveau": 50,
+        "effet": "Poison ou brûlure : 64 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       }
+      ]
+     },
      {
       "nom": "Ciguë",
       "specialite": "Poisons",
@@ -20795,9 +20951,11 @@
      "ouvre_un_enchainement": false
     }
    ],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler",
+    "Saut"
+   ],
+   "anneau_du_joystick": [
     "Furtivité",
     "Escalade"
    ],
@@ -21453,7 +21611,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "armure",
+     "concentration_au_dernier_rang": 16
     },
     {
      "nom": "Force du chêne",
@@ -21519,7 +21679,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "force",
+     "concentration_au_dernier_rang": 19
     },
     {
      "nom": "Souche du chêne",
@@ -21577,7 +21739,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "constitution",
+     "concentration_au_dernier_rang": 16
     },
     {
      "nom": "Souplesse de la loutre",
@@ -21635,7 +21799,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "dexterite",
+     "concentration_au_dernier_rang": 18
     },
     {
      "nom": "Fureur du veilleur",
@@ -21701,7 +21867,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "vitesse_attaque",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Sang épais",
@@ -21735,7 +21903,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "resistance_corps",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Cœur tranquille",
@@ -21769,7 +21939,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "resistance_esprit",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Arbre sous l'orage",
@@ -21803,7 +21975,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "resistance_energie",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Bain de soleil",
@@ -21853,7 +22027,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "recup_vie",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Veille tranquille",
@@ -21895,7 +22071,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "fatigue_reduite",
+     "concentration_au_dernier_rang": 0
     }
    ],
    "rond_familier": [],
@@ -22223,10 +22401,11 @@
      "ouvre_un_enchainement": false
     }
    ],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler"
+    "Saut"
    ],
+   "anneau_du_joystick": [],
    "atouts": [
     {
      "nom": "Second souffle",
@@ -22476,7 +22655,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "armure",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Bras de portageur",
@@ -22542,7 +22723,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "force",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Pointe barbelée",
@@ -22608,7 +22791,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "degats_ajoutes",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Sens du pisteur",
@@ -22666,7 +22851,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "dexterite_rapidite",
+     "concentration_au_dernier_rang": 0
     }
    ],
    "rond_familier": [],
@@ -23125,9 +23312,11 @@
      "ouvre_un_enchainement": false
     }
    ],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler",
+    "Saut"
+   ],
+   "anneau_du_joystick": [
     "Furtivité",
     "Camouflage",
     "Tir rapide",
@@ -23473,64 +23662,6 @@
         "incantation_s": 2.5,
         "recharge_s": 0,
         "duree_s": 0,
-        "concentration": false
-       }
-      ]
-     },
-     {
-      "nom": "Brelan perdant",
-      "specialite": "Voile",
-      "cible": "un ennemi",
-      "portee": "zone",
-      "pulsation": false,
-      "pictogramme": "éclat et escargot",
-      "rangs": [
-       {
-        "niveau": 10,
-        "effet": "Inflige 28 dégâts à un ennemi et tout ce qui est autour et le ralentit de 40 % pendant 30 s.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 30,
-        "concentration": false
-       },
-       {
-        "niveau": 14,
-        "effet": "Inflige 40 dégâts à un ennemi et tout ce qui est autour et le ralentit de 40 % pendant 30 s.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 30,
-        "concentration": false
-       },
-       {
-        "niveau": 19,
-        "effet": "Inflige 56 dégâts à un ennemi et tout ce qui est autour et le ralentit de 40 % pendant 30 s.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 30,
-        "concentration": false
-       },
-       {
-        "niveau": 25,
-        "effet": "Inflige 72 dégâts à un ennemi et tout ce qui est autour et le ralentit de 40 % pendant 30 s.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 30,
-        "concentration": false
-       },
-       {
-        "niveau": 34,
-        "effet": "Inflige 96 dégâts à un ennemi et tout ce qui est autour et le ralentit de 40 % pendant 30 s.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 30,
-        "concentration": false
-       },
-       {
-        "niveau": 44,
-        "effet": "Inflige 124 dégâts à un ennemi et tout ce qui est autour et le ralentit de 40 % pendant 30 s.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 30,
         "concentration": false
        }
       ]
@@ -24089,6 +24220,64 @@
         "incantation_s": 3,
         "recharge_s": 0,
         "duree_s": 31,
+        "concentration": false
+       }
+      ]
+     },
+     {
+      "nom": "Brelan perdant",
+      "specialite": "Voile",
+      "cible": "un ennemi",
+      "portee": "zone",
+      "pulsation": false,
+      "pictogramme": "éclat et escargot",
+      "rangs": [
+       {
+        "niveau": 10,
+        "effet": "Inflige 28 dégâts à un ennemi et tout ce qui est autour et le ralentit de 40 % pendant 30 s.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 30,
+        "concentration": false
+       },
+       {
+        "niveau": 14,
+        "effet": "Inflige 40 dégâts à un ennemi et tout ce qui est autour et le ralentit de 40 % pendant 30 s.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 30,
+        "concentration": false
+       },
+       {
+        "niveau": 19,
+        "effet": "Inflige 56 dégâts à un ennemi et tout ce qui est autour et le ralentit de 40 % pendant 30 s.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 30,
+        "concentration": false
+       },
+       {
+        "niveau": 25,
+        "effet": "Inflige 72 dégâts à un ennemi et tout ce qui est autour et le ralentit de 40 % pendant 30 s.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 30,
+        "concentration": false
+       },
+       {
+        "niveau": 34,
+        "effet": "Inflige 96 dégâts à un ennemi et tout ce qui est autour et le ralentit de 40 % pendant 30 s.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 30,
+        "concentration": false
+       },
+       {
+        "niveau": 44,
+        "effet": "Inflige 124 dégâts à un ennemi et tout ce qui est autour et le ralentit de 40 % pendant 30 s.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 30,
         "concentration": false
        }
       ]
@@ -24712,7 +24901,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "armure",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Couronne de lune",
@@ -24778,7 +24969,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "epines",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Nuit épaisse",
@@ -24804,16 +24997,20 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "absorption",
+     "concentration_au_dernier_rang": 0
     }
    ],
    "rond_familier": [],
    "resurrections": [],
    "coups_d_arme": [],
    "opportunites": [],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler",
+    "Saut"
+   ],
+   "anneau_du_joystick": [
     "Geste éclair"
    ],
    "atouts": [
@@ -25319,7 +25516,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "force_constitution",
+     "concentration_au_dernier_rang": 0
     }
    ],
    "rond_familier": [],
@@ -26018,9 +26217,11 @@
      "ouvre_un_enchainement": false
     }
    ],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler",
+    "Saut"
+   ],
+   "anneau_du_joystick": [
     "Garde",
     "Protection",
     "Interposition",
@@ -26136,7 +26337,88 @@
    "maison": "Les Bannis",
    "boutons": {
     "Frapper": [],
-    "Protéger": [],
+    "Protéger": [
+     {
+      "nom": "Purge",
+      "specialite": "Remèdes",
+      "cible": "un allié",
+      "portee": "une seule cible",
+      "pulsation": false,
+      "pictogramme": "crâne barré",
+      "rangs": [
+       {
+        "niveau": 6,
+        "effet": "Guérit la maladie d'un allié.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 0,
+        "concentration": false
+       }
+      ]
+     },
+     {
+      "nom": "Contrepoison",
+      "specialite": "Remèdes",
+      "cible": "un allié",
+      "portee": "une seule cible",
+      "pulsation": false,
+      "pictogramme": "fiole barrée",
+      "rangs": [
+       {
+        "niveau": 7,
+        "effet": "Enlève le poison d'un allié.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 0,
+        "concentration": false
+       }
+      ]
+     },
+     {
+      "nom": "Collyre",
+      "specialite": "Remèdes",
+      "cible": "un allié",
+      "portee": "une seule cible",
+      "pulsation": false,
+      "pictogramme": "œil barré",
+      "rangs": [
+       {
+        "niveau": 20,
+        "effet": "Rend la vue à un allié.",
+        "incantation_s": 6,
+        "recharge_s": 0,
+        "duree_s": 0,
+        "concentration": false
+       },
+       {
+        "niveau": 35,
+        "effet": "Rend la vue à un allié.",
+        "incantation_s": 3.5,
+        "recharge_s": 0,
+        "duree_s": 0,
+        "concentration": false
+       }
+      ]
+     },
+     {
+      "nom": "Sels de réveil",
+      "specialite": "Laudanum",
+      "cible": "un allié",
+      "portee": "une seule cible",
+      "pulsation": false,
+      "pictogramme": "spirale barrée",
+      "rangs": [
+       {
+        "niveau": 23,
+        "effet": "Réveille un allié endormi.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 0,
+        "concentration": false
+       }
+      ]
+     }
+    ],
     "Soigner": [
      {
       "nom": "Élixir miracle",
@@ -26206,42 +26488,6 @@
         "niveau": 42,
         "effet": "Soigne un allié de 387 points de vie.",
         "incantation_s": 3.2,
-        "recharge_s": 0,
-        "duree_s": 0,
-        "concentration": false
-       }
-      ]
-     },
-     {
-      "nom": "Purge",
-      "specialite": "Remèdes",
-      "cible": "un allié",
-      "portee": "une seule cible",
-      "pulsation": false,
-      "pictogramme": "crâne barré",
-      "rangs": [
-       {
-        "niveau": 6,
-        "effet": "Guérit la maladie d'un allié.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 0,
-        "concentration": false
-       }
-      ]
-     },
-     {
-      "nom": "Contrepoison",
-      "specialite": "Remèdes",
-      "cible": "un allié",
-      "portee": "une seule cible",
-      "pulsation": false,
-      "pictogramme": "fiole barrée",
-      "rangs": [
-       {
-        "niveau": 7,
-        "effet": "Enlève le poison d'un allié.",
-        "incantation_s": 3,
         "recharge_s": 0,
         "duree_s": 0,
         "concentration": false
@@ -26377,32 +26623,6 @@
         "effet": "Soigne tout le groupe de 100 points de vie.",
         "incantation_s": 0,
         "recharge_s": 1200,
-        "duree_s": 0,
-        "concentration": false
-       }
-      ]
-     },
-     {
-      "nom": "Collyre",
-      "specialite": "Remèdes",
-      "cible": "un allié",
-      "portee": "une seule cible",
-      "pulsation": false,
-      "pictogramme": "œil barré",
-      "rangs": [
-       {
-        "niveau": 20,
-        "effet": "Rend la vue à un allié.",
-        "incantation_s": 6,
-        "recharge_s": 0,
-        "duree_s": 0,
-        "concentration": false
-       },
-       {
-        "niveau": 35,
-        "effet": "Rend la vue à un allié.",
-        "incantation_s": 3.5,
-        "recharge_s": 0,
         "duree_s": 0,
         "concentration": false
        }
@@ -26719,24 +26939,6 @@
        {
         "niveau": 45,
         "effet": "Soigne tout le groupe de 93 points de vie.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 0,
-        "concentration": false
-       }
-      ]
-     },
-     {
-      "nom": "Sels de réveil",
-      "specialite": "Laudanum",
-      "cible": "un allié",
-      "portee": "une seule cible",
-      "pulsation": false,
-      "pictogramme": "spirale barrée",
-      "rangs": [
-       {
-        "niveau": 23,
-        "effet": "Réveille un allié endormi.",
         "incantation_s": 3,
         "recharge_s": 0,
         "duree_s": 0,
@@ -27429,7 +27631,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "armure",
+     "concentration_au_dernier_rang": 15
     },
     {
      "nom": "Remontant",
@@ -27503,7 +27707,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "force",
+     "concentration_au_dernier_rang": 16
     },
     {
      "nom": "Cordial",
@@ -27569,7 +27775,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "constitution",
+     "concentration_au_dernier_rang": 17
     },
     {
      "nom": "Dégourdissant",
@@ -27627,7 +27835,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "dexterite",
+     "concentration_au_dernier_rang": 18
     },
     {
      "nom": "Tonique de bagarre",
@@ -27709,7 +27919,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "degats_ajoutes",
+     "concentration_au_dernier_rang": 18
     },
     {
      "nom": "Sirop nerveux",
@@ -27767,7 +27979,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "vitesse_attaque",
+     "concentration_au_dernier_rang": 19
     },
     {
      "nom": "Fortifiant maison",
@@ -27825,7 +28039,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "force_constitution",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Liniment cuisant",
@@ -27875,7 +28091,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "epines",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Vaccin de foire",
@@ -27909,7 +28127,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "resistance_corps",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Gouttes contre le mauvais œil",
@@ -27943,7 +28163,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "resistance_esprit",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Pastilles paratonnerre",
@@ -27977,7 +28199,9 @@
        "duree_s": 600,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "resistance_energie",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Gouttes de clarté",
@@ -28027,7 +28251,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "recup_magie",
+     "concentration_au_dernier_rang": 32
     }
    ],
    "rond_familier": [],
@@ -28107,10 +28333,11 @@
    ],
    "coups_d_arme": [],
    "opportunites": [],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler"
+    "Saut"
    ],
+   "anneau_du_joystick": [],
    "atouts": [
     {
      "nom": "Second souffle",
@@ -29223,7 +29450,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "armure",
+     "concentration_au_dernier_rang": 15
     },
     {
      "nom": "Remontant",
@@ -29297,7 +29526,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "force",
+     "concentration_au_dernier_rang": 16
     },
     {
      "nom": "Cordial",
@@ -29363,7 +29594,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "constitution",
+     "concentration_au_dernier_rang": 17
     },
     {
      "nom": "Dégourdissant",
@@ -29421,7 +29654,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "dexterite",
+     "concentration_au_dernier_rang": 18
     },
     {
      "nom": "Gnôle qui cogne",
@@ -29503,7 +29738,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "degats_ajoutes",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Coup de raide",
@@ -29577,7 +29814,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "force_constitution",
+     "concentration_au_dernier_rang": 33
     },
     {
      "nom": "Petite goutte",
@@ -29627,7 +29866,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "recup_endurance",
+     "concentration_au_dernier_rang": 5
     },
     {
      "nom": "Eau-de-vie claire",
@@ -29701,7 +29942,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "dexterite_rapidite",
+     "concentration_au_dernier_rang": 34
     },
     {
      "nom": "Esprit-de-vin",
@@ -29743,7 +29986,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "acuite",
+     "concentration_au_dernier_rang": 15
     },
     {
      "nom": "Cuvée du chauffeur",
@@ -29777,7 +30022,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "resistance_chaleur",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Chauffe-cœur",
@@ -29811,7 +30058,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "resistance_froid",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Cuvée du mineur",
@@ -29845,7 +30094,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "resistance_matiere",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Croûte de levure",
@@ -29911,7 +30162,9 @@
        "duree_s": 0,
        "concentration": true
       }
-     ]
+     ],
+     "type_de_buff": "epines",
+     "concentration_au_dernier_rang": 16
     }
    ],
    "rond_familier": [],
@@ -29955,10 +30208,11 @@
    ],
    "coups_d_arme": [],
    "opportunites": [],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler"
+    "Saut"
    ],
+   "anneau_du_joystick": [],
    "atouts": [
     {
      "nom": "Second souffle",
@@ -31164,9 +31418,11 @@
      "ouvre_un_enchainement": false
     }
    ],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler",
+    "Saut"
+   ],
+   "anneau_du_joystick": [
     "Protection"
    ],
    "atouts": [
@@ -31415,7 +31671,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "armure",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Réflexes de coyote",
@@ -31473,7 +31731,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "dexterite_rapidite",
+     "concentration_au_dernier_rang": 0
     }
    ],
    "rond_familier": [
@@ -32047,9 +32307,11 @@
      "ouvre_un_enchainement": false
     }
    ],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler",
+    "Saut"
+   ],
+   "anneau_du_joystick": [
     "Furtivité",
     "Camouflage",
     "Tir rapide",
@@ -32471,6 +32733,24 @@
       ]
      },
      {
+      "nom": "Sortir de terre",
+      "specialite": "Entraves",
+      "cible": "un allié",
+      "portee": "une seule cible",
+      "pulsation": false,
+      "pictogramme": "spirale barrée",
+      "rangs": [
+       {
+        "niveau": 19,
+        "effet": "Réveille un allié endormi.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 0,
+        "concentration": false
+       }
+      ]
+     },
+     {
       "nom": "Couvercle de cercueil",
       "specialite": "Exhumation",
       "cible": "soi",
@@ -32549,24 +32829,6 @@
        {
         "niveau": 46,
         "effet": "Donne une partie de ta vie à un allié.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 0,
-        "concentration": false
-       }
-      ]
-     },
-     {
-      "nom": "Sortir de terre",
-      "specialite": "Entraves",
-      "cible": "un allié",
-      "portee": "une seule cible",
-      "pulsation": false,
-      "pictogramme": "spirale barrée",
-      "rangs": [
-       {
-        "niveau": 19,
-        "effet": "Réveille un allié endormi.",
         "incantation_s": 3,
         "recharge_s": 0,
         "duree_s": 0,
@@ -33388,7 +33650,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "armure",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Cuir de forçat",
@@ -33414,7 +33678,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "absorption",
+     "concentration_au_dernier_rang": 0
     }
    ],
    "rond_familier": [
@@ -33897,9 +34163,11 @@
    ],
    "coups_d_arme": [],
    "opportunites": [],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler",
+    "Saut"
+   ],
+   "anneau_du_joystick": [
     "Geste éclair"
    ],
    "atouts": [
@@ -34689,136 +34957,6 @@
         "concentration": false
        }
       ]
-     },
-     {
-      "nom": "Souffle d'explosion",
-      "specialite": "Entraves",
-      "cible": "un ennemi",
-      "portee": "zone",
-      "pulsation": false,
-      "pictogramme": "éclat et escargot",
-      "rangs": [
-       {
-        "niveau": 1,
-        "effet": "Inflige 5 dégâts à un ennemi et le ralentit de 35 % pendant 30 s.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 30,
-        "concentration": false
-       },
-       {
-        "niveau": 5,
-        "effet": "Inflige 21 dégâts à un ennemi et le ralentit de 35 % pendant 30 s.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 30,
-        "concentration": false
-       },
-       {
-        "niveau": 7,
-        "effet": "Inflige 22 dégâts à un ennemi et tout ce qui est autour et le ralentit de 35 % pendant 30 s.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 30,
-        "concentration": false
-       },
-       {
-        "niveau": 9,
-        "effet": "Inflige 37 dégâts à un ennemi et le ralentit de 35 % pendant 30 s.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 30,
-        "concentration": false
-       },
-       {
-        "niveau": 13,
-        "effet": "Inflige 49 dégâts à un ennemi et le ralentit de 35 % pendant 30 s.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 30,
-        "concentration": false
-       },
-       {
-        "niveau": 14,
-        "effet": "Inflige 40 dégâts à un ennemi et tout ce qui est autour et le ralentit de 35 % pendant 30 s.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 30,
-        "concentration": false
-       },
-       {
-        "niveau": 17,
-        "effet": "Inflige 64 dégâts à un ennemi et le ralentit de 35 % pendant 30 s.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 30,
-        "concentration": false
-       },
-       {
-        "niveau": 20,
-        "effet": "Inflige 56 dégâts à un ennemi et tout ce qui est autour et le ralentit de 35 % pendant 30 s.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 30,
-        "concentration": false
-       },
-       {
-        "niveau": 23,
-        "effet": "Inflige 85 dégâts à un ennemi et le ralentit de 35 % pendant 30 s.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 30,
-        "concentration": false
-       },
-       {
-        "niveau": 27,
-        "effet": "Inflige 78 dégâts à un ennemi et tout ce qui est autour et le ralentit de 35 % pendant 30 s.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 30,
-        "concentration": false
-       },
-       {
-        "niveau": 33,
-        "effet": "Inflige 120 dégâts à un ennemi et le ralentit de 35 % pendant 30 s.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 30,
-        "concentration": false
-       },
-       {
-        "niveau": 36,
-        "effet": "Inflige 102 dégâts à un ennemi et tout ce qui est autour et le ralentit de 35 % pendant 30 s.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 30,
-        "concentration": false
-       },
-       {
-        "niveau": 41,
-        "effet": "Inflige 148 dégâts à un ennemi et le ralentit de 35 % pendant 30 s.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 30,
-        "concentration": false
-       },
-       {
-        "niveau": 46,
-        "effet": "Inflige 130 dégâts à un ennemi et tout ce qui est autour et le ralentit de 35 % pendant 30 s.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 30,
-        "concentration": false
-       },
-       {
-        "niveau": 50,
-        "effet": "Inflige 179 dégâts à un ennemi et le ralentit de 35 % pendant 30 s.",
-        "incantation_s": 3,
-        "recharge_s": 0,
-        "duree_s": 30,
-        "concentration": false
-       }
-      ]
      }
     ],
     "Protéger": [
@@ -34965,6 +35103,136 @@
      }
     ],
     "Entraver": [
+     {
+      "nom": "Souffle d'explosion",
+      "specialite": "Entraves",
+      "cible": "un ennemi",
+      "portee": "zone",
+      "pulsation": false,
+      "pictogramme": "éclat et escargot",
+      "rangs": [
+       {
+        "niveau": 1,
+        "effet": "Inflige 5 dégâts à un ennemi et le ralentit de 35 % pendant 30 s.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 30,
+        "concentration": false
+       },
+       {
+        "niveau": 5,
+        "effet": "Inflige 21 dégâts à un ennemi et le ralentit de 35 % pendant 30 s.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 30,
+        "concentration": false
+       },
+       {
+        "niveau": 7,
+        "effet": "Inflige 22 dégâts à un ennemi et tout ce qui est autour et le ralentit de 35 % pendant 30 s.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 30,
+        "concentration": false
+       },
+       {
+        "niveau": 9,
+        "effet": "Inflige 37 dégâts à un ennemi et le ralentit de 35 % pendant 30 s.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 30,
+        "concentration": false
+       },
+       {
+        "niveau": 13,
+        "effet": "Inflige 49 dégâts à un ennemi et le ralentit de 35 % pendant 30 s.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 30,
+        "concentration": false
+       },
+       {
+        "niveau": 14,
+        "effet": "Inflige 40 dégâts à un ennemi et tout ce qui est autour et le ralentit de 35 % pendant 30 s.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 30,
+        "concentration": false
+       },
+       {
+        "niveau": 17,
+        "effet": "Inflige 64 dégâts à un ennemi et le ralentit de 35 % pendant 30 s.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 30,
+        "concentration": false
+       },
+       {
+        "niveau": 20,
+        "effet": "Inflige 56 dégâts à un ennemi et tout ce qui est autour et le ralentit de 35 % pendant 30 s.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 30,
+        "concentration": false
+       },
+       {
+        "niveau": 23,
+        "effet": "Inflige 85 dégâts à un ennemi et le ralentit de 35 % pendant 30 s.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 30,
+        "concentration": false
+       },
+       {
+        "niveau": 27,
+        "effet": "Inflige 78 dégâts à un ennemi et tout ce qui est autour et le ralentit de 35 % pendant 30 s.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 30,
+        "concentration": false
+       },
+       {
+        "niveau": 33,
+        "effet": "Inflige 120 dégâts à un ennemi et le ralentit de 35 % pendant 30 s.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 30,
+        "concentration": false
+       },
+       {
+        "niveau": 36,
+        "effet": "Inflige 102 dégâts à un ennemi et tout ce qui est autour et le ralentit de 35 % pendant 30 s.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 30,
+        "concentration": false
+       },
+       {
+        "niveau": 41,
+        "effet": "Inflige 148 dégâts à un ennemi et le ralentit de 35 % pendant 30 s.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 30,
+        "concentration": false
+       },
+       {
+        "niveau": 46,
+        "effet": "Inflige 130 dégâts à un ennemi et tout ce qui est autour et le ralentit de 35 % pendant 30 s.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 30,
+        "concentration": false
+       },
+       {
+        "niveau": 50,
+        "effet": "Inflige 179 dégâts à un ennemi et le ralentit de 35 % pendant 30 s.",
+        "incantation_s": 3,
+        "recharge_s": 0,
+        "duree_s": 30,
+        "concentration": false
+       }
+      ]
+     },
      {
       "nom": "Oreilles qui sifflent",
       "specialite": "Entraves",
@@ -35484,7 +35752,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "degats_ajoutes",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Gilet de chaînes",
@@ -35574,7 +35844,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "armure",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Cuir de forçat",
@@ -35600,16 +35872,20 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "absorption",
+     "concentration_au_dernier_rang": 0
     }
    ],
    "rond_familier": [],
    "resurrections": [],
    "coups_d_arme": [],
    "opportunites": [],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler",
+    "Saut"
+   ],
+   "anneau_du_joystick": [
     "Geste éclair"
    ],
    "atouts": [
@@ -35702,106 +35978,7 @@
    "ancien_nom_de_travail": null,
    "maison": "Les Bannis",
    "boutons": {
-    "Frapper": [
-     {
-      "nom": "Venin de crotale",
-      "specialite": "Poisons",
-      "cible": "un ennemi",
-      "portee": "une seule cible",
-      "pulsation": false,
-      "pictogramme": "goutte qui ronge",
-      "rangs": [
-       {
-        "niveau": 1,
-        "effet": "Poison ou brûlure : 9 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       },
-       {
-        "niveau": 5,
-        "effet": "Poison ou brûlure : 12 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       },
-       {
-        "niveau": 10,
-        "effet": "Poison ou brûlure : 16 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       },
-       {
-        "niveau": 15,
-        "effet": "Poison ou brûlure : 21 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       },
-       {
-        "niveau": 20,
-        "effet": "Poison ou brûlure : 26 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       },
-       {
-        "niveau": 25,
-        "effet": "Poison ou brûlure : 31 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       },
-       {
-        "niveau": 30,
-        "effet": "Poison ou brûlure : 37 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       },
-       {
-        "niveau": 35,
-        "effet": "Poison ou brûlure : 43 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       },
-       {
-        "niveau": 40,
-        "effet": "Poison ou brûlure : 50 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       },
-       {
-        "niveau": 45,
-        "effet": "Poison ou brûlure : 57 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       },
-       {
-        "niveau": 50,
-        "effet": "Poison ou brûlure : 64 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
-        "incantation_s": 0,
-        "recharge_s": 0,
-        "duree_s": 20,
-        "concentration": false
-       }
-      ]
-     }
-    ],
+    "Frapper": [],
     "Protéger": [],
     "Soigner": [],
     "Renforcer": [
@@ -36019,6 +36196,104 @@
      }
     ],
     "Affaiblir": [
+     {
+      "nom": "Venin de crotale",
+      "specialite": "Poisons",
+      "cible": "un ennemi",
+      "portee": "une seule cible",
+      "pulsation": false,
+      "pictogramme": "goutte qui ronge",
+      "rangs": [
+       {
+        "niveau": 1,
+        "effet": "Poison ou brûlure : 9 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       },
+       {
+        "niveau": 5,
+        "effet": "Poison ou brûlure : 12 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       },
+       {
+        "niveau": 10,
+        "effet": "Poison ou brûlure : 16 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       },
+       {
+        "niveau": 15,
+        "effet": "Poison ou brûlure : 21 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       },
+       {
+        "niveau": 20,
+        "effet": "Poison ou brûlure : 26 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       },
+       {
+        "niveau": 25,
+        "effet": "Poison ou brûlure : 31 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       },
+       {
+        "niveau": 30,
+        "effet": "Poison ou brûlure : 37 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       },
+       {
+        "niveau": 35,
+        "effet": "Poison ou brûlure : 43 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       },
+       {
+        "niveau": 40,
+        "effet": "Poison ou brûlure : 50 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       },
+       {
+        "niveau": 45,
+        "effet": "Poison ou brûlure : 57 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       },
+       {
+        "niveau": 50,
+        "effet": "Poison ou brûlure : 64 dégâts toutes les quelques secondes à un ennemi pendant 20 s.",
+        "incantation_s": 0,
+        "recharge_s": 0,
+        "duree_s": 20,
+        "concentration": false
+       }
+      ]
+     },
      {
       "nom": "Ciguë",
       "specialite": "Poisons",
@@ -36822,9 +37097,11 @@
      "ouvre_un_enchainement": false
     }
    ],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler",
+    "Saut"
+   ],
+   "anneau_du_joystick": [
     "Furtivité",
     "Escalade"
    ],
@@ -37275,7 +37552,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "force_constitution",
+     "concentration_au_dernier_rang": 0
     },
     {
      "nom": "Masse chargée",
@@ -37341,7 +37620,9 @@
        "duree_s": 1200,
        "concentration": false
       }
-     ]
+     ],
+     "type_de_buff": "degats_ajoutes",
+     "concentration_au_dernier_rang": 0
     }
    ],
    "rond_familier": [],
@@ -37890,9 +38171,11 @@
      "ouvre_un_enchainement": false
     }
    ],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler",
+    "Saut"
+   ],
+   "anneau_du_joystick": [
     "Garde",
     "Protection",
     "Interposition",
@@ -38855,9 +39138,11 @@
      "ouvre_un_enchainement": false
     }
    ],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler",
+    "Saut"
+   ],
+   "anneau_du_joystick": [
     "Garde",
     "Protection",
     "Interposition",
@@ -39379,9 +39664,11 @@
      "ouvre_un_enchainement": false
     }
    ],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler",
+    "Saut"
+   ],
+   "anneau_du_joystick": [
     "Furtivité",
     "Garde",
     "Engagement",
@@ -40189,9 +40476,11 @@
      "ouvre_un_enchainement": false
     }
    ],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler",
+    "Saut"
+   ],
+   "anneau_du_joystick": [
     "Garde",
     "Protection",
     "Interposition",
@@ -40861,9 +41150,11 @@
      "ouvre_un_enchainement": false
     }
    ],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler",
+    "Saut"
+   ],
+   "anneau_du_joystick": [
     "Garde",
     "Protection",
     "Interposition",
@@ -41595,9 +41886,11 @@
      "ouvre_un_enchainement": false
     }
    ],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler",
+    "Saut"
+   ],
+   "anneau_du_joystick": [
     "Protection",
     "Rage noire",
     "Charge"
@@ -42419,9 +42712,11 @@
      "ouvre_un_enchainement": false
     }
    ],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler",
+    "Saut"
+   ],
+   "anneau_du_joystick": [
     "Garde",
     "Protection",
     "Interposition",
@@ -43397,9 +43692,11 @@
      "ouvre_un_enchainement": false
     }
    ],
-   "anneau_du_joystick": [
+   "haut_droite": [
     "Sprint",
-    "Cibler",
+    "Saut"
+   ],
+   "anneau_du_joystick": [
     "Garde",
     "Protection",
     "Interposition",
@@ -43519,5 +43816,784 @@
     "Pas si vite : chance de ralentir l'ennemi qui fuit"
    ]
   }
- ]
+ ],
+ "buffs_utiles": {
+  "noms": {
+   "armure": "Armure",
+   "armure_plus": "Armure +",
+   "force": "Force",
+   "constitution": "Constitution",
+   "dexterite": "Dextérité",
+   "force_constitution": "Force et constitution",
+   "dexterite_rapidite": "Dextérité et rapidité",
+   "acuite": "Acuité (puissance magique)",
+   "vitesse_attaque": "Vitesse d'attaque",
+   "degats_ajoutes": "Dégâts ajoutés",
+   "epines": "Épines",
+   "recup_vie": "Récupération de vie",
+   "recup_magie": "Récupération de magie",
+   "recup_endurance": "Récupération d'endurance"
+  },
+  "par_classe": {
+   "Ingénieur": {
+    "profil": "Mage",
+    "essentiels": [
+     "acuite",
+     "dexterite",
+     "dexterite_rapidite",
+     "recup_magie"
+    ],
+    "en_plus": [
+     "armure_plus",
+     "armure",
+     "recup_vie"
+    ],
+    "jamais": [
+     "force",
+     "constitution",
+     "force_constitution",
+     "vitesse_attaque",
+     "degats_ajoutes",
+     "epines",
+     "recup_endurance"
+    ]
+   },
+   "L'Alchimiste": {
+    "profil": "Mage",
+    "essentiels": [
+     "acuite",
+     "dexterite",
+     "dexterite_rapidite",
+     "recup_magie"
+    ],
+    "en_plus": [
+     "armure_plus",
+     "armure",
+     "recup_vie"
+    ],
+    "jamais": [
+     "force",
+     "constitution",
+     "force_constitution",
+     "vitesse_attaque",
+     "degats_ajoutes",
+     "epines",
+     "recup_endurance"
+    ]
+   },
+   "L'Occultiste": {
+    "profil": "Mage",
+    "essentiels": [
+     "acuite",
+     "dexterite",
+     "dexterite_rapidite",
+     "recup_magie"
+    ],
+    "en_plus": [
+     "armure_plus",
+     "armure",
+     "recup_vie"
+    ],
+    "jamais": [
+     "force",
+     "constitution",
+     "force_constitution",
+     "vitesse_attaque",
+     "degats_ajoutes",
+     "epines",
+     "recup_endurance"
+    ]
+   },
+   "Artilleur": {
+    "profil": "Mage",
+    "essentiels": [
+     "acuite",
+     "dexterite",
+     "dexterite_rapidite",
+     "recup_magie"
+    ],
+    "en_plus": [
+     "armure_plus",
+     "armure",
+     "recup_vie"
+    ],
+    "jamais": [
+     "force",
+     "constitution",
+     "force_constitution",
+     "vitesse_attaque",
+     "degats_ajoutes",
+     "epines",
+     "recup_endurance"
+    ]
+   },
+   "Porte-Étendard": {
+    "profil": "Combattant",
+    "essentiels": [
+     "force_constitution",
+     "constitution",
+     "force",
+     "dexterite_rapidite",
+     "dexterite",
+     "vitesse_attaque",
+     "armure_plus",
+     "armure"
+    ],
+    "en_plus": [
+     "degats_ajoutes",
+     "recup_endurance",
+     "epines",
+     "recup_vie"
+    ],
+    "jamais": [
+     "acuite",
+     "recup_magie"
+    ]
+   },
+   "Chirurgien": {
+    "profil": "Soigneur",
+    "essentiels": [
+     "dexterite",
+     "dexterite_rapidite",
+     "recup_magie",
+     "constitution"
+    ],
+    "en_plus": [
+     "armure_plus",
+     "armure",
+     "force_constitution",
+     "recup_vie"
+    ],
+    "jamais": [
+     "force",
+     "acuite",
+     "vitesse_attaque",
+     "degats_ajoutes",
+     "epines",
+     "recup_endurance"
+    ]
+   },
+   "Brancardier": {
+    "profil": "Soigneur qui frappe",
+    "essentiels": [
+     "constitution",
+     "dexterite_rapidite",
+     "dexterite",
+     "recup_magie",
+     "vitesse_attaque"
+    ],
+    "en_plus": [
+     "armure_plus",
+     "armure",
+     "force_constitution",
+     "degats_ajoutes",
+     "recup_endurance",
+     "epines",
+     "recup_vie"
+    ],
+    "jamais": [
+     "force",
+     "acuite"
+    ]
+   },
+   "Le Crieur": {
+    "profil": "Combattant avec des sorts",
+    "essentiels": [
+     "force_constitution",
+     "constitution",
+     "force",
+     "dexterite_rapidite",
+     "dexterite",
+     "vitesse_attaque",
+     "armure_plus",
+     "armure"
+    ],
+    "en_plus": [
+     "recup_magie",
+     "degats_ajoutes",
+     "recup_endurance",
+     "epines",
+     "recup_vie"
+    ],
+    "jamais": [
+     "acuite"
+    ]
+   },
+   "L'Agent": {
+    "profil": "Combattant",
+    "essentiels": [
+     "force_constitution",
+     "constitution",
+     "force",
+     "dexterite_rapidite",
+     "dexterite",
+     "vitesse_attaque",
+     "armure_plus",
+     "armure"
+    ],
+    "en_plus": [
+     "degats_ajoutes",
+     "recup_endurance",
+     "epines",
+     "recup_vie"
+    ],
+    "jamais": [
+     "acuite",
+     "recup_magie"
+    ]
+   },
+   "Conteur": {
+    "profil": "Soigneur qui frappe",
+    "essentiels": [
+     "force_constitution",
+     "constitution",
+     "dexterite_rapidite",
+     "dexterite",
+     "force",
+     "recup_magie",
+     "vitesse_attaque"
+    ],
+    "en_plus": [
+     "armure_plus",
+     "armure",
+     "degats_ajoutes",
+     "recup_endurance",
+     "epines",
+     "recup_vie"
+    ],
+    "jamais": [
+     "acuite"
+    ]
+   },
+   "Le Feu-Follet": {
+    "profil": "Mage",
+    "essentiels": [
+     "acuite",
+     "dexterite",
+     "dexterite_rapidite",
+     "recup_magie"
+    ],
+    "en_plus": [
+     "armure_plus",
+     "armure",
+     "recup_vie"
+    ],
+    "jamais": [
+     "force",
+     "constitution",
+     "force_constitution",
+     "vitesse_attaque",
+     "degats_ajoutes",
+     "epines",
+     "recup_endurance"
+    ]
+   },
+   "Guérisseur": {
+    "profil": "Soigneur",
+    "essentiels": [
+     "dexterite",
+     "dexterite_rapidite",
+     "recup_magie",
+     "constitution"
+    ],
+    "en_plus": [
+     "armure_plus",
+     "armure",
+     "force_constitution",
+     "recup_vie"
+    ],
+    "jamais": [
+     "force",
+     "acuite",
+     "vitesse_attaque",
+     "degats_ajoutes",
+     "epines",
+     "recup_endurance"
+    ]
+   },
+   "Le Sourcier": {
+    "profil": "Mage",
+    "essentiels": [
+     "acuite",
+     "dexterite",
+     "dexterite_rapidite",
+     "recup_magie"
+    ],
+    "en_plus": [
+     "armure_plus",
+     "armure",
+     "recup_vie"
+    ],
+    "jamais": [
+     "force",
+     "constitution",
+     "force_constitution",
+     "vitesse_attaque",
+     "degats_ajoutes",
+     "epines",
+     "recup_endurance"
+    ]
+   },
+   "La Nuit": {
+    "profil": "Combattant avec des sorts",
+    "essentiels": [
+     "force_constitution",
+     "constitution",
+     "force",
+     "dexterite_rapidite",
+     "dexterite",
+     "vitesse_attaque",
+     "armure_plus",
+     "armure"
+    ],
+    "en_plus": [
+     "recup_magie",
+     "degats_ajoutes",
+     "recup_endurance",
+     "epines",
+     "recup_vie"
+    ],
+    "jamais": [
+     "acuite"
+    ]
+   },
+   "Le Protecteur": {
+    "profil": "Soigneur qui frappe",
+    "essentiels": [
+     "force_constitution",
+     "constitution",
+     "dexterite_rapidite",
+     "dexterite",
+     "force",
+     "recup_magie",
+     "vitesse_attaque"
+    ],
+    "en_plus": [
+     "armure_plus",
+     "armure",
+     "degats_ajoutes",
+     "recup_endurance",
+     "epines",
+     "recup_vie"
+    ],
+    "jamais": [
+     "acuite"
+    ]
+   },
+   "Le Pisteur": {
+    "profil": "Tireur",
+    "essentiels": [
+     "dexterite_rapidite",
+     "dexterite",
+     "constitution",
+     "degats_ajoutes"
+    ],
+    "en_plus": [
+     "armure_plus",
+     "armure",
+     "force_constitution",
+     "force",
+     "recup_endurance",
+     "recup_vie"
+    ],
+    "jamais": [
+     "acuite",
+     "vitesse_attaque",
+     "epines",
+     "recup_magie"
+    ]
+   },
+   "Cartomancien": {
+    "profil": "Mage",
+    "essentiels": [
+     "acuite",
+     "dexterite",
+     "dexterite_rapidite",
+     "recup_magie"
+    ],
+    "en_plus": [
+     "armure_plus",
+     "armure",
+     "recup_vie"
+    ],
+    "jamais": [
+     "force",
+     "constitution",
+     "force_constitution",
+     "vitesse_attaque",
+     "degats_ajoutes",
+     "epines",
+     "recup_endurance"
+    ]
+   },
+   "Bûcheron": {
+    "profil": "Combattant avec des sorts",
+    "essentiels": [
+     "force_constitution",
+     "constitution",
+     "force",
+     "dexterite_rapidite",
+     "dexterite",
+     "vitesse_attaque",
+     "armure_plus",
+     "armure"
+    ],
+    "en_plus": [
+     "recup_magie",
+     "degats_ajoutes",
+     "recup_endurance",
+     "epines",
+     "recup_vie"
+    ],
+    "jamais": [
+     "acuite"
+    ]
+   },
+   "Le Doc": {
+    "profil": "Soigneur",
+    "essentiels": [
+     "dexterite",
+     "dexterite_rapidite",
+     "recup_magie",
+     "constitution"
+    ],
+    "en_plus": [
+     "armure_plus",
+     "armure",
+     "force_constitution",
+     "recup_vie"
+    ],
+    "jamais": [
+     "force",
+     "acuite",
+     "vitesse_attaque",
+     "degats_ajoutes",
+     "epines",
+     "recup_endurance"
+    ]
+   },
+   "Le Contrebandier": {
+    "profil": "Soigneur",
+    "essentiels": [
+     "dexterite",
+     "dexterite_rapidite",
+     "recup_magie",
+     "constitution"
+    ],
+    "en_plus": [
+     "armure_plus",
+     "armure",
+     "force_constitution",
+     "recup_vie"
+    ],
+    "jamais": [
+     "force",
+     "acuite",
+     "vitesse_attaque",
+     "degats_ajoutes",
+     "epines",
+     "recup_endurance"
+    ]
+   },
+   "Le Gueulard": {
+    "profil": "Combattant avec des sorts",
+    "essentiels": [
+     "force_constitution",
+     "constitution",
+     "force",
+     "dexterite_rapidite",
+     "dexterite",
+     "vitesse_attaque",
+     "armure_plus",
+     "armure"
+    ],
+    "en_plus": [
+     "recup_magie",
+     "degats_ajoutes",
+     "recup_endurance",
+     "epines",
+     "recup_vie"
+    ],
+    "jamais": [
+     "acuite"
+    ]
+   },
+   "Chasseur de primes": {
+    "profil": "Tireur",
+    "essentiels": [
+     "dexterite_rapidite",
+     "dexterite",
+     "constitution",
+     "degats_ajoutes"
+    ],
+    "en_plus": [
+     "armure_plus",
+     "armure",
+     "force_constitution",
+     "force",
+     "recup_endurance",
+     "recup_vie"
+    ],
+    "jamais": [
+     "acuite",
+     "vitesse_attaque",
+     "epines",
+     "recup_magie"
+    ]
+   },
+   "Fossoyeur": {
+    "profil": "Mage",
+    "essentiels": [
+     "acuite",
+     "dexterite",
+     "dexterite_rapidite",
+     "recup_magie"
+    ],
+    "en_plus": [
+     "armure_plus",
+     "armure",
+     "recup_vie"
+    ],
+    "jamais": [
+     "force",
+     "constitution",
+     "force_constitution",
+     "vitesse_attaque",
+     "degats_ajoutes",
+     "epines",
+     "recup_endurance"
+    ]
+   },
+   "La Mèche": {
+    "profil": "Mage",
+    "essentiels": [
+     "acuite",
+     "dexterite",
+     "dexterite_rapidite",
+     "recup_magie"
+    ],
+    "en_plus": [
+     "armure_plus",
+     "armure",
+     "recup_vie"
+    ],
+    "jamais": [
+     "force",
+     "constitution",
+     "force_constitution",
+     "vitesse_attaque",
+     "degats_ajoutes",
+     "epines",
+     "recup_endurance"
+    ]
+   },
+   "Coupe-Gorge": {
+    "profil": "Combattant",
+    "essentiels": [
+     "force_constitution",
+     "constitution",
+     "force",
+     "dexterite_rapidite",
+     "dexterite",
+     "vitesse_attaque",
+     "armure_plus",
+     "armure"
+    ],
+    "en_plus": [
+     "degats_ajoutes",
+     "recup_endurance",
+     "epines",
+     "recup_vie"
+    ],
+    "jamais": [
+     "acuite",
+     "recup_magie"
+    ]
+   },
+   "Le Saboteur": {
+    "profil": "Combattant avec des sorts",
+    "essentiels": [
+     "force_constitution",
+     "constitution",
+     "force",
+     "dexterite_rapidite",
+     "dexterite",
+     "vitesse_attaque",
+     "armure_plus",
+     "armure"
+    ],
+    "en_plus": [
+     "recup_magie",
+     "degats_ajoutes",
+     "recup_endurance",
+     "epines",
+     "recup_vie"
+    ],
+    "jamais": [
+     "acuite"
+    ]
+   },
+   "Cuirassier": {
+    "profil": "Combattant",
+    "essentiels": [
+     "force_constitution",
+     "constitution",
+     "force",
+     "dexterite_rapidite",
+     "dexterite",
+     "vitesse_attaque",
+     "armure_plus",
+     "armure"
+    ],
+    "en_plus": [
+     "degats_ajoutes",
+     "recup_endurance",
+     "epines",
+     "recup_vie"
+    ],
+    "jamais": [
+     "acuite",
+     "recup_magie"
+    ]
+   },
+   "Le Fusilier": {
+    "profil": "Tireur",
+    "essentiels": [
+     "dexterite_rapidite",
+     "dexterite",
+     "constitution",
+     "degats_ajoutes"
+    ],
+    "en_plus": [
+     "armure_plus",
+     "armure",
+     "force_constitution",
+     "force",
+     "recup_endurance",
+     "recup_vie"
+    ],
+    "jamais": [
+     "acuite",
+     "vitesse_attaque",
+     "epines",
+     "recup_magie"
+    ]
+   },
+   "Le Duelliste": {
+    "profil": "Combattant",
+    "essentiels": [
+     "force_constitution",
+     "constitution",
+     "force",
+     "dexterite_rapidite",
+     "dexterite",
+     "vitesse_attaque",
+     "armure_plus",
+     "armure"
+    ],
+    "en_plus": [
+     "degats_ajoutes",
+     "recup_endurance",
+     "epines",
+     "recup_vie"
+    ],
+    "jamais": [
+     "acuite",
+     "recup_magie"
+    ]
+   },
+   "Cogneur": {
+    "profil": "Combattant",
+    "essentiels": [
+     "force_constitution",
+     "constitution",
+     "force",
+     "dexterite_rapidite",
+     "dexterite",
+     "vitesse_attaque",
+     "armure_plus",
+     "armure"
+    ],
+    "en_plus": [
+     "degats_ajoutes",
+     "recup_endurance",
+     "epines",
+     "recup_vie"
+    ],
+    "jamais": [
+     "acuite",
+     "recup_magie"
+    ]
+   },
+   "Enragé": {
+    "profil": "Combattant",
+    "essentiels": [
+     "force_constitution",
+     "constitution",
+     "force",
+     "dexterite_rapidite",
+     "dexterite",
+     "vitesse_attaque",
+     "armure_plus",
+     "armure"
+    ],
+    "en_plus": [
+     "degats_ajoutes",
+     "recup_endurance",
+     "epines",
+     "recup_vie"
+    ],
+    "jamais": [
+     "acuite",
+     "recup_magie"
+    ]
+   },
+   "Le Lame-Double": {
+    "profil": "Combattant",
+    "essentiels": [
+     "force_constitution",
+     "constitution",
+     "force",
+     "dexterite_rapidite",
+     "dexterite",
+     "vitesse_attaque",
+     "armure_plus",
+     "armure"
+    ],
+    "en_plus": [
+     "degats_ajoutes",
+     "recup_endurance",
+     "epines",
+     "recup_vie"
+    ],
+    "jamais": [
+     "acuite",
+     "recup_magie"
+    ]
+   },
+   "Gardien du Gué": {
+    "profil": "Combattant",
+    "essentiels": [
+     "force_constitution",
+     "constitution",
+     "force",
+     "dexterite_rapidite",
+     "dexterite",
+     "vitesse_attaque",
+     "armure_plus",
+     "armure"
+    ],
+    "en_plus": [
+     "degats_ajoutes",
+     "recup_endurance",
+     "epines",
+     "recup_vie"
+    ],
+    "jamais": [
+     "acuite",
+     "recup_magie"
+    ]
+   }
+  }
+ }
 }
