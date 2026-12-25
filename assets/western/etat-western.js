@@ -2,7 +2,7 @@
 // [id, qui, tâche, statut, détail] ; CHOIX[id] = boutons de résolution (sinon bouton « Fait ») ; statut : a_decider | a_faire | en_cours | en_pause | a_tester | fait
 window.ETAT_W = {
   maj: "2026-12-25T15:30:00Z",
-  badge: "11 tâches ouvertes",
+  badge: "10 tâches ouvertes",
   qui: {emmanuel: "Emmanuel décide", claude: "Claude fabrique", aylic: "Aylic teste"},
   items: [
     ["veilleur", "emmanuel", "Trancher le doublon « Veilleur »", "fait", "Tranché le 11 déc. : la classe devient Le Protecteur."],
@@ -10,7 +10,7 @@ window.ETAT_W = {
     ["cornes-bois", "emmanuel", "Qui porte des cornes ou des bois ?", "fait", "Seuls Les Cerfs ont des bois. Les Fourneaux gardent leurs cornes."],
     ["synty-fichiers", "emmanuel", "Mettre les 2 gros fichiers du pack Western sur le Drive", "fait", "Dans le dossier « Synty POLYGON Western »."],
     ["persos-3d", "claude", "Faire les 178 persos en 3D d'après les dessins validés", "fait", "Livrés le 24 déc., corrigés le 25 : l'Alchimiste n'existe plus qu'avec son masque à gaz. Onglet « Dessins et 3D des persos » : chaque perso tourne en 3D, téléchargement par classe, par maison ou tout (Drive privé)."],
-    ["persos-retouches", "claude", "Retravailler 4 classes : Crieur, Chirurgien, Fusilier, Enragé", "en_cours", "Retours d'Emmanuel du 25 déc. (dont un vrai chapeau de cavalerie pour La Compagnie). Elles arrivent sur la page dès qu'Emmanuel les a validées."],
+    ["persos-retouches", "claude", "Retravailler 4 classes : Crieur, Chirurgien, Fusilier, Enragé", "fait", "Validées par Emmanuel le 25 déc. à 16 h : chapeau de cavalerie pour La Compagnie (sauf les Notables), Fusilier moins clouté, Chirurgien plus fin, Enragé refait. Encadré rouge en haut de l'onglet « Dessins et 3D des persos »."],
     ["persos-aylic", "aylic", "Mettre les 178 persos 3D dans le jeu et faire tes retours", "a_tester", "Donne d'abord le PDF de l'onglet « Dessins et 3D des persos » à ton IA. Retire les Alchimistes sans masque si tu les avais. Un souci : bouton « Retour sur la 3D » sous le perso, ou #bugs sur Discord."],
     ["combat", "aylic", "Brancher le système de combat", "a_faire", "Onglet « Combat et roues », dans l'ordre : la note du 25 déc., le guide complet, les icônes. 6 familles de boutons, 9 sorts au plus par bouton (deux rangées), recharge en camembert sans chiffre, temps d'incantation en secondes entières, ciblage au pouce droit (le barillet), couleurs des rôles : bleu soin, gris tank, orange dégâts, violet soutien."],
     ["combat-suite", "claude", "Préparer la suite du combat : icônes toutes différentes et barillet", "en_cours", "Une icône différente pour chaque sort d'un même bouton, gros boutons « pastille » (le sort en grand, le signe de la famille dans un petit rond dessous). Arrive après la relecture d'Emmanuel."],
