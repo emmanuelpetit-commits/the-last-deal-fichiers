@@ -1,8 +1,15 @@
-# Retours du 24 décembre sur l'écran de combat
+# Retours sur l'écran de combat
 
-Cette version remplace celle envoyée le 24 décembre. Une seule chose a changé : le signe du soutien est maintenant un drapeau violet.
+**Mis à jour le 25 décembre.** Cette version remplace celle du 24 décembre : jette l'ancienne. Ce qui change :
 
-Salut Aylic, j'ai joué avec le nouveau système de combat. Voici ce que je voudrais changer, avec un dessin pour chaque point. Les numéros sont les mêmes partout.
+- **9 sorts au plus** par bouton, sur deux rangées (point 11).
+- Un sort qui se recharge s'assombrit, avec un **camembert sans chiffre** (point 12).
+- Le temps d'incantation est en **secondes entières**. Rien pour un sort immédiat (point 13).
+- Les **remèdes** passent dans Protéger, avec deux autres changements (point 11).
+
+Le tableau complet, « Ce qui remplace ce que tu as déjà », est en page 2.
+
+Salut Aylic, voici ce que je voudrais changer dans le combat, avec un dessin pour chaque point.
 
 ![Tous les points numérotés sur le jeu](images/p0.jpg)
 
@@ -16,14 +23,42 @@ Salut Aylic, j'ai joué avec le nouveau système de combat. Voici ce que je voud
 8. **Le compteur du haut** : l'écrire « Points de renom ».
 9. **Course auto** : dans toutes les directions, pas seulement tout droit.
 10. **Un signe par type de classe** au-dessus de chaque joueur et dans le barillet, et une flèche sur ma cible.
+11. **Les sorts d'un bouton** : 9 au plus, sur deux rangées.
+12. **La recharge d'un sort** : un camembert, sans chiffre.
+13. **Le temps d'incantation** : en secondes entières.
 
-**Le plus important, pour ton IA : code tous les boutons maintenant, même s'il n'y a rien derrière.** Menu, chat, micro, Sprint, Saut, Buffer, tous les boutons de sorts, le barillet pour cibler, et les icônes d'effets. Chacun à sa place et à sa taille (tableau en dernière page, guide du 23 décembre pour le reste). Je veux voir comment l'écran complet s'intègre. Les fonctions viendront après.
+**Le plus important, pour ton IA : code tous les boutons maintenant, même s'il n'y a rien derrière.** Menu, chat, micro, Sprint, Saut, Buffer, tous les boutons de sorts, le barillet pour cibler, et les icônes d'effets. Chacun à sa place et à sa taille (tableau en dernière page, guide du 25 décembre pour le reste). Je veux voir comment l'écran complet s'intègre. Les fonctions viendront après.
 
 **Proposition** : un bouton vide s'enfonce et affiche « Bientôt ». Pour remplir l'écran, mets un faux groupe, 2 faux messages non lus et quelques faux effets sur la cible, seulement en mode test. Ce qui marche déjà ne change pas.
 
-Quand cette note contredit le guide du 23 décembre, c'est la note qui compte.
+Le guide « Système de combat » du 25 décembre dit la même chose, avec plus de détails. Celui du 23 est périmé.
 
 > **« Proposition »** veut dire que c'est une idée pour compléter. Tu peux la discuter.
+
+## Ce qui remplace ce que tu as déjà
+
+Avant d'écrire cette note, j'ai relu tout ce que tu as déjà. Voici ce qui n'est plus vrai, et quoi changer si ton IA l'a déjà fait. Si un ancien document dit autre chose, c'est ce tableau qui compte.
+
+| Sujet | Avant | Maintenant | Où c'était écrit | Si c'est déjà codé |
+|---|---|---|---|---|
+| **Nombre de sorts par bouton** | 5 au plus, le reste en « réserve ». Puis sans limite, sur 3 anneaux. | 9 au plus, sur deux rangées. | Visite guidée, Paper, guide du 23 déc., maquette jouable | Enlève la réserve et le 3e anneau. Pose les 9 du départ avec raccourcis.js. |
+| **Bouton de certains sorts** | Remèdes dans Soigner. Venin de crotale et dégâts qui ralentissent un groupe dans Frapper. | Remèdes dans Protéger. Venin dans Affaiblir. Ces dégâts dans Entraver. | Roues d'avant le 25 déc., maquette jouable | Recharge roues-des-classes.json. Garde les raccourcis déjà choisis par un joueur. |
+| **Recharge d'un sort** | Ombre qui tourne, avec les secondes au centre. | Icône assombrie et camembert, sans chiffre. | Guide du 23 déc. et première version du 25 | Enlève le texte des secondes. Redessine à chaque image, sinon le camembert se fige. |
+| **Temps d'incantation** | Avec les dixièmes, comme 3,1 s. | En secondes entières. Rien si le sort est immédiat ou sous 1 s. | Guide du 23 déc., maquette jouable | Change l'affichage seulement, pas le vrai temps. |
+| **Boutons de sorts** | Frapper et 4 autres, dont « Contrôler ». | 6 boutons : Frapper, Protéger, Soigner, Renforcer, Entraver, Affaiblir. | Écran de combat v2, visite guidée | Sépare Contrôler en Entraver et Affaiblir. |
+| **Changer de cible** | Bouton Cibler près du joystick. | Le barillet, sous le pouce droit. | Écran de combat v2, visite guidée, guide du 23 déc., maquette jouable | Enlève le bouton Cibler. Prends placement-pour-le-jeu.js. |
+| **Sprint et Saut** | En arc au-dessus du joystick. | En haut à droite, l'un sous l'autre. | Écran de combat v2, visite guidée, guide du 23 déc. | Déplace-les. La boussole se décale à gauche. |
+| **Mes barres** | Debout, en haut à gauche. | À l'horizontale, au-dessus de la cible. | Écran de combat v2, visite guidée, guide du 23 déc. | Déplace-les. Les potions restent à gauche, sous le groupe (proposition). |
+| **Couleur et signe du type de classe** | Carré : tank bleu, soin vert, soutien doré, dégâts rouge. | Partout dans le jeu : soigneur bleu, tank gris, dégâts orange, soutien violet. | Écran de combat v2, visite guidée, Paper, fiches de classe, création du perso | Prends signes-de-classe.js partout, menus compris. Plus d'étoile jaune. Les images des fiches corrigées arrivent, mais ces couleurs comptent déjà. |
+| **Opportunités** | Pouvaient être posées dans Raccourcis. | Visibles seulement quand elles sont jouables. Jamais en raccourci ni en favori. | Guide du 23 déc. | Enlève-les de « Tous mes sorts » et des boutons. |
+| **Bouton Buffer** | Pour mon groupe seulement. | Aussi sur un allié hors groupe et sur moi. Seulement les buffs utiles à la classe. | Guide du 23 déc. | Prends la table du point 4. |
+| **Course auto** | Tout droit, à 30° près. | Dans toutes les directions. | Le jeu en ligne | Enlève la condition des 30°. |
+| **Changer le favori** | Garder le doigt 1 s sur un sort. | Garder le doigt 1,5 s. | Visite guidée | Change la durée. |
+| **Icônes des sorts** | 771 pictogrammes, puis pastilles rondes. Paquet du 24 déc. : il manquait 16 sorts. | Dessins « affiche ». Rond = aide, carré = attaque. Bord = puissance. | Écran de combat v2, guide du 23 déc., paquet du 24 déc. | Jette l'ancien paquet. Prends « Les icônes des sorts » du 25 déc. |
+| **Image du menu Raccourcis** | 5 places dessinées, anciennes icônes. | Jusqu'à 9 places, sur deux rangées, nouvelles icônes. | Onglet Menus, Paper | Garde le style de l'image. Le nombre et les icônes viennent de cette note. |
+| **L'Alchimiste** | Deux versions, avec et sans masque. | Toujours avec son masque à gaz. | Dessins des persos, sa fiche de classe | Enlève la version sans masque et le choix du joueur. |
+
+Documents à ne plus suivre pour le combat : « Écran de combat v2 » et sa visite guidée (12 déc.), la page combat de Paper, le guide du 23 déc., la note et les icônes du 24 déc. Ils restent bons pour ce que ce tableau ne cite pas, comme la garde des tanks. La maquette jouable sert seulement à sentir les gestes.
 
 ## 1. Cibler sans lâcher le joystick
 
@@ -56,8 +91,6 @@ Une opportunité n'apparaît à l'écran que quand elle est jouable, donc quand 
 
 ![Une opportunité](images/p1.jpg)
 
-**À corriger dans le guide, partie 10.** Il disait : si plusieurs coups sont possibles, montrer « celui que le joueur a mis en premier dans Raccourcis ». C'est faux, il n'y est jamais.
-
 > **Proposition.** Si plusieurs sont possibles, montrer celui du niveau le plus haut. L'appui long montre les autres. Le joueur peut lire ses opportunités et leurs conditions dans le menu Compétences.
 
 ## 3. Sprint et Saut en haut à droite
@@ -72,7 +105,7 @@ Autour du joystick, on ne peut pas diriger avec le pouce et sprinter ou sauter e
 
 **Le problème.** Dans notre système, un appui sur Buffer pose les buffs de ma classe qui manquent à la personne. J'ai essayé sur un pote. Comme il n'était pas dans mon groupe, ça n'a rien fait. Le bouton doit marcher sur lui aussi.
 
-Quand je touche un allié, il doit s'afficher comme s'il était dans mon groupe, avec sa barre de vie et le petit bouton Buffer à côté. Je touche ce bouton et il reçoit les buffs qui lui manquent, choisis selon sa classe (page 6).
+Quand je touche un allié, il doit s'afficher comme s'il était dans mon groupe, avec sa barre de vie et le petit bouton Buffer à côté. Je touche ce bouton et il reçoit les buffs qui lui manquent, choisis selon sa classe (page 7).
 
 ![Buffer un allié hors groupe](images/p3.jpg)
 
@@ -187,7 +220,9 @@ Et quand je cible quelqu'un, une petite flèche rouge au-dessus de lui montre qu
 | **Soutien** (4) | drapeau violet | Le Crieur, Conteur, Le Protecteur, Le Gueulard |
 | **Dégâts** (19) | losange orange | Ingénieur, L'Alchimiste, L'Occultiste, Artilleur, L'Agent, Le Fusilier, Le Duelliste, Le Feu-Follet, Le Sourcier, La Nuit, Le Pisteur, Cartomancien, Bûcheron, Le Lame-Double, Chasseur de primes, Fossoyeur, La Mèche, Coupe-Gorge, Enragé |
 
-> **Proposition.** Le type « tank », les formes, les couleurs sauf le bleu du soigneur, et ce classement. C'est le même que sur les fiches de classe.
+**Ces couleurs et ces signes valent partout dans le jeu** : en combat, sur les fiches de classe et à la création du perso.
+
+> **Proposition.** Le classement des 33 classes. C'est le même que sur les fiches de classe.
 
 > **Proposition.** La flèche est rouge sur un ennemi et verte sur un allié. Elle monte et descend un peu.
 
@@ -196,6 +231,55 @@ Et quand je cible quelqu'un, une petite flèche rouge au-dessus de lui montre qu
 **Pour ton IA.** Le fichier **signes-de-classe.js** est prêt, dans le dossier essai-barillet du zip. Il contient les 4 signes en SVG, la flèche et le type des 33 classes. L'essai jouable montre le résultat.
 
 **À vérifier.** Un ennemi soigneur arrive au loin : je vois sa croix bleue avant de le cibler. Je la touche dans le barillet : la flèche rouge se pose sur lui, et sur personne d'autre.
+
+## 11. 9 sorts au plus par bouton
+
+**Le problème.** Certains boutons ouvraient jusqu'à 14 sorts. C'est trop pour choisir en plein combat.
+
+**Ce que je veux.** 9 sorts au plus quand j'ouvre un bouton, sur deux rangées. Aucun sort n'est supprimé.
+
+![Neuf sorts sur deux rangées, petit téléphone](images/p11.jpg)
+
+- Le jeu en pose 9 au plus au départ. Les autres restent dans le menu Raccourcis, à gauche, dans « Tous mes sorts ».
+- Je peux enlever un sort et en mettre un autre à la place. S'il y en a déjà 9, le jeu répond « Bouton plein ».
+- Quand j'enlève un sort, la place reste vide. Aucun autre ne vient la remplir tout seul.
+
+**Trois sortes de sorts changent de bouton.**
+
+| Le sort | Son bouton |
+|---|---|
+| Les remèdes : contre un poison, une maladie, un sommeil ou un aveuglement | **Protéger** |
+| Venin de crotale | **Affaiblir** |
+| Les dégâts qui ralentissent plusieurs ennemis | **Entraver** |
+
+**Pour ton IA.** Le rangement des 33 classes est déjà fait dans **roues-des-classes.json**. Le choix des 9 du départ et les règles pour ajouter ou enlever sont dans **code/raccourcis.js** du paquet « Les icônes des sorts ».
+
+**À vérifier.** Sur un petit téléphone, j'ouvre Frapper avec un Artilleur niveau 50 : 9 sorts, deux rangées, rien qui dépasse de l'écran.
+
+## 12. La recharge d'un sort
+
+Quand un sort se recharge, son icône s'assombrit et une part sombre tourne et se vide, comme un camembert. **Aucun chiffre**, ni dessus, ni à côté. C'est pareil sur une icône ronde, sur une icône carrée et sur le gros bouton.
+
+![La recharge, du départ à prêt](images/p12.jpg)
+
+- Le camembert avance sans à-coups, à chaque image, pas une fois par seconde.
+- Le sort reste à sa place pendant la recharge.
+
+**À vérifier.** Je lance un sort qui a une recharge : il s'assombrit, le camembert se vide, et l'icône redevient claire quand le sort est prêt.
+
+## 13. Le temps d'incantation
+
+![Le temps d'incantation sur chaque sort](images/p13.jpg)
+
+Le rond noir, en bas à gauche de l'icône, dit combien de secondes dure l'incantation.
+
+- Toujours en secondes entières : 3,1 s s'écrit **3**.
+- Un sort immédiat, ou sous 1 seconde, n'a pas de rond noir.
+- C'est l'affichage seulement. Le vrai temps du sort ne change pas.
+
+Le rond blanc, en haut à droite, sert à autre chose : il distingue deux sorts qui ont le même dessin.
+
+**À ne pas confondre.** Les effets posés sur la cible (point 7) gardent leurs secondes : là, je veux savoir combien de temps il reste.
 
 ## Les tailles pour ton IA
 
@@ -212,6 +296,8 @@ En px, vérifiées sur le plus petit écran. Ajoute les marges de sécurité du 
 | Centre de Sprint, depuis la droite et le haut | 40 et 44 | 44 et 48 |
 | Centre de Saut, depuis la droite et le haut | 40 et 102 | 44 et 112 |
 | Boussole : place libre à partir du bord droit | 76 | 84 |
+| Éventail : taille d'un sort, écart entre deux centres | 48, 64 | 48, 64 |
+| Éventail : distance du bouton, 1re et 2e rangée | 106 et 169 | 106 et 169 |
 | Ligne de l'allié hors groupe : largeur, hauteur | 118, 23 | 130, 25 |
 | Son bouton Buffer : diamètre, zone touchable | 34, 44 | 37, 48 |
 | Mes trois barres : largeur, hauteur, distance au bas | 184, 33, 60 | 202, 36, 66 |

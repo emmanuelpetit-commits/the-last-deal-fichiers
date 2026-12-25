@@ -1,5 +1,8 @@
 # Écran de combat : la visite guidée
 
+> **⛔ Remplacé pour le combat par l'onglet « Combat et roues » de la page (guide et note du 25 déc.)** : 9 sorts au plus par bouton, 6 familles de boutons, Sprint et Saut en haut à droite, barres couchées au-dessus de la cible, nouvelles couleurs. **Seul le menu de garde des tanks reste valable ici.**
+
+
 Pour Aylic. Version validée par Emmanuel le 12 déc. 2026. Téléphone en paysage, tout mesuré sur un iPhone SE (667 × 375).
 
 Ces images servent à montrer l'idée générale. Les icônes, cadres et barres définitifs seront dessinés pièce par pièce dans ce même style.

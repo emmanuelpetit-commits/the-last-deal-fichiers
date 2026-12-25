@@ -10,7 +10,7 @@ nav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0 4px}nav a{background:#6B3
 .scroll,pre{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15.5px;line-height:1.4}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #6B3A1E66;vertical-align:top}th{background:#6B3A1E;color:#F3E6C8}
 pre{background:#2A1A10;color:#F3E6C8;padding:14px;border-radius:8px;font-size:13.5px;line-height:1.5}code{font-family:ui-monospace,Menlo,monospace;font-size:.88em;overflow-wrap:anywhere}code i{display:inline-block;width:1em;height:1em;border:1px solid #2A1A10;border-radius:3px;vertical-align:-.15em;margin-right:5px}
 mark{background:#F2C14E;color:#2A1A10;border-radius:4px;padding:0 6px;font-weight:700;font-size:.85em}mark.o{background:#B40000;color:#fff}a{color:#8A2A16}@media(max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:16px}nav a{flex:none}table{font-size:13.5px}th,td{padding:7px 6px}}
-</style></head><body><header><div><h1>Système de combat de A à Z</h1><p>The Last Deal. À quoi ressemblent les écrans, la taille des boutons, et ce qui se passe à chaque toucher.</p></div></header><main><nav><a href="#partie-1">1. Le jeu en dix lignes</a><a href="#partie-2">2. La règle qui passe avant toutes les autres</a><a href="#partie-3">3. Comment marche un combat</a><a href="#partie-4">4. L'écran de combat</a><a href="#partie-5">5. Les six boutons</a><a href="#partie-6">6. Les gestes</a><a href="#partie-7">7. Le menu Raccourcis</a><a href="#partie-8">8. Les buffs longs</a><a href="#partie-9">9. Le groupe</a><a href="#partie-10">10. Les opportunités</a><a href="#partie-11">11. Les atouts</a><a href="#partie-12">12. Ce que le joueur doit comprendre d'un coup d'œil</a><a href="#partie-13">13. Ordre de travail</a><a href="#partie-14">14. La vérification finale</a><a href="#partie-15">15. Ce qui n'est pas décidé</a><a href="#partie-16">16. Les fichiers</a><a href="#partie-17">17. En cas de doute</a><a href="#partie-18">18. Réponses à tes 21 questions</a></nav><p>Brief pour l'IA qui code le jeu. Version du 25 décembre 2026.
+</style></head><body><header><div><h1>Système de combat de A à Z</h1><p>The Last Deal. À quoi ressemblent les écrans, la taille des boutons, et ce qui se passe à chaque toucher.</p></div></header><main><nav><a href="#partie-0">0. Ce qui remplace ce que tu as déjà</a><a href="#partie-1">1. Le jeu en dix lignes</a><a href="#partie-2">2. La règle qui passe avant toutes les autres</a><a href="#partie-3">3. Comment marche un combat</a><a href="#partie-4">4. L'écran de combat</a><a href="#partie-5">5. Les six boutons</a><a href="#partie-6">6. Les gestes</a><a href="#partie-7">7. Le menu Raccourcis</a><a href="#partie-8">8. Les buffs longs</a><a href="#partie-9">9. Le groupe</a><a href="#partie-10">10. Les opportunités</a><a href="#partie-11">11. Les atouts</a><a href="#partie-12">12. Ce que le joueur doit comprendre d'un coup d'œil</a><a href="#partie-13">13. Ordre de travail</a><a href="#partie-14">14. La vérification finale</a><a href="#partie-15">15. Ce qui n'est pas décidé</a><a href="#partie-16">16. Les fichiers</a><a href="#partie-17">17. En cas de doute</a><a href="#partie-18">18. Réponses à tes 21 questions</a></nav><p>Brief pour l'IA qui code le jeu. Version du 25 décembre 2026.
 Il contient tous les « Retours du 24 décembre ». Il remplace le guide du 23 décembre, le brief UX du 22 décembre et tout document plus ancien sur le combat. En cas de contradiction, c'est celui-ci qui compte.</p>
 <p>Nouveau dans cette version : une recharge est un camembert sans chiffre, les temps d'incantation s'écrivent en secondes entières, et un bouton ouvre 9 sorts au plus, sur deux rangées (parties 5, 6 et 7).</p>
 <p>Tu n'as pas besoin de connaître le projet pour t'en servir. Lis tout une fois, regarde les captures, puis suis l'ordre de travail de la partie 13. Tes 21 questions sur les boutons ont leur réponse en partie 18.</p>
@@ -21,6 +21,134 @@ Il contient tous les « Retours du 24 décembre ». Il remplace le guide du 23
 <li><strong><mark>Proposition</mark></strong> : notre suggestion, pas encore validée. Code-la de façon facile à changer.</li>
 <li><strong><mark class="o">Ouvert</mark></strong> : pas décidé. Ne l'invente pas, voir la partie 15.</li>
 </ul>
+<h2 id="partie-0">0. Ce qui remplace ce que tu as déjà</h2>
+<p>Avant d'écrire ce guide, j'ai relu tout ce que tu as déjà. Voici ce qui n'est plus vrai, et quoi changer si ton IA l'a déjà fait. Si un ancien document dit autre chose, c'est ce tableau qui compte.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Sujet</th>
+<th>Avant</th>
+<th>Maintenant</th>
+<th>Où c'était écrit</th>
+<th>Si c'est déjà codé</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nombre de sorts par bouton</strong></td>
+<td>5 au plus, le reste en « réserve ». Puis sans limite, sur 3 anneaux.</td>
+<td>9 au plus, sur deux rangées.</td>
+<td>Visite guidée, Paper, guide du 23 déc., maquette jouable</td>
+<td>Enlève la réserve et le 3e anneau. Pose les 9 du départ avec raccourcis.js.</td>
+</tr>
+<tr>
+<td><strong>Bouton de certains sorts</strong></td>
+<td>Remèdes dans Soigner. Venin de crotale et dégâts qui ralentissent un groupe dans Frapper.</td>
+<td>Remèdes dans Protéger. Venin dans Affaiblir. Ces dégâts dans Entraver.</td>
+<td>Roues d'avant le 25 déc., maquette jouable</td>
+<td>Recharge roues-des-classes.json. Garde les raccourcis déjà choisis par un joueur.</td>
+</tr>
+<tr>
+<td><strong>Recharge d'un sort</strong></td>
+<td>Ombre qui tourne, avec les secondes au centre.</td>
+<td>Icône assombrie et camembert, sans chiffre.</td>
+<td>Guide du 23 déc. et première version du 25</td>
+<td>Enlève le texte des secondes. Redessine à chaque image, sinon le camembert se fige.</td>
+</tr>
+<tr>
+<td><strong>Temps d'incantation</strong></td>
+<td>Avec les dixièmes, comme 3,1 s.</td>
+<td>En secondes entières. Rien si le sort est immédiat ou sous 1 s.</td>
+<td>Guide du 23 déc., maquette jouable</td>
+<td>Change l'affichage seulement, pas le vrai temps.</td>
+</tr>
+<tr>
+<td><strong>Boutons de sorts</strong></td>
+<td>Frapper et 4 autres, dont « Contrôler ».</td>
+<td>6 boutons : Frapper, Protéger, Soigner, Renforcer, Entraver, Affaiblir.</td>
+<td>Écran de combat v2, visite guidée</td>
+<td>Sépare Contrôler en Entraver et Affaiblir.</td>
+</tr>
+<tr>
+<td><strong>Changer de cible</strong></td>
+<td>Bouton Cibler près du joystick.</td>
+<td>Le barillet, sous le pouce droit.</td>
+<td>Écran de combat v2, visite guidée, guide du 23 déc., maquette jouable</td>
+<td>Enlève le bouton Cibler. Prends placement-pour-le-jeu.js.</td>
+</tr>
+<tr>
+<td><strong>Sprint et Saut</strong></td>
+<td>En arc au-dessus du joystick.</td>
+<td>En haut à droite, l'un sous l'autre.</td>
+<td>Écran de combat v2, visite guidée, guide du 23 déc.</td>
+<td>Déplace-les. La boussole se décale à gauche.</td>
+</tr>
+<tr>
+<td><strong>Mes barres</strong></td>
+<td>Debout, en haut à gauche.</td>
+<td>À l'horizontale, au-dessus de la cible.</td>
+<td>Écran de combat v2, visite guidée, guide du 23 déc.</td>
+<td>Déplace-les. Les potions restent à gauche, sous le groupe (proposition).</td>
+</tr>
+<tr>
+<td><strong>Couleur et signe du type de classe</strong></td>
+<td>Carré : tank bleu, soin vert, soutien doré, dégâts rouge.</td>
+<td>Partout dans le jeu : soigneur bleu, tank gris, dégâts orange, soutien violet.</td>
+<td>Écran de combat v2, visite guidée, Paper, fiches de classe, création du perso</td>
+<td>Prends signes-de-classe.js partout, menus compris. Plus d'étoile jaune. Les images des fiches corrigées arrivent, mais ces couleurs comptent déjà.</td>
+</tr>
+<tr>
+<td><strong>Opportunités</strong></td>
+<td>Pouvaient être posées dans Raccourcis.</td>
+<td>Visibles seulement quand elles sont jouables. Jamais en raccourci ni en favori.</td>
+<td>Guide du 23 déc.</td>
+<td>Enlève-les de « Tous mes sorts » et des boutons.</td>
+</tr>
+<tr>
+<td><strong>Bouton Buffer</strong></td>
+<td>Pour mon groupe seulement.</td>
+<td>Aussi sur un allié hors groupe et sur moi. Seulement les buffs utiles à la classe.</td>
+<td>Guide du 23 déc.</td>
+<td>Prends la table de la partie 8.</td>
+</tr>
+<tr>
+<td><strong>Course auto</strong></td>
+<td>Tout droit, à 30° près.</td>
+<td>Dans toutes les directions.</td>
+<td>Le jeu en ligne</td>
+<td>Enlève la condition des 30°.</td>
+</tr>
+<tr>
+<td><strong>Changer le favori</strong></td>
+<td>Garder le doigt 1 s sur un sort.</td>
+<td>Garder le doigt 1,5 s.</td>
+<td>Visite guidée</td>
+<td>Change la durée.</td>
+</tr>
+<tr>
+<td><strong>Icônes des sorts</strong></td>
+<td>771 pictogrammes, puis pastilles rondes. Paquet du 24 déc. : il manquait 16 sorts.</td>
+<td>Dessins « affiche ». Rond = aide, carré = attaque. Bord = puissance.</td>
+<td>Écran de combat v2, guide du 23 déc., paquet du 24 déc.</td>
+<td>Jette l'ancien paquet. Prends « Les icônes des sorts » du 25 déc.</td>
+</tr>
+<tr>
+<td><strong>Image du menu Raccourcis</strong></td>
+<td>5 places dessinées, anciennes icônes.</td>
+<td>Jusqu'à 9 places, sur deux rangées, nouvelles icônes.</td>
+<td>Onglet Menus, Paper</td>
+<td>Garde le style de l'image. Le nombre et les icônes viennent de ce guide.</td>
+</tr>
+<tr>
+<td><strong>L'Alchimiste</strong></td>
+<td>Deux versions, avec et sans masque.</td>
+<td>Toujours avec son masque à gaz.</td>
+<td>Dessins des persos, sa fiche de classe</td>
+<td>Enlève la version sans masque et le choix du joueur.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Documents à ne plus suivre pour le combat : « Écran de combat v2 » et sa visite guidée (12 déc.), la page combat de Paper, le guide du 23 déc., la note et les icônes du 24 déc. Ils restent bons pour ce que ce tableau ne cite pas, comme la garde des tanks. La maquette jouable sert seulement à sentir les gestes.</p>
 <h2 id="partie-1">1. Le jeu en dix lignes</h2>
 <p>The Last Deal est un jeu en ligne à plusieurs dans un Far West imaginaire, joué sur téléphone tenu couché, à deux pouces. Il est codé en three.js, l'interface est une couche HTML/CSS posée sur la 3D.</p>
 <p>Trois maisons s'affrontent : La Compagnie, The River et Les Bannis. Il y a 33 classes. On joue en groupe de 8 au plus, soi compris.</p>
@@ -194,7 +322,8 @@ Il contient tous les « Retours du 24 décembre ». Il remplace le guide du 23
 <ul>
 <li>Tout est prêt dans <code>guide-combat/code/signes-de-classe.js</code> : les signes en SVG, la flèche, et le type des 33 classes.</li>
 <li>Chaque type a sa forme et sa couleur, pour rester lisible en tout petit et pour les daltoniens. Jamais plus petit que 14 px, même de loin.</li>
-<li><strong><mark>Proposition</mark></strong> Le type « tank », les formes, les couleurs sauf le bleu du soigneur, et ce classement. C'est le même que sur les fiches de classe.</li>
+<li><strong>Ces couleurs et ces signes valent partout dans le jeu</strong> : en combat, sur les fiches de classe et à la création du perso.</li>
+<li><strong><mark>Proposition</mark></strong> Le classement des 33 classes. C'est le même que sur les fiches de classe.</li>
 <li><strong><mark>Proposition</mark></strong> La flèche est rouge sur un ennemi et verte sur un allié. Elle monte et descend un peu.</li>
 <li><strong><mark>Proposition</mark></strong> Un joueur caché n'a ni signe, ni nom, ni flèche, ni rond dans le barillet. Si ma cible se cache, je la perds.</li>
 </ul>
@@ -555,14 +684,14 @@ Il contient tous les « Retours du 24 décembre ». Il remplace le guide du 23
 </tr>
 </tbody>
 </table></div>
-<p>Textes en Lora 700 : nom d'un sort dans l'éventail 9,5 px, raison d'un refus 13 px, secondes 36 % du diamètre du bouton. Titre d'une fiche : Rye 14 px. Les deux polices sont libres et jointes. Si le jeu a déjà la sienne, garde-la.</p>
+<p>Textes en Lora 700 : nom d'un sort dans l'éventail 9,5 px, raison d'un refus 13 px. Titre d'une fiche : Rye 14 px. Les deux polices sont libres et jointes. Si le jeu a déjà la sienne, garde-la.</p>
 <h3>Le contenu de chaque bouton, classe par classe</h3>
 <p>Il est dans <code>roues-des-classes.json</code> (détail complet) et <code>ROUES-DES-CLASSES.md</code> (résumé). Ne range pas les sorts à la main, charge le fichier.</p>
 <ul>
 <li><strong>Un emplacement par sort.</strong> Une version à une cible et une version de zone sont deux sorts, donc deux emplacements.</li>
 <li><strong>9 sorts au plus par bouton.</strong> Les listes du fichier contiennent tous les sorts d'une famille, toutes spécialités mélangées, elles peuvent donc dépasser 9. Les 9 sorts posés au départ sont choisis parmi ceux que le personnage a appris.</li>
-<li><strong>Comment choisir les 9. <mark>Proposition</mark></strong> D'abord un sort de chaque sorte (même effet, une cible ou plusieurs, instantané ou non), le plus fort. Puis les autres, du plus fort au plus faible. Un deuxième coup qui provoque ou qui fait oublier passe en dernier. Le code est prêt : <code>sortsParDefaut</code> dans <code>code/raccourcis.js</code> du paquet « Les icônes des sorts ».</li>
-<li><strong>Trois sortes de sorts changent de bouton. <mark>Proposition</mark></strong> Contre un poison, une maladie, un sommeil ou un aveuglement : Protéger. Venin de crotale : Affaiblir. Des dégâts qui ralentissent plusieurs ennemis : Entraver. Sans cela, les boutons Soigner et Frapper débordent. C'est déjà fait dans le fichier.</li>
+<li><strong>Comment choisir les 9.</strong> D'abord un sort de chaque sorte (même effet, une cible ou plusieurs, instantané ou non), le plus fort. Puis les autres, du plus fort au plus faible. Un deuxième coup qui provoque ou qui fait oublier passe en dernier. Le code est prêt : <code>sortsParDefaut</code> dans <code>code/raccourcis.js</code> du paquet « Les icônes des sorts ».</li>
+<li><strong>Trois sortes de sorts changent de bouton.</strong> Contre un poison, une maladie, un sommeil ou un aveuglement : Protéger. Venin de crotale : Affaiblir. Des dégâts qui ralentissent plusieurs ennemis : Entraver. Sans cela, les boutons Soigner et Frapper débordent. C'est déjà fait dans le fichier.</li>
 <li><strong>Seuls les rangs d'un même sort se remplacent.</strong> On montre le meilleur rang appris. Les rangs inférieurs restent dans le menu Raccourcis, car ils coûtent souvent moins de magie.</li>
 </ul>
 <h2 id="partie-6">6. Les gestes</h2>

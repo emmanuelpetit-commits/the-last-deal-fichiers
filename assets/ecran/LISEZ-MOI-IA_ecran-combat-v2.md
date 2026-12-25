@@ -1,5 +1,8 @@
 # Écran de combat de référence, version 2 (validée par Emmanuel le 12 déc. 2026)
 
+> **⛔ Remplacé pour le combat par l'onglet « Combat et roues » de la page (guide et note du 25 déc.)** : 9 sorts au plus par bouton, 6 familles de boutons, Sprint et Saut en haut à droite, barres couchées au-dessus de la cible, nouvelles couleurs. **Seul le menu de garde des tanks reste valable ici.**
+
+
 À donner à ton IA avant de coder l'interface de combat sur téléphone. **Cette version remplace la version 1** : si ton IA a déjà la v1, dis-lui que tout ce qui suit prime.
 
 ## Fichiers

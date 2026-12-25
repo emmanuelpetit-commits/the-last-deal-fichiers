@@ -18,7 +18,7 @@ Emmanuel a validé le nouveau look des menus, dans le même style « table de po
 
 - Les images sont des **maquettes**. Les vrais textes sont dans `fiches-info.json` : ce sont eux qu'il faut afficher (l'IA a parfois raté un accent ou un point de jauge sur l'image).
 - Ça doit tenir sur un iPhone SE (667 × 375 en paysage), comme l'écran de combat.
-- Couleur des rôles, la même partout : bleu = tank, rouge = dégâts, vert = soin, doré = soutien.
+- Couleur des rôles, la même partout : bleu = soin, gris = tank, orange = dégâts, violet = soutien (choix d'Emmanuel du 25 déc. ; les images des fiches seront refaites à ces couleurs).
 - Les dessins des fiches sont de l'illustration d'interface. Les persos 3D restent ceux de l'onglet Western v2.
 
 ## Les fichiers

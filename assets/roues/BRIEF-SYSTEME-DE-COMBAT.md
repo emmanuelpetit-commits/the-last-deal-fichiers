@@ -14,6 +14,31 @@ Tu n'as pas besoin de connaître le projet pour t'en servir. Lis tout une fois, 
 - **[PROPOSITION]** : notre suggestion, pas encore validée. Code-la de façon facile à changer.
 - **[OUVERT]** : pas décidé. Ne l'invente pas, voir la partie 15.
 
+## 0. Ce qui remplace ce que tu as déjà
+
+Avant d'écrire ce guide, j'ai relu tout ce que tu as déjà. Voici ce qui n'est plus vrai, et quoi changer si ton IA l'a déjà fait. Si un ancien document dit autre chose, c'est ce tableau qui compte.
+
+| Sujet | Avant | Maintenant | Où c'était écrit | Si c'est déjà codé |
+|---|---|---|---|---|
+| **Nombre de sorts par bouton** | 5 au plus, le reste en « réserve ». Puis sans limite, sur 3 anneaux. | 9 au plus, sur deux rangées. | Visite guidée, Paper, guide du 23 déc., maquette jouable | Enlève la réserve et le 3e anneau. Pose les 9 du départ avec raccourcis.js. |
+| **Bouton de certains sorts** | Remèdes dans Soigner. Venin de crotale et dégâts qui ralentissent un groupe dans Frapper. | Remèdes dans Protéger. Venin dans Affaiblir. Ces dégâts dans Entraver. | Roues d'avant le 25 déc., maquette jouable | Recharge roues-des-classes.json. Garde les raccourcis déjà choisis par un joueur. |
+| **Recharge d'un sort** | Ombre qui tourne, avec les secondes au centre. | Icône assombrie et camembert, sans chiffre. | Guide du 23 déc. et première version du 25 | Enlève le texte des secondes. Redessine à chaque image, sinon le camembert se fige. |
+| **Temps d'incantation** | Avec les dixièmes, comme 3,1 s. | En secondes entières. Rien si le sort est immédiat ou sous 1 s. | Guide du 23 déc., maquette jouable | Change l'affichage seulement, pas le vrai temps. |
+| **Boutons de sorts** | Frapper et 4 autres, dont « Contrôler ». | 6 boutons : Frapper, Protéger, Soigner, Renforcer, Entraver, Affaiblir. | Écran de combat v2, visite guidée | Sépare Contrôler en Entraver et Affaiblir. |
+| **Changer de cible** | Bouton Cibler près du joystick. | Le barillet, sous le pouce droit. | Écran de combat v2, visite guidée, guide du 23 déc., maquette jouable | Enlève le bouton Cibler. Prends placement-pour-le-jeu.js. |
+| **Sprint et Saut** | En arc au-dessus du joystick. | En haut à droite, l'un sous l'autre. | Écran de combat v2, visite guidée, guide du 23 déc. | Déplace-les. La boussole se décale à gauche. |
+| **Mes barres** | Debout, en haut à gauche. | À l'horizontale, au-dessus de la cible. | Écran de combat v2, visite guidée, guide du 23 déc. | Déplace-les. Les potions restent à gauche, sous le groupe (proposition). |
+| **Couleur et signe du type de classe** | Carré : tank bleu, soin vert, soutien doré, dégâts rouge. | Partout dans le jeu : soigneur bleu, tank gris, dégâts orange, soutien violet. | Écran de combat v2, visite guidée, Paper, fiches de classe, création du perso | Prends signes-de-classe.js partout, menus compris. Plus d'étoile jaune. Les images des fiches corrigées arrivent, mais ces couleurs comptent déjà. |
+| **Opportunités** | Pouvaient être posées dans Raccourcis. | Visibles seulement quand elles sont jouables. Jamais en raccourci ni en favori. | Guide du 23 déc. | Enlève-les de « Tous mes sorts » et des boutons. |
+| **Bouton Buffer** | Pour mon groupe seulement. | Aussi sur un allié hors groupe et sur moi. Seulement les buffs utiles à la classe. | Guide du 23 déc. | Prends la table de la partie 8. |
+| **Course auto** | Tout droit, à 30° près. | Dans toutes les directions. | Le jeu en ligne | Enlève la condition des 30°. |
+| **Changer le favori** | Garder le doigt 1 s sur un sort. | Garder le doigt 1,5 s. | Visite guidée | Change la durée. |
+| **Icônes des sorts** | 771 pictogrammes, puis pastilles rondes. Paquet du 24 déc. : il manquait 16 sorts. | Dessins « affiche ». Rond = aide, carré = attaque. Bord = puissance. | Écran de combat v2, guide du 23 déc., paquet du 24 déc. | Jette l'ancien paquet. Prends « Les icônes des sorts » du 25 déc. |
+| **Image du menu Raccourcis** | 5 places dessinées, anciennes icônes. | Jusqu'à 9 places, sur deux rangées, nouvelles icônes. | Onglet Menus, Paper | Garde le style de l'image. Le nombre et les icônes viennent de ce guide. |
+| **L'Alchimiste** | Deux versions, avec et sans masque. | Toujours avec son masque à gaz. | Dessins des persos, sa fiche de classe | Enlève la version sans masque et le choix du joueur. |
+
+Documents à ne plus suivre pour le combat : « Écran de combat v2 » et sa visite guidée (12 déc.), la page combat de Paper, le guide du 23 déc., la note et les icônes du 24 déc. Ils restent bons pour ce que ce tableau ne cite pas, comme la garde des tanks. La maquette jouable sert seulement à sentir les gestes.
+
 ---
 
 ## 1. Le jeu en dix lignes
@@ -169,7 +194,8 @@ Tout doit tenir et se jouer sur **667 × 375 points** (iPhone SE couché), encoc
 
 - Tout est prêt dans `guide-combat/code/signes-de-classe.js` : les signes en SVG, la flèche, et le type des 33 classes.
 - Chaque type a sa forme et sa couleur, pour rester lisible en tout petit et pour les daltoniens. Jamais plus petit que 14 px, même de loin.
-- **[PROPOSITION]** Le type « tank », les formes, les couleurs sauf le bleu du soigneur, et ce classement. C'est le même que sur les fiches de classe.
+- **Ces couleurs et ces signes valent partout dans le jeu** : en combat, sur les fiches de classe et à la création du perso.
+- **[PROPOSITION]** Le classement des 33 classes. C'est le même que sur les fiches de classe.
 - **[PROPOSITION]** La flèche est rouge sur un ennemi et verte sur un allié. Elle monte et descend un peu.
 - **[PROPOSITION]** Un joueur caché n'a ni signe, ni nom, ni flèche, ni rond dans le barillet. Si ma cible se cache, je la perds.
 
@@ -290,7 +316,7 @@ Deux états peuvent se cumuler, par exemple inutilisable puis refusé. Aucune an
 | Entraver | `#0A9A9C` | | Opportunité | `#D9741A` |
 | Affaiblir | `#8408A0` | | Boutons du joystick | bleu nuit, dans l'image |
 
-Textes en Lora 700 : nom d'un sort dans l'éventail 9,5 px, raison d'un refus 13 px, secondes 36 % du diamètre du bouton. Titre d'une fiche : Rye 14 px. Les deux polices sont libres et jointes. Si le jeu a déjà la sienne, garde-la.
+Textes en Lora 700 : nom d'un sort dans l'éventail 9,5 px, raison d'un refus 13 px. Titre d'une fiche : Rye 14 px. Les deux polices sont libres et jointes. Si le jeu a déjà la sienne, garde-la.
 
 ### Le contenu de chaque bouton, classe par classe
 
@@ -298,8 +324,8 @@ Il est dans `roues-des-classes.json` (détail complet) et `ROUES-DES-CLASSES.md`
 
 - **Un emplacement par sort.** Une version à une cible et une version de zone sont deux sorts, donc deux emplacements.
 - **9 sorts au plus par bouton.** Les listes du fichier contiennent tous les sorts d'une famille, toutes spécialités mélangées, elles peuvent donc dépasser 9. Les 9 sorts posés au départ sont choisis parmi ceux que le personnage a appris.
-- **Comment choisir les 9. [PROPOSITION]** D'abord un sort de chaque sorte (même effet, une cible ou plusieurs, instantané ou non), le plus fort. Puis les autres, du plus fort au plus faible. Un deuxième coup qui provoque ou qui fait oublier passe en dernier. Le code est prêt : `sortsParDefaut` dans `code/raccourcis.js` du paquet « Les icônes des sorts ».
-- **Trois sortes de sorts changent de bouton. [PROPOSITION]** Contre un poison, une maladie, un sommeil ou un aveuglement : Protéger. Venin de crotale : Affaiblir. Des dégâts qui ralentissent plusieurs ennemis : Entraver. Sans cela, les boutons Soigner et Frapper débordent. C'est déjà fait dans le fichier.
+- **Comment choisir les 9.** D'abord un sort de chaque sorte (même effet, une cible ou plusieurs, instantané ou non), le plus fort. Puis les autres, du plus fort au plus faible. Un deuxième coup qui provoque ou qui fait oublier passe en dernier. Le code est prêt : `sortsParDefaut` dans `code/raccourcis.js` du paquet « Les icônes des sorts ».
+- **Trois sortes de sorts changent de bouton.** Contre un poison, une maladie, un sommeil ou un aveuglement : Protéger. Venin de crotale : Affaiblir. Des dégâts qui ralentissent plusieurs ennemis : Entraver. Sans cela, les boutons Soigner et Frapper débordent. C'est déjà fait dans le fichier.
 - **Seuls les rangs d'un même sort se remplacent.** On montre le meilleur rang appris. Les rangs inférieurs restent dans le menu Raccourcis, car ils coûtent souvent moins de magie.
 
 ## 6. Les gestes

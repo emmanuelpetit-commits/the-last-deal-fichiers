@@ -7,7 +7,7 @@ Ce dossier décrit 5 écrans de menu d'un jeu mobile western en paysage, à code
 - Cible : iPhone SE en paysage, 667 × 375 points. Tout doit être lisible et touchable à cette taille (zones de toucher d'au moins 44 points).
 - Les images de `img/` sont des maquettes de style. **Les textes viennent de `fiches-info.json`**, jamais de l'image. En cas d'écart (accent, nombre de points d'une jauge, couleur d'un badge), le JSON gagne.
 - Style : fond de table de poker verte, cadre en bois, panneaux en papier crème, titres en police western épaisse, boutons rouges pour l'action principale. Même style que l'écran de combat (id ecran:v2).
-- Couleur des rôles (badge rond devant le nom de classe) : bleu = Tank, rouge = Dégâts, vert = Soin, doré = Soutien. Champ `couleur_role` dans le JSON.
+- Couleur des rôles (badge rond devant le nom de classe) : bleu = Soin, gris = Tank, orange = Dégâts, violet = Soutien (choix d'Emmanuel du 25 déc., remplace l'ancien bleu tank / rouge / vert / doré ; les images des fiches seront refaites). Champ `couleur_role` dans le JSON.
 - Bouton « i » : petit rond en bois gravé. Il ouvre une fiche par-dessus l'écran, avec « ‹ RETOUR » en haut à gauche pour la fermer.
 
 ## Écrans et navigation

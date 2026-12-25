@@ -11,7 +11,7 @@ Mis à jour le 22 déc. 2026. Page : https://emmanuelpetit-commits.github.io/the
 
 ## Noms des fichiers
 `<maison>/<classe>/<classe>-<race>-<homme|femme>-inspiration.jpg` et `...-dessin-en-T.jpg`.
-Alchimiste : `...-avec-masque-...` et `...-sans-masque-...`.
+Alchimiste : seulement `...-avec-masque-...` (la version sans masque n'existe plus depuis le 25 déc.).
 
 ## Règles à respecter en 3D
 - **Taille** : la taille fait la race. Les dessins sont tous à la même échelle ; appliquer la taille de la race en jeu :
@@ -31,7 +31,7 @@ Alchimiste : `...-avec-masque-...` et `...-sans-masque-...`.
 
 - **Couleurs par maison (stricte)** : rouge seulement chez Les Bannis, vert seulement chez The River, jaune seulement chez La Compagnie.
 - **Armure** : chaque classe a son type d'armure (plates, mailles, écailles, cuir clouté, cuir renforcé, cuir ou tissu), visible sur le dessin. Une cotte de mailles reste une cotte de mailles en 3D, pas un tissu gris.
-- **Alchimiste** : deux versions du même perso, avec masque à gaz et sans masque à gaz (tête visible). Le joueur choisit d'afficher ou non le masque. Les deux sont livrées.
+- **Alchimiste** : une seule version, AVEC masque à gaz (décision d'Emmanuel du 25 déc.). La version sans masque est retirée : si tu l'as déjà, supprime-la.
 - Persos sans arme ni bouclier (les armes sont des objets à part), pas de holster.
 - Seuls Les Cerfs ont des bois ; Les Fourneaux ont des cornes. Aucune oreille ne dépasse d'une capuche.
 - Pas de torse nu.
