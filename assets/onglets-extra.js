@@ -584,3 +584,36 @@ function ficheCarte(){
   <section class="bloc"><h2>Élément par élément</h2>${grp}</section>`;
   brancher();
 }
+
+function ficheForts(){
+  const F = "assets/forts/river-1/";
+  const MAISONS = [{m:"The River", n:1}, {m:"La Compagnie", n:0}, {m:"Les Bannis", n:0}];
+  const p = pris["fort-river-1:v1"];
+  const b = (h, t, k, cls) => `<a class="btn ${cls||"sm"}" style="white-space:normal;text-align:left;max-width:100%;box-sizing:border-box" href="${F}${h}" download data-pris="fort-river-1:v1${k?":"+k:""}">${t}</a>`;
+  const vues = [["trois-quarts","Trois quarts"],["porte","La porte"],["ensemble","Vue d'ensemble"],["donjon","Le donjon"]];
+  const liste = m => Array.from({length:7}, (_, i) => {
+    const ok = m.m === "The River" && i === 0;
+    return `<li style="margin:2px 0">${ok ? "✅" : "⏳"} Fort ${esc(m.m)} n°${i+1}${ok ? " · <b>livré le 25 déc.</b>" : " · à venir"}</li>`;
+  }).join("");
+  $("#fiche").innerHTML = `<div class="tete"><h1>Les forts</h1>
+    <div class="tags"><span class="tag">🆕 25 déc. : Fort River n°1</span><span class="tag">7 forts et 28 tours de guet par maison</span></div>
+    <div style="border:3px solid #b00;background:#fff0f0;border-radius:12px;padding:14px;margin:10px 0"><b style="font-size:20px">🚨 Donne d'abord le LISEZ-MOI à ton IA</b>
+     <p style="margin:6px 0 0">Ce fort est un modèle à reproduire à l'identique dans le jeu : même plan, mêmes hauteurs, même style. Il a été modélisé de zéro dans Blender, sans pièce de pack. Les hauteurs et la place de chaque élément sont à garder ; la forme exacte des pièces peut s'adapter au moteur. Tout est expliqué dans le LISEZ-MOI.</p>
+     <div class="acts" style="margin-top:8px">${b("LISEZ-MOI.md","⬇ LISEZ-MOI pour ton IA (.md)","md","pri")}${b("fort-river-1-tout.zip","⬇ Tout le Fort River n°1 (.zip, 17 Mo)","zip","pri")}</div>
+     ${p?`<span class="etat">✓ Téléchargé le ${dateCourte(p)}</span>`:""}</div></div>
+  <section class="bloc"><h2>Où on en est</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px">
+    ${MAISONS.map(m => `<div style="border:1px solid #ddd;border-radius:10px;padding:10px"><b>🤠 ${esc(m.m)} · ${m.n} sur 7</b><ul style="list-style:none;padding:0;margin:6px 0 0;font-size:14px">${liste(m)}</ul><p style="font-size:13px;margin:6px 0 0">Tours de guet : 0 sur 28</p></div>`).join("")}
+  </div></section>
+  <section class="bloc"><h2>✅ Fort River n°1 (The River)</h2>
+    <p>Enceinte à 8 côtés d'environ 60 m sur 61 m, une seule porte au sud, deux tours-arbres, un donjon autour d'un arbre géant. Chemin de ronde à 8,53 m, parapet de 1,25 m, tours à 11,84 m, toit du donjon à 14,68 m. Les repères rouges sont des silhouettes de 1,75 m pour l'échelle.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:10px 0">
+      ${vues.map(([f,t]) => `<figure style="margin:0"><a href="${F}vues/${f}.jpg" target="_blank" rel="noopener"><img loading="lazy" src="${F}vues/${f}.jpg" alt="${esc(t)}" style="width:100%;height:auto;border-radius:6px"></a><figcaption style="font-size:13px">${esc(t)} · <a href="${F}vues/${f}.jpg" download data-pris="fort-river-1:v1:vue">jpg</a></figcaption></figure>`).join("")}
+      <figure style="margin:0"><a href="${F}plan-cote.jpg" target="_blank" rel="noopener"><img loading="lazy" src="${F}plan-cote.jpg" alt="Plan coté" style="width:100%;height:auto;border-radius:6px;background:#fff"></a><figcaption style="font-size:13px">Plan vu de dessus, avec les cotes · <a href="${F}plan-cote.jpg" download data-pris="fort-river-1:v1:plan">jpg</a></figcaption></figure>
+    </div>
+    <div class="acts"><a class="btn pri" href="${F}voir-en-3d/" target="_blank" rel="noopener" data-pris="fort-river-1:v1:3d">Tourner autour du fort en 3D →</a></div>
+    <h3>Fichiers un par un</h3>
+    <div class="acts">${b("fort-river-1-seul.glb","⬇ Le fort seul (.glb, 6,3 Mo)","glb")}${b("fort-river-1-scene.glb","⬇ Le fort et son décor (.glb, 7,1 Mo)","scene")}${b("fort-river-1-mesures.json","⬇ Toutes les cotes (.json)","json")}${b("plan-cote.jpg","⬇ Plan coté (.jpg)","plan")}${b("LISEZ-MOI.md","⬇ LISEZ-MOI (.md)","md")}</div>
+    <p style="font-size:13px">Les textures peintes (couleur et normale, 1024 px) sont dans le zip, dossier <code>textures/</code>. Unités : 1 unité = 1 mètre, Y vers le haut dans les .glb, origine au centre de la cour.</p>
+  </section>`;
+  brancher();
+}

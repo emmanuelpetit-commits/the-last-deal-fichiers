@@ -1,0 +1,85 @@
+{
+ "unite": "metre, Z vers le haut (Blender) ; dans le glTF Y vers le haut",
+ "chemin_de_ronde_m": 8.53,
+ "parapet_m": 1.25,
+ "haut_palissade_m": 9.78,
+ "haut_tours_m": 11.84,
+ "etage_donjon_m": 10.97,
+ "toit_donjon_m": 14.68,
+ "enceinte_sommets_xy": [
+  [
+   -22.56,
+   -30.45
+  ],
+  [
+   16.92,
+   -30.45
+  ],
+  [
+   30.07,
+   -19.17
+  ],
+  [
+   30.07,
+   16.54
+  ],
+  [
+   20.68,
+   30.83
+  ],
+  [
+   -18.8,
+   30.83
+  ],
+  [
+   -30.07,
+   18.42
+  ],
+  [
+   -30.07,
+   -19.17
+  ]
+ ],
+ "porte_centre_xy": [
+  -9.4,
+  -30.45
+ ],
+ "porte_largeur_m": 4.6,
+ "porte_passage_profondeur_m": 7.62,
+ "tours_arbres_xy": [
+  [
+   30.07,
+   -9.77
+  ],
+  [
+   -30.07,
+   -2.26
+  ]
+ ],
+ "arbres_angles_xy": [
+  [
+   24.43,
+   -24.81
+  ],
+  [
+   24.43,
+   24.06
+  ],
+  [
+   -24.43,
+   24.06
+  ],
+  [
+   -24.43,
+   -24.81
+  ]
+ ],
+ "donjon_centre_xy": [
+  13.16,
+  17.29
+ ],
+ "donjon_taille_m": [
+  18.0,
+  13.0
+ ]
+}

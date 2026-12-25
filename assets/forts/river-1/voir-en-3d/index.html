@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fort River n°1</title>
+<meta name="claude:search" content="Maquette 3D d’un grand fort en bois à donjon dans la forêt, avec palissade ficelée à des arbres vivants, ronces, attrape-rêves, totems, tipis et rivière. On tourne autour au doigt ou à la souris et on saute entre quelques points de vue. Test de modélisation pour un jeu de western.">
+<style>
+:root{color-scheme:light dark;--bg:#1d2a1f;--ink:#f3eee2;--acc:#e0a24a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,sans-serif;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh;touch-action:none}
+header{position:fixed;top:0;left:0;right:0;padding:12px 14px;background:linear-gradient(#0f1a12dd,#0f1a1200);pointer-events:none}
+h1{margin:0;font-size:22px;line-height:1.1}
+p{margin:4px 0 0;font-size:13px;opacity:.9}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:8px;padding:12px;justify-content:center;background:linear-gradient(#0f1a1200,#0f1a12dd)}
+button{min-height:44px;padding:0 14px;border:0;border-radius:22px;background:#f3eee2;color:#1d2a1f;font:600 15px system-ui,sans-serif}
+button.on{background:var(--acc)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#load{position:fixed;inset:0;display:grid;place-items:center;font-size:16px}
+</style>
+</head>
+<body>
+<div id="load">Chargement du fort… <span id="pct"></span></div>
+<header>
+<h1>Fort River n°1 (The River)</h1>
+<p>Premier des 7 forts de The River. Enceinte d’environ 60 m, chemin de ronde à 8,5 m, tours-arbres à 11,8 m, donjon à 14,7 m. Repères rouges = perso de 1,75 m.</p>
+</header>
+<nav>
+<button data-v="ens" class="on">Vue d'ensemble</button>
+<button data-v="porte">La porte</button>
+<button data-v="ronde">Chemin de ronde</button>
+<button data-v="donjon">Le donjon</button>
+<button id="tour">Tourner tout seul</button>
+</nav>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+{
+const r=new THREE.WebGLRenderer({antialias:true});
+r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(innerWidth,innerHeight);
+r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.outputColorSpace=THREE.SRGBColorSpace;
+r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.15;
+document.body.prepend(r.domElement);
+const sc=new THREE.Scene();sc.background=new THREE.Color(0xa9c4d8);sc.fog=new THREE.Fog(0xc8c6b4,150,340);new THREE.TextureLoader().load('./ciel.jpg',t=>{t.mapping=THREE.EquirectangularReflectionMapping;t.colorSpace=THREE.SRGBColorSpace;sc.background=t;});
+const cam=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,0.3,800);
+sc.add(new THREE.HemisphereLight(0xdfe6ee,0x4a5a2a,1.25));
+const sun=new THREE.DirectionalLight(0xffd6a0,2.9);sun.position.set(-54,53,69);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-70,right:70,top:70,bottom:-70,near:10,far:200});sun.shadow.bias=-0.0005;
+sc.add(sun);
+const ctl=new OrbitControls(cam,r.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*0.49;ctl.minDistance=2;ctl.maxDistance=260;
+const V={ens:[[-24,58,112],[-2,2,6]],porte:[[-12.5,2,60],[-11.3,6.5,31]],ronde:[[8,10.2,28.8],[-9.4,9,30]],donjon:[[0.9,3,8.7],[16.9,9,-17.3]]};
+let anim=null;
+function go(k){const [p,t]=V[k];anim={p0:cam.position.clone(),t0:ctl.target.clone(),p1:new THREE.Vector3(...p),t1:new THREE.Vector3(...t),s:performance.now()};
+ document.querySelectorAll('nav [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===k))}
+cam.position.set(...V.ens[0]);ctl.target.set(...V.ens[1]);
+document.querySelectorAll('nav [data-v]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
+const tb=document.getElementById('tour');tb.addEventListener('click',()=>{ctl.autoRotate=!ctl.autoRotate;tb.classList.toggle('on',ctl.autoRotate)});
+ctl.autoRotateSpeed=0.8;
+const dl=new DRACOLoader();dl.setDecoderPath('./draco/');dl.setDecoderConfig({type:'js'});
+const gl=new GLTFLoader();gl.setDRACOLoader(dl);
+gl.load('../fort-river-1-scene.glb',g=>{
+ g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;const m=o.material;if(m&&m.name==='feu'){m.emissive=new THREE.Color(0xff8a2a);m.emissiveIntensity=2}}});
+ sc.add(g.scene);document.getElementById('load').remove();
+},e=>{if(e.total)document.getElementById('pct').textContent=Math.round(e.loaded/e.total*100)+' %';else document.getElementById('pct').textContent=(e.loaded/1e6).toFixed(1)+' Mo'},
+ e=>{document.getElementById('load').textContent='Le fort ne se charge pas : '+e.message});
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();r.setSize(innerWidth,innerHeight)});
+r.setAnimationLoop(()=>{
+ if(anim){const k=Math.min(1,(performance.now()-anim.s)/1200),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;
+  cam.position.lerpVectors(anim.p0,anim.p1,e);ctl.target.lerpVectors(anim.t0,anim.t1,e);if(k>=1)anim=null}
+ ctl.update();r.render(sc,cam)});
+}
+</script>
+</body>
+</html>
