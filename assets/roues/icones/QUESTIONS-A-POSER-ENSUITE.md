@@ -13,8 +13,8 @@
 3. Un joueur voit une icône carrée, à bord rouge, avec « 0 » sur fond doré. Que sait-il de ce sort sans lire son nom ?
 4. Une icône porte un petit « 4 » en haut à droite. Que veut dire ce chiffre ? Et que ne veut-il pas dire ?
 5. Quel mode utilises-tu pour : le favori posé sur un gros bouton, l'éventail, la liste « Tous mes sorts » ? Que montre chacun ?
-6. Le gros bouton Soigner et sa fiole : que changes-tu dessus ?
-7. Dans l'éventail, cite tout ce que tu enlèves de l'ancien affichage, et les deux choses que tu gardes.
+6. Un sort vient de partir et se recharge. Que voit le joueur sur l'icône et sur le gros bouton ? Qu'est-ce qui n'est écrit nulle part ? Et pourquoi le camembert de l'éventail pourrait-il rester figé ?
+7. Dans l'éventail, cite tout ce que tu enlèves de l'ancien affichage, et ce que tu gardes.
 8. Ton moteur dit qu'un sort s'incante en 2,5 s, un autre document dit 3 s. Qu'écrit l'icône, et que modifies-tu dans `table.json` ?
 9. Le Doc a plusieurs soins de groupe avec le même dessin. Faut-il en garder un seul ? Explique.
 10. Le serveur envoie demain un sort qui n'est pas dans la table. Que voit le joueur, comment le sais-tu, et que fais-tu ?

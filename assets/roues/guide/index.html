@@ -294,7 +294,7 @@ Il contient tous les « Retours du 24 décembre ». Il remplace le guide du 23
 <li><strong>Une classe n'affiche que les boutons qu'elle remplit.</strong> Jamais de bouton gris. Le Cuirassier n'a que Frapper, L'Alchimiste a les six.</li>
 <li>Le bouton principal de la classe est plus gros et dans le coin, sous le pouce : Soigner si la classe a plus de soins que de dégâts, sinon Frapper. <strong><mark>Proposition</mark></strong> Les autres l'entourent en arc.</li>
 <li>Petit rond en haut à droite de chaque bouton : l'icône du sort favori.</li>
-<li>La recharge du favori s'affiche sur le bouton : ombre qui tourne et secondes restantes.</li>
+<li>La recharge du favori s'affiche sur le bouton : il s'assombrit, et une part plus sombre tourne et se vide comme un camembert. Aucun chiffre.</li>
 <li>Pas de mot sous les gros boutons en combat. Le nom s'affiche dans le menu Raccourcis.</li>
 </ul>
 <h3>Tailles et places</h3>
@@ -440,7 +440,7 @@ Il contient tous les « Retours du 24 décembre ». Il remplace le guide du 23
 <p><a class="cap" href="captures/02-ecran-chirurgien.webp"><picture><img src="captures/02-ecran-chirurgien.webp" alt="Chirurgien : Soigner au coin" width="1864" height="860" loading="lazy"></picture></a></p>
 <p><a class="cap" href="captures/05-ecran-six-boutons-667x375.webp"><picture><img src="captures/05-ecran-six-boutons-667x375.webp" alt="Les six boutons sur 667 × 375" width="1334" height="750" loading="lazy"></picture></a></p>
 <h3>Les états d'un bouton</h3>
-<p><a class="cap" href="captures/07-etats.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-07-etats.webp" width="900" height="2304"><img src="captures/07-etats.webp" alt="Les états d'un bouton" width="1900" height="892" loading="lazy"></picture></a></p>
+<p><a class="cap" href="captures/07-etats.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-07-etats.webp" width="900" height="2342"><img src="captures/07-etats.webp" alt="Les états d'un bouton" width="1900" height="925" loading="lazy"></picture></a></p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -467,8 +467,8 @@ Il contient tous les « Retours du 24 décembre ». Il remplace le guide du 23
 </tr>
 <tr>
 <td>d. En recharge</td>
-<td>ombre <code><i style="background:#140C08"></i>#140C08</code> à 78 % qui tourne, secondes au centre</td>
-<td>texte = 36 % du diamètre</td>
+<td>ombre <code><i style="background:#140C08"></i>#140C08</code> : 35 % partout, 85 % sur la part qui tourne et se vide</td>
+<td>aucun chiffre</td>
 </tr>
 <tr>
 <td>e. En cours</td>
@@ -592,7 +592,7 @@ doigt levé :
 <p><a class="cap" href="captures/08-eventail-6-sorts.webp"><picture><img src="captures/08-eventail-6-sorts.webp" alt="Éventail de 6 sorts, 932 × 430" width="1864" height="860" loading="lazy"></picture></a></p>
 <p><a class="cap" href="captures/10-eventail-15-sorts-667x375.webp"><picture><img src="captures/10-eventail-15-sorts-667x375.webp" alt="Éventail de 15 sorts sur le plus petit écran" width="1334" height="750" loading="lazy"></picture></a></p>
 <ul>
-<li>Un sort en recharge reste visible, assombri, avec ses secondes.</li>
+<li>Un sort en recharge reste visible, assombri, avec le même camembert qui tourne et se vide. Aucun chiffre.</li>
 </ul>
 <p><a class="cap" href="captures/C-changer-favori.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-C-changer-favori.webp" width="900" height="1948"><img src="captures/C-changer-favori.webp" alt="Changer le favori en restant 1,5 s sur un sort" width="1900" height="516" loading="lazy"></picture></a></p>
 <h3>Choisir la cible</h3>
@@ -613,7 +613,7 @@ doigt levé :
 <li><strong>Un allié se cible et se soigne même s'il n'est pas dans mon groupe</strong>, voir la partie 9.</li>
 <li><strong>Ne jamais choisir à la place du joueur</strong> l'allié à soigner.</li>
 </ul>
-<p><a class="cap" href="captures/H-refus.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-H-refus.webp" width="900" height="1948"><img src="captures/H-refus.webp" alt="Trop loin, en marchant, en recharge" width="1900" height="516" loading="lazy"></picture></a></p>
+<p><a class="cap" href="captures/H-refus.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-H-refus.webp" width="900" height="1987"><img src="captures/H-refus.webp" alt="Trop loin, en marchant, en recharge" width="1900" height="544" loading="lazy"></picture></a></p>
 <h2 id="partie-7">7. Le menu Raccourcis</h2>
 <p><a class="cap" href="captures/7-raccourcis.webp"><picture><img src="captures/7-raccourcis.webp" alt="Menu Raccourcis" width="1344" height="752" loading="lazy"></picture></a></p>
 <p>Il existe en trois versions, une par maison.</p>
@@ -828,7 +828,7 @@ doigt levé :
 </ul>
 <h3>Geste éclair</h3>
 <p>Neuf classes l'ont. C'est un bouton bleu nuit dans l'arc du joystick, avec un éclair. <strong><mark>Proposition</mark></strong> On l'allume, le sort suivant est accéléré selon la règle du moteur, puis il s'éteint et se recharge.</p>
-<p><a class="cap" href="captures/L-geste-eclair.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-L-geste-eclair.webp" width="900" height="1850"><img src="captures/L-geste-eclair.webp" alt="Geste éclair : allumer, lancer, recharger" width="1900" height="516" loading="lazy"></picture></a></p>
+<p><a class="cap" href="captures/L-geste-eclair.webp"><picture><source media="(max-width:700px)" srcset="captures/tel-L-geste-eclair.webp" width="900" height="1889"><img src="captures/L-geste-eclair.webp" alt="Geste éclair : allumer, lancer, recharger" width="1900" height="516" loading="lazy"></picture></a></p>
 <h2 id="partie-11">11. Les atouts</h2>
 <p>Ce sont des capacités achetées avec les points de renom gagnés contre les autres joueurs. Menu : <code>8-atouts.png</code>.</p>
 <ul>

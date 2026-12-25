@@ -207,7 +207,7 @@ Règles :
 - **Une classe n'affiche que les boutons qu'elle remplit.** Jamais de bouton gris. Le Cuirassier n'a que Frapper, L'Alchimiste a les six.
 - Le bouton principal de la classe est plus gros et dans le coin, sous le pouce : Soigner si la classe a plus de soins que de dégâts, sinon Frapper. **[PROPOSITION]** Les autres l'entourent en arc.
 - Petit rond en haut à droite de chaque bouton : l'icône du sort favori.
-- La recharge du favori s'affiche sur le bouton : ombre qui tourne et secondes restantes.
+- La recharge du favori s'affiche sur le bouton : il s'assombrit, et une part plus sombre tourne et se vide comme un camembert. Aucun chiffre.
 - Pas de mot sous les gros boutons en combat. Le nom s'affiche dans le menu Raccourcis.
 
 ### Tailles et places
@@ -268,7 +268,7 @@ Trois exemples :
 | a. Prêt | rien autour, pas de halo | |
 | b. Sous le doigt | taille 92 %, trait blanc de 3 px | 80 ms |
 | c. Inutilisable (pas de cible, trop loin) | voile `#1C1410` à 62 % | reste touchable, pour donner la raison |
-| d. En recharge | ombre `#140C08` à 78 % qui tourne, secondes au centre | texte = 36 % du diamètre |
+| d. En recharge | ombre `#140C08` : 35 % partout, 85 % sur la part qui tourne et se vide | aucun chiffre |
 | e. En cours | anneau de 7 px : orange `#E8891C` avant la moitié, blanc après | suit l'incantation |
 | f. En attente | trait blanc en pointillés, pastille « 1 » | |
 | g. Mode allumé | second trait doré `#FFD85A` de 4 px | fixe |
@@ -337,7 +337,7 @@ doigt levé :
 
 ![Éventail de 15 sorts sur le plus petit écran](guide-combat/captures/10-eventail-15-sorts-667x375.png)
 
-- Un sort en recharge reste visible, assombri, avec ses secondes.
+- Un sort en recharge reste visible, assombri, avec le même camembert qui tourne et se vide. Aucun chiffre.
 
 
 ![Changer le favori en restant 1,5 s sur un sort](guide-combat/captures/C-changer-favori.png)
