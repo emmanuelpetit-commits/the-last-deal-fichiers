@@ -177,8 +177,8 @@ function blocDessins3D(){
     : `<div class="d3-img d3-vide"><span class="d3-avenir">Dessin à venir</span><span>${esc(t)}</span></div>`;
   const pret = x => !!(x.enT || x.insp || (x.var || []).some(v => v.enT || v.insp));
   const ret = (id, titre, ong, lib) => `<div class="d3-ret"><button class="d3-rb" data-d3r="${esc(id)}" data-t="${esc(titre)}" data-o="${ong || "retours-dessins"}">${lib || "💬 Faire un retour"}</button><div class="d3-rf" hidden><textarea rows="3" maxlength="1500" placeholder="Ton retour sur ${esc(titre)} (ce qui va, ce qui bugue, ce qui gêne)"></textarea><button class="d3-env">Envoyer</button><span class="d3-ok-msg" aria-live="polite"></span></div></div>`;
-  const tour = (o, t) => o.tour ? `<div class="d3-tour" data-n="${o.tour.n}" data-c="${o.tour.c || o.tour.n}" role="img" aria-label="${esc(t)} : aperçu 3D à 360°, glisse pour tourner" style="background-image:url('${o.tour.src}');background-size:${(o.tour.c || o.tour.n) * 100}% ${Math.ceil(o.tour.n / (o.tour.c || o.tour.n)) * 100}%"><span>↔ glisse pour tourner</span></div>` : "";
-  const td = (o, t) => o.td ? `<div class="d3-td">${tour(o, t)}<a href="${o.td}" target="_blank" rel="noopener"><img src="${o.td}" alt="${esc(t)} : 3D" loading="lazy"></a><span>La 3D · <code>${esc(o.glb)}</code></span>${ret("3d:" + o.glb, t + " (3D, " + o.glb + ")", "retours-persos-3d", "💬 Retour sur la 3D")}</div>` : "";
+  const tour = (o, t) => o.tour ? `<div class="d3-tour" data-n="${o.tour.n}" data-c="${o.tour.c || o.tour.n}" data-src="${o.tour.src}" role="img" aria-label="${esc(t)} : la 3D qui tourne (glisse pour la tourner toi-même)" style="background-size:${(o.tour.c || o.tour.n) * 100}% ${Math.ceil(o.tour.n / (o.tour.c || o.tour.n)) * 100}%"><span>↻ 3D · glisse pour tourner</span></div>` : "";
+  const td = (o, t) => o.td ? `<div class="d3-td">${o.tour ? tour(o, t) + `<a class="d3-3vues" href="${o.td}" target="_blank" rel="noopener">Face, dos, profil en grand ↗</a>` : `<a href="${o.td}" target="_blank" rel="noopener"><img src="${o.td}" alt="${esc(t)} : 3D" loading="lazy"></a>`}<span>La 3D · <code>${esc(o.glb)}</code></span>${ret("3d:" + o.glb, t + " (3D, " + o.glb + ")", "retours-persos-3d", "💬 Retour sur la 3D")}</div>` : "";
   const fiche = x => { const t = `${x.cl} · ${x.ra} · ${x.ge}`, ok = pret(x), dl = x.dl || {};
     const corps = x.var ? x.var.map(v => `<div class="d3-var"><b>${esc(v.nom)}</b><div class="d3-imgs">${img(v.insp, "Inspiration", t + ", " + v.nom + " : inspiration", dl["insp-" + v.id])}${img(v.enT, "Dessin en T", t + ", " + v.nom + " : dessin en T", dl["enT-" + v.id])}</div>${td(v, t + ", " + v.nom)}</div>`).join("")
       : `<div class="d3-imgs">${img(x.insp, "Inspiration", t + " : inspiration", dl.insp)}${img(x.enT, "Dessin en T", t + " : dessin en T", dl.enT)}</div>${td(x, t)}`;
@@ -214,7 +214,8 @@ function blocDessins3D(){
   #dessins3d .d3-td{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--mute);text-align:center;border-top:1px solid var(--line);padding-top:6px}
   #dessins3d .d3-td img{width:100%;height:auto;max-height:160px;object-fit:contain;background:#dfe3e8;border-radius:8px;display:block}
   #dessins3d .d3-td code{font-size:10px}
-  #dessins3d .d3-tour{width:100%;aspect-ratio:1;max-height:260px;background-repeat:no-repeat;background-position:0 0;background-color:#dfe3e8;border-radius:8px;touch-action:pan-y;cursor:grab;position:relative;user-select:none}
+  #dessins3d .d3-tour{width:100%;max-width:300px;margin:0 auto;aspect-ratio:1;background-repeat:no-repeat;background-position:0 0;background-color:#dfe3e8;border-radius:8px;touch-action:pan-y;cursor:grab;position:relative;user-select:none}
+  #dessins3d .d3-3vues{font-size:12px}
   #dessins3d .d3-tour span{position:absolute;bottom:4px;left:0;right:0;font-size:11px;color:#456}
   </style><section class="bloc" id="dessins3d"><div class="d3-glb">
   <h3 style="margin:0 0 6px">🧊 Les persos en 3D · 178 fichiers .glb (25 déc.)</h3>
@@ -232,11 +233,15 @@ function blocDessins3D(){
 }
 function brancherDessins3D(){
   const S = document.getElementById("dessins3d"); if (!S || S.dataset.br) return; S.dataset.br = "1";
-  S.querySelectorAll(".d3-tour").forEach(el => { const n = +el.dataset.n || 1, c = +el.dataset.c || n, r = Math.ceil(n / c); let x0 = null, i0 = 0, i = 0;
+  // La 3D tourne toute seule quand la fiche est à l'écran (comme l'ancien aperçu), et au doigt.
+  S.querySelectorAll(".d3-tour").forEach(el => { const n = +el.dataset.n || 1, c = +el.dataset.c || n, r = Math.ceil(n / c); let x0 = null, i0 = 0, i = 0, vu = false, main = 0;
     const voir = k => { i = ((k % n) + n) % n; const x = i % c, y = Math.floor(i / c); el.style.backgroundPosition = (c > 1 ? x * 100 / (c - 1) : 0) + "% " + (r > 1 ? y * 100 / (r - 1) : 0) + "%"; };
+    const charge = () => { if (el.dataset.charge) return; el.dataset.charge = 1; const im = new Image(); im.onload = () => { el.style.backgroundImage = `url("${el.dataset.src}")`; }; im.src = el.dataset.src; };
+    if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => { vu = e.isIntersecting; if (vu) charge(); }), {rootMargin: "300px"}).observe(el); else { vu = true; charge(); }
+    const t = setInterval(() => { if (!document.body.contains(el)) return clearInterval(t); if (vu && x0 === null && Date.now() > main) voir(i + 1); }, Math.round(4000 / n));
     el.addEventListener("pointerdown", e => { x0 = e.clientX; i0 = i; el.setPointerCapture(e.pointerId); el.style.cursor = "grabbing"; });
-    el.addEventListener("pointermove", e => { if (x0 === null) return; voir(i0 + Math.round((e.clientX - x0) / Math.max(4, el.clientWidth / n))); });
-    const fin = () => { x0 = null; el.style.cursor = "grab"; }; el.addEventListener("pointerup", fin); el.addEventListener("pointercancel", fin); });
+    el.addEventListener("pointermove", e => { if (x0 === null) return; voir(i0 - Math.round((e.clientX - x0) / Math.max(4, el.clientWidth / n))); });
+    const fin = () => { x0 = null; main = Date.now() + 2500; el.style.cursor = "grab"; }; el.addEventListener("pointerup", fin); el.addEventListener("pointercancel", fin); });
   S.addEventListener("click", e => {
     const b = e.target.closest(".d3-rb"); if (b) { const f = b.nextElementSibling; f.hidden = !f.hidden; if (!f.hidden) f.querySelector("textarea").focus(); return; }
     const env = e.target.closest(".d3-env"); if (!env) return;
