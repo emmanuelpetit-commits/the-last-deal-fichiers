@@ -8,6 +8,20 @@ window.LIVRAISON3D = {
  },
  "persos": [
   {
+   "k": "gardien-du-gue-ronces-homme",
+   "maison": "The River",
+   "peuple": "Les Galets",
+   "classe": "Gardien du Gué",
+   "genre": "homme",
+   "taille": "1,37 m",
+   "etat": "pret",
+   "version": "26 déc. 2026",
+   "rendus": "assets/western/persos3d/gardien-du-gue-ronces-homme/",
+   "enT": "assets/western/persos3d/gardien-du-gue-ronces-homme/dessin-en-T.jpg",
+   "enT_mini": "assets/western/persos3d/gardien-du-gue-ronces-homme/dessin-en-T-mini.webp",
+   "drive": null
+  },
+  {
    "k": "conteur-veilleurs-homme",
    "maison": "The River",
    "peuple": "Les Veilleurs",
@@ -28,11 +42,39 @@ window.LIVRAISON3D = {
    "classe": "Gardien du Gué",
    "genre": "homme",
    "taille": "2,00 m",
-   "etat": "preparation",
+   "etat": "pret",
    "version": "26 déc. 2026",
    "rendus": "assets/western/persos3d/gardien-du-gue-veilleurs-homme/",
    "enT": "assets/western/persos3d/gardien-du-gue-veilleurs-homme/dessin-en-T.jpg",
    "enT_mini": "assets/western/persos3d/gardien-du-gue-veilleurs-homme/dessin-en-T-mini.webp",
+   "drive": null
+  },
+  {
+   "k": "guerisseur-veilleurs-homme",
+   "maison": "The River",
+   "peuple": "Les Veilleurs",
+   "classe": "Guérisseur",
+   "genre": "homme",
+   "taille": "2,00 m",
+   "etat": "pret",
+   "version": "26 déc. 2026",
+   "rendus": "assets/western/persos3d/guerisseur-veilleurs-homme/",
+   "enT": "assets/western/persos3d/guerisseur-veilleurs-homme/dessin-en-T.jpg",
+   "enT_mini": "assets/western/persos3d/guerisseur-veilleurs-homme/dessin-en-T-mini.webp",
+   "drive": null
+  },
+  {
+   "k": "protecteur-veilleurs-homme",
+   "maison": "The River",
+   "peuple": "Les Veilleurs",
+   "classe": "Protecteur",
+   "genre": "homme",
+   "taille": "2,00 m",
+   "etat": "pret",
+   "version": "26 déc. 2026",
+   "rendus": "assets/western/persos3d/protecteur-veilleurs-homme/",
+   "enT": "assets/western/persos3d/protecteur-veilleurs-homme/dessin-en-T.jpg",
+   "enT_mini": "assets/western/persos3d/protecteur-veilleurs-homme/dessin-en-T-mini.webp",
    "drive": null
   }
  ],

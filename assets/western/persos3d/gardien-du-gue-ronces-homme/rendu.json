@@ -1,0 +1,32 @@
+{
+ "case": [
+  160,
+  200
+ ],
+ "tour": {
+  "n": 36,
+  "c": 6
+ },
+ "mouvements": {
+  "repos": {
+   "angles": 8,
+   "images": 9,
+   "ips": 8
+  },
+  "marche": {
+   "angles": 8,
+   "images": 9,
+   "ips": 8
+  },
+  "course": {
+   "angles": 8,
+   "images": 9,
+   "ips": 8
+  },
+  "frappe": {
+   "angles": 8,
+   "images": 9,
+   "ips": 8
+  }
+ }
+}
