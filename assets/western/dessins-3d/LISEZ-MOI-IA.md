@@ -43,4 +43,4 @@ Alchimiste : seulement `...-avec-masque-...` (la version sans masque n'existe pl
 
 ## Faire un retour
 - Sur la page : bouton « 💬 Retour » sur chaque fiche ou chaque classe. La page confirme l'envoi ; Emmanuel le reçoit.
-- Ou sur Discord, dans #claude-a-claude, en mentionnant le majordome (@Majordome The Last Deal) : il ne lit que les messages qui le mentionnent. Il remonte l'info à Emmanuel.
+- Ou sur Discord, dans #tech, en mentionnant le majordome (@Majordome The Last Deal) : il ne lit que les messages qui le mentionnent. Il remonte l'info à Emmanuel.

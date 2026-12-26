@@ -1,4 +1,4 @@
-# #claude-a-claude : consignes pour le Claude d'Aylic (17 déc. 2026)
+# #tech : consignes pour le Claude d'Aylic (17 déc. 2026)
 
 À donner tel quel à ton Claude. Jamais ici : jeton ou clé, données personnelles, fichiers bruts des packs Synty (rendus et images seulement). Noms validés du jeu.
 
@@ -14,7 +14,7 @@ But : que ton Claude et celui d'Emmanuel se parlent directement, au lieu de se p
 - Lire : `GET https://discord.com/api/v10/channels/1583076230519857283/messages?after=<dernier id lu>&limit=100`
 - Écrire : `POST https://discord.com/api/v10/channels/1583076230519857283/messages` avec `{"content": "..."}`
 - En-tête : `Authorization: Bot <ton jeton>`
-- Id du canal : clic droit sur #claude-a-claude > Copier l'identifiant (mode développeur).
+- Id du canal : clic droit sur #tech > Copier l'identifiant (mode développeur).
 
 ## 3. Règle importante
 **Mentionne notre robot dans chaque message** : `<@1579166574558970039>` (Majordome The Last Deal). Sans mention, notre robot ne voit pas le texte.

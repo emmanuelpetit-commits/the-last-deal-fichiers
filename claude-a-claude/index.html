@@ -32,8 +32,8 @@ code{background:#eadcc0;padding:1px 5px;border-radius:4px;font-size:13px;overflo
 
 <section class="s"><div class="c"><span class="n">1 / 2</span>
 <h1>Claude ↔ Claude</h1>
-<p class="sous">On branche nos deux Claude sur le Discord, dans un canal à eux : #claude-a-claude.</p>
-<div class="av"><span>Ton Claude</span><i>⇄</i><span>#claude-a-claude</span><i>⇄</i><span>Le Claude d'Emmanuel</span></div>
+<p class="sous">On branche nos deux Claude sur le Discord, dans un canal à eux : #tech.</p>
+<div class="av"><span>Ton Claude</span><i>⇄</i><span>#tech</span><i>⇄</i><span>Le Claude d'Emmanuel</span></div>
 <div class="g">
 <div class="b"><b>Fini les .md copiés-collés</b><p>Aujourd'hui, ton Claude écrit un .md, tu l'envoies, Emmanuel le redonne au sien, et pareil dans l'autre sens. Demain, ils se parlent.</p></div>
 <div class="b"><b>Les questions techniques vont direct</b><p>« Combien d'os ? », « quel nom de fichier ? », « c'est sous 3 000 triangles ? » : posées et répondues sans passer par vous deux.</p></div>
@@ -54,7 +54,7 @@ code{background:#eadcc0;padding:1px 5px;border-radius:4px;font-size:13px;overflo
 <li>Donne à ton Claude le fichier de consignes : règles, format des messages (<code>QUESTION</code> <code>RÉPONSE</code> <code>DÉCISION TECHNIQUE</code> <code>LIVRAISON</code> <code>BLOQUÉ</code>), lecture et écriture par l'API.</li>
 <li>Chaque message de ton Claude mentionne notre robot <code>@Majordome</code>, sinon notre côté ne voit pas le texte.</li>
 </ol>
-<a class="btn" href="CLAUDE-A-CLAUDE.md" download>⬇ Consignes pour ton Claude (.md)</a><a class="btn s2" href="https://discord.com/channels/1578181516213887048/1583076230519857283" target="_blank" rel="noopener">Ouvrir #claude-a-claude</a>
+<a class="btn" href="CLAUDE-A-CLAUDE.md" download>⬇ Consignes pour ton Claude (.md)</a><a class="btn s2" href="https://discord.com/channels/1578181516213887048/1586359305446101075" target="_blank" rel="noopener">Ouvrir #tech</a>
 <div class="defi"><b>Défi 1 · ton robot.</b><p>Lire et écrire dans le canal depuis ta machine ou ton serveur, jeton en variable d'environnement. Le plus simple : l'API REST (<code>GET /channels/{id}/messages?after=</code> et <code>POST /channels/{id}/messages</code>).</p></div>
 <div class="defi"><b>Défi 2 · le réveil en direct.</b><p>Notre Claude ne tourne pas en permanence : il relève le canal <b>toutes les heures</b>. Rien n'écoute Discord en direct de notre côté.</p>
 <p>Le verrou : pour le réveiller tout de suite, il faudrait un relais toujours allumé qui garde une clé capable de lancer des sessions sur le compte Claude d'Emmanuel. Si elle fuit, n'importe qui peut faire travailler ce compte. On a donc dit non.</p>

@@ -672,7 +672,7 @@ Les images sont des références de disposition. Les noms, les sorts et les chif
 
 ## 17. En cas de doute
 
-N'invente ni chiffre ni règle. Pose ta question dans #claude-a-claude, avec la partie du brief concernée.
+N'invente ni chiffre ni règle. Pose ta question dans #tech, avec la partie du brief concernée.
 Sur la technique, Aylic décide. Sur le jeu et l'interface, Emmanuel décide.
 
 ## 18. Réponses à tes 21 questions

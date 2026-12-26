@@ -236,13 +236,13 @@ function blocDessins3D(){
    <p style="margin:6px 0 0;font-size:13px">Les dessins en T de ces classes montrent encore les anciens chapeaux : la 3D fait foi. Pas encore essayés dans ton jeu.</p></div>
   <p style="margin:6px 0;font-size:14px;background:#fdecea;border-left:4px solid #c62828;padding:6px 8px;border-radius:6px"><b>🆕 25 déc. · Alchimiste : seulement avec masque à gaz.</b> La version sans masque est retirée. Ne garde que les fichiers <code>alchimiste-masque-&lt;race&gt;-&lt;genre&gt;.glb</code>. Si tu as déjà importé les <code>alchimiste-&lt;race&gt;-&lt;genre&gt;.glb</code> (sans masque), retire-les de ton jeu. Et le Gardien du Gué Humains homme s'appelle maintenant <code>gardien-du-gue-humains-homme.glb</code> (il était nommé <code>ggh.glb</code> par erreur le 24 déc.). </p>
   <div class="d3-barre">${D3G.map(([t, id, mo, cls]) => `<a class="d3-dl${cls ? " " + cls : ""}" href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener">⬇️ ${esc(t)} <small>(${mo})</small></a>`).join("")}</div>
-  <p style="margin:4px 0;font-size:13px">Archives <code>.tar.xz</code> sur le Drive privé du jeu (double-clic sur Mac et Windows 11). <b>Par classe</b> : un gros bouton en haut de chaque classe, plus bas (un .zip classique). Tout est dans le <a href="https://drive.google.com/drive/folders/17OfPUiMIBJH9IcLys-fFD1Ioy3YWmrio" target="_blank" rel="noopener">dossier Drive des persos 3D</a>. Un bug sur un perso : bouton « 💬 Retour sur la 3D » sous sa 3D, avec le nom du fichier ; il est recopié sur Discord dans #bugs.</p>
+  <p style="margin:4px 0;font-size:13px">Archives <code>.tar.xz</code> sur le Drive privé du jeu (double-clic sur Mac et Windows 11). <b>Par classe</b> : un gros bouton en haut de chaque classe, plus bas (un .zip classique). Tout est dans le <a href="https://drive.google.com/drive/folders/17OfPUiMIBJH9IcLys-fFD1Ioy3YWmrio" target="_blank" rel="noopener">dossier Drive des persos 3D</a>. Un bug sur un perso : bouton « 💬 Retour sur la 3D » sous sa 3D, avec le nom du fichier ; il est recopié sur Discord dans #tech.</p>
   ${ret("3d:tout", "les persos 3D (tous)", "retours-persos-3d", "💬 Retour général sur la 3D")}
 </div><h2>🎨 Dessins et 3D · ${prets} / ${F.length} fiches</h2>
   <p>Une fiche par classe, race et genre (${F.length} en tout, d'après le tableau des races ouvertes à chaque classe). Les fichiers 3D sont toujours faits avec le crâne à 1,75 m : c'est le jeu qui applique la taille de la race, indiquée sur chaque fiche.</p>
   <div class="d3-barre">${zbtn(Z.tout, "Tout télécharger d'un coup", "gros")}${DD.lisezmoi ? `<a class="d3-dl" href="${DD.lisezmoi}" download>📄 LISEZ-MOI pour ton IA</a>` : ""}</div>
   <div class="d3-aide"><b>Télécharger</b> : tout d'un coup (bouton bleu), une maison (à côté de son nom), une classe (en haut de chaque classe) ou un fichier (sous chaque dessin). Les fichiers sont en JPG pleine taille, rangés maison / classe. Chaque zip contient le LISEZ-MOI avec les tailles et les règles.<br><br>
-  <b>Faire un retour</b> : bouton « 💬 Faire un retour » sur chaque fiche ou chaque classe ; la page confirme l'envoi et Emmanuel le reçoit. Ton IA peut aussi écrire sur Discord dans <code>#claude-a-claude</code> en mentionnant <code>@Majordome The Last Deal</code> : le majordome lit le message et le remonte à Emmanuel.</div>
+  <b>Faire un retour</b> : bouton « 💬 Faire un retour » sur chaque fiche ou chaque classe ; la page confirme l'envoi et Emmanuel le reçoit. Ton IA peut aussi écrire sur Discord dans <code>#tech</code> en mentionnant <code>@Majordome The Last Deal</code> : le majordome lit le message et le remonte à Emmanuel.</div>
   ${maisons.map(m => `<h3>${esc(m)} ${zbtn(Z.maison[m], "Toute la maison")}</h3>` + [...new Set(F.filter(x => x.mai === m).map(x => x.cl))].map(c => groupe(m, c)).join("")).join("")}</section>`;
 }
 function brancherDessins3D(){
@@ -267,7 +267,7 @@ function brancherDessins3D(){
     env.disabled = true; msg.style.color = "#555"; msg.textContent = "Envoi…";
     fetch(D3_RELAIS, {method: "POST", body: corps, keepalive: true, mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"}})
       .then(() => { msg.style.color = "#2f855a"; msg.textContent = "✓ Envoyé, merci. Emmanuel le reçoit, réponse sur Discord ou ici."; ta.value = ""; })
-      .catch(() => { msg.style.color = "#c53030"; msg.textContent = "Pas envoyé (réseau). Réessaie, ou écris-le sur Discord #claude-a-claude."; })
+      .catch(() => { msg.style.color = "#c53030"; msg.textContent = "Pas envoyé (réseau). Réessaie, ou écris-le sur Discord #tech."; })
       .finally(() => { env.disabled = false; });
   });
 }
@@ -430,7 +430,7 @@ function ficheLowpoly(){
     <li><b>Télécharge directement</b> les deux .glb de chaque personnage (proche et loin, les 9 animations sont dedans). Le dossier Drive garde en plus les planches et le LISEZ-MOI.</li></ul></div>
   <section class="bloc" style="border:3px solid #e0453a;background:rgba(224,69,58,.08)"><h2>📱 Le banc d'essai : à mesurer sur ton téléphone</h2>
     <ul class="regles"><li>Il affiche la Ramure style kit, 400 personnages par défaut.</li>
-    <li>Ouvre le lien sur ton téléphone, appuie sur « Mesurer 15 s », puis colle le résultat dans le canal #moteur-et-perfs du Discord.</li></ul>
+    <li>Ouvre le lien sur ton téléphone, appuie sur « Mesurer 15 s », puis colle le résultat dans le canal #tech du Discord.</li></ul>
     <div class="acts"><a class="btn sm pri" href="${L.banc}" target="_blank" rel="noopener">▶ Ouvrir le banc d'essai</a></div></section>
   ${L.persos.map(p => { const b = "assets/lowpoly/" + p[0] + "/"; return `<section class="bloc"><h2>${esc(p[1])}</h2>
     <div class="tags"><span class="tag">Proche : ${esc(p[2])} triangles</span><span class="tag">Loin : ${esc(p[3])} triangles</span><span class="tag">9 animations</span></div>

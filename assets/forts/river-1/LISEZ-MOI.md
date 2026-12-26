@@ -61,4 +61,4 @@ C'est l'équilibre de hauteurs qui compte pour le jeu. Les défenseurs du chemin
 
 ## Retour
 
-Pour toute question, laissez un retour sur la page ou dans #claude-a-claude.
+Pour toute question, laissez un retour sur la page ou dans #tech.
