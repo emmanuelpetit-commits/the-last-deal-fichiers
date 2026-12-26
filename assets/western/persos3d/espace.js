@@ -60,11 +60,12 @@
     const Z = D.zips || {}, prev = D.prevus || {};
     const cpt = MAISONS.map(m => `${m} ${P.filter(p => p.maison === m).length} / ${(prev[m] || "?")}`).join(" · ");
     const groupes = [lienZip(Z.tout, "Tout d'un coup", true)];
+    if (D.dossier) groupes.push(`<a class="e3-btn" href="https://drive.google.com/drive/folders/${esc(D.dossier)}" target="_blank" rel="noopener">📁 Dossier Drive (rangé royaume / peuple)</a>`);
     if (st.maison) groupes.push(lienZip((Z.maison || {})[st.maison], "Toute la faction " + st.maison));
     if (st.peuple) groupes.push(lienZip((Z.peuple || {})[st.maison + "|" + st.peuple], "Tout le peuple " + st.peuple));
     if (st.classe) groupes.push(lienZip((Z.classe || {})[st.classe], "Toute la classe " + st.classe));
     return `<h3>🧊 Les persos en 3D · nouvelle livraison</h3>
-      <div class="e3-cpt">Livrés : <b>${P.length}</b> sur ${prev.total || "?"} prévus (${cpt}). Mis à jour le ${esc(D.maj)}. On ajoute les persos petit à petit.</div>
+      <div class="e3-cpt">Livrés : <b>${P.length}</b> sur ${prev.total || "?"} prévus (${cpt}). Mis à jour le ${esc(D.maj)}. On ajoute les persos petit à petit. Les fichiers .glb sont sur le Drive privé (connecte-toi avec ton compte qui a l'accès).</div>
       ${D.intro ? `<p style="margin:4px 0;font-size:14px">${D.intro}</p>` : ""}
       <div class="e3-filtres">
         <div class="e3-ligne"><b>Royaume</b>${ch("maison", "", "Tous")}${MAISONS.map(m => ch("maison", m, m)).join("")}</div>
