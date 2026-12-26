@@ -6,7 +6,7 @@ Validé par Emmanuel le 11 déc. 2026, mis à jour le 12 déc. 2026.
 ## Ce qui remplace ce que tu as déjà (26 déc.)
 - **Les Ronces s'appellent maintenant « Les Galets »** : des tortues à carapace peinte. Nom technique inchangé : `ronces` dans les fichiers, identifiant `R-ORE`. La ligne de sorts « Ronces » de Racines ne change pas.
 - **Les Veilleurs sont des chouettes lapones.** Ils ne volent pas en jeu (les ailes font un manteau). Tailles inchangées : Veilleurs 2,00 m, Galets 1,37 m.
-- **Nouveaux dessins** (chouettes, tortues, Chirurgien en mailles, planche complète de La Compagnie) : `assets/western/dessins-26dec/LISEZ-MOI-IA.md`. Ils remplacent les anciens dessins.
+- **Nouveaux dessins** (chouettes, tortues, planche complète de La Compagnie sans le Chirurgien, en préparation) : `assets/western/dessins-26dec/LISEZ-MOI-IA.md`. Ils remplacent les anciens dessins.
 - **Taille des Gros-Bras : 2,10 m sans chapeau, environ 2,30 m avec.** Remplace 2,17 m. Les fichiers 3D gardent la même échelle (crâne à 1,75 m) : le jeu applique la taille, donc **multiplicateur 1,20 au lieu de 1,24**.
 - Les Gros-Bras vont être refaits avec une nouvelle carrure (plus grands, longs bras musclés, épaules larges). Ceux que tu as sont **provisoires**.
 
