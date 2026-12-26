@@ -25,7 +25,7 @@ Pour l'IA d'Aylic. Noms VALIDÉS par Emmanuel le 11 déc. 2026. Les visuels des 
 | `R-HUM` | The River | Humains | **Humains** | 1,75 m |
 | `R-RAM` | The River | Ramures | **Les Veilleurs** | 2,00 m |
 | `R-OND` | The River | Ondins | **Les Cerfs** | 1,75 m |
-| `R-ORE` | The River | Oreillards | **Les Ronces** | 1,37 m |
+| `R-ORE` | The River | Oreillards | **Les Galets** (fichiers : `ronces`, nom avant le 26 déc. : Les Ronces) | 1,37 m |
 | `B-HUM` | Les Bannis | Humains | **Humains** | 1,75 m |
 | `B-VDG` | Les Bannis | Vert-de-Gris | **Les Fourneaux** | 2,00 m |
 | `B-FOU` | Les Bannis | Fouisseurs | **Les Gueules-Noires** | 1,60 m |

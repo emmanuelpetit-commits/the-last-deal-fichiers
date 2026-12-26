@@ -4,6 +4,9 @@ The Last Deal · Western v2 · noms des maisons, races et classes
 Validé par Emmanuel le 11 déc. 2026, mis à jour le 12 déc. 2026.
 
 ## Ce qui remplace ce que tu as déjà (26 déc.)
+- **Les Ronces s'appellent maintenant « Les Galets »** : des tortues à carapace peinte. Nom technique inchangé : `ronces` dans les fichiers, identifiant `R-ORE`. La ligne de sorts « Ronces » de Racines ne change pas.
+- **Les Veilleurs sont des chouettes lapones.** Ils ne volent pas en jeu (les ailes font un manteau). Tailles inchangées : Veilleurs 2,00 m, Galets 1,37 m.
+- **Nouveaux dessins** (chouettes, tortues, Chirurgien en mailles, planche complète de La Compagnie) : `assets/western/dessins-26dec/LISEZ-MOI-IA.md`. Ils remplacent les anciens dessins.
 - **Taille des Gros-Bras : 2,10 m sans chapeau, environ 2,30 m avec.** Remplace 2,17 m. Les fichiers 3D gardent la même échelle (crâne à 1,75 m) : le jeu applique la taille, donc **multiplicateur 1,20 au lieu de 1,24**.
 - Les Gros-Bras vont être refaits avec une nouvelle carrure (plus grands, longs bras musclés, épaules larges). Ceux que tu as sont **provisoires**.
 
@@ -32,7 +35,7 @@ Les noms affichés des maisons, des races et des classes ont changé. Les nouvea
 | The River | `R-HUM` | Humains | **Humains** | 1,75 m |
 | The River | `R-RAM` | Ramures | **Les Veilleurs** | 2,00 m |
 | The River | `R-OND` | Ondins | **Les Cerfs** | 1,75 m |
-| The River | `R-ORE` | Oreillards | **Les Ronces** | 1,37 m |
+| The River | `R-ORE` | Oreillards | **Les Galets** (fichiers : `ronces`) | 1,37 m |
 | Les Bannis | `B-HUM` | Humains | **Humains** | 1,75 m |
 | Les Bannis | `B-VDG` | Vert-de-Gris | **Les Fourneaux** | 2,00 m |
 | Les Bannis | `B-FOU` | Fouisseurs | **Les Gueules-Noires** | 1,60 m |
@@ -58,7 +61,7 @@ Attention aux pièges : l'ancienne race « Écaillés » s'appelle maintenant **
 | `house-clairon` | Clairon | **Le Crieur** | Soutien | ✓ | ✓ | ✓ | · |
 
 ## Classes de The River (11) et races permises
-| id_code | Ancien nom | Nouveau nom | Rôle | Humains | Les Veilleurs | Les Cerfs | Les Ronces |
+| id_code | Ancien nom | Nouveau nom | Rôle | Humains | Les Veilleurs | Les Cerfs | Les Galets |
 |---|---|---|---|---|---|---|---|
 | `river-gardien-du-gue` | Gardien du Gué | **Gardien du Gué** | Tank | ✓ | ✓ | · | ✓ |
 | `river-bucheron` | Bûcheron | **Bûcheron** | Mêlée | ✓ | · | ✓ | ✓ |

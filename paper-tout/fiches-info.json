@@ -48,7 +48,7 @@
     "Humains",
     "Les Veilleurs",
     "Les Cerfs",
-    "Les Ronces"
+    "Les Galets"
    ],
    "classes": [
     "Gardien du Gué",
@@ -1261,14 +1261,14 @@
    "taille": "2,00 m",
    "accroche": "Quand ils descendent de la montagne, l'hiver est là.",
    "fiche_courte": {
-    "d_ou_ils_viennent": "Des géants pâles des hautes montagnes. Ils dorment l'été et gardent les cols l'hiver depuis le début du monde.",
+    "d_ou_ils_viennent": "Un grand peuple chouette des hautes montagnes. Ils dorment l'été et gardent les cols l'hiver depuis le début du monde.",
     "pourquoi_ce_camp": "La Compagnie a percé leurs montagnes. Ils sont descendus pour la première fois depuis des générations.",
-    "en_jeu": "La force calme : le gardien immense."
+    "en_jeu": "La force calme : le gardien immense. Ses ailes sont un manteau, il ne vole pas."
    },
    "lore_complet": {
-    "origine": "Ils vivent en haut des montagnes, au-dessus des arbres, là où la neige ne fond jamais. Immenses, pâles, ils dorment presque tout l'été et veillent tout l'hiver. Les tribus du fleuve racontent qu'ils gardent les cols depuis le début du monde, pour que rien de mauvais ne descende dans les vallées. Les colons, eux, ont fait des histoires de monstres sur eux, parce qu'ils ne les voient que dans la tempête.",
+    "origine": "Ils vivent en haut des montagnes, au-dessus des arbres, là où la neige ne fond jamais. Immenses, couverts de plumes pâles, ils dorment presque tout l'été et veillent tout l'hiver. Les tribus du fleuve racontent qu'ils gardent les cols depuis le début du monde, pour que rien de mauvais ne descende dans les vallées. Les colons, eux, ont fait des histoires de monstres sur eux. Dans la tempête, ils voient deux yeux briller dans le noir, et ils n'entendent rien, parce qu'un Veilleur ne fait aucun bruit.",
     "pourquoi_ce_camp": "Pendant des siècles, ils n'ont parlé à personne. Puis la Compagnie a commencé à percer leurs montagnes pour faire passer les tunnels. Les Veilleurs sont descendus pour la première fois depuis des générations, et ils ont rejoint The River. Ils sont doux avec ceux qui respectent la montagne. Pas avec les autres.",
-    "en_jeu": "Tu choisis le géant protecteur. Lent, patient, très dur à abattre, il soigne les siens et écrase ceux qui menacent le groupe."
+    "en_jeu": "Tu choisis le géant protecteur. Lent, patient, très dur à abattre, il soigne les siens et écrase ceux qui menacent le groupe. Ses ailes sont un manteau : il ne vole pas en jeu."
    },
    "classes_possibles": [
     "Gardien du Gué",
@@ -1306,19 +1306,19 @@
    "image": "img/races/les-cerfs-the-river.webp"
   },
   {
-   "nom": "Les Ronces",
+   "nom": "Les Galets",
    "maison": "The River",
    "taille": "1,37 m",
-   "accroche": "Si tu les vois, c'est qu'ils l'ont décidé.",
+   "accroche": "Tu croyais que c'était un rocher.",
    "fiche_courte": {
-    "d_ou_ils_viennent": "Le petit peuple des sous-bois. Ils connaissent chaque herbe qui soigne et chaque baie qui tue.",
-    "pourquoi_ce_camp": "La Compagnie coupe leurs forêts pour faire des traverses. Chaque arbre abattu est une maison détruite.",
-    "en_jeu": "La ruse : petit, rapide, insaisissable."
+    "d_ou_ils_viennent": "Le petit peuple tortue des berges. Chaque carapace peinte raconte l'histoire d'une famille.",
+    "pourquoi_ce_camp": "La Compagnie a barré le fleuve et coupé les arbres des berges pour ses ponts.",
+    "en_jeu": "La ruse et la patience : petit, dur, difficile à repérer."
    },
    "lore_complet": {
-    "origine": "C'est le petit peuple des sous-bois, qui vit là où les sentiers s'arrêtent, dans les fourrés que personne ne traverse. Ils connaissent chaque herbe qui soigne et chaque baie qui tue. Les trappeurs leur laissent du tabac et du sucre au bord du chemin pour avoir le droit de passer. Ceux qui oublient se perdent, et on les retrouve parfois au printemps.",
-    "pourquoi_ce_camp": "Les Ronces ne s'occupaient de personne jusqu'au jour où la Compagnie a commencé à couper les forêts pour faire des traverses de chemin de fer. Pour eux, chaque arbre abattu est une maison détruite. Ils ont rejoint The River par colère, et ils se battent comme les ronces : petits, partout, et ça fait mal.",
-    "en_jeu": "Tu choisis la ruse et la nature. Petit, rapide, insaisissable, tu soignes avec les plantes, tu empoisonnes, tu tends des pièges et tu harcèles."
+    "origine": "C'est le petit peuple des berges, qui vit là où le fleuve ralentit, entre les pierres et les roseaux. Ils portent leur maison sur le dos, et chaque carapace peinte raconte l'histoire d'une famille. Quand un enfant grandit, les anciens ajoutent un dessin. Les trappeurs leur laissent du tabac et du sucre au bord de l'eau pour avoir le droit de passer. Ceux qui oublient traversent au mauvais endroit, et le fleuve les garde jusqu'au printemps.",
+    "pourquoi_ce_camp": "Les Galets ne s'occupaient de personne jusqu'au jour où la Compagnie a commencé à barrer le fleuve et à couper les arbres des berges pour ses ponts de chemin de fer. Des familles entières ont perdu la rive où leurs carapaces étaient peintes depuis toujours. Ils ont rejoint The River par colère. Ils se battent comme les galets sous la botte : petits, durs, partout, et c'est toi qui tombes.",
+    "en_jeu": "Tu choisis la ruse et la patience. Petit, dur, difficile à repérer, tu attends le bon moment, tu soignes avec les plantes, tu empoisonnes, tu tends des pièges et tu harcèles."
    },
    "classes_possibles": [
     "Gardien du Gué",
@@ -1329,7 +1329,9 @@
     "Le Feu-Follet",
     "Le Sourcier"
    ],
-   "image": "img/races/les-ronces-the-river.webp"
+   "image": "img/races/les-ronces-the-river.webp",
+   "nom_technique": "ronces",
+   "image_a_refaire": "l'image montre encore l'ancien peuple"
   },
   {
    "nom": "Humains",

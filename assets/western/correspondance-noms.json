@@ -1,6 +1,6 @@
 {
  "version": 2,
- "date": "2026-12-11",
+ "date": "2026-12-26",
  "statut": "Noms des maisons, des 12 races et des 33 classes VALIDÉS par Emmanuel le 11 déc. 2026. Visuels des races pas encore validés. Mise à jour v2 (11 déc. 22:50 Paris) : la classe Veilleur (The River) devient Le Protecteur. Mise à jour 12 déc. : taille des Gros-Bras 2,17 m, REMPLACÉE le 26 déc. par 2,10 m sans chapeau, environ 2,30 m avec (décision d'Emmanuel du 11 déc.).",
  "regle_pour_le_code": "Les identifiants (id_code) ne changent pas : ce sont ceux déjà utilisés (page de livraison, fichiers). Seuls les noms affichés changent. Les chiffres de chaque race et de chaque classe ne changent pas.",
  "a_trancher": [],
@@ -79,7 +79,9 @@
    "nouveau_nom": "Les Veilleurs",
    "accroche": "Quand ils descendent de la montagne, l'hiver est là.",
    "taille": "2,00 m",
-   "nom_provisoire_11dec_matin": "Wendigo"
+   "nom_provisoire_11dec_matin": "Wendigo",
+   "apparence": "Grand peuple chouette, plumage gris à plusieurs tons, grandes ailes grises repliées dans le dos.",
+   "vole_en_jeu": false
   },
   {
    "id_code": "R-OND",
@@ -96,10 +98,13 @@
    "id_lore": "river-oreillard",
    "maison": "river",
    "ancien_nom": "Oreillards",
-   "nouveau_nom": "Les Ronces",
-   "accroche": "Si tu les vois, c'est qu'ils l'ont décidé.",
+   "nouveau_nom": "Les Galets",
+   "accroche": "Tu croyais que c'était un rocher.",
    "taille": "1,37 m",
-   "nom_provisoire_11dec_matin": "Oreillard"
+   "nom_provisoire_11dec_matin": "Oreillard",
+   "nom_technique": "ronces",
+   "nom_avant_26dec": "Les Ronces",
+   "apparence": "Petit peuple tortue, trapu, avec une carapace peinte dans le dos."
   },
   {
    "id_code": "B-HUM",
@@ -626,5 +631,9 @@
     "B-ESC"
    ]
   }
+ ],
+ "ce_qui_remplace_26dec": [
+  "Les Ronces s'appellent Les Galets (tortues). Nom technique inchangé : ronces, R-ORE. La ligne de sorts « Ronces » de Racines ne change pas.",
+  "Les Veilleurs sont des chouettes lapones ; ils ne volent pas en jeu."
  ]
 }
