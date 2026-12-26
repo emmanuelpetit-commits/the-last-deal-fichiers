@@ -1,6 +1,10 @@
 # The Last Deal · Dessins des persos pour la 3D (pour l'IA d'Aylic)
 
-Mis à jour le 22 déc. 2026. Page : https://emmanuelpetit-commits.github.io/the-last-deal-fichiers/#western
+Mis à jour le 26 déc. 2026. Page : https://emmanuelpetit-commits.github.io/the-last-deal-fichiers/#western
+
+## Ce qui remplace ce que tu as déjà (26 déc.)
+- **Taille des Gros-Bras : 2,10 m sans chapeau, environ 2,30 m avec.** Remplace 2,17 m. Les fichiers 3D gardent la même échelle (crâne à 1,75 m) : le jeu applique la taille, donc **multiplicateur 1,20 au lieu de 1,24**.
+- Les Gros-Bras vont être refaits avec une nouvelle carrure (plus grands, longs bras musclés, épaules larges). Ceux que tu as sont **provisoires**.
 
 ## Qui fait quoi
 - Aylic modélise les persos en 3D. Nous fournissons les dessins.
@@ -19,7 +23,7 @@ Alchimiste : seulement `...-avec-masque-...` (la version sans masque n'existe pl
 | Race | Taille |
 |---|---|
 | Humains | 1,75 m |
-| Les Gros-Bras | 2,17 m |
+| Les Gros-Bras | 2,10 m sans chapeau, environ 2,30 m avec (×1,20 par rapport aux humains) |
 | Les Notables | 2,00 m |
 | Les Gris | 1,50 m |
 | Les Veilleurs | 2,00 m |

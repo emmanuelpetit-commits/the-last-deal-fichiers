@@ -3,6 +3,10 @@
 The Last Deal · Western v2 · noms des maisons, races et classes
 Validé par Emmanuel le 11 déc. 2026, mis à jour le 12 déc. 2026.
 
+## Ce qui remplace ce que tu as déjà (26 déc.)
+- **Taille des Gros-Bras : 2,10 m sans chapeau, environ 2,30 m avec.** Remplace 2,17 m. Les fichiers 3D gardent la même échelle (crâne à 1,75 m) : le jeu applique la taille, donc **multiplicateur 1,20 au lieu de 1,24**.
+- Les Gros-Bras vont être refaits avec une nouvelle carrure (plus grands, longs bras musclés, épaules larges). Ceux que tu as sont **provisoires**.
+
 ## Pourquoi ce fichier
 Les noms affichés des maisons, des races et des classes ont changé. Les nouveaux fichiers 3D (visuels de classe) sont nommés avec les NOUVEAUX noms. Si ton IA ne connaît que les anciens, elle va se tromper de race ou de classe en branchant les fichiers.
 
@@ -22,7 +26,7 @@ Les noms affichés des maisons, des races et des classes ont changé. Les nouvea
 | Maison | id_code | Ancien nom | Nouveau nom | Taille |
 |---|---|---|---|---|
 | La Compagnie | `H-HUM` | Humains | **Humains** | 1,75 m |
-| La Compagnie | `H-ECA` | Écaillés | **Les Gros-Bras** | 2,17 m |
+| La Compagnie | `H-ECA` | Écaillés | **Les Gros-Bras** | 2,10 m sans chapeau, environ 2,30 m avec (×1,20 par rapport aux humains) |
 | La Compagnie | `H-VIF` | Vif-Argent | **Les Gris** | 1,50 m |
 | La Compagnie | `H-FDF` | Fils-de-Fer | **Les Notables** | 2,00 m |
 | The River | `R-HUM` | Humains | **Humains** | 1,75 m |
