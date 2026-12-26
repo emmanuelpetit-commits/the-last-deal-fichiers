@@ -14,7 +14,7 @@ window.LIVRAISON3D = {
    "classe": "Conteur",
    "genre": "homme",
    "taille": "2,00 m",
-   "etat": "preparation",
+   "etat": "pret",
    "version": "26 déc. 2026",
    "rendus": "assets/western/persos3d/conteur-veilleurs-homme/",
    "enT": "assets/western/persos3d/conteur-veilleurs-homme/dessin-en-T.jpg",
