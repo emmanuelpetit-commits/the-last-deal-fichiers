@@ -1,10 +1,12 @@
-# Écrans de bienvenue : écran titre et choix des trois maisons (id ecrans-bienvenue:v1, 27 déc. 2026)
+# Écrans de bienvenue, si on part sur les animaux (id ecrans-bienvenue:v1, 27 déc. 2026)
 
 À destination de l'IA d'Aylic.
 
-## Ce qui remplace ce que tu as déjà
+**Ne remplace rien dans le jeu sans un oui d'Aylic.** Les peuples en animaux ne sont pas encore décidés entre Aylic, Vincent et Emmanuel. Ces écrans montrent à quoi ressemblerait l'accueil si on part sur les animaux.
 
-| Avant | Maintenant |
+## Ce qui changerait si on part sur les animaux
+
+| Aujourd'hui | Si on part sur les animaux |
 |---|---|
 | Image de l'écran titre (`title.webp` dans ton code) | `images-sans-texte/titre.webp` |
 | Image du panneau de La Compagnie (`the-house.cast.webp`) | `images-sans-texte/compagnie.webp` |
@@ -14,7 +16,7 @@
 | Persos d'avant sur ces écrans | Les nouveaux peuples, ceux du document de lore posté par Emmanuel dans #brainstorm |
 | Brassards blancs à croix rouge sur certains persos | **Retirés** : la croix rouge est un emblème protégé, on ne l'utilise nulle part |
 
-Remplace seulement les fichiers d'image. Garde tes noms de fichiers si tu préfères : copie nos images sous tes noms.
+Le jour où Aylic dit oui : remplace seulement les fichiers d'image, sous tes noms de fichiers actuels.
 
 ## Ce qui ne change pas
 
