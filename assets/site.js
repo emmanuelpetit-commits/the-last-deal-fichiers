@@ -48,7 +48,8 @@
     return `<h1>Les 178 persos en 3D</h1>
       <div class="alerte"><p><b>À lire d'abord : ces 178 persos du 28 déc. remplacent tous les anciens.</b></p>
         <p>Donne ce LISEZ-MOI à ton IA avant d'importer. Il dit ce qui remplace ce que tu as déjà, les noms des peuples (nom affiché, nom d'avant, clé dans les fichiers), l'échange des classes entre Les Grands-Bois et Les Veilleurs, nos choix de style, une question sur les chapeaux, et la liste des 178 fichiers.</p>
-        <div class="acts"><a class="btn pri" href="assets/western/persos3d/LISEZ-MOI-IA_persos-3d-28dec.md" download data-pris="persos3d-md:28dec">⬇️ Le LISEZ-MOI pour ton IA</a></div></div>
+        <div class="acts"><a class="btn pri" href="assets/western/persos3d/LISEZ-MOI-IA_persos-3d-28dec.md" download data-pris="persos3d-md:28dec">⬇️ Le LISEZ-MOI pour ton IA</a><a class="btn pri" href="assets/western/persos3d/CORRESPONDANCE-peuples-classes-28dec.md" download data-pris="persos3d-corresp:28dec">⬇️ Anciens et nouveaux noms des peuples et des classes (pour ton IA)</a></div>
+        <p>Les écrans de choix du perso ont aussi leur fichier pour ton IA, dans l'onglet <a href="#ecrans">Écrans de choix et noms</a>.</p></div>
       <div class="note"><b>Emmanuel te demande de les mettre dans le jeu en urgence, pour voir si ça marche bien.</b> Pour chaque perso : le dessin d'inspiration de sa classe, son dessin en T, sa 3D qui tourne, et le bouton pour télécharger son .glb.</div>
       <div id="espace3d"></div>
       ${retour("3d:28dec", "les persos 3D du 28 déc.", "retours-persos-3d", "💬 Faire un retour sur les persos 3D")}`;

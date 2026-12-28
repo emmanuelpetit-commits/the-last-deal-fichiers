@@ -23,7 +23,7 @@ Ce qui ne change pas : les trois maisons, les 33 classes et leurs noms, les peup
 
 Le nom affiché est celui que voit le joueur. Le nom dans les fichiers et les dossiers est une clé technique : il ne change pas. Un fichier s’appelle `classe-peuple-genre` avec cette clé, par exemple `cuirassier-gros-bras-homme` pour un Cuirassier de La Vieille Garde.
 
-| Nom affiché, si on part sur les animaux | Nom d’avant | Animal | Maison | Dans les fichiers et les dossiers |
+| Nom affiché | Nom d’avant | Animal | Maison | Dans les fichiers et les dossiers |
 |---|---|---|---|---|
 | Humains | même nom | humains | La Compagnie | `humains` |
 | La Vieille Garde | Les Gros-Bras | ours | La Compagnie | `gros-bras` |
