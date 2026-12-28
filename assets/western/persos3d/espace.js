@@ -17,7 +17,8 @@
       <p class="petit">${esc(p.maison)} · <code>${esc(p.k)}.glb</code></p>
       <div class="e3-dess">${des}</div>
       <div class="e3-v" data-r="${esc(p.rendus)}" role="img" aria-label="Aperçu 3D qui tourne : ${esc(p.classe)}, ${esc(p.peuple)}, ${esc(p.genre)}">
-        <img class="e3-poster" src="${esc(p.face)}" alt="" loading="lazy" decoding="async"><span class="e3-aide">↔️ glisse pour tourner</span></div>
+        <img class="e3-poster" src="${esc(p.face)}" alt="" loading="lazy" decoding="async"></div>
+      <p class="petit" style="text-align:center;margin:0">La 3D tourne seule ; glisse le doigt pour la tourner toi-même.</p>
       <div class="acts">${zip(p.drive, "Ce perso (.glb)", true)}<a class="btn" href="${esc(p.enT)}" download>Dessin en T</a>${p.insp ? `<a class="btn" href="${esc(p.insp)}" download>Dessin d'inspiration</a>` : ""}</div>
     </article>`;
   }
