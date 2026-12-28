@@ -1,4 +1,4 @@
-/* Espace de livraison des persos 3D pour Aylic (26 déc. 2026).
+/* Espace de livraison des persos 3D pour Aylic (26 déc. 2026, refait le 28 déc. pour les 178 persos).
    Données : window.LIVRAISON3D (livraison.js). Aucun fichier 3D sur la page : l'aperçu est fait d'images calculées d'avance. */
 (function () {
   const MOUV = [["repos", "Repos"], ["marche", "Marche"], ["course", "Course"], ["frappe", "Frappe"]];
@@ -39,16 +39,16 @@
   }
   function fiche(p, D) {
     const e = ETAT[p.etat] || ETAT.preparation, r = p.rendus;
-    const des = [["insp", "Dessin d'inspiration"], ["enT", "Dessin en T"]].filter(([k]) => p[k])
+    const des = [["insp", "Dessin d'inspiration de la classe"], ["enT", "Dessin en T"]].filter(([k]) => p[k])
       .map(([k, t]) => `<a href="${esc(p[k])}" target="_blank" rel="noopener"><img src="${esc(p[k + "_mini"] || p[k])}" loading="lazy" alt="${esc(t)}">${esc(t)}</a>`).join("");
     return `<div class="e3-fiche" data-k="${esc(p.k)}">
       <div class="e3-t">${esc(p.classe)} · ${esc(p.peuple)} · ${esc(p.genre)}</div>
-      <div style="font-size:12px;color:#456">${esc(p.maison)} · ${esc(p.taille || "")}</div>
-      <span class="e3-etat" style="color:${e[1]};background:${e[2]}">${e[0]}</span> <span style="font-size:12px;color:#456">version du ${esc(p.version)}</span>
+      <div style="font-size:12px;color:#456">${esc(p.maison)}${p.taille ? " · " + esc(p.taille) : ""} · <code style="font-size:11px">${esc(p.k)}.glb</code></div>
+      <span class="e3-etat" style="color:${e[1]};background:${e[2]}">${e[0]}</span> <span style="font-size:12px;color:#456">livré le ${esc(p.version)}</span>
       ${des ? `<div class="e3-des">${des}</div>` : ""}
       ${r ? `<div class="e3-v" data-r="${esc(r)}"><span>↔️ glisse pour tourner</span></div>
-      <div class="e3-m">${MOUV.map(([m, t]) => `<button data-m="${m}">${t}</button>`).join("")}</div>` : `<div class="e3-vide">Aperçu 3D bientôt.</div>`}
-      <div class="e3-dl">${lienZip(p.drive, "Ce perso (.glb)", true)}${p.enT ? `<a class="e3-btn" href="${esc(p.enT)}" download>Dessin en T</a>` : ""}</div>
+      ${D.mouvements ? `<div class="e3-m">${MOUV.map(([m, t]) => `<button data-m="${m}">${t}</button>`).join("")}</div>` : ""}` : `<div class="e3-vide">Aperçu 3D bientôt.</div>`}
+      <div class="e3-dl">${lienZip(p.drive, "Ce perso (.glb)", true)}${p.enT ? `<a class="e3-btn" href="${esc(p.enT)}" download>Dessin en T</a>` : ""}${p.insp ? `<a class="e3-btn" href="${esc(p.insp)}" download>Dessin d'inspiration</a>` : ""}</div>
     </div>`;
   }
   function vue(D) {
@@ -59,13 +59,15 @@
     const ch = (cle, v, t) => `<button class="e3-ch${st[cle] === v ? " on" : ""}" data-f="${cle}" data-v="${esc(v)}">${esc(t)}</button>`;
     const Z = D.zips || {}, prev = D.prevus || {};
     const cpt = MAISONS.map(m => `${m} ${P.filter(p => p.maison === m).length} / ${(prev[m] || "?")}`).join(" · ");
-    const groupes = [lienZip(Z.tout, "Tout d'un coup", true)];
+    const groupes = Z.tout ? [lienZip(Z.tout, "Tout d'un coup", true)]
+      : [`<span style="font-size:13px;font-weight:700;color:#345;align-self:center">Tout d'un coup, en 3 fichiers :</span>`].concat(MAISONS.map(m => lienZip((Z.maison || {})[m], m, true)));
     if (D.dossier) groupes.push(`<a class="e3-btn" href="https://drive.google.com/drive/folders/${esc(D.dossier)}" target="_blank" rel="noopener">📁 Dossier Drive (rangé royaume / peuple)</a>`);
     if (st.maison) groupes.push(lienZip((Z.maison || {})[st.maison], "Toute la faction " + st.maison));
     if (st.peuple) groupes.push(lienZip((Z.peuple || {})[st.maison + "|" + st.peuple], "Tout le peuple " + st.peuple));
     if (st.classe) groupes.push(lienZip((Z.classe || {})[st.classe], "Toute la classe " + st.classe));
-    return `<h3>🧊 Les persos en 3D · nouvelle livraison</h3>
-      <div class="e3-cpt">Livrés : <b>${P.length}</b> sur ${prev.total || "?"} prévus (${cpt}). Mis à jour le ${esc(D.maj)}. On ajoute les persos petit à petit. Les fichiers .glb sont sur le Drive privé (connecte-toi avec ton compte qui a l'accès).</div>
+    return `<h3>🧊 Les ${P.length} persos en 3D · livraison du 28 déc.</h3>
+      <div class="e3-cpt">Livrés : <b>${P.length}</b> sur ${prev.total || "?"} (${cpt}). Mis à jour le ${esc(D.maj)}. Les fichiers .glb sont sur le Drive privé du jeu : connecte-toi avec ton compte qui a l'accès. Les images de cette page ne sont que des aperçus.</div>
+      <div class="e3-cpt"><b>Télécharger</b> : tout d'un coup (les 3 factions), ou choisis un royaume, puis un peuple ou une classe pour faire apparaître leurs boutons, ou prends un perso à la fois sous sa fiche.</div>
       ${D.intro ? `<p style="margin:4px 0;font-size:14px">${D.intro}</p>` : ""}
       <div class="e3-filtres">
         <div class="e3-ligne"><b>Royaume</b>${ch("maison", "", "Tous")}${MAISONS.map(m => ch("maison", m, m)).join("")}</div>
