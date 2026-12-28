@@ -1,5 +1,5 @@
 /* The Last Deal · page des fichiers pour le jeu (refaite le 28 déc. 2026).
-   Six onglets, tous à jour. Les réponses (retours, tâches) partent dans le tableur caché du projet, comme avant. */
+   Sept onglets, tous à jour. Les réponses (retours, tâches) partent dans le tableur caché du projet, comme avant. */
 (function () {
   const RELAIS = "https://script.google.com/macros/s/AKfycbyFQ5YPNwOLwYAyQ-OKNrj-G7sPbjjCpOGppbQcjLdenbzUICe6vuV2oW3lbaLjduyd/exec";
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -10,6 +10,7 @@
   const ONGLETS = [
     ["persos", "Persos 3D"],
     ["ecrans", "Écrans de choix et noms"],
+    ["menus", "Menus et interface"],
     ["forts", "Les forts"],
     ["carte", "Carte"],
     ["musiques", "Musiques"],
@@ -94,6 +95,23 @@
       ${retour("ecrans:28dec", "les écrans de choix du perso du 28 déc.", "retours-dessins", "💬 Faire un retour sur ces écrans")}`;
   }
 
+  // ---------- Menus et interface ----------
+  function menus() {
+    const M = "assets/menus-28dec/", L = window.MENUS28 || [];
+    if (!L.length) return `<h1>Menus et interface</h1><p>Rien de livré pour l'instant.</p>`;
+    return `<h1>Menus et interface</h1>
+      <p>Les écrans du jeu (menus du perso, interface) à reproduire. Chaque livraison a une version à essayer, des captures et un paquet complet pour ton IA, qui explique tout comme si elle ne connaissait pas le jeu.</p>` +
+      L.map(l => `<section class="bloc" id="${esc(l.id)}">
+        <h2>${esc(l.titre)} <span class="petit">· ${esc(l.date)}</span></h2>
+        <div class="alerte"><p><b>Ce qui remplace :</b> ${esc(l.remplace)}</p>
+          <p>${esc(l.texte)} ${l.ia.length ? "Donne d'abord le zip à ton IA : il explique tout, comme si elle ne connaissait pas le jeu." : "Le paquet pour ton IA arrive ici très bientôt."}</p>
+          <div class="acts"><a class="btn pri" href="${esc(l.essai)}" target="_blank" rel="noopener">▶️ Essayer les écrans</a>${l.ia.map(([p, t]) => `<a class="btn pri" href="${M}${esc(l.id)}/${esc(p)}" download data-pris="menus:${esc(l.id)}:${esc(p)}">⬇️ ${esc(t)}</a>`).join("")}</div></div>
+        <div class="galerie">${l.captures.map(([f, t]) => `<figure><a href="${M}img/${f}.jpg" target="_blank" rel="noopener"><img src="${M}img/${f}-mini.jpg" loading="lazy" decoding="async" alt="${esc(t)}"></a><figcaption>${esc(t)}</figcaption></figure>`).join("")}</div>
+        ${l.autres.length ? `<h3>Fichiers un par un</h3><div class="acts">${l.autres.map(([p, t]) => `<a class="btn" href="${M}${esc(l.id)}/${esc(p)}" download>${esc(t)}</a>`).join("")}</div>` : ""}
+        ${retour("menus:" + l.id, l.titre, "retours-dessins", "💬 Faire un retour sur ces écrans")}
+      </section>`).join("");
+  }
+
   // ---------- Les forts ----------
   function forts() {
     const F = "assets/forts/river-1/";
@@ -159,7 +177,7 @@
         ${pour === "Aylic" ? retour("tache:" + id, t, "decisions", "Répondre (c'est fait, ou un souci)") : ""}</li>`).join("")}</ul>`;
   }
 
-  const RENDU = { persos, ecrans, forts, carte, musiques, suivi };
+  const RENDU = { persos, ecrans, menus, forts, carte, musiques, suivi };
   function onglet() {
     let f = location.hash.replace("#", "").split("/")[0];
     f = ANCIENS[f] || f;
