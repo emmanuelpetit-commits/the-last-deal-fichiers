@@ -3,1001 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Last Deal · Fichiers</title>
-<meta name="description" content="Tous les fichiers 3D de The Last Deal par faction : corps, armes et accessoires, avec aperçu avant téléchargement.">
+<meta name="color-scheme" content="light dark">
+<title>The Last Deal · Fichiers pour le jeu</title>
+<meta name="description" content="The Last Deal : les fichiers livrés pour le jeu (persos 3D, écrans de choix du perso, forts, carte, musiques).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rye&display=swap" rel="stylesheet">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Rye&display=swap" rel="stylesheet">
 <style>
+/* Un seul jeu de couleurs, défini une fois pour le mode clair et une fois pour le mode sombre.
+   Tout le texte utilise --ink ou --mute sur --bg, --panel ou --panel2 : jamais de couleur de texte sans son fond. */
 :root{
-  --bg:#f4f1ea; --panel:#fffdf8; --panel2:#f8f5ee; --ink:#1e1c19; --mute:#6c665c; --line:#e3ddd0; --line2:#d3cbbb;
-  --ok:#1f7a4d; --okbg:#e5f4ec; --warn:#c62828; --warnbg:#fdecea; --prod:#8a8273; --done:#9a9488;
-  --accent:#1f3a5f; --accent2:#b3262b; --accentbg:#e8eef6;
-  --shadow:0 1px 2px rgba(30,28,25,.06),0 4px 16px rgba(30,28,25,.06);
-  --r:14px;
+  --bg:#f4f1ea; --panel:#fffdf8; --panel2:#efe9dd; --ink:#1e1c19; --mute:#5a554c; --line:#d9d1c1;
+  --accent:#1f3a5f; --accent-ink:#ffffff; --lien:#1f4f8f;
+  --note-bg:#fff4d6; --note-ink:#3d2e00; --note-line:#c99a00;
+  --alerte-bg:#fde8e6; --alerte-ink:#6b0f0a; --alerte-line:#c62828;
+  --ok-bg:#e3f3e9; --ok-ink:#0d4a2a; --ok-line:#2e7d4f;
+  --apercu:#dfe3e8; --r:12px;
 }
-:root[data-f="river"]{ --accent:#2f5d43; --accent2:#a8322b; --accentbg:#e6f0ea; }
-:root[data-f="burned"]{ --accent:#7a3b1d; --accent2:#c0281f; --accentbg:#f6ebe3; }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#141311; --panel:#1d1b18; --panel2:#24221e; --ink:#f0ece4; --mute:#a39c90; --line:#34302a; --line2:#45403a;
-    --ok:#5fcf93; --okbg:#173326; --warn:#ff6b6b; --warnbg:#3a1a1a; --prod:#8f887c; --done:#7c766c;
-    --accentbg:#22303f; --shadow:none;
+  :root{
+    --bg:#141311; --panel:#1f1d1a; --panel2:#2a2723; --ink:#f2eee6; --mute:#b9b2a6; --line:#3e3a33;
+    --accent:#9fc1ea; --accent-ink:#0e1a2a; --lien:#9fc1ea;
+    --note-bg:#3a3010; --note-ink:#fbe7a6; --note-line:#c99a00;
+    --alerte-bg:#3d1714; --alerte-ink:#ffd3cd; --alerte-line:#ff6b5e;
+    --ok-bg:#173326; --ok-ink:#c4f0d6; --ok-line:#5fcf93;
+    --apercu:#dfe3e8;
   }
-  :root:not([data-theme="light"])[data-f="house"]{ --accent:#8fb3e0; }
-  :root:not([data-theme="light"])[data-f="river"]{ --accent:#7fc29b; --accentbg:#1d2e25; }
-  :root:not([data-theme="light"])[data-f="burned"]{ --accent:#e09a6c; --accentbg:#33241b; }
-}
-:root[data-theme="dark"]{
-  --bg:#141311; --panel:#1d1b18; --panel2:#24221e; --ink:#f0ece4; --mute:#a39c90; --line:#34302a; --line2:#45403a;
-  --ok:#5fcf93; --okbg:#173326; --warn:#ff6b6b; --warnbg:#3a1a1a; --prod:#8f887c; --done:#7c766c; --accentbg:#22303f; --shadow:none;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-button{font:inherit;color:inherit;cursor:pointer}
-a{color:inherit}
-.wrap{max-width:1280px;margin:0 auto;padding:0 16px}
-
-/* En-tête */
-header.top{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-.logo{font-family:Rye,serif;font-size:22px;letter-spacing:.5px;white-space:nowrap}
-.logo small{font-family:Inter,sans-serif;font-size:12px;color:var(--mute);letter-spacing:0;margin-left:6px}
-.tabs{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
-.archives{width:100%;margin-top:4px}.archives>summary{cursor:pointer;font-size:.85em;opacity:.75;padding:6px 4px}.archives .tabs{margin:4px 0 0}
-.tab{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:7px 14px;display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
-.tab b{font-size:14px}.tab span{font-size:11px;color:var(--mute)}
-.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-.tab[aria-selected="true"] span{color:rgba(255,255,255,.8)}
-.tab .mini{margin-left:4px;vertical-align:1px}
-.tab[aria-selected="true"] .mini.new{background:rgba(255,255,255,.22);color:#fff}
-
-/* Bandeau d'aide */
-.aide{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 6px}
-.aide div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mute);display:flex;gap:10px;align-items:center}
-.aide b{color:var(--ink)}
-.aide .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accentbg);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
-.legende{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin:8px 0 18px}
-.legende span{display:inline-flex;align-items:center;gap:6px}
-.pt{width:10px;height:10px;border-radius:50%;display:inline-block}
-
-/* Mise en page */
-.grille{padding-bottom:60px}
-.ancres{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.ancres a{cursor:pointer;font-size:13px;font-weight:600;text-decoration:none;padding:6px 12px;border-radius:999px;background:var(--accentbg);color:var(--accent)}
-.clsl{margin:-4px 0 12px;font-size:12.5px;color:var(--mute)}
-.clsl b{color:var(--ink);font-weight:600}
-.planche{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);margin-bottom:12px}
-.planche img{display:block;width:100%;height:auto;cursor:zoom-in;background:#e9e6df}
-.planche p{margin:0;padding:10px 14px;font-size:13px;color:var(--mute)}
-.planche summary{cursor:pointer;padding:10px 14px;font-weight:600;font-size:13.5px;border-top:1px solid var(--line)}
-.planche p b{color:var(--ink)}
-.armes{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.arme{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:7px}
-.arme.enprod{background:repeating-linear-gradient(135deg,var(--panel) 0 14px,var(--panel2) 14px 28px)}
-.arme .h{display:flex;gap:10px;align-items:flex-start}
-.arme .h .num{margin-top:1px}
-.arme .h b{font-size:15px;line-height:1.3;display:block}
-.arme .g{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600}
-.arme .tag.ref{align-self:flex-start;font-size:12px}
-.lisez{background:var(--warnbg);border:2px solid var(--warn);border-radius:var(--r);padding:14px 16px;margin-bottom:12px;display:flex;gap:12px;align-items:flex-start}
-.lisez .tri{margin-top:3px}
-.lisez h3{margin:0 0 4px;font-size:16px}
-.lisez p{margin:4px 0;font-size:13.5px}
-.lisez .acts{margin-top:10px}
-.lisez .acts .btn{flex:none}
-.tr{width:100%;border-collapse:collapse;font-size:12px;margin-top:2px}
-.tr caption{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600;padding-bottom:3px}
-.tr td{padding:3px 6px;border-top:1px solid var(--line)}
-.tr td:nth-child(2),.tr td:nth-child(3){text-align:right;white-space:nowrap}
-.tr td:nth-child(3){color:var(--mute)}
-.liens{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px}
-.qui{display:flex;flex-wrap:wrap;gap:4px}
-.qui span{font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
-.qui span i{font-style:normal;color:var(--mute)}
-.qui .vide{border-style:dashed;color:var(--mute)}
-.apercu{position:relative;aspect-ratio:4/3;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.apercu img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:8px 8px 36px}
-.arme.pret .vue{aspect-ratio:4/3;border-radius:10px;border:1px solid var(--line)}
-.arme.pris-ok .vue{filter:grayscale(1);opacity:.55}
-.armures2{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.armure .vue{aspect-ratio:5/4}
-.armure .seg{z-index:2}
-.armure .vue img.dessin{object-fit:contain;background:#ecebee}
-.armure .liens{font-size:12.5px;display:flex;gap:12px;flex-wrap:wrap}
-.armure .liens a{color:var(--ink);text-decoration:underline;cursor:pointer}
-.tcl{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
-.tcl .r{display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(110px,.8fr) 90px minmax(160px,1.6fr);border-top:1px solid var(--line)}
-.tcl .r:first-child{border-top:0}
-.tcl .r>div{padding:9px 12px;font-size:13.5px}
-.tcl .r.th>div{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);background:var(--panel2);font-weight:600}
-.tcl .r>div:nth-child(4){color:var(--mute);font-size:12.5px}
-nav.classes{position:sticky;top:84px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px;max-height:calc(100vh - 100px);overflow:auto}
-.role{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:10px 8px 4px;font-weight:600}
-.role:first-child{margin-top:2px}
-.cl{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:8px}
-.cl:hover{background:var(--panel2)}
-.cl[aria-current="true"]{background:var(--accentbg)}
-.cl .nm{flex:1;min-width:0}
-.cl .nm b{display:block;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cl .nm span{font-size:11.5px;color:var(--mute)}
-.num{flex:none;width:26px;height:26px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--mute)}
-.cl[aria-current="true"] .num{background:var(--accent);color:#fff;border-color:var(--accent)}
-.mini{flex:none;font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;background:var(--panel2);color:var(--mute);border:1px solid var(--line)}
-.mini.new{background:var(--okbg);color:var(--ok);border-color:transparent}
-
-/* Fiche classe */
-.fiche{min-width:0}
-.tete{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.tete:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--accent),var(--accent2))}
-.tete h1{font-family:Rye,serif;font-weight:400;font-size:32px;margin:0;line-height:1.1}
-.tags{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
-.tag{font-size:12.5px;padding:4px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
-.tag.ref{background:var(--accentbg);border-color:transparent;color:var(--accent);font-weight:600}
-.bilan{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px}
-.barre{flex:1;min-width:200px}
-.barre .t{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-bottom:6px}
-.barre .t b{color:var(--ink)}
-.track{height:8px;background:var(--panel2);border:1px solid var(--line);border-radius:99px;overflow:hidden;display:flex}
-.track i{display:block;height:100%}
-.btn{border:1px solid var(--line2);background:var(--panel);border-radius:10px;padding:9px 14px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
-.btn:hover{border-color:var(--accent)}
-.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn.pri:hover{filter:brightness(1.08)}
-.btn[disabled]{opacity:.5;cursor:default}
-.btn.sm{padding:6px 10px;font-size:13px;border-radius:8px}
-
-section.bloc{margin-top:22px;scroll-margin-top:84px}
-.bloc h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:0 0 10px;display:flex;align-items:center;gap:10px}
-.bloc h2:after{content:"";flex:1;height:1px;background:var(--line)}
-
-/* Peuples */
-.peuples{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(400px,1fr))}
-.peuple{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow)}
-.ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.ph h3{margin:0;font-size:18px}
-.ph .tag{font-size:12px}
-.alerte{display:flex;gap:10px;align-items:flex-start;background:var(--warnbg);border-radius:10px;padding:9px 12px;font-size:13px;margin:-2px 0 12px}
-.alerte ul{margin:0;padding-left:16px}
-.tri{flex:none;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:15px solid var(--warn);position:relative;margin-top:1px}
-.tri:after{content:"!";position:absolute;left:-2px;top:3px;font-size:10px;font-weight:800;color:#fff;line-height:1}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-
-.tuile{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel2);display:flex;flex-direction:column;position:relative;transition:opacity .2s}
-.vue{position:relative;aspect-ratio:4/5;background:radial-gradient(ellipse at 50% 85%,rgba(0,0,0,.08),transparent 60%),linear-gradient(180deg,var(--panel2),var(--panel));display:grid;place-items:center;overflow:hidden}
-.vue img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;padding:40px 6px 6px}
-.vue img.dessin{padding:0}
-.vue img.dessin{object-fit:cover;background:#fff}
-.seg{position:absolute;top:8px;left:8px;display:flex;background:rgba(255,255,255,.88);border-radius:8px;padding:2px;gap:2px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
-.seg button{border:0;background:none;font-size:12px;font-weight:600;padding:4px 9px;border-radius:6px;color:#4a453d}
-.seg button[aria-pressed="true"]{background:#1e1c19;color:#fff}
-.sexe{position:absolute;bottom:8px;right:8px;font-size:12px;font-weight:600;background:rgba(255,255,255,.88);color:#1e1c19;border-radius:8px;padding:4px 9px}
-.pied{padding:10px 12px;display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);background:var(--panel)}
-.fn{font:11px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mute);word-break:break-all}
-.acts{display:flex;gap:8px;flex-wrap:wrap}
-.acts .btn{flex:1;justify-content:center}
-.pris{display:none;font-size:12.5px;color:var(--done);align-items:center;gap:6px}
-.tuile.pris-ok .vue{filter:grayscale(1);opacity:.55}
-.tuile.pris-ok .pris{display:flex}
-.tuile.pris-ok .btn.pri{background:var(--panel);color:var(--mute);border-color:var(--line2)}
-.coche{position:absolute;inset:auto auto 10px 10px;background:var(--done);color:#fff;font-size:12px;font-weight:600;border-radius:8px;padding:4px 9px;display:none}
-.tuile.pris-ok .coche{display:block}
-
-.enprod .vue{background:repeating-linear-gradient(135deg,var(--panel2) 0 12px,var(--panel) 12px 24px)}
-.enprod .sexe{top:8px;bottom:auto}
-.enprod .vue .ph-txt{text-align:center;color:var(--prod);font-size:13px;padding:16px}
-.enprod .vue .ph-txt b{display:block;font-size:15px;color:var(--mute);margin-bottom:4px}
-.enprod .vue img{opacity:.85}
-.badge-prod{position:absolute;left:8px;bottom:8px;background:rgba(30,28,25,.82);color:#fff;font-size:12px;font-weight:600;padding:4px 9px;border-radius:8px}
-.etat{font-size:12.5px;color:var(--prod);display:flex;align-items:center;gap:6px}
-
-/* Armures */
-.armures{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
-.ar{display:grid;grid-template-columns:minmax(160px,1.2fr) repeat(3,1fr);border-top:1px solid var(--line)}
-.ar:first-child{border-top:0}
-.ar>div{padding:10px 12px;font-size:13.5px;display:flex;align-items:center;gap:8px}
-.ar.th>div{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);background:var(--panel2);font-weight:600}
-.ar .lv b{display:block}.ar .lv span{font-size:12px;color:var(--mute)}
-.ar .lv{display:block}
-.chip{font-size:12px;padding:3px 9px;border-radius:999px;border:1px dashed var(--line2);color:var(--prod)}
-.chip.ok{border-style:solid;background:var(--okbg);color:var(--ok);border-color:transparent}
-
-/* Objets */
-.objets{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.obj{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
-.obj .g{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600}
-.obj b{font-size:14.5px}
-.obj p{margin:0;font-size:12.5px;color:var(--mute)}
-.obj.enprod{background:repeating-linear-gradient(135deg,var(--panel) 0 14px,var(--panel2) 14px 28px)}
-.obj.pret{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;padding:14px}
-.obj.pret .vue{aspect-ratio:16/10;border-radius:10px;border:1px solid var(--line)}
-.vers{display:grid;gap:8px;margin-top:6px}
-.ver{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--panel2)}
-.ver .l{flex:1;min-width:0}
-.ver .l b{font-size:13.5px;display:block}
-.ver.pris-ok{opacity:.55}
-.ver.pris-ok .l b:after{content:" · déjà téléchargé";font-weight:500;color:var(--done)}
-.notes{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px}
-.notes li{display:flex;gap:8px;font-size:12.5px;background:var(--warnbg);border-radius:8px;padding:7px 9px}
-.notes .tri{transform:scale(.8);margin-top:0}
-
-details.format{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin:0 0 18px;padding:0 16px}
-details.format summary{cursor:pointer;padding:12px 0;font-weight:600;font-size:14px}
-details.format ul{margin:0 0 14px;padding-left:18px;font-size:13.5px;color:var(--mute)}
-details.format li b{color:var(--ink)}
-footer{border-top:1px solid var(--line);color:var(--mute);font-size:12.5px;padding:18px 0 40px}
-footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center}
-.lien{background:none;border:0;padding:0;text-decoration:underline;color:var(--mute);font-size:12.5px}
-
-/* Visionneuse 3D */
-dialog#v3d{border:0;padding:0;border-radius:16px;width:min(920px,calc(100vw - 24px));height:min(760px,calc(100vh - 24px));background:#202225;color:#eee;overflow:hidden}
-dialog#v3d::backdrop{background:rgba(10,10,10,.6)}
-.vh{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#2a2c30;flex-wrap:wrap}
-.vh b{flex:1;font-size:14px;min-width:120px}
-.vh select,.vh button{background:#3a3d42;border:1px solid #4a4d52;color:#eee;border-radius:8px;padding:6px 10px;font-size:13px}
-#scene{width:100%;height:calc(100% - 52px);display:block;position:relative}
-#scene canvas{display:block;width:100%;height:100%}
-.vinfo{position:absolute;left:12px;bottom:10px;font-size:12px;color:#bbb;pointer-events:none}
-.charge{position:absolute;inset:0;display:grid;place-items:center;color:#bbb;font-size:14px}
-
-@media (max-width:900px){
-  .aide{grid-template-columns:1fr 1fr}
-  .obj.pret{grid-template-columns:1fr}
-}
-@media (max-width:560px){
-  .peuples{grid-template-columns:1fr}
-  .duo{grid-template-columns:1fr 1fr;gap:8px}
-  .aide{grid-template-columns:1fr}
-  .tete h1{font-size:26px}
-  .tcl .r{grid-template-columns:1fr 1fr}
-  .tcl .r>div:nth-child(3),.tcl .r>div:nth-child(4){padding-top:0}
-  .tcl .r.th{display:none}
-  .acts .btn{padding:7px 8px;font-size:12.5px}
-  .logo{font-size:19px}
-  .tabs{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
-  .tabs::-webkit-scrollbar{display:none}
-  .tab{flex:0 0 auto;max-width:170px;border-radius:14px}
-  header.top{position:static}
-}
-.anim-dl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card, transparent);margin:6px 0 14px}
-.anim-dl.pris-ok{opacity:.55}
-.anim-dl .fn{font-size:13px}
-.persos-dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(480px,1fr));gap:0 10px}.demo-t{margin:18px 0 6px;font-size:15px}.demo-p{margin:0 0 10px;color:var(--mute,#666);font-size:13px;max-width:900px}.clips.demos{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}.clip.large video{aspect-ratio:16/9}
-.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.clip{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.clip video{width:100%;aspect-ratio:3/4;object-fit:cover;background:#2a2d33;display:block}
-.clip .ct{padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:13px}
-.clip .ct b{font-family:ui-monospace,Menlo,monospace;font-size:13.5px}
-.clip .ct .ctags{display:flex;flex-wrap:wrap;gap:6px}
-.clip .ct a{font-size:12.5px}
-.clip .ct .clip-dl{margin-top:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.clip .ct .clip-dl .btn{font-size:12.5px}.clip .ct .clip-dl .ok{display:none;color:var(--done);font-size:12px}
-.clip.pris-ok video{filter:grayscale(1);opacity:.55}.clip.pris-ok .clip-dl .btn.pri{background:var(--panel);color:var(--mute);border-color:var(--line2)}.clip.pris-ok .clip-dl .ok{display:inline}
-.avenir li{margin:4px 0}
-.regles li{margin:3px 0}
-.alerte-pistolets{background:var(--warnbg);border:3px solid var(--warn);border-radius:var(--r);padding:16px 18px;margin-bottom:14px;display:flex;gap:14px;align-items:flex-start}
-.alerte-pistolets .ico{font-size:30px;line-height:1}
-.alerte-pistolets h3{margin:0 0 6px;font-size:19px;color:var(--warn);text-transform:uppercase;letter-spacing:.02em}
-.alerte-pistolets p{margin:5px 0;font-size:14px}
-.alerte-pistolets .acts{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
-.alerte-pistolets .acts .btn{flex:none}
-.alerte-pistolets details{margin-top:10px}
-.alerte-pistolets video{width:100%;max-width:720px;border-radius:8px;margin-top:6px;display:block}
-.alerte-pistolets.court{padding:10px 14px;border-width:2px}
-.alerte-pistolets.court .ico{font-size:22px}
-.alerte-pistolets.court a{color:var(--warn);font-weight:700}
-.mainrev{margin-top:10px;padding:10px;border:2px solid var(--warn);border-radius:10px}
-.mainrev.pris-ok{opacity:.55}
-.mainrev .hh{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.mainrev p{margin:4px 0 6px;font-size:13px}
-.lis-rouge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--warn);text-decoration:none;white-space:nowrap}
-.lis-rouge .pt{width:9px;height:9px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 3px rgba(229,57,53,.2)}
-.tab-etat b{color:var(--accent)}.tab-etat[aria-selected="true"] b{color:#fff}
-.mini.vivant{background:#fff3cd;color:#7a5b00}
-.intro{font-size:14px;margin:6px 0 10px}
-.puce{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:4px;padding:4px 9px;border-radius:10px;font-size:12.5px;margin:2px 4px 2px 0;border:1px solid transparent;line-height:1.3}
-.puce i{font-style:normal}
-.puce small{opacity:.75;font-size:11px;flex-basis:100%}
-.fac-etat{margin:14px 0 4px;font-size:16px}
-.niv-etat{margin:0 0 8px}.niv-etat>b{font-size:13px;display:block;margin-bottom:2px}
-.tab-etat .mini{margin:0 0 2px}
-@media (max-width:700px){.tab-etat{flex-basis:100%}}
-.puce.e-page{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
-.puce.e-ok{background:var(--okbg);color:var(--ok)}
-.puce.e-val{background:#fff3cd;color:#7a5b00}
-.puce.e-cours{background:#e7effb;color:#1f4f8f}
-.puce.e-cours.vif i{display:inline-block;animation:tourne 1.6s linear infinite}
-.puce.e-envoye{background:#f3e8fb;color:#6a2f8f}
-.puce.e-afaire{background:transparent;color:var(--prod);border-color:var(--prod);border-style:dashed}
-@keyframes tourne{to{transform:rotate(360deg)}}
-.grille-etat{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-.grille-etat .col h3{font-size:15px;margin:4px 0 6px}
-.grille-etat .puce{display:flex;width:fit-content;max-width:100%}
-.liste-etat{display:flex;flex-wrap:wrap;margin:4px 0 10px}
-.table-etat{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:14px}
-.table-etat table{border-collapse:collapse;min-width:640px;width:100%}
-.table-etat th,.table-etat td{text-align:left;padding:4px 6px;font-size:12.5px;vertical-align:top;border-bottom:1px solid var(--line, #e4ddd0)}
-.table-etat td .puce{margin:0}
-@media (prefers-color-scheme: dark){.puce.e-val,.mini.vivant{background:#3a3214;color:#ffd970}.puce.e-cours{background:#1c2a3d;color:#9cc3ff}.puce.e-envoye{background:#2e1f3a;color:#d6a9ff}}
-#alerteMaj:empty{display:none}
-.alerte-maj{border:2px solid #7b3fb3;background:#f4ecfb;color:#3d1f5c;border-radius:14px;padding:12px 14px;margin:0 0 14px}
-.alerte-maj>b{font-size:16px;color:#6a2fa0}
-.alerte-maj p{margin:4px 0 8px;font-size:14px}
-.raccourcis{display:flex;flex-wrap:wrap;gap:6px}
-.raccourcis a{display:flex;flex-direction:column;background:#fff;border:1px solid #b48ad9;border-radius:10px;padding:6px 10px;text-decoration:none;color:#3d1f5c;cursor:pointer}
-.raccourcis a b{font-size:13.5px}.raccourcis a span{font-size:11.5px;opacity:.8}
-.mini.maj{background:#7b3fb3;color:#fff;border-color:transparent}
-.badge-maj{display:inline-block;background:#7b3fb3;color:#fff;font-weight:700;font-size:12px;padding:4px 9px;border-radius:8px;margin:0 6px 4px 0}
-.flash{outline:3px solid #7b3fb3;outline-offset:3px}
-@media (prefers-color-scheme: dark){.alerte-maj{background:#2a1a3a;color:#ecdcff;border-color:#a978e0}.alerte-maj>b{color:#d6b4ff}.raccourcis a{background:#1e1528;color:#ecdcff}}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+a{color:var(--lien)}
+code{font-size:.88em;background:var(--panel2);color:var(--ink);padding:1px 4px;border-radius:4px}
+img{max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 14px}
+header{background:var(--panel);border-bottom:1px solid var(--line)}
+header .wrap{padding-top:10px;padding-bottom:10px}
+.logo{font-family:Rye,serif;font-size:24px;margin:0}
+.logo small{font-family:Inter,sans-serif;font-size:13px;color:var(--mute);margin-left:6px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+nav a{display:inline-block;text-decoration:none;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600}
+nav a[aria-current="page"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+main{padding:14px 0 40px}
+h1{font-family:Rye,serif;font-weight:400;font-size:28px;margin:6px 0 10px;line-height:1.2}
+h2{font-size:21px;margin:22px 0 8px}
+h3{font-size:18px;margin:18px 0 6px}
+h4{font-size:16px;margin:0 0 2px}
+p{margin:6px 0}
+.petit{font-size:14px;color:var(--mute)}
+.fort{font-weight:700;color:var(--ink)}
+.bloc{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:12px 0}
+.note{background:var(--note-bg);color:var(--note-ink);border-left:5px solid var(--note-line);border-radius:8px;padding:10px 12px;margin:10px 0}
+.alerte{background:var(--alerte-bg);color:var(--alerte-ink);border:3px solid var(--alerte-line);border-radius:var(--r);padding:12px 14px;margin:10px 0}
+.ok{background:var(--ok-bg);color:var(--ok-ink);border-left:5px solid var(--ok-line);border-radius:8px;padding:10px 12px;margin:10px 0}
+.note *,.alerte *,.ok *{color:inherit}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center}
+.btn{display:inline-block;text-decoration:none;border:1px solid var(--accent);background:var(--panel);color:var(--lien);border-radius:8px;padding:8px 11px;font-size:14px;font-weight:600;max-width:100%;white-space:normal}
+.btn.pri{background:var(--accent);color:var(--accent-ink)}
+.alerte .btn.pri{background:var(--alerte-line);border-color:var(--alerte-line);color:#fff}
+@media (prefers-color-scheme: dark){ .alerte .btn.pri{color:#2a0603} }
+.filtres{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.ligne{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.ligne b{font-size:13px;width:64px;color:var(--mute)}
+.puce{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:16px;padding:5px 11px;cursor:pointer}
+.puce.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.carte{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}
+.e3-dess{display:flex;gap:6px;margin:8px 0}
+.e3-des{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--mute);font-size:12px;text-align:center}
+.e3-des img{width:100%;height:120px;object-fit:contain;background:var(--panel2);border-radius:6px;display:block}
+.e3-v{position:relative;width:100%;max-width:260px;margin:6px auto;aspect-ratio:4/5;background-color:var(--apercu);background-repeat:no-repeat;border-radius:8px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;overflow:hidden}
+.e3-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.e3-v.pret .e3-poster{display:none}
+.e3-aide{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:#2b3440}
+.galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.galerie figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px}
+.galerie img{width:100%;display:block;border-radius:6px;background:var(--panel2)}
+.galerie figcaption{font-size:14px;color:var(--ink);padding:4px 2px 0}
+.tab-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}
+table{border-collapse:collapse;font-size:14px;min-width:100%}
+th,td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top;color:var(--ink)}
+th{background:var(--panel2)}
+td{background:var(--panel)}
+.taches{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.taches li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.qui{display:inline-block;font-size:12px;font-weight:700;border-radius:10px;padding:1px 8px;background:var(--panel2);color:var(--ink);margin-right:6px}
+.ret{margin:8px 0}
+.ret textarea{width:100%;font:inherit;font-size:15px;margin:6px 0;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px}
+.ret button{font:inherit;font-size:14px;border-radius:8px;padding:8px 12px;cursor:pointer;border:1px solid var(--accent);background:var(--panel);color:var(--lien);font-weight:600}
+.ret button.env{background:var(--accent);color:var(--accent-ink)}
+.ret .msg{display:block;font-size:14px;margin-top:4px;font-weight:600;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:14px 0 30px;font-size:13px;color:var(--mute)}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <div class="logo">The Last Deal <small>fichiers 3D pour le jeu</small></div>
-    <div class="tabs" role="tablist" id="tabs"></div>
-  </div>
-</header>
-
-<main class="wrap">
-  <div id="alerteMaj"></div>
-  <div class="aide">
-    <div><span class="n">1</span><span><b>Choisis la faction</b> en haut : corps, puis armes et accessoires.</span></div>
-    <div><span class="n">2</span><span><b>Regarde avant</b> : dessin, rendu, ou 3D qui tourne.</span></div>
-    <div><span class="n">3</span><span><b>Télécharge</b> : le fichier vient du Google Drive.</span></div>
-    <div><span class="n">4</span><span><b>Gris = déjà chez toi.</b> Un fichier pris une fois est gris partout. <b style="color:#7b3fb3">Violet = nouvelle version</b> d’un fichier que tu avais pris : re-télécharge-le.</span></div>
-  </div>
-  <div class="legende">
-    <span><i class="pt" style="background:var(--ok)"></i>Prêt à télécharger</span>
-    <span><i class="pt" style="background:var(--done)"></i>Déjà téléchargé</span>
-    <span><i class="pt" style="background:var(--line2)"></i>En cours de production</span>
-    <span><i class="tri" style="transform:scale(.7)"></i>Particularité à lire avant de coder</span>
-  </div>
-  <details class="format">
-    <summary>Format de chaque personnage (règle du 3 décembre)</summary>
-    <ul>
-      <li><b>Un seul fichier .glb</b> par peuple et par sexe, moins de 2 Mo.</li>
-      <li><b>~15 000 triangles</b>, 9 000 sommets au plus, 1 mesh, 1 matériau.</li>
-      <li><b>Texture couleur 2048 JPEG</b> avec ombre légère cuite, <b>normal map 2048</b> tangente OpenGL (Y+).</li>
-      <li><b>65 os</b> (73 pour les Écaillés), 4 influences par sommet, <b>17 clips</b> dans le fichier.</li>
-      <li>Un fichier validé sert à <b>toutes les classes</b> qui l'utilisent : il n'existe qu'une fois.</li>
-    </ul>
-  </details>
-  <div class="grille">
-    <div class="fiche" id="fiche"></div>
-  </div>
-</main>
-
-<footer>
-  <div class="wrap">
-    <span id="maj"></span>
-    <span><a id="drive" target="_blank" rel="noopener">Ouvrir le dossier Google Drive</a> · <button class="lien" id="raz">Remettre tous les fichiers en couleur</button></span>
-  </div>
-</footer>
-
-<dialog id="v3d">
-  <div class="vh">
-    <b id="vtitre"></b>
-    <select id="vclip" aria-label="Animation"></select>
-    <button id="vfermer">Fermer</button>
-  </div>
-  <div id="scene"><div class="charge" id="vcharge">Chargement…</div><div class="vinfo" id="vinfo"></div></div>
-</dialog>
-
-<script src="data.js"></script>
-
-<script src="assets/western/lore.js?v=2315"></script>
-<script src="assets/western/classes.js?v=2315"></script>
-<script src="assets/western/noms.js?v=2315"></script>
-<script src="assets/western/etat-western.js?v=2315"></script>
-
-<script src="assets/carte-frontiere/data.js?v=2315"></script>
-<script src="assets/roues/roues.js?v=2315"></script>
-<script src="assets/western/persos3d/livraison.js?v=2315"></script><script src="assets/western/persos3d/espace.js?v=2315"></script>
-<script src="assets/onglets-extra.js?v=2315"></script>
-<script src="assets/signal.js"></script>
-<script>
-const D = window.DONNEES;
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-
-// Mémoire des fichiers déjà pris (dans ce navigateur seulement)
-const CLE = "tld-fichiers-pris-v1";
-let pris = {};
-try { pris = JSON.parse(localStorage.getItem(CLE) || "{}") || {}; } catch(e) { pris = {}; }
-const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(pris)); } catch(e) {} };
-const dateCourte = iso => new Date(iso).toLocaleDateString("fr-FR", {day:"numeric", month:"short"});
-
-const peupleParId = Object.fromEntries(D.peuples.map(p => [p.id, p]));
-const factionParId = Object.fromEntries(D.factions.map(f => [f.id, f]));
-const lienDrive = id => "https://drive.google.com/uc?export=download&id=" + id;
-const voirDrive = id => "https://drive.google.com/file/d/" + id + "/view";
-
-// Tout ce qu'une faction peut télécharger
-function fichiersFaction(f){
-  const out = [];
-  for (const p of D.peuples.filter(p => p.faction === f)) for (const co of p.corps)
-    out.push(co.etat === "pret" ? {id: co.id, drive: co.drive, pret: true} : {id: co.id, pret: false});
-  for (const o of D.objets.filter(o => o.faction === f)) {
-    out.push(o.etat === "pret" ? {id: o.id, drive: o.drive, pret: true} : {id: o.id, pret: false});
-    if (o.mainRevolver) out.push({id: o.mainRevolver.id, drive: o.mainRevolver.drive, pret: true});
-  }
-  for (const a of D.armuresPretes.filter(a => a.faction === f)) out.push({id: a.id, url: a.zip, pret: true});
-  for (const pc of D.bibli.pieces.filter(x => x.faction === f)) out.push({id: pc.id, url: pc.glb, pret: true});
-  return out;
-}
-function bilan(f){
-  const l = fichiersFaction(f);
-  const prets = l.filter(x => x.pret), deja = prets.filter(x => pris[x.id]);
-  return {total: l.length, prets: prets.length, deja: deja.length, nouveaux: prets.filter(x => !pris[x.id])};
-}
-
-let etat = {f: "etat"};
-
-function lireAdresse(){
-  let f = location.hash.replace("#","").split("/")[0];
-  if (f === "armures") f = "bibliotheque";
-  etat.f = ["etat","western","carte","forts","musique","noms","roues","ecran","menus","paper"].includes(f) ? f : "etat";
-}
-function aller(f){ history.replaceState(null, "", "#" + f); lireAdresse(); tout(); }
-
-// ===== Nouvelles versions : un fichier déjà pris a été remplacé (nouvel id) =====
-function familleId(id){
-  if (id.startsWith("familiers-")) return "familiers-doc";
-  if (id.startsWith("combat-coder")) return "combat-coder";
-  if (id.startsWith("combat-")) return "combat-rapport";
-  const s = id.split(":");
-  if (s[0] === "anims") return "anims";
-  return s.slice(0, 2).join(":");
-}
-function ancienPris(id){
-  if (pris[id]) return null;
-  const f = familleId(id);
-  let best = null;
-  for (const k in pris) if (k !== id && familleId(k) === f && (!best || pris[k] > pris[best])) best = k;
-  return best;
-}
-function catalogue(){
-  const l = [];
-  for (const p of D.peuples) for (const co of p.corps) if (co.etat === "pret") l.push({id: co.id, nom: `${p.nom} ${co.sexe.toLowerCase()}`, onglet: p.faction});
-  for (const o of D.objets) {
-    if (o.etat === "pret") l.push({id: o.id, nom: `${o.num}. ${o.nom}`, onglet: o.faction});
-    if (o.mainRevolver) l.push({id: o.mainRevolver.id, nom: "Main gantée + revolver", onglet: o.faction});
-  }
-  for (const a of D.armuresPretes) l.push({id: a.id, nom: "Armure " + a.nom, onglet: "bibliotheque"});
-  for (const pc of D.bibli.pieces) l.push({id: pc.id, nom: pc.nom, onglet: "bibliotheque"});
-  l.push({id: D.anims.id, nom: "Fichier des animations", onglet: "animations"});
-  l.push({id: MF.id, nom: "Paquet mains fermées", onglet: "animations"});
-  if (window.EXTRA) {
-    l.push({id: EXTRA.combat.id, nom: "Rapport du test de combat", onglet: "combat"});
-    if (EXTRA.combat.idCoder) l.push({id: EXTRA.combat.idCoder, nom: "Lisez-moi pour coder le combat", onglet: "combat"});
-    l.push({id: EXTRA.familiers.id, nom: "Étude des familiers", onglet: "familiers"});
-    for (const v of EXTRA.familiers.valides || []) l.push({id: "fam:" + v[0] + ":v1", nom: "Familier " + v[4], onglet: "familiers"});
-  }
-  const fn = {}; for (const f of D.factions) fn[f.id] = f.nom;
-  const autres = {bibliotheque: "Bibliothèque de pièces", animations: "Animations", combat: "Test de combat", familiers: "Familiers"};
-  return l.map(x => ({...x, ou: fn[x.onglet] || autres[x.onglet] || ""}));
-}
-function aRetelecharger(){ const ok = ["western","carte","forts","musique","noms","roues","ecran","menus","paper"]; return catalogue().filter(x => ok.includes(x.onglet)).map(x => ({...x, ancien: ancienPris(x.id)})).filter(x => x.ancien); }
-function marquerNouvellesVersions(){
-  const l = aRetelecharger();
-  const box = $("#alerteMaj");
-  if (box) {
-    box.innerHTML = l.length ? `<div class="alerte-maj"><b>⟳ Des fichiers que tu as téléchargés ont changé (${l.length})</b>
-    <p>Une nouvelle version est en ligne. Celle que tu as prise n'est plus la bonne : re-télécharge celles-ci.</p>
-    <div class="raccourcis">${l.map(x => `<a href="#${x.onglet}" data-saut="${esc(x.id)}" data-onglet="${x.onglet}"><b>${esc(x.nom)}</b><span>${esc(x.ou)} · ancienne prise le ${dateCourte(pris[x.ancien])}</span></a>`).join("")}</div></div>` : "";
-    box.querySelectorAll("[data-saut]").forEach(a => a.onclick = e => {
-      e.preventDefault(); const id = a.dataset.saut; aller(a.dataset.onglet);
-      setTimeout(() => { const el = document.querySelector(`#fiche [data-pris="${CSS.escape(id)}"]`); if (el) { const c = el.closest("article, .carte, .anim-dl, .mainrev") || el; const h = (document.querySelector("header") || {offsetHeight: 0}).offsetHeight; window.scrollTo({top: c.getBoundingClientRect().top + scrollY - h - 12, behavior: "smooth"}); c.classList.add("flash"); setTimeout(() => c.classList.remove("flash"), 3000); } }, 200);
-    });
-  }
-  const ids = new Set(l.map(x => x.id));
-  document.querySelectorAll("#fiche [data-pris]").forEach(a => {
-    if (!ids.has(a.dataset.pris) || a.parentElement.querySelector(".badge-maj")) return;
-    a.insertAdjacentHTML("beforebegin", `<span class="badge-maj" title="Ancienne version prise le ${dateCourte(pris[ancienPris(a.dataset.pris)])}">⟳ Nouvelle version, à re-télécharger</span>`);
-    a.textContent = "⬇ Re-télécharger";
-  });
-}
-
-function tout(){
-  document.documentElement.dataset.f = etat.f;
-  const fac = factionParId[etat.f];
-  $("#tabs").innerHTML = `<button class="tab tab-etat" role="tab" aria-selected="${etat.f==="etat"}" data-f="etat"><b>Où on en est</b><span>${(window.ETAT_W||ETAT)?`<span class="mini" style="background:#f5b301;color:#222;white-space:nowrap">${resumeEtat()}</span> `:""}à jour le 25 déc.</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="western"}" data-f="western"><b>Dessins et 3D des persos${pris["persos3d-md:28dec"]?"":' <span class="mini new">nouveau</span>'}</b><span>🆕 Les 178 persos 3D du 28 déc. · écrans de bienvenue</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="carte"}" data-f="carte"><b>Carte${pris["carte-frontiere:v1"]?"":' <span class="mini new">nouveau</span>'}</b><span>🗺️ ${(window.CARTE_FRONTIERE||{items:[]}).items.length} éléments en far west · validés le 16 déc.</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="forts"}" data-f="forts"><b>Les forts${pris["fort-river-1:v1"]?"":' <span class="mini new">nouveau</span>'}</b><span>🏰 Fort River n°1 livré · 1 sur 7 · 25 déc.</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="musique"}" data-f="musique"><b>Musiques${pris["musique:v1"]?"":' <span class="mini new">nouveau</span>'}</b><span>🎵 Sons principaux des 3 maisons · validés le 15 déc.</span></button>` + `<button class="tab" role="tab" aria-selected="${etat.f==="noms"}" data-f="noms"><b>Lore et nouveaux noms${pris["noms:v2"]?"":' <span class="mini new">nouveau</span>'}</b><span>Maisons, races, classes · correspondances</span></button>`   + `<button class="tab" role="tab" aria-selected="${etat.f==="roues"}" data-f="roues"><b>Combat et roues${pris["combat-retours:v2"]?"":' <span class="mini maj">nouvelle version</span>'}</b><span>🆕 Note du 25 déc., 9 sorts au plus par bouton · 25 déc.</span></button>`   + `<button class="tab" role="tab" aria-selected="${etat.f==="ecran"}" data-f="ecran"><b>Écran de combat (12 déc.)</b><span>⛔ Remplacé par Combat et roues, sauf garde des tanks · ancienne interface v2 · validée le 12 déc.</span></button>`   + `<button class="tab" role="tab" aria-selected="${etat.f==="menus"}" data-f="menus"><b>Menus${pris["menus-illus:v1"]?"":' <span class="mini new">nouveau</span>'}</b><span>Menus du perso · 3 maisons · couleurs des rôles mises à jour le 25 déc.</span></button>`   + `<button class="tab" role="tab" aria-selected="${etat.f==="paper"}" data-f="paper"><b>Interface dans Paper${pris["ui-paper:v1"]?"":' <span class="mini new">nouveau</span>'}</b><span>Tous les écrans en calques · 9 places par bouton, couleurs des rôles · 25 déc.</span></button>`   ;
-  document.querySelectorAll(".aide, .legende, details.format").forEach(e => e.style.display = ["house","river","burned"].includes(etat.f) ? "" : "none");
-  $("#tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { aller(b.dataset.f); window.scrollTo({top:0}); });
-  if (etat.f === "western") ficheWestern(); else if (etat.f === "carte") ficheCarte(); else if (etat.f === "forts") ficheForts(); else if (etat.f === "musique") ficheMusique(); else if (etat.f === "noms") ficheNoms(); else if (etat.f === "roues") ficheRoues(); else if (etat.f === "ecran") ficheEcran(); else if (etat.f === "menus") ficheMenus(); else if (etat.f === "paper") fichePaper(); else ficheEtat();
-  $("#maj").textContent = "Mis à jour le " + D.maj + ". Ce qui est gris est mémorisé dans ton navigateur.";
-  $("#drive").href = D.driveRacine;
-  marquerNouvellesVersions();
-}
-
-function tuileCorps(co, p){
-  const nomSexe = co.sexe;
-  if (co.etat !== "pret") {
-    const img = co.dessin ? `<img class="dessin" src="${co.dessin}" alt="Dessin ${esc(p.nom)} ${nomSexe}" loading="lazy"><span class="badge-prod">${esc(co.livre||co.etape||"En cours de production")}</span>` : `<div class="ph-txt"><b>En cours de production</b>Le fichier arrive ici dès qu'il est validé.</div>`;
-    return `<div class="tuile enprod"><div class="vue">${img}<span class="sexe">${nomSexe}</span></div><div class="pied"><span class="fn">${co.code}</span><span class="etat">${co.livre?"✓ Ancienne version chez toi · nouvelle en cours":"◌ En cours de production"}</span></div>${co.livre?`<p class="fn" style="margin:6px 10px">${esc(co.livre)}</p>`:""}</div>`;
-  }
-  const ok = pris[co.id];
-  const seg = co.dessin ? `<div class="seg"><button aria-pressed="false" data-v="dessin">Dessin</button><button aria-pressed="true" data-v="rendu">3D</button></div>` : "";
-  return `<div class="tuile ${ok?"pris-ok":""}" data-id="${co.id}">
-    <div class="vue" data-rendu="${co.rendu}" data-dessin="${co.dessin||""}">${seg}<img src="${co.rendu}" alt="Rendu 3D ${esc(p.nom)} ${nomSexe}" loading="lazy"><span class="sexe">${nomSexe}</span><span class="coche">✓ Déjà chez toi</span></div>
-    <div class="pied">
-      <span class="fn" title="${esc(co.fichier)}">${esc(co.fichier)} · ${co.taille} · ${co.hauteur} dans le fichier</span>
-      <div class="acts">
-        <button class="btn sm" data-3d="${co.glb}" data-t="${esc(p.nom+" · "+nomSexe)}">Voir en 3D</button>
-        <a class="btn sm pri" href="${lienDrive(co.drive)}" target="_blank" rel="noopener" data-pris="${co.id}">⬇ Télécharger</a>
-      </div>
-      <span class="pris">✓ Téléchargé le ${ok?dateCourte(ok):""} · <a href="${voirDrive(co.drive)}" target="_blank" rel="noopener">voir dans le Drive</a></span>
-    </div></div>`;
-}
-
-function carteArme(o){
-  const qui = o.classes.length ? o.classes.map(c => `<span>${esc(c.nom)}</span>`).join("") : `<span class="vide">Classes à définir</span>`;
-  const tete = `<div class="h"><span class="num">${o.num}</span><div><span class="g">${esc(o.groupe)}</span><b>${esc(o.nom)}</b></div></div><div class="qui">${qui}</div>`;
-  const apercu = o.vue ? `<div class="apercu"><img src="${o.vue}" alt="${esc(o.nom)}, vue de face" loading="lazy"><span class="badge-prod">Dessin validé · 3D en cours</span></div>` : "";
-  if (o.etat !== "pret") return `<div class="arme enprod">${apercu}${tete}<span class="etat">◌ En cours de production</span></div>`;
-  const ok = pris[o.id];
-  const seg = o.dessin ? `<div class="seg"><button aria-pressed="false" data-v="dessin">Dessin</button><button aria-pressed="true" data-v="rendu">3D</button></div>` : "";
-  return `<div class="arme pret ${ok?"pris-ok":""}" data-id="${o.id}"><div class="vue" data-rendu="${o.rendu}" data-dessin="${o.dessin||""}">${seg}<img src="${o.rendu}" alt="${esc(o.nom)}" loading="lazy"></div>${tete}
-    <span class="fn">${esc(o.fichier)} · ${o.taille}</span>
-    <div class="acts"><button class="btn sm" data-3d="${o.glb}" data-t="${esc(o.nom)}" data-objet="1">Voir en 3D</button><a class="btn sm pri" href="${lienDrive(o.drive)}" target="_blank" rel="noopener" data-pris="${o.id}">⬇ Télécharger</a></div>
-    ${tableTaille(o)}
-    ${blocMainRevolver(o)}
-    ${ok?`<span class="etat">✓ Téléchargé le ${dateCourte(ok)}</span>`:""}</div>`;
-}
-
-const MF = {id: "mainsfermees:v2", zip: "assets/mains-fermees_paquet-aylic_v2.zip", lisezmoi: "assets/mains-fermees/LISEZ-MOI-CLAUDE_mains-fermees.md", manches: "assets/mains-fermees/LISEZ-MOI-CLAUDE_epaisseur-des-manches.md", video: "assets/mains-fermees/garde-deux-mains_ik_3-corps_v1.mp4"};
-function alerteMainsFermees(court){
-  if (court) return `<div class="alerte-pistolets court"><span class="ico">⚠️✊</span><div><b>À lire avant d'intégrer les armes en main.</b> Toute arme est tenue main fermée : la vraie main disparaît et un poing déjà fermé (ou le poing du gant équipé) la remplace. Gardes à deux mains : main gauche posée sur le manche en IK. <a href="${MF.lisezmoi}" target="_blank" rel="noopener">Lisez-moi mains fermées</a></div></div>`;
-  const ok = pris[MF.id];
-  return `<div class="alerte-pistolets"><span class="ico">⚠️✊</span><div><h3>À lire avant d'intégrer les armes en main (nouveau, 7 déc.)</h3>
-    <p><b>Aylic, donne ces fichiers à ton Claude.</b> Même technique que la main-revolver, pour <b>toutes les armes à manche</b> : quand une arme est en main, la vraie main disparaît et un <b>poing déjà fermé</b> apparaît à sa place, le manche passe dans son trou. Avec des gants d'armure, c'est le <b>poing de ce gant</b> (gants House blancs).</p>
-    <p><b>Deux mains</b> (gardes TwoHand et Polearm) : le poing gauche est posé sur le manche et le bras le rejoint en IK. <b>Manches</b> : la bonne épaisseur est celle où la main se ferme autour, pour toutes les races. 20 armes ont été amincies : elles sont en violet si tu avais l'ancienne.</p>
-    <div class="acts"><a class="btn sm pri" href="${MF.lisezmoi}" target="_blank" rel="noopener">⚠️ Lisez-moi mains fermées</a><a class="btn sm" href="${MF.manches}" target="_blank" rel="noopener">Lisez-moi épaisseur des manches</a><a class="btn sm ${ok?"":"pri"}" href="${MF.zip}" download data-pris="${MF.id}">⬇ Paquet complet (poings, gants, masques, réglages) .zip</a></div>
-    ${ok?`<span class="etat">✓ Téléchargé le ${dateCourte(ok)}</span>`:""}
-    <p class="fn">Poings de peau faits pour l'humain, la Ramure et le Fouisseur (les autres corps suivent). Toutes les vidéos de mêlée sont refaites (taille de la race, poings fermés).</p>
-    <details><summary>Voir la garde à deux mains sur 3 corps</summary><video src="${MF.video}" controls muted loop playsinline preload="none"></video></details></div></div>`;
-}
-
-function alerteMainRevolver(court){
-  const M = D.mainRevolver;
-  if (court) return `<div class="alerte-pistolets court"><span class="ico">⚠️🔺</span><div><b>À lire avant d'intégrer les pistolets.</b> En tir, la vraie main disparaît et une main gantée qui tient déjà le revolver la remplace. Les clips Shoot_Pistols_* ci-dessous vont avec ces réglages. <a href="${M.lisezmoi}" target="_blank" rel="noopener">Lire le Lisez-moi main-revolver</a></div></div>`;
-  return `<div class="alerte-pistolets"><span class="ico">⚠️🔺</span><div><h3>À lire avant d'intégrer les pistolets</h3>
-    <p><b>Aylic, donne ce fichier à ton Claude avant d'écrire une ligne de code.</b> C'est une technique nouvelle : nos mains ne peuvent pas se fermer, donc un revolver accroché seul dans la main flotte devant un poing ouvert.</p>
-    <p>Quand le personnage tire, <b>la vraie main disparaît</b> et une <b>main gantée qui tient déjà le revolver</b> apparaît à sa place, sur hand_r et en miroir sur hand_l. Hors tir, les revolvers disparaissent. Réglages faits pour les clips <b>Shoot_Pistols_*</b> de l'onglet Animations (version 7, coudes vers l'extérieur).</p>
-    <div class="acts"><a class="btn sm pri" href="${M.lisezmoi}" target="_blank" rel="noopener">⚠️ Ouvrir le Lisez-moi main-revolver</a><a class="btn sm" href="${M.lisezmoi}" download>⬇ LISEZ-MOI-CLAUDE_main-revolver.md</a><a class="btn sm" href="${M.reglages}" download>⬇ reglages_main-revolver.json</a>${M.masques.map(([n,u]) => `<a class="btn sm" href="${u}" download>⬇ masque ${esc(n)}</a>`).join("")}<a class="btn sm" href="${voirDrive(M.lisezmoiDrive)}" target="_blank" rel="noopener">dans le Drive</a></div>
-    <details><summary>Voir la démo sur 3 corps (humain, Ramure, Fouisseur)</summary><video src="${M.video}" controls muted loop playsinline preload="none"></video></details></div></div>`;
-}
-
-function blocMainRevolver(o){
-  const m = o.mainRevolver; if (!m) return "";
-  const ok = pris[m.id];
-  return `<div class="mainrev ${ok?"pris-ok":""}"><div class="hh"><b>+ ${esc(m.nom)}</b><a class="lis-rouge" href="${D.mainRevolver.lisezmoi}" target="_blank" rel="noopener"><span class="pt"></span>Lis-moi d'abord</a></div>
-    <p>Gant et revolver d'un seul morceau, sans os. Il remplace la main du personnage pendant le tir. Le revolver seul ci-dessus sert pour l'inventaire et le sol, pas pour la main.</p>
-    <span class="fn">${esc(m.fichier)} · ${m.taille}</span>
-    <div class="acts"><button class="btn sm" data-3d="${m.glb}" data-t="${esc(m.nom)}" data-objet="1">Voir en 3D</button><a class="btn sm pri" href="${lienDrive(m.drive)}" target="_blank" rel="noopener" data-pris="${m.id}">⬇ Télécharger</a></div>
-    ${ok?`<span class="etat">✓ Téléchargée le ${dateCourte(ok)}</span>`:""}</div>`;
-}
-
-function tableTaille(o){
-  const t = o.tailleRace; if (!t) return "";
-  const n = x => String(x.toFixed(2)).replace(".", ",");
-  const e = x => "×" + String(x.toFixed(3)).replace(".", ",");
-  return `<table class="tr"><caption>Taille par race · fichier livré pour un humain de 1,75 m</caption>${t.races.map(r => `<tr><td>${esc(r.race)} (${n(r.hauteur)} m)</td><td><b>${n(r.taille)} m</b></td><td>${e(r.echelle)}</td></tr>`).join("")}</table>
-    <div class="liens"><a href="${t.json}" download>⬇ ${esc(t.json.split("/").pop())}</a>${o.tailleDrive?`<a href="${voirDrive(o.tailleDrive)}" target="_blank" rel="noopener">dans le Drive</a>`:""}</div>`;
-}
-
-function carteArmure(a, fac){
-  const ok = pris[a.id];
-  return `<div class="arme pret armure ${ok?"pris-ok":""}" data-id="${a.id}"><div class="vue" data-rendu="${a.rendu}" data-dessin="${a.dessin}"><div class="seg"><button aria-pressed="true" data-v="dessin">${esc(a.vueNom||"Dessin et 3D")}</button><button aria-pressed="false" data-v="rendu">3D</button></div><img class="dessin" src="${a.dessin}" alt="Armure ${esc(a.nom)} : dessin et 3D" loading="lazy"></div>
-    <div class="h"><span class="num">N${a.niveau}</span><div><span class="g">Palier ${a.palier} · ${esc(a.corps)}</span><b>${esc(a.nom)}</b></div></div>
-    
-    <p class="fn" style="margin:0">${esc(a.pieces)}. ${a.triangles} triangles tout équipé.</p>
-    <span class="fn">${esc(a.fichier)} · ${a.taille} (pièces séparées + tout équipé)</span>
-    <div class="acts"><button class="btn sm" data-3d="${a.glb}" data-t="${esc(fac.nom+" · armure "+a.nom)}">Voir en 3D</button><a class="btn sm pri" href="${a.zip}" download data-pris="${a.id}">⬇ Télécharger</a></div>
-    <div class="liens"><a href="${a.planche}" target="_blank" rel="noopener">${esc(a.plancheNom||"Planche")}</a></div>
-    ${ok?`<span class="etat">✓ Téléchargé le ${dateCourte(ok)}</span>`:""}</div>`;
-}
-
-function fiche(fac){
-  const b = bilan(fac.id);
-  const peuples = D.peuples.filter(p => p.faction === fac.id);
-  const cls = D.classes.filter(c => c.faction === fac.id);
-  const objs = D.objets.filter(o => o.faction === fac.id);
-  const arms = D.armuresPretes.filter(a => a.faction === fac.id).map(a => ({...a, ref: ""}));
-  const pc = n => b.total ? (n / b.total * 100) : 0;
-  let h = `<div class="tete">
-    <h1>${esc(fac.nom)}</h1>
-    <div class="tags">
-      
-      <span class="tag">${peuples.length} peuples · ${peuples.length*2} corps</span>
-      ${arms.length?`<span class="tag">${arms.length} armures</span>`:""}
-      <span class="tag">${objs.length} armes et accessoires</span>
-      <span class="tag">${cls.length} classes</span>
-    </div>
-    <div class="bilan">
-      <div class="barre">
-        <div class="t"><span><b>${b.prets}</b> prêts sur ${b.total} fichiers · <b>${b.deja}</b> déjà chez toi</span><span>${b.total-b.prets} en production</span></div>
-        <div class="track"><i style="width:${pc(b.deja)}%;background:var(--done)"></i><i style="width:${pc(b.prets-b.deja)}%;background:var(--ok)"></i></div>
-      </div>
-      <button class="btn pri" id="toutPrendre" ${b.nouveaux.length?"":"disabled"}>⬇ ${b.nouveaux.length ? "Télécharger les " + b.nouveaux.length + " nouveaux" : "Rien de nouveau"}</button>
-    </div>
-    <div class="ancres"><a data-go="corps">Corps</a>${arms.length?'<a data-go="armures">Armure</a>':""}<a data-go="armes">Armes et accessoires</a><a data-go="classes">Classes</a></div>
-  </div>`;
-
-  // Corps
-  h += `<section class="bloc" id="corps"><h2>Corps niveau 0 · un par peuple et par sexe</h2><div class="peuples">`;
-  for (const p of peuples) {
-    const alerte = p.particularites.length ? `<div class="alerte"><i class="tri" title="Particularité"></i><div><b>Particularité</b><ul>${p.particularites.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>` : "";
-    const qui = cls.filter(c => c.peuples.includes(p.id)).map(c => esc(c.nom)).join(", ");
-    h += `<div class="peuple"><div class="ph"><h3>${esc(p.nom)}</h3><span class="tag">${esc(p.taille)}</span>${p.particularites.length?'<i class="tri" title="Particularité, lire la note"></i>':""}</div><p class="clsl"><b>Classes :</b> ${qui}</p>${alerte}<div class="duo">${p.corps.map(co => tuileCorps(co, p)).join("")}</div></div>`;
-  }
-  h += `</div></section>`;
-
-  // Armures
-  if (arms.length) {
-    h += `<section class="bloc" id="armures"><h2>Armure gardée</h2>
-    <div class="planche"><p><b>Les armures se construisent maintenant pièce par pièce</b> dans l'onglet <a href="#bibliotheque">Bibliothèque de pièces</a>. Ici, seule l'armure déjà validée et gardée telle quelle.</p></div>
-    <div class="armures2">${arms.map(a => carteArmure(a, fac)).join("")}</div></section>`;
-  }
-
-  // Armes et accessoires
-  const TL = D.tailles;
-  h += `<section class="bloc" id="armes"><h2>Armes et accessoires de la faction</h2>
-    ${alerteMainRevolver(false)}
-    ${alerteMainsFermees(false)}
-    <div class="lisez"><i class="tri"></i><div><h3>Lisez-moi Claude · taille des armes selon la race</h3>
-      <p><b>Aylic, ne fais pas le feignant : lis et partage ce fichier.</b> Une épée d'Oreillard (1,37 m) n'a pas la taille de celle d'un Ramure (2,00 m).</p>
-      <p>Chaque .glb est livré à sa taille dans la main d'un <b>humain de 1,75 m</b>, en mètres, posé au sol. Pour une autre race : <b>échelle = taille de la race ÷ 1,75</b>, la même sur les 3 axes. Chaque carte ci-dessous donne la taille par race et son fichier <code>.taille.json</code>.</p>
-      <div class="acts"><a class="btn sm pri" href="${TL.faction[fac.id]}" download>⬇ Lisez-moi ${esc(fac.nom)}</a><a class="btn sm" href="${TL.lisezmoi}" download>⬇ Lisez-moi des 3 factions</a><a class="btn sm" href="${TL.json}" download>⬇ tailles-armes-par-race.json</a></div></div></div>
-    <div class="planche"><p><b>Un seul modèle par objet pour toute la faction.</b> Les stats changent selon la classe, pas l'apparence. Un seul palier pour l'instant. Les numéros sont ceux de la planche validée.</p><details><summary>Voir la planche validée (chaque objet de face, de gauche, de dos et de droite)</summary><a href="${D.planches[fac.id]}" target="_blank" rel="noopener"><img src="${D.planches[fac.id]}" alt="Planche 3D validée des armes et accessoires de ${esc(fac.nom)}" loading="lazy"></a></details></div>
-    <div class="armes">${objs.map(carteArme).join("")}</div></section>`;
-
-  // Classes
-  h += `<section class="bloc" id="classes"><h2>Classes de ${esc(fac.nom)}</h2><div class="tcl"><div class="r th"><div>Classe</div><div>Rôle</div><div>Peuples</div></div>`;
-  for (const c of cls) h += `<div class="r"><div><b>${esc(c.nom)}</b></div><div>${esc(c.role)}</div><div>${c.peuples.map(id => esc(peupleParId[id].nom)).join(", ")}</div></div>`;
-  h += `</div></section>`;
-  $("#fiche").innerHTML = h;
-  brancher();
-}
-
-function cartePiece(pc){
-  const ok = pris[pc.id];
-  const vues = [["dessin","Dessin"],["photo","Photo"],["rendu","3D"]].filter(([k]) => pc[k]);
-  const prem = pc.rendu ? "rendu" : (vues[0] || [""])[0];
-  const seg = vues.length > 1 ? `<div class="seg">${vues.map(([k, n]) => `<button aria-pressed="${k===prem}" data-v="${k}">${n}</button>`).join("")}</div>` : "";
-  return `<div class="arme pret ${ok?"pris-ok":""}" data-id="${pc.id}"><div class="vue" data-rendu="${pc.rendu||""}" data-dessin="${pc.dessin||""}" data-photo="${pc.photo||""}">${seg}${prem?`<img src="${pc[prem]}" alt="${esc(pc.nom)}" loading="lazy">`:""}</div>
-    <div class="h"><div><span class="g">${esc(pc.matiere||"")}</span><b>${esc(pc.nom)}</b></div></div>
-    ${pc.armures && pc.armures.length ? `<div class="qui">${pc.armures.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
-    <span class="fn">${esc(pc.fichier)} · ${pc.taille}${pc.tris?` · ${pc.tris} triangles`:""}</span>
-    <div class="acts"><button class="btn sm" data-3d="${pc.glb}" data-t="${esc(pc.nom)}" data-objet="1">Voir en 3D</button><a class="btn sm pri" href="${pc.glb}" download data-pris="${pc.id}">⬇ Télécharger</a></div>
-    <div class="liens">${pc.planche?`<a href="${pc.planche}" target="_blank" rel="noopener">Planche : 4 vues et gros plan</a>`:""}${pc.video?`<a href="${pc.video}" target="_blank" rel="noopener">Vidéo</a>`:""}</div>
-    ${ok?`<span class="etat">✓ Téléchargé le ${dateCourte(ok)}</span>`:""}</div>`;
-}
-
-function ficheBibli(){
-  const P = D.bibli.pieces;
-  let h = `<div class="tete"><h1>Bibliothèque de pièces</h1>
-    <div class="tags"><span class="tag">${P.length} pièces validées</span><span class="tag">Par faction, puis par emplacement</span></div>
-    <div class="planche"><p><b>Une pièce = un objet</b> (chapeau, épaulière, gant long, plastron, veste, pantalon, bottes, ceinture, cape...). Chaque pièce est validée seule par Emmanuel, d'après le dessin validé, puis réutilisée par toutes les armures et toutes les classes qui la portent. Chaque .glb est une pièce seule, skinnée sur le squelette du corps (65 os). Les armures (N1, N2...) qui utilisent la pièce sont indiquées sous son nom. Une pièce apparaît ici dès qu'elle est validée.</p></div>
-    <div class="ancres">${D.armuresPretes.length?'<a data-go="gardee">Armure gardée</a>':""}${D.factions.map(f => `<a data-go="bib-${f.id}">${esc(f.nom)}</a>`).join("")}</div>
-  </div>`;
-  if (D.armuresPretes.length) h += `<section class="bloc" id="gardee"><h2>Armure gardée telle quelle</h2>`;
-  for (const fac of D.factions) {
-    const arms = D.armuresPretes.filter(a => a.faction === fac.id).map(a => ({...a, ref: ""}));
-    if (arms.length) h += `<div class="armures2">${arms.map(a => carteArmure(a, fac)).join("")}</div>`;
-  }
-  if (D.armuresPretes.length) h += `</section>`;
-  for (const fac of D.factions) {
-    const pf = P.filter(x => x.faction === fac.id);
-    h += `<section class="bloc" id="bib-${fac.id}"><h2>${esc(fac.nom)} · ${pf.length} pièce${pf.length>1?"s":""}</h2>`;
-    const ef = ETAT ? ETAT.pieces.filter(x => x.faction === fac.id) : [];
-    const niveaux = [...new Set(ef.map(x => x.niveau).concat(pf.map(x => x.niveau)))].sort();
-    for (const nv of niveaux) {
-      const a = (fac.armures.find(x => x.niveau === nv) || {}).nom || "";
-      const l = pf.filter(x => x.niveau === nv).sort((a, b) => ORDRE_PARTIES.indexOf(a.partie) - ORDRE_PARTIES.indexOf(b.partie));
-      h += `<h3 style="margin:16px 0 6px;font-size:15px">N${nv} · ${esc(a)} <span class="fn">${l.length} sur 6 sur ta page</span></h3>`;
-      if (ETAT) h += `<div class="liste-etat">${ORDRE_PARTIES.map(p => { const x = ef.find(y => y.niveau === nv && y.partie === p); return x ? puce(x, pieceSurPage(x), PARTIE_NOM[p]) : `<span class="puce e-afaire"><i>○</i><b>${PARTIE_NOM[p]}</b> À faire</span>`; }).join("")}</div>`;
-      if (l.length) h += `<div class="armes">${l.map(cartePiece).join("")}</div>`;
-    }
-    if (!niveaux.length) h += `<p class="fn">◌ En cours de production</p>`;
-    h += `</section>`;
-  }
-  $("#fiche").innerHTML = h;
-  brancher();
-}
-
-// Un .glb par clip (squelette seul, extrait du fichier unique) : assets/anims/clips/the-last-deal_<nom>.glb
-const FAM_CLIPS = {"Visé": "Vise", "Levé": "Leve", "Frappé au sol": "Frappe-au-sol", "Clairon": "Clairon", "Banjo": "Banjo", "Attente bâton": "Idle_Staff_Loop"};
-function idClip(nom){ return "animclip:" + nom + ":" + D.anims.id.split(":")[1]; }
-function boutonClip(nom, label){
-  const id = idClip(nom), f = "the-last-deal_" + nom + ".glb", p = pris[id];
-  return `<div class="clip-dl"><a class="btn sm pri" href="assets/anims/clips/${f}" download="${f}" data-pris="${id}">⬇ ${label || "Télécharger ce clip"}</a><span class="ok">✓ pris${p ? " le " + dateCourte(p) : ""}</span></div>`;
-}
-function carteClipPris(nom){ return pris[idClip(nom)] ? " pris-ok" : ""; }
-function boutonFamille(fam){
-  const k = FAM_CLIPS[fam]; if (!k) return "";
-  return k.includes("_") ? boutonClip(k) : boutonClip("famille_" + k, "Télécharger les 3 clips (Start, Loop, Release)");
-}
-function ficheAnimsCle(fam){ const k = FAM_CLIPS[fam]; return k ? (k.includes("_") ? k : "famille_" + k) : ""; }
-function ficheAnims(){
-  const A = D.anims, ok = pris[A.id], n = A.clips.length;
-  let h = `<div class="tete">
-    <h1>Animations de combat</h1>
-    <div class="tags"><span class="tag ref">D'après ta bible d'animation</span><span class="tag">${n} clips prêts sur ${A.total}</span><span class="tag">Un seul fichier pour tous les corps</span></div>
-    <div class="bilan"><div class="barre"><div class="t"><span><b>${n}</b> prêts sur ${A.total} clips</span><span>${A.total-n} en production</span></div>
-      <div class="track"><i style="width:${n/A.total*100}%;background:${ok?"var(--done)":"var(--ok)"}"></i></div></div></div>
-    ${alerteMainRevolver(true)}
-    ${alerteMainsFermees(true)}
-    <ul class="regles">
-      <li><b>Un seul .glb</b>, squelette de l'humain homme de la Maison (65 os), noms de clips exacts, 30 images/s. L'humain est dans le fichier pour pouvoir regarder ; seules les animations comptent.</li>
-      <li><b>Haut du corps seulement</b> : bassin et jambes restent ceux de l'attente, tu peux les jouer en marchant.</li>
-      <li><b>Mains vides</b> dans le fichier, placées comme si elles tenaient l'arme. Les vidéos des coups, tirs et réactions montrent nos vraies armes en main (accrochées à hand_r / hand_l, axe des jointures). Pour les armes à deux mains, la main gauche tombe juste sur l'humain mais peut être à 5-25 cm du manche sur les autres corps : il faudra la reposer sur l'arme dans le moteur (IK). Les durées suivent la bible : sorts Start 9 images et Release 18 avec le lâcher à l'image 6 ; coups 27 images avec l'impact à l'image 9 ; tirs Release 11 images, départ image 3 ; boucles de 2 à 5 s.</li>
-      <li><b>Nouveau (6 déc.)</b> : les fusils sont abandonnés, les tirs se font au pistolet. <b>Shoot_Pistols_*</b> = deux pistolets, un dans chaque main, tirs alternés (choix d'Emmanuel : toujours deux pistolets). Lances et armes à deux mains : <b>garde à deux mains</b> (Idle_Polearm_Loop, Idle_TwoHand_Loop, Idle_TwoHandAxe_Loop, Idle_TwoHandHammer_Loop), <b>coups à une main</b> qui partent de la garde et y reviennent. Épée, hache et marteau ont chacun leur dynamique (épée vive, hache qui emporte le corps, marteau levé puis chute brutale). Le pistolet des vidéos est provisoire, en attendant les revolvers 3D.</li>
-      <li>Contrôlé sans défaut : les clips d'avant sur nos 12 premiers corps, les nouveaux (pistolets, lances, deux mains) sur 3 corps (humain, Ramure, Fouisseur).</li>
-    </ul>
-  </div>`;
-  h += `<section class="bloc" id="sorts"><h2>Les ${A.total} clips de ta bible, version pistolets (et 7 en plus, plus bas)</h2>
-    <div class="anim-dl ${ok?"pris-ok":""}"><span class="fn"><b>${esc(A.fichier)}</b> · ${esc(A.contenu)} · ${A.taille}</span>
-      <div class="acts"><button class="btn sm" data-3d="${A.glb}" data-t="Animations de sorts">Voir en 3D</button>
-      <a class="btn sm pri" href="${A.glb}" download="${esc(A.fichier)}" data-pris="${A.id}">⬇ Télécharger tout</a></div>
-      ${ok?`<span class="etat">✓ Téléchargé le ${dateCourte(ok)}</span>`:""}</div>
-    <p class="demo-p"><b>Ou un par un</b> : chaque carte plus bas a son bouton. Un clip seul est un petit .glb qui contient <b>le squelette (mêmes 65 os, mêmes noms) et ce clip seulement</b>, sans le corps : il se branche sur le même squelette que le gros fichier. Les cartes de démo donnent les 3 clips de la famille d'un coup.</p>
-    <div class="anim-dl ${carteClipPris("Idle_Loop")}"><span class="fn"><b>Idle_Loop</b> · l'attente de base, celle d'où partent tous les clips</span><div class="acts">${boutonClip("Idle_Loop")}</div></div>
-    <h3 class="demo-t">Avec les bâtons de chaque faction</h3>
-    <p class="demo-p">Démo seulement : le bâton n'est pas dans le fichier. Il est accroché à l'os <b>hand_r</b>, traversant le poing (axe des jointures, de l'auriculaire vers l'index), tenu aux 6/10 de sa hauteur. De gauche à droite : Maison (bâton aigle et cristal), River (bâton feuillu), Burned (bâton à lanterne). Séquence : attente, Start, une boucle, Release, attente.</p>
-    <div class="clips demos">${(A.demos||[]).map(d => `<div class="clip large${carteClipPris(ficheAnimsCle(d.famille))}"><video src="${d.video}" muted loop playsinline autoplay preload="metadata"></video><div class="ct"><b>${esc(d.famille)}</b>${boutonFamille(d.famille)}</div></div>`).join("")}</div>
-    <h3 class="demo-t">Clip par clip</h3>
-    <div class="clips">${A.clips.map(c => `<div class="clip${carteClipPris(c.nom)}"><video src="${c.video}" muted loop playsinline autoplay preload="metadata"></video>
-      <div class="ct"><b>${esc(c.nom)}</b><div class="ctags"><span class="tag">${esc(c.famille)}</span><span class="tag">${c.images} images</span>${c.cle!=null?`<span class="tag ref">image clé ${c.cle}</span>`:""}${c.boucle?'<span class="tag">boucle</span>':""}</div>
-      <span>${esc(c.voir)}</span>${c.video12?`<a href="${c.video12}" target="_blank" rel="noopener">Voir sur les 12 corps</a>`:""}${boutonClip(c.nom)}</div></div>`).join("")}</div></section>`;
-  if (A.plus && A.plus.length) h += `<section class="bloc" id="plus"><h2>En plus de la bible · attente bâton et instruments</h2>
-    <ul class="regles"><li><b>7 clips de plus, dans le même fichier</b> que ceux de la bible (même squelette, mêmes règles : 30 images/s, haut du corps seulement, Start 9 images, Release 18 avec l'instant fort à l'image 6, boucles de 2,5 s).</li>
-    <li><b>Idle_Staff_Loop</b> : attente quand le perso porte un bâton. <b>Play_Bugle_*</b> (clairon) et <b>Play_Banjo_*</b> (banjo) : les 8 chants qui se jouent à l'instrument (4 au clairon, 4 au banjo). Pas d'accordéon : aucun sort du Meneur ne demande d'instrument.</li>
-    <li><b>Prise par corps.</b> Avec un seul clip pour tous, le bec du clairon tombe à 2 à 18 cm de la bouche selon le corps. Deux solutions au choix : <b>prises-par-personnage.json</b> donne pour chaque corps l'os qui tient l'objet, et la position et la rotation de l'objet dans le repère de cet os (bâton, clairon, banjo) ; ou les <b>fichiers par personnage</b> plus bas, où la main droite est déjà recalée sur la bouche (clairon) ou sur les cordes (banjo) de ce corps.</li>
-    <li>Contrôlé sur les 12 corps : aucun défaut. Limites : Fils-de-Fer et Vif-Argent ont la main ouverte (l'objet traverse la paume) ; sur l'Écaillé homme de profil droit, le bras cache le museau au clairon.</li></ul>
-    <div class="anim-dl"><span class="fn"><b>prises-par-personnage.json</b> · position de l'objet dans la main, pour chaque corps</span>
-      <div class="acts"><a class="btn sm pri" href="${A.prises}" download>⬇ Télécharger</a></div></div>
-    <div class="clips demos">${A.plusVideos.map(d => `<div class="clip large${carteClipPris(ficheAnimsCle(d.famille))}"><video src="${d.v12}" muted loop playsinline autoplay preload="metadata"></video><div class="ct"><span><b>${esc(d.famille)}</b>, les 12 corps. <a href="${d.gros}" target="_blank" rel="noopener">Voir le gros plan</a></span>${boutonFamille(d.famille)}</div></div>`).join("")}</div>
-    <h3 class="demo-t">Les 7 clips</h3>
-    <div class="clips">${A.plus.map(c => `<div class="clip${carteClipPris(c.nom)}"><div class="ct"><b>${esc(c.nom)}</b><div class="ctags"><span class="tag">${esc(c.famille)}</span><span class="tag">${c.images} images</span>${c.cle!=null?`<span class="tag ref">image clé ${c.cle}</span>`:""}${c.boucle?'<span class="tag">boucle</span>':""}</div><span>${esc(c.voir)}</span>${boutonClip(c.nom)}</div></div>`).join("")}</div>
-    <h3 class="demo-t">Fichiers par personnage (main recalée sur chaque corps)</h3>
-    <div class="persos-dl">${A.persos.map(f => `<div class="anim-dl"><span class="fn"><b>${esc(f.fichier)}</b> · ${f.taille}</span><div class="acts"><a class="btn sm" href="${f.glb}" download>⬇ Télécharger</a></div></div>`).join("")}</div></section>`;
-  const F = D.effets;
-  if (F) h += `<section class="bloc" id="effets"><h2>Effets visuels des sorts · 9 effets de base</h2>
-    <ul class="regles"><li><b>9 effets seulement.</b> La « Forme de l'effet » de ta feuille donne l'effet, l'« Élément » donne la couleur (Chaleur orange, Froid bleu, Énergie jaune, Matière vert acide, Esprit violet, Corps rouge sombre, Naturel blanc doré, Physique gris). Un soin est toujours vert.</li>
-    <li><b>Ce qui monte aide, ce qui tombe fait mal.</b> Chaque forme veut toujours dire la même chose, pour que même l'ennemi comprenne.</li>
-    <li>Faits en three.js avec <b>three.quarks</b> (MIT), à partir des textures et maillages du pack <b>Synty POLYGON Particle FX</b> (licence achetée). Le pack n'est pas sur cette page publique : il est dans le Drive, dossier « Packs achetés ».</li>
-    <li>Le départ de l'effet se cale sur le lâcher (image 6 du Release). Pendant la boucle, des étincelles se chargent au bout de l'arme.</li></ul>
-    <div class="anim-dl"><span class="fn"><b>sorts-et-effets.tsv</b> · tes 482 sorts avec leur effet et leur couleur</span>
-      <div class="acts"><a class="btn sm" href="${F.code}" download>⬇ Code des 9 effets (three.quarks)</a><a class="btn sm pri" href="${F.table}" download>⬇ Tableau</a></div></div>
-    <h3 class="demo-t">Les 9 à 17 m (distance de jeu), impacts au même moment</h3>
-    <div class="clips demos"><div class="clip large"><video src="${F.grille}" muted loop playsinline autoplay preload="metadata"></video></div></div>
-    <h3 class="demo-t">Chaque effet de près</h3>
-    <p class="demo-p"><b>Un par un</b> : chaque effet a son bouton. Le .zip contient la vidéo, le code de cet effet seul et la liste de ses sorts.</p>
-    <div class="clips demos">${F.liste.map(e => { const z = "effet_" + e.video.split("/").pop().replace(".mp4", "") + ".zip", id = "effet:" + z.replace(".zip", "") + ":v1", p = pris[id]; return `<div class="clip large${p?" pris-ok":""}"><video src="${e.video}" muted loop playsinline autoplay preload="metadata"></video>
-      <div class="ct"><b>${esc(e.nom)}</b><div class="ctags"><span class="tag">${esc(e.posture)}</span><span class="tag">${e.nb} sorts</span><span class="tag ref">${esc(e.formes)}</span></div><span>${esc(e.voir)}</span>
-      <div class="clip-dl"><a class="btn sm pri" href="assets/effets/par-effet/${z}" download="${z}" data-pris="${id}">⬇ Télécharger cet effet</a><span class="ok">✓ pris${p?" le "+dateCourte(p):""}</span></div></div></div>`; }).join("")}</div></section>`;
-  h += `<section class="bloc" id="avenir"><h2>En production</h2><ul class="avenir">${A.avenir.length?"":"<li>Les clips de la bible, l'attente bâton et les clips d'instruments sont faits.</li>"}${A.avenir.map(a => `<li><b>${esc(a.famille)}</b> : ${esc(a.clips)}</li>`).join("")}</ul>
-    <p>Le fichier sera remplacé au même endroit à chaque nouveau lot, avec tous les clips déjà faits.</p></section>`;
-  $("#fiche").innerHTML = h;
-  brancher();
-}
-
-function marquer(id){ if (!pris[id]) { pris[id] = new Date().toISOString(); sauver(); } }
-
-// ===== État de production en direct (lu dans etat.json, exporté de l'usine de la page de suivi) =====
-let ETAT = null;
-fetch("etat.json?t=" + Date.now(), {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(j => { if (j) { ETAT = j; tout(); } }).catch(() => {});
-const PARTIE_NOM = {tete: "Coiffe", torse: "Torse", bras: "Bras", gants: "Gants", jambes: "Jambes", bottes: "Bottes"};
-const ORDRE_PARTIES = ["tete", "torse", "bras", "gants", "jambes", "bottes"];
-const ilYa = iso => { if (!iso) return ""; const m = Math.round((Date.now() - new Date(iso)) / 60000); if (m < 1) return "à l'instant"; if (m < 60) return `il y a ${m} min`; const h = Math.floor(m / 60); if (h < 24) return `il y a ${h} h${m%60?` ${String(m%60).padStart(2,"0")}`:""}`; return `le ${dateCourte(iso)}`; };
-function etatItem(x, surPage){
-  const vif = x.signe && (Date.now() - new Date(x.signe)) < 40 * 60000;
-  if (surPage) return {txt: "Sur ta page", cls: "e-page", ico: "✓"};
-  switch (x.etat) {
-    case "chez_aylic": return {txt: "Sur ta page", cls: "e-page", ico: "✓"};
-    case "valide": return {txt: "Validé", cls: "e-ok", ico: "✓"};
-    case "a_valider": return {txt: "3D finie, Emmanuel regarde", cls: "e-val", ico: "👀"};
-    case "en_cours": return {txt: x.quoi === "retours" ? "Reprise d'après les retours d'Emmanuel" : (x.dessinOk ? "3D en cours" : "Dessin en cours"), cls: "e-cours" + (vif ? " vif" : ""), ico: "◐", vif};
-    case "envoye": return {txt: x.quoi === "retours" ? "Retours d'Emmanuel, reprise à lancer" : "Dessin validé, 3D à lancer", cls: "e-envoye", ico: "↻"};
-    default: return {txt: "À faire", cls: "e-afaire", ico: "○"};
-  }
-}
-function puce(x, surPage, titre){
-  const e = etatItem(x, surPage);
-  const quand = x.etat === "en_cours" && x.signe ? ` · dernier signe ${ilYa(x.signe)}` : "";
-  return `<span class="puce ${e.cls}" title="${esc(e.txt + quand)}"><i>${e.ico}</i>${titre?`<b>${esc(titre)}</b> `:""}${esc(e.txt)}${quand?`<small>${esc(quand)}</small>`:""}</span>`;
-}
-function pieceSurPage(x){ return D.bibli.pieces.some(p => p.faction === x.faction && p.slug === `n${x.niveau}-${x.partie}`); }
-function resumeEtat(){
-  if (window.ETAT_W) return window.ETAT_W.badge;
-  const P = ETAT.pieces, enCours = P.filter(x => !["valide","chez_aylic"].includes(x.etat)).length + ETAT.familiers.filter(x => !["valide","chez_aylic"].includes(x.etat)).length;
-  return enCours ? `${enCours} en production` : "tout est prêt";
-}
-
-// Boutons de résolution (11 déc.) : chaque réponse part dans l'onglet « decisions » du tableur caché (même relais que signal.js)
-// et reste affichée dans ce navigateur. Claude la reporte ensuite dans assets/western/etat-western.js.
-const RESOL_RELAIS = "https://script.google.com/macros/s/AKfycbyFQ5YPNwOLwYAyQ-OKNrj-G7sPbjjCpOGppbQcjLdenbzUICe6vuV2oW3lbaLjduyd/exec";
-const RESOL_CLE = "tld-resolutions";
-const LIB_W = {a_decider:["À trancher","#c99400"], a_faire:["À faire","#888"], en_cours:["En cours","#2f6fd6"], en_pause:["En pause","#9a7fb8"], a_tester:["À tester","#d2691e"], fait:["Fait","#2e9b57"]};
-const QUI_W = {emmanuel:["Emmanuel","#8a5a00"], claude:["Claude","#3b5bdb"], aylic:["Aylic","#c2410c"]};
-function resolLues(){ try { return JSON.parse(localStorage.getItem(RESOL_CLE) || "{}") || {}; } catch (e) { return {}; } }
-function quiResol(){ let q = ""; try { q = localStorage.getItem("tld-qui") || ""; } catch (e) {} return q || "Emmanuel"; }
-function quandCourt(iso){ try { return new Date(iso).toLocaleString("fr-FR", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}); } catch (e) { return iso; } }
-// Les boutons dépendent de la nature de la tâche. Chaque bouton = [libellé, colonne d'arrivée : "done" ou "cours"].
-function boutonsW(it){
-  const [id, q, t, st] = it, C = (window.ETAT_W.choix || {})[id];
-  if (C === "classes") return "classes";
-  if (Array.isArray(C)) return C.map(x => Array.isArray(x) ? x : [x, "done"]);
-  if (st === "a_tester") return [["Ça marche", "done"], ["Il y a un problème", "cours"]];
-  if (st === "a_valider") return [["Valider", "done"], ["À refaire", "cours"]];
-  if (st === "en_pause") return [["Relancer maintenant", "cours"], ["Abandonner", "done"]];
-  if (st === "a_decider") return [["OK, validé", "done"], ["Non", "done"]];
-  if (st === "en_cours") return [["C'est fait", "done"]];
-  return [["C'est fait", "done"], ["Mettre en pause", "cours"]];
-}
-function colonneW(it){
-  const r = resolLues()[it[0]];
-  if (r && r.col) return r.col;
-  if (it[3] === "fait") return "done";
-  if (["en_cours", "en_pause"].includes(it[3])) return "cours";
-  return "todo";
-}
-function carteW(it){
-  const [id, q, t, st, d] = it, r = resolLues()[id], col = colonneW(it), B = boutonsW(it);
-  const tag = r && r.col ? (col === "done" ? ["Tranché", "#2e9b57"] : ["Repris", "#2f6fd6"]) : LIB_W[st] || ["?", "#888"];
-  const chip = (l, c) => `<span class="mini" style="background:${c};color:#fff;white-space:nowrap">${esc(l)}</span>`;
-  let h = `<div data-ligne-w="${esc(id)}" style="background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:12px;padding:10px 12px;margin:8px 0${col === "done" ? ";opacity:.75" : ""}">
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px">${chip(QUI_W[q][0], QUI_W[q][1])}${chip(tag[0], tag[1])}</div>
-    <b>${esc(t)}</b><div style="opacity:.8;font-size:14px;line-height:1.4">${esc(d)}</div>`;
-  if (r) h += `<div style="font-size:13px;color:#2e7d4f;margin-top:4px">✓ ${esc(quandCourt(r.quand))}${r.choix ? ` : <b>${esc(r.choix)}</b>` : ""}${r.note ? ` · « ${esc(r.note)} »` : ""}</div>`;
-  if (col === "done") {
-    if (r && r.col) h += `<button class="btn sm" data-resol="${esc(id)}" data-choix="@annuler" style="margin-top:6px">Annuler</button>`;
-    return h + `</div>`;
-  }
-  if (B === "classes") {
-    const cl = Object.values(window.CLASSES || {}).flat().filter(x => !/^Cuirassier/.test(x));
-    h += `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px"><select id="rs-${esc(id)}" style="font-size:15px;padding:8px;max-width:100%;border-radius:8px"><option value="">Choisir une classe…</option>${cl.map(x => `<option>${esc(x)}</option>`).join("")}</select><button class="btn sm pri" data-resol="${esc(id)}" data-choix="@select" data-col="done">Trancher</button></div>`;
-  } else h += `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${B.map(([l, c], i) => `<button class="btn sm${i === 0 ? " pri" : ""}" data-resol="${esc(id)}" data-choix="${esc(l)}" data-col="${c}">${esc(l)}</button>`).join("")}</div>`;
-  h += `<div style="display:flex;gap:6px;margin-top:8px;align-items:flex-end"><textarea id="rn-${esc(id)}" rows="1" placeholder="Commentaire (optionnel)" style="flex:1;min-width:0;font:inherit;font-size:15px;padding:6px 8px;border-radius:8px;border:1px solid rgba(0,0,0,.25)"></textarea><button class="btn sm" data-resol="${esc(id)}" data-choix="" data-col="">Envoyer</button></div>`;
-  return h + `</div>`;
-}
-function envoyerResol(id, choix, colCible){
-  const W = window.ETAT_W, it = W.items.find(x => x[0] === id); if (!it) return;
-  const r = resolLues();
-  if (choix === "@annuler") { delete r[id]; choix = "Annulé"; colCible = ""; }
-  else {
-    if (choix === "@select") { const sel = document.getElementById("rs-" + id); choix = sel ? sel.value : ""; if (!choix) { sel && sel.focus(); return; } }
-    const ta = document.getElementById("rn-" + id), note = ta ? ta.value.trim().slice(0, 1000) : "";
-    if (!choix && !note) { ta && ta.focus(); return; }
-    const avant = r[id] || {};
-    r[id] = {choix: choix || avant.choix || "", note, quand: new Date().toISOString(), col: colCible || avant.col || ""};
-    if (!r[id].col && !r[id].choix) r[id].col = "";
-  }
-  try { localStorage.setItem(RESOL_CLE, JSON.stringify(r)); } catch (e) {}
-  const x = r[id] || {};
-  const corps = JSON.stringify({onglet: "decisions", cle: ["Id", "Quand"], ligne: {Id: id, Tache: it[2], Pour: it[1], Choix: choix, Note: x.note || "", Colonne: x.col || "", Qui: quiResol(), Quand: new Date().toISOString()}});
-  try { fetch(RESOL_RELAIS, {method: "POST", body: corps, keepalive: true, mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"}}).catch(() => {}); } catch (e) {}
-  const el = document.getElementById("et-western"); if (el) el.outerHTML = blocEtatWestern();
-}
-document.addEventListener("click", e => { const b = e.target && e.target.closest && e.target.closest("[data-resol]"); if (!b) return; e.preventDefault(); envoyerResol(b.dataset.resol, b.dataset.choix, b.dataset.col); });
-
-function blocEtatWestern(){
-  const W = window.ETAT_W; if (!W) return "";
-  const COLS = [["todo", "📋 À faire / à trancher"], ["cours", "⏳ En cours / en pause"], ["done", "✅ Done"]];
-  const ordre = {emmanuel: 0, aylic: 1, claude: 2};
-  const par = {todo: [], cours: [], done: []};
-  W.items.forEach(it => par[colonneW(it)].push(it));
-  Object.values(par).forEach(l => l.sort((a, b) => ordre[a[1]] - ordre[b[1]]));
-  const col = ([k, nom]) => k === "done"
-    ? `<details class="kb-col" style="flex:1;min-width:0"${par.done.length <= 3 ? " open" : ""}><summary style="cursor:pointer"><h3 style="display:inline;margin:0">${nom} (${par.done.length})</h3></summary>${par.done.map(carteW).join("")}</details>`
-    : `<div class="kb-col" style="flex:1;min-width:0"><h3 style="margin:6px 0">${nom} (${par[k].length})</h3>${par[k].map(carteW).join("") || '<p class="fn">Rien ici.</p>'}</div>`;
-  return `<section class="bloc" id="et-western"><h2>🤠 Western v2 · tableau des tâches</h2>
-    <p class="fn">Mis à jour ${ilYa(W.maj)}. Les boutons de chaque carte dépendent de la tâche : un bouton par option pour trancher, « Ça marche / Problème » pour un test, « C'est fait » pour une tâche à faire. Une tâche tranchée ou faite passe tout de suite dans Done, et ta réponse part à Claude, qui met à jour la page, Discord et Trello.</p>
-    <style>.kb{display:flex;gap:14px;align-items:flex-start}@media (max-width:820px){.kb{flex-direction:column;gap:6px}.kb .kb-col{width:100%}}</style>
-    <div class="kb">${COLS.map(col).join("")}</div></section>`;
-}
-
-function ficheEtat(){
-  let h = `<div class="tete"><h1>Où on en est</h1>
-    <p class="intro">Les tâches du <b>Western v2</b>, à jour le 25 déc. En bref : 178 persos 3D livrés (Alchimiste avec masque seulement) ; 11 classes refaites le 25 (chapeaux de cavalerie de La Compagnie sauf Notables, Alchimiste et Occultiste ; Fusilier, Chirurgien et Enragé retouchés) ; combat complet dans « Combat et roues » (9 sorts au plus par bouton, recharge en camembert, barillet, couleurs des rôles) ; Fort River n°1 livré (1 sur 7). Ce qui est dépassé est marqué « remplacé » ou retiré.</p>
-    </div>`;
-  h += blocEtatWestern();
-  $("#fiche").innerHTML = h;
-  brancher();
-  const cb = $("#copierListe");
-  if (cb) cb.onclick = async () => {
-    const l = Object.entries(pris).sort((a, b) => a[1] < b[1] ? -1 : 1).map(([id, d]) => `${dateCourte(d)}  ${id}`);
-    const txt = `Fichiers pris par Aylic (${l.length}) :\n` + l.join("\n");
-    try { await navigator.clipboard.writeText(txt); cb.textContent = "Copié : colle-le dans un message à Emmanuel"; } catch(e) { prompt("Copie ce texte :", txt); }
-  };
-}
-
-function brancher(){
-  document.querySelectorAll(".seg button").forEach(b => b.onclick = e => {
-    const vue = b.closest(".vue"), img = vue.querySelector("img");
-    vue.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x===b));
-    img.src = vue.dataset[b.dataset.v]; img.classList.toggle("dessin", b.dataset.v === "dessin");
-  });
-  document.querySelectorAll("[data-pris]").forEach(a => a.addEventListener("click", () => { marquer(a.dataset.pris); setTimeout(tout, 50); }));
-  document.querySelectorAll("[data-3d]").forEach(b => b.onclick = () => ouvrir3D(b.dataset["3d"], b.dataset.t, !!b.dataset.objet));
-  document.querySelectorAll("[data-go]").forEach(a => a.onclick = () => document.getElementById(a.dataset.go).scrollIntoView({behavior:"smooth"}));
-  const tp = $("#toutPrendre");
-  if (tp) tp.onclick = async () => {
-    const l = bilan(etat.f).nouveaux;
-    for (const x of l) {
-      const a = document.createElement("a"); a.href = x.url || lienDrive(x.drive); a.target = "_blank"; if (x.url) a.download = ""; a.rel = "noopener";
-      document.body.append(a); a.click(); a.remove(); marquer(x.id);
-      await new Promise(r => setTimeout(r, 700));
-    }
-    tout();
-  };
-}
-
-$("#raz").onclick = () => { if (confirm("Remettre tous les fichiers en couleur, comme si rien n'était téléchargé ?")) { pris = {}; sauver(); tout(); } };
-window.addEventListener("hashchange", () => { lireAdresse(); tout(); });
-
-// Visionneuse 3D (three.js chargé seulement à l'ouverture)
-let V = null;
-async function ouvrir3D(url, titre, objet){
-  const dlg = $("#v3d"); $("#vtitre").textContent = titre; $("#vcharge").style.display = "grid"; $("#vcharge").textContent = "Chargement…"; $("#vinfo").textContent = "";
-  dlg.showModal();
-  try {
-    if (!V) V = await initVue();
-    await V.charger(url, objet);
-  } catch(e) { $("#vcharge").textContent = "Impossible d'afficher la 3D ici. Le téléchargement marche quand même."; console.error(e); }
-}
-$("#vfermer").onclick = () => $("#v3d").close();
-$("#v3d").addEventListener("close", () => V && V.stop());
-
-async function initVue(){
-  const THREE = await import("three");
-  const {GLTFLoader} = await import("three/addons/loaders/GLTFLoader.js");
-  const {OrbitControls} = await import("three/addons/controls/OrbitControls.js");
-  const {MeshoptDecoder} = await import("three/addons/libs/meshopt_decoder.module.js");
-  const box = $("#scene");
-  const r = new THREE.WebGLRenderer({antialias:true}); r.setPixelRatio(Math.min(devicePixelRatio,2)); r.outputColorSpace = THREE.SRGBColorSpace;
-  box.prepend(r.domElement);
-  const sc = new THREE.Scene(); sc.background = new THREE.Color(0x202225);
-  sc.add(new THREE.HemisphereLight(0xffffff, 0x445544, 1.6));
-  const d = new THREE.DirectionalLight(0xffffff, 2.3); d.position.set(2,4,3); sc.add(d);
-  const d2 = new THREE.DirectionalLight(0xbcd0ff, .9); d2.position.set(-3,2,-2); sc.add(d2);
-  const grid = new THREE.GridHelper(4, 16, 0x555555, 0x333333); sc.add(grid);
-  const cam = new THREE.PerspectiveCamera(30, 1, .01, 100);
-  const ctl = new OrbitControls(cam, r.domElement); ctl.enableDamping = true;
-  const clock = new THREE.Clock(); let mixer = null, modele = null, run = false, clips = [];
-  const taille = () => { const w = box.clientWidth, h = box.clientHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
-  new ResizeObserver(taille).observe(box);
-  function boucle(){ if (!run) return; requestAnimationFrame(boucle); const dt = clock.getDelta(); if (mixer) mixer.update(dt); ctl.update(); r.render(sc, cam); }
-  const sel = $("#vclip");
-  sel.onchange = () => { if (!mixer) return; mixer.stopAllAction(); const c = clips.find(x => x.name === sel.value); if (c) mixer.clipAction(c).play(); };
-  return {
-    stop(){ run = false; },
-    async charger(url, objet){
-      if (modele) { sc.remove(modele); modele = null; mixer = null; }
-      const g = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(url);
-      modele = g.scene; if (objet) modele.rotation.y = -Math.PI/2;
-      sc.add(modele); clips = g.animations;
-      let tris = 0; modele.traverse(m => { if (m.isMesh) { const ge = m.geometry; tris += (ge.index ? ge.index.count : ge.attributes.position.count) / 3; } });
-      const b = new THREE.Box3().setFromObject(modele), s = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
-      modele.position.y -= b.min.y; c.y -= b.min.y;
-      grid.scale.setScalar(Math.max(s.x, s.y, s.z) / 2);
-      const R = Math.max(s.x, s.y, s.z); cam.position.set(c.x + R*.9, c.y + R*.25, c.z + R*1.9); ctl.target.copy(c); ctl.update();
-      sel.innerHTML = clips.length ? clips.map(x => `<option>${x.name}</option>`).join("") : "<option>Pas d'animation</option>";
-      sel.disabled = !clips.length;
-      if (clips.length) { mixer = new THREE.AnimationMixer(modele); const idle = clips.find(x => x.name === "Idle_Loop") || clips[0]; sel.value = idle.name; mixer.clipAction(idle).play(); }
-      $("#vinfo").textContent = `${Math.round(tris).toLocaleString("fr-FR")} triangles · ${s.y.toFixed(2).replace(".",",")} m de haut dans le fichier · ${clips.length} clips · glisser pour tourner`;
-      $("#vcharge").style.display = "none";
-      taille(); run = true; clock.getDelta(); boucle();
-    }
-  };
-}
-
-lireAdresse(); tout();
-</script>
+<header><div class="wrap">
+  <p class="logo">The Last Deal <small>fichiers pour le jeu</small></p>
+  <nav id="nav" aria-label="Onglets"></nav>
+</div></header>
+<main><div class="wrap" id="page"></div></main>
+<footer><div class="wrap">Page mise à jour le 28 déc. 2026. Les fichiers lourds sont sur le Drive privé du jeu.</div></footer>
+<script src="assets/western/persos3d/livraison.js?v=2316"></script>
+<script src="assets/western/persos3d/espace.js?v=2316"></script>
+<script src="assets/ecrans-28dec/noms.js?v=2316"></script>
+<script src="assets/site.js?v=2316"></script>
+<script src="assets/signal.js?v=2316"></script>
 </body>
 </html>

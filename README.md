@@ -1,7 +1,7 @@
-# The Last Deal · fichiers 3D
+# The Last Deal · fichiers pour le jeu
 
 Page : https://emmanuelpetit-commits.github.io/the-last-deal-fichiers/
 
-Fichiers du jeu par faction et par classe, avec aperçu (dessin, rendu, 3D animée) avant téléchargement. Les téléchargements viennent du Google Drive. `data.js` décrit tout le contenu ; `assets/glb/` sert seulement à la visionneuse 3D.
+Refaite le 28 déc. 2026 : seulement le contenu à jour. Six onglets (Persos 3D, Écrans de choix et noms, Les forts, Carte, Musiques, Où on en est), rendus par `assets/site.js` ; les persos 3D par `assets/western/persos3d/espace.js` à partir de `livraison.js`. Les fichiers .glb des persos sont sur le Drive privé, jamais ici.
 
-Test du système de combat sur téléphone : https://emmanuelpetit-commits.github.io/the-last-deal-fichiers/test-combat/ (analyse des résultats : test-combat/analyse.html).
+Test du système de combat sur téléphone : `test-combat/` (pas relié à la page).
