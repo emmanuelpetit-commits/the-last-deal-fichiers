@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Essai de combat au pouce</title>
+<meta name="claude:search" content="Démo jouable d'un écran de combat mobile, en paysage : joystick avec course verrouillée, Sprint et Saut qui suivent le pouce, affiche de cible qui sert aussi à attaquer, barillet des ennemis, groupe de huit à soigner, familier et ses ordres. Décor western en 3D.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="scene">
+ <canvas id="vue"></canvas>
+ <div id="noms"></div>
+ <div id="cadre" hidden><i class="sg"></i><b></b><span class="bar"><i></i></span><em></em></div>
+ <p id="aide"></p>
+ <div id="haut"><button id="regler">Régler</button></div>
+ <div id="groupe"></div>
+ <div id="joy"><i id="pied"></i><i id="pouce"></i></div>
+ <div class="rond petit" id="verrou"><img class="cad" src="cadenas.webp" alt=""><b>Course</b></div>
+ <div class="rond" id="sprint"><i class="fond"></i><img src="sprint.webp" alt="Sprint"></div>
+ <div class="rond" id="saut"><i class="fond"></i><img src="saut.webp" alt="Saut"></div>
+ <div id="barres"><i class="v"></i><i class="m"></i><i class="e"></i></div>
+ <svg id="arc"></svg><div id="crans"></div>
+ <div id="sorts"></div>
+ <button id="eclair" class="bleu" aria-label="Geste éclair"><img src="geste-eclair.webp" alt=""></button>
+ <button id="affiche" aria-label="Cibler, attaquer"><span class="clou"></span><img class="sabre" src="mode-attaque.webp" alt=""><span class="img"></span><span class="pv"><i></i></span><b class="mot">Cibler</b><span class="rythme"><i></i></span></button>
+ <button id="bete" aria-label="Familier"><i class="vie"></i><img src="familier.webp" alt=""><b></b></button>
+ <div id="ordres" hidden></div>
+ <p id="mot"></p>
+ <section id="panneau" hidden>
+  <h2>Régler l'essai</h2>
+  <div class="ligne"><span>Ton gros bouton</span><div class="choix rang" data-r="gros"><button data-v="frapper" aria-label="Frapper"><img src="frapper.webp" alt=""></button><button data-v="soigner" aria-label="Soigner"><img src="soigner.webp" alt=""></button><button data-v="proteger" aria-label="Protéger"><img src="proteger.webp" alt=""></button><button data-v="renforcer" aria-label="Renforcer"><img src="renforcer.webp" alt=""></button><button data-v="entraver" aria-label="Entraver"><img src="entraver.webp" alt=""></button></div></div>
+  <div class="ligne"><span>Verrouiller la course</span><div class="choix" data-r="verrou"><button data-v="pousse">En poussant</button><button data-v="double">Double appui</button></div></div>
+  <div class="ligne"><span>Distance des boutons</span><div class="choix" data-r="dist"><button data-v="0.9">Près</button><button data-v="1">Moyen</button><button data-v="1.1">Loin</button></div></div>
+  <div class="ligne"><span>Lignes du groupe</span><div class="choix" data-r="groupe"><button data-v="22">Fines</button><button data-v="28">Normales</button><button data-v="35">Grandes</button></div></div>
+  <div class="ligne"><span>Mes barres en bas aussi</span><div class="choix" data-r="barres"><button data-v="1">Oui</button><button data-v="0">Non</button></div></div>
+  <div class="ligne"><span>Deux ennemis te poursuivent</span><div class="choix" data-r="chasse"><button data-v="1">Oui</button><button data-v="0">Non</button></div></div>
+  <div class="fin"><button id="refaire">Recommencer</button><button id="fermer" class="plein">Jouer</button></div>
+ </section>
+ <section id="pris" hidden><h2>Tu es mort</h2><p></p><button id="encore" class="plein">Recommencer</button></section>
+</div>
+<script type="module" src="jeu.js"></script>
+</body></html>

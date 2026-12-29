@@ -10,6 +10,7 @@
   const ONGLETS = [
     ["persos", "Persos 3D"],
     ["familiers", "Familiers 3D"],
+    ["combat", "Le combat de A à Z"],
     ["ecrans", "Écrans de choix et noms"],
     ["menus", "Menus et interface"],
     ["forts", "Les forts"],
@@ -17,7 +18,7 @@
     ["musiques", "Musiques"],
     ["suivi", "Où on en est"]
   ];
-  const GRANDS = { persos: "Les 178 persos du 28 déc.", familiers: "Les 11 familiers du 29 déc." };
+  const GRANDS = { persos: "Les 178 persos du 28 déc.", familiers: "Les 11 familiers du 29 déc.", combat: "Essaie d'abord, puis donne le PDF et le zip à ton IA (29 déc.)" };
   const ANCIENS = { western: "persos", noms: "ecrans" };
 
   function envoyer(onglet, ligne) {
@@ -123,6 +124,24 @@
       </section>`).join("");
   }
 
+  // ---------- Le combat de A à Z ----------
+  function combat() {
+    const C = "assets/combat-29dec/", ESSAI = "essai-combat/";
+    return `<h1>Le combat de A à Z</h1>
+      <p>Version du 29 décembre 2026. Tout le combat dans un seul PDF et un seul zip : l'écran, les gestes, les boutons, les sorts des 33 classes, le groupe, le familier.</p>
+      <div class="alerte"><p><b>Ce qui remplace :</b> tous les documents de combat que tu as déjà (PDF, icônes, roues, brief du 23 déc., PDF du 25 déc.). Les fichiers de roues du 25 déc. avaient des erreurs de chiffres : prends seulement ceux-ci.</p>
+        <ol>
+          <li><b>Essaie d'abord, 2 minutes sur ton téléphone</b>, couché, avec Vincent. Dites dans #système-de-combat ce qui va et ce qui gêne.</li>
+          <li><b>Si ça vous va, on met le combat du PDF dans le jeu, de A à Z.</b></li>
+          <li><b>Pour ton IA :</b> donne-lui le PDF et le zip ensemble, dans une conversation neuve. La page 1 du PDF lui dit par où commencer. Le code des gestes est déjà écrit et testé dans le zip.</li>
+          <li>Ce qui porte « proposition » n'est pas encore tranché par Emmanuel. Une question ? Pose-la dans #système-de-combat.</li>
+        </ol>
+        <div class="acts"><a class="btn pri" href="${ESSAI}" target="_blank" rel="noopener">▶️ Essayer le combat</a><a class="btn pri" href="${C}LE-COMBAT-DE-A-A-Z.pdf?v=29dec" download data-pris="combat:pdf">⬇️ Le PDF (pour ton IA et pour toi)</a><a class="btn pri" href="${C}IMAGES-ET-CODE.zip?v=29dec" download data-pris="combat:zip">⬇️ Le zip : images et code (pour ton IA)</a></div></div>
+      <div class="galerie"><figure><a href="${C}essai.jpg" target="_blank" rel="noopener"><img src="${C}essai-mini.jpg" loading="lazy" decoding="async" alt="L'essai du combat sur téléphone"></a><figcaption>L'essai, sur téléphone couché</figcaption></figure></div>
+      <div class="acts"><a class="btn" href="https://drive.google.com/drive/folders/1fVMT-aMPxbubchYhf8Zjyo8YdrpMvkXF" target="_blank" rel="noopener">📁 Les mêmes fichiers dans le Drive</a></div>
+      ${retour("combat:29dec", "le combat de A à Z", "retours-dessins", "💬 Faire un retour sur le combat")}`;
+  }
+
   // ---------- Les forts ----------
   function forts() {
     const F = "assets/forts/river-1/";
@@ -178,7 +197,7 @@
     ["ecrans-28dec", "Aylic", "Mettre les écrans de choix du perso dans le jeu", "Onglet « Écrans de choix et noms » : écran titre, trois maisons, douze peuples, 33 classes, avec le tableau des anciens et des nouveaux noms."],
     ["fort-river-1", "Aylic", "Reproduire le Fort River n°1 dans le jeu", "Onglet « Les forts » : modèle à reproduire à l'identique (plan, hauteurs, style)."],
     ["musiques", "Aylic", "Mettre les sons principaux des 3 maisons sur la page d'accueil du jeu", "Onglet « Musiques » (fichiers dans le Drive)."],
-    ["combat", "Claude", "Le système de combat", "Les anciens documents du combat sont retirés de cette page. La nouvelle version arrive ici après la relecture d'Emmanuel."],
+    ["combat-29dec", "Aylic", "Essayer le combat, puis le mettre dans le jeu de A à Z", "Onglet « Le combat de A à Z » : essaie d'abord sur ton téléphone avec Vincent, dites dans #système-de-combat ce qui va et ce qui gêne. Si ça vous va, donne le PDF et le zip à ton IA, ensemble."],
     ["forts-suite", "Claude", "Faire les autres forts et les tours de guet", "7 forts et 28 tours de guet par maison. Fait : 1 fort sur 21."]
   ];
   function suivi() {
@@ -188,7 +207,7 @@
         ${pour === "Aylic" ? retour("tache:" + id, t, "decisions", "Répondre (c'est fait, ou un souci)") : ""}</li>`).join("")}</ul>`;
   }
 
-  const RENDU = { persos, familiers, ecrans, menus, forts, carte, musiques, suivi };
+  const RENDU = { persos, familiers, combat, ecrans, menus, forts, carte, musiques, suivi };
   function onglet() {
     let f = location.hash.replace("#", "").split("/")[0];
     f = ANCIENS[f] || f;
