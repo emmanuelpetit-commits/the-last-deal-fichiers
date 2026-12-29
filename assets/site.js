@@ -138,17 +138,18 @@
         </ol>
         <p><b>Mis à jour le 29 déc. au soir :</b> les automates de l'Ingénieur se lancent depuis le bouton de sorts Frapper, comme des sorts, et pas depuis un bouton Familier (chapitre 16). Reprends le PDF et le zip ci-dessous, ils remplacent ceux du matin.</p>
         <p><b>Corrigé le 29 déc. dans la nuit :</b> l'Automate à vapeur dure 20 s à tous les rangs, pas 30 puis 60. C'est corrigé dans roues-des-classes.json du zip.</p>
-        <div class="acts"><a class="btn pri" href="${ESSAI}" target="_blank" rel="noopener">▶️ Essayer le combat</a><a class="btn pri" href="${C}LE-COMBAT-DE-A-A-Z.pdf?v=29dec-nuit" download data-pris="combat:pdf">⬇️ Le PDF (pour ton IA et pour toi)</a><a class="btn pri" href="${C}IMAGES-ET-CODE.zip?v=29dec-nuit" download data-pris="combat:zip">⬇️ Le zip : images et code (pour ton IA)</a></div></div>
+        <div class="acts"><a class="btn pri" href="${ESSAI}" target="_blank" rel="noopener">▶️ Essayer le combat</a><a class="btn pri" href="${C}LE-COMBAT-DE-A-A-Z.pdf?v=29dec-nuit" download data-pris="combat:pdf">⬇️ Le PDF (pour ton IA et pour toi)</a><a class="btn pri" href="${C}IMAGES-ET-CODE.zip?v=29dec-v2" download data-pris="combat:zip">⬇️ Le zip : images et code (pour ton IA)</a></div></div>
       <div class="galerie"><figure><a href="${C}essai.jpg" target="_blank" rel="noopener"><img src="${C}essai-mini.jpg" loading="lazy" decoding="async" alt="L'essai du combat sur téléphone"></a><figcaption>L'essai, sur téléphone couché</figcaption></figure></div>
       <h2 id="ingenieur">Classe à part : l'Ingénieur</h2>
       <div class="alerte"><p><b>Ce qui remplace :</b> pour l'Ingénieur, ces fichiers précisent le PDF du combat. Ses automates restent des familiers, mais se lancent comme des sorts : depuis Frapper, sur un ennemi. Pas de bouton Familier, pas d'ordres, 16 en vie au maximum. L'Automate à vapeur dure 20 s.</p>
         <ol>
           <li><b>Pour vous :</b> le PDF, 6 pages, surtout des images.</li>
           <li><b>Pour vos IA :</b> donnez-leur le zip. Elles commencent par INGENIEUR-REGLES.md (aussi téléchargeable seul).</li>
-          <li>Deux points à régler ensemble, dans #spécificité-classe : que font les automates quand la cible se cache, et quand l'Ingénieur meurt ?</li>
+          <li><b>Version 2 du 29 déc. au soir</b>, elle remplace les fichiers d'avant : cible devenue furtive, les automates s'arrêtent sur place et disparaissent à la fin de leur temps ; l'Ingénieur meurt, ses automates finissent leur temps ; les trois nouveaux dessins de sorts sont validés.</li>
+          <li>Un seul point à régler, en jouant : la force de leurs coups au corps à corps. Dites-le dans #spécificité-classe.</li>
         </ol>
-        <div class="acts"><a class="btn pri" href="${I}INGENIEUR.pdf?v=29dec" download data-pris="ingenieur:pdf">⬇️ Le PDF de l'Ingénieur</a><a class="btn pri" href="${I}INGENIEUR.zip?v=29dec" download data-pris="ingenieur:zip">⬇️ Le zip pour vos IA</a><a class="btn" href="${I}INGENIEUR-REGLES.md?v=29dec" download data-pris="ingenieur:md">⬇️ INGENIEUR-REGLES.md</a></div></div>
-      <div class="galerie">${[["I0-couverture", "Son écran de combat, six automates en vie"], ["I1-un-lancer", "Un lancer, pas à pas"], ["I2-les-trois", "Les trois automates"]].map(([f, t]) => `<figure><a href="${I}${f}.jpg" target="_blank" rel="noopener"><img src="${I}${f}-mini.jpg" loading="lazy" decoding="async" alt="${esc(t)}"></a><figcaption>${esc(t)}</figcaption></figure>`).join("")}</div>
+        <div class="acts"><a class="btn pri" href="${I}INGENIEUR.pdf?v=29dec-v2" download data-pris="ingenieur:pdf">⬇️ Le PDF de l'Ingénieur</a><a class="btn pri" href="${I}INGENIEUR.zip?v=29dec-v2" download data-pris="ingenieur:zip">⬇️ Le zip pour vos IA</a><a class="btn" href="${I}INGENIEUR-REGLES.md?v=29dec-v2" download data-pris="ingenieur:md">⬇️ INGENIEUR-REGLES.md</a></div></div>
+      <div class="galerie">${[["I0-couverture", "Son écran de combat, six automates en vie"], ["I1-un-lancer", "Un lancer, pas à pas"], ["I2-les-trois", "Les trois automates"], ["I8-la-cible-se-cache", "La cible devient furtive"]].map(([f, t]) => `<figure><a href="${I}${f}.jpg" target="_blank" rel="noopener"><img src="${I}${f}-mini.jpg" loading="lazy" decoding="async" alt="${esc(t)}"></a><figcaption>${esc(t)}</figcaption></figure>`).join("")}</div>
       ${retour("combat:29dec", "le combat de A à Z", "retours-dessins", "💬 Faire un retour sur le combat")}`;
   }
 

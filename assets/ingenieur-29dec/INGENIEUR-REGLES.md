@@ -1,6 +1,6 @@
 # L'Ingénieur : ses automates sont des sorts
 
-Pour l'IA qui code le jeu. 29 décembre 2026. Ce fichier se lit seul. Les chiffres sont dans `donnees/automates-ingenieur.json`, les règles testées dans `code/automates.js`.
+Pour l'IA qui code le jeu. 29 décembre 2026, **version 2**. Ce fichier se lit seul. Les chiffres sont dans `donnees/automates-ingenieur.json`, les règles testées dans `code/automates.js`.
 
 **Trois étiquettes.** Sans étiquette : décidé, à coder tel quel. **[PROPOSITION]** : notre idée, tu peux faire autrement si c'est plus simple. **[À RÉGLER]** : on ne sait pas, demande à Emmanuel avant de figer.
 
@@ -99,6 +99,7 @@ Les trois ensemble : un joueur qui a mis des points dans une seule spécialité 
 ## 6. Ce qu'il fait tout seul
 
 - Il ne connaît **qu'une cible**. Il n'en change jamais, même si on le frappe.
+- Si sa cible devient **furtive**, il **s'arrête sur place** et attend la fin de son temps (chapitre 7).
 - Il n'obéit à **aucun ordre**. Le bouton Attaquer / Arrêter du joueur ne le concerne pas.
 - Il **ne défend pas** l'Ingénieur et ne le suit pas.
 - Il ne peut être **ni endormi, ni cloué au sol**. Il peut être étourdi et ralenti.
@@ -130,9 +131,27 @@ Les trois ensemble : un joueur qui a mis des points dans une seule spécialité 
 | L'Ingénieur est endormi ou étourdi | il ne lance plus, mais ses automates continuent |
 | La cible a une bulle | elle arrête un coup d'automate comme un coup normal |
 | Un automate ennemi t'attaque | tu peux le viser. **[PROPOSITION]** il vient après les joueurs et les monstres dans le barillet |
-| La cible se cache (Se cacher) | **[À RÉGLER]** on propose : ses automates disparaissent |
-| L'Ingénieur meurt | **[À RÉGLER]** on propose : ses automates finissent leur temps |
+| La cible devient furtive (Se cacher) | ses automates **s'arrêtent sur place**, puis disparaissent à la fin de leur temps |
+| L'Ingénieur meurt | ses automates continuent d'attaquer et **finissent leur temps** |
 | L'Ingénieur se déconnecte ou change de lieu | **[PROPOSITION]** ses automates disparaissent |
+
+### La cible devient furtive
+
+![La cible devient furtive : les automates s'arrêtent, puis partent à la fin de leur temps](images/I8-la-cible-se-cache.jpg)
+
+Décidé : ils s'arrêtent, ils n'attaquent plus, et ils disparaissent seulement à la fin de leur temps. Leur durée ne change pas.
+
+Les détails **[PROPOSITION]** :
+
+- ils s'arrêtent là où ils étaient quand ils l'ont perdue. Ils ne la suivent pas, ne se tournent pas vers elle, ne la montrent pas ;
+- le téléphone reçoit seulement « cet automate attend ». **Le serveur n'envoie jamais la place d'un ennemi furtif** ;
+- un tir de guetteur commencé est annulé, et l'automate à vapeur ne tente plus d'étourdir ;
+- ils comptent toujours dans les 16, et on peut toujours les casser ;
+- si elle redevient visible, en vue et à moins de 50 m d'eux, ils reprennent l'attaque pour le temps qui leur reste ;
+- si elle meurt en étant furtive, ils disparaissent, comme d'habitude ;
+- si elle devient furtive pendant l'incantation, le sort s'arrête et rien n'est payé.
+
+### La cible dort
 
 **[PROPOSITION]** si la cible dort, le jeu prévient comme pour un vrai familier : « Attention : cet ennemi dort ».
 
@@ -184,13 +203,13 @@ Quatre Ingénieurs, c'est jusqu'à 64 automates. **[PROPOSITION]**, à mesurer s
 
 Le serveur décide de tout : naissance, cible, coups, étourdissement, mort. Le téléphone affiche. À notre dernier relevé, le serveur n'envoyait encore aucune action d'automate pour l'Ingénieur.
 
-Messages **[PROPOSITION]** : `automate-nait {id, type, rang, niveau, maitre, cible, x, y, z, finA}`, `automate-part {id, cause: temps | cible | casse}`, et le déplacement, la vie et les coups par les messages que tu as déjà pour les personnages non joueurs.
+Messages **[PROPOSITION]** : `automate-nait {id, type, rang, niveau, maitre, cible, x, y, z, finA}`, `automate-attend {id}` et `automate-reprend {id}` (cible furtive), `automate-part {id, cause: temps | cible | casse}`, et le déplacement, la vie et les coups par les messages que tu as déjà pour les personnages non joueurs.
 
-`code/automates.js` contient les refus, la naissance, le nettoyage et les essais d'étourdissement, sans rendu ni réseau. Test : `node code/automates.test.mjs`.
+`code/automates.js` contient les refus, la naissance, le nettoyage, l'attente quand la cible est furtive et les essais d'étourdissement, sans rendu ni réseau. Test : `node code/automates.test.mjs`.
 
-## 13. Les dessins des sorts **[PROPOSITION]**
+## 13. Les dessins des sorts
 
-Jusqu'ici, les trois sorts partageaient le même dessin, dans un rond. Or un sort d'attaque est dans un carré arrondi. Trois nouveaux dessins, d'après tes modèles 3D : `icones-sorts/icones/automate-{cogneur,guetteur,vapeur}-{1..5}.webp`, `objets/` pour le gros bouton, `effets/`. Copie-les dans ton dossier `icones-sorts/` et remplace les trois lignes de `table.json` par celles de `donnees/table-lignes-a-remplacer.json`.
+Jusqu'ici, les trois sorts partageaient le même dessin, dans un rond. Or un sort d'attaque est dans un carré arrondi. Trois nouveaux dessins, d'après tes modèles 3D, validés par Emmanuel : `icones-sorts/icones/automate-{cogneur,guetteur,vapeur}-{1..5}.webp`, `objets/` pour le gros bouton, `effets/`. Copie-les dans ton dossier `icones-sorts/` et remplace les trois lignes de `table.json` par celles de `donnees/table-lignes-a-remplacer.json`.
 
 ## 14. Ce qui remplace ce que tu as déjà
 
@@ -211,6 +230,9 @@ Tout le reste du combat (barillet, éventail, incantation, groupe) ne change pas
 - [ ] La magie part à la fin des 3 s, pas avant. Un sort coupé ne coûte rien.
 - [ ] L'automate apparaît à 1,6 m devant, et attaque sans attendre.
 - [ ] Je lance un automate sur A, puis je vise B : le premier reste sur A.
+- [ ] A devient furtif : ses automates s'arrêtent où ils sont, n'attaquent plus, et partent à la fin de leur temps. Rien à l'écran ne montre où est A.
+- [ ] A redevient visible à portée : ils reprennent l'attaque, sans temps en plus.
+- [ ] Je meurs : mes automates continuent et partent à la fin de leur temps.
 - [ ] A meurt : tous ses automates partent dans la seconde, ceux de B restent.
 - [ ] Durées au chronomètre : vapeur 20 s, glace 25 s, remblai 30 s (rangs I à IV) et 60 s (rangs V à VII).
 - [ ] Automate à vapeur : 8 essais en 20 s, environ 2 réussis.
@@ -223,6 +245,13 @@ Tout le reste du combat (barillet, éventail, incantation, groupe) ne change pas
 
 ## 16. À régler avec Emmanuel
 
-1. La cible se cache : ses automates disparaissent ? (on propose oui)
-2. L'Ingénieur meurt : ses automates finissent leur temps ? (on propose oui)
-3. Les dégâts des coups au corps à corps : à voir en jeu.
+Un seul point : les dégâts des coups au corps à corps, à voir en jeu.
+
+## 17. Ce qui change depuis la version 1 de ce fichier
+
+| Sujet | Version 1 | Version 2 |
+|---|---|---|
+| La cible devient furtive | à régler, on proposait : ils disparaissent | **décidé** : ils s'arrêtent sur place et partent à la fin de leur temps |
+| L'Ingénieur meurt | à régler | **décidé** : ses automates finissent leur temps |
+| Les trois dessins de sorts | proposition | **décidé** |
+| `code/automates.js` | sans la cible furtive | fonctions `tour` et `essaiVapeur` à jour, tests ajoutés |
