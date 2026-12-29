@@ -1,5 +1,5 @@
 /* The Last Deal · page des fichiers pour le jeu (refaite le 28 déc. 2026).
-   Sept onglets, tous à jour. Les réponses (retours, tâches) partent dans le tableur caché du projet, comme avant. */
+   Deux grandes entrées (persos et familiers), les autres livraisons repliées dessous. Les réponses (retours, tâches) partent dans le tableur caché du projet, comme avant. */
 (function () {
   const RELAIS = "https://script.google.com/macros/s/AKfycbyFQ5YPNwOLwYAyQ-OKNrj-G7sPbjjCpOGppbQcjLdenbzUICe6vuV2oW3lbaLjduyd/exec";
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -9,6 +9,7 @@
 
   const ONGLETS = [
     ["persos", "Persos 3D"],
+    ["familiers", "Familiers 3D"],
     ["ecrans", "Écrans de choix et noms"],
     ["menus", "Menus et interface"],
     ["forts", "Les forts"],
@@ -16,6 +17,7 @@
     ["musiques", "Musiques"],
     ["suivi", "Où on en est"]
   ];
+  const GRANDS = { persos: "Les 178 persos du 28 déc.", familiers: "Les 11 familiers du 29 déc." };
   const ANCIENS = { western: "persos", noms: "ecrans" };
 
   function envoyer(onglet, ligne) {
@@ -54,6 +56,13 @@
       <div class="note"><b>Emmanuel te demande de les mettre dans le jeu en urgence, pour voir si ça marche bien.</b> Pour chaque perso : le dessin d'inspiration de sa classe, son dessin en T, sa 3D qui tourne, et le bouton pour télécharger son .glb.</div>
       <div id="espace3d"></div>
       ${retour("3d:28dec", "les persos 3D du 28 déc.", "retours-persos-3d", "💬 Faire un retour sur les persos 3D")}`;
+  }
+
+  // ---------- Familiers 3D ----------
+  function familiers() {
+    return `<h1>Les 11 familiers en 3D</h1>
+      <div id="familiers3d"></div>
+      ${retour("familiers:29dec", "les familiers 3D du 29 déc.", "retours-persos-3d", "💬 Faire un retour sur les familiers")}`;
   }
 
   // ---------- Écrans de choix du perso et noms ----------
@@ -177,7 +186,7 @@
         ${pour === "Aylic" ? retour("tache:" + id, t, "decisions", "Répondre (c'est fait, ou un souci)") : ""}</li>`).join("")}</ul>`;
   }
 
-  const RENDU = { persos, ecrans, menus, forts, carte, musiques, suivi };
+  const RENDU = { persos, familiers, ecrans, menus, forts, carte, musiques, suivi };
   function onglet() {
     let f = location.hash.replace("#", "").split("/")[0];
     f = ANCIENS[f] || f;
@@ -185,9 +194,14 @@
   }
   function tout() {
     const f = onglet();
-    $("#nav").innerHTML = ONGLETS.map(([k, t]) => `<a href="#${k}"${k === f ? ' aria-current="page"' : ""}>${esc(t)}</a>`).join("");
+    const lien = ([k, t]) => `<a href="#${k}"${k === f ? ' aria-current="page"' : ""}>${esc(t)}</a>`;
+    const grands = ONGLETS.filter(o => GRANDS[o[0]]), autres = ONGLETS.filter(o => !GRANDS[o[0]]);
+    const ouvert = autres.some(o => o[0] === f);
+    $("#nav").innerHTML = `<div class="grands">${grands.map(([k, t]) => `<a class="grand" href="#${k}"${k === f ? ' aria-current="page"' : ""}><b>${esc(t)}</b><span>${esc(GRANDS[k])}</span></a>`).join("")}</div>
+      <details class="autres"${ouvert ? " open" : ""}><summary>Autres livraisons (${autres.length})</summary><div class="liens">${autres.map(lien).join("")}</div></details>`;
     $("#page").innerHTML = RENDU[f]();
     if (f === "persos" && window.Espace3D) window.Espace3D.rendre(document.getElementById("espace3d"));
+    if (f === "familiers" && window.Familiers3D) window.Familiers3D.rendre(document.getElementById("familiers3d"));
     document.title = "The Last Deal · " + (ONGLETS.find(o => o[0] === f) || ["", ""])[1];
   }
   window.addEventListener("hashchange", () => { tout(); window.scrollTo(0, 0); });
