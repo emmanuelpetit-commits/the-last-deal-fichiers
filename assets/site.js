@@ -112,6 +112,8 @@
       <p>Les écrans du jeu (menus du perso, interface) à reproduire. Chaque livraison a une version à essayer, des captures et un paquet complet pour ton IA, qui explique tout comme si elle ne connaissait pas le jeu.</p>` +
       L.map(l => `<section class="bloc" id="${esc(l.id)}">
         <h2>${esc(l.titre)} <span class="petit">· ${esc(l.date)}</span></h2>
+        ${l.nouveau ? `<div class="alerte nouveau"><p><b>🆕 ${esc(l.nouveau.titre)}</b></p><ul>${l.nouveau.points.map(t => `<li>${t}</li>`).join("")}</ul>
+          <div class="galerie">${l.nouveau.captures.map(([f, t]) => `<figure><a href="${M}img/${f}.jpg" target="_blank" rel="noopener"><img src="${M}img/${f}-mini.jpg" loading="lazy" decoding="async" alt="${esc(t)}"></a><figcaption>${esc(t)}</figcaption></figure>`).join("")}</div></div>` : ""}
         <div class="alerte"><p><b>Ce qui remplace :</b> ${esc(l.remplace)}</p>
           <p>${esc(l.texte)} ${l.ia.length ? "Donne d'abord le zip à ton IA : il explique tout, comme si elle ne connaissait pas le jeu." : "Le paquet pour ton IA arrive ici très bientôt."}</p>
           <div class="acts"><a class="btn pri" href="${esc(l.essai)}" target="_blank" rel="noopener">▶️ Essayer les écrans</a>${l.ia.map(([p, t]) => `<a class="btn pri" href="${M}${esc(l.id)}/${esc(p)}" download data-pris="menus:${esc(l.id)}:${esc(p)}">⬇️ ${esc(t)}</a>`).join("")}</div></div>
