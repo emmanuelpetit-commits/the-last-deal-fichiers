@@ -51,7 +51,7 @@ L'Ingénieur a trois familles de sorts, chacune avec son sort d'automate. Un mod
 - `familier-ingenieur-automate-guetteur.glb` : sort « Automate à glace » (famille Froid). Grand et fin, tire de loin.
 - `familier-ingenieur-automate-vapeur.glb` : sort « Automate à vapeur » (famille Vapeur). Petit et rapide.
 
-**Comment ils se lancent (décidé par Emmanuel le 29 déc.) :** ce sont des familiers, mais ils se lancent depuis le bouton de sorts Frapper, sur un ennemi. Pas de bouton Familier, pas d'ordres. Chaque appui en envoie un de plus, 16 au maximum. Ils ont de la vie, on peut les tuer. Ils disparaissent à la fin de leur durée (25 à 60 s selon le sort, voir roues-des-classes.json dans le zip du combat) ou quand leur cible meurt.
+**Comment ils se lancent (décidé par Emmanuel le 29 déc.) :** ce sont des familiers, mais ils se lancent depuis le bouton de sorts Frapper, sur un ennemi. Pas de bouton Familier, pas d'ordres. Chaque appui en envoie un de plus, 16 au maximum. Ils ont de la vie, on peut les tuer. Ils disparaissent à la fin de leur durée (20 à 60 s selon le sort, voir roues-des-classes.json dans le zip du combat) ou quand leur cible meurt.
 
 La vapeur blanche au-dessus des cheminées flotte, c'est voulu.
 

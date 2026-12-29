@@ -2,14 +2,14 @@
 window.FAMILIERS3D = {
  "maj": "29/12/2026",
  "dossier": "1jbmIutuPjvtppIsJHvO9Jro57TI4_FkF",
- "lisezmoi": "assets/familiers3d/FAMILIERS.md?v=29dec-soir",
+ "lisezmoi": "assets/familiers3d/FAMILIERS.md?v=29dec-nuit",
  "planche": "assets/familiers3d/PLANCHE.jpg",
  "zips": {
-  "tout": "1RLmNl4vtNTsUX0n3mhVNmbHii7WP5FjT",
+  "tout": "11UWhCtidGN-lLfEN341aKefJ1DZocSGz",
   "maison": {
-   "La Compagnie": "1JkkjRr2b2ByGxewywhwP6WnMmeogZlY3",
-   "The River": "1OqJ4KMCM4raM1VVsgTUOhdTz4bop0hA5",
-   "Les Bannis": "1ShRdC6glqB7dkHHV7oPK_AMUdo2MEG0u"
+   "La Compagnie": "12vPpELqm5AoK8kJYEQjg-IKWAF28uk0B",
+   "The River": "1zlHY2zdfxrLGEA3yqhmjqzSQR4zTesuB",
+   "Les Bannis": "1OsKbC_mqycZBzXmWaWvenMU6kcS1Pu62"
   }
  },
  "familiers": [
@@ -104,7 +104,7 @@ window.FAMILIERS3D = {
     "Les Hauts-de-Forme"
    ],
    "role": "Invoqué pour peu de temps. Le rapide : petit, file au contact.",
-   "note": "Se lancent depuis le bouton de sorts Frapper, sur un ennemi. Pas de bouton Familier, pas d'ordres. Chaque appui en envoie un de plus, 16 au maximum. Ils ont de la vie, on peut les tuer. Ils disparaissent à la fin de leur durée (25 à 60 s selon le sort, voir roues-des-classes.json dans le zip du combat) ou quand leur cible meurt.",
+   "note": "Se lancent depuis le bouton de sorts Frapper, sur un ennemi. Pas de bouton Familier, pas d'ordres. Chaque appui en envoie un de plus, 16 au maximum. Ils ont de la vie, on peut les tuer. Ils disparaissent à la fin de leur durée (20 à 60 s selon le sort, voir roues-des-classes.json dans le zip du combat) ou quand leur cible meurt.",
    "drive": "15ieh5_eMGWLHUpUzyMSZ_3buKDuEIlP4",
    "insp": "assets/familiers3d/automate-vapeur/inspiration.jpg",
    "insp_mini": "assets/familiers3d/automate-vapeur/inspiration-mini.jpg",
@@ -130,7 +130,7 @@ window.FAMILIERS3D = {
     "Les Hauts-de-Forme"
    ],
    "role": "Invoqué pour peu de temps. Le froid : grand et fin, tire de loin.",
-   "note": "Se lancent depuis le bouton de sorts Frapper, sur un ennemi. Pas de bouton Familier, pas d'ordres. Chaque appui en envoie un de plus, 16 au maximum. Ils ont de la vie, on peut les tuer. Ils disparaissent à la fin de leur durée (25 à 60 s selon le sort, voir roues-des-classes.json dans le zip du combat) ou quand leur cible meurt.",
+   "note": "Se lancent depuis le bouton de sorts Frapper, sur un ennemi. Pas de bouton Familier, pas d'ordres. Chaque appui en envoie un de plus, 16 au maximum. Ils ont de la vie, on peut les tuer. Ils disparaissent à la fin de leur durée (20 à 60 s selon le sort, voir roues-des-classes.json dans le zip du combat) ou quand leur cible meurt.",
    "drive": "1UsV4oCiYj7w_QuMoBH5ws3uvLsRFIDyN",
    "insp": "assets/familiers3d/automate-guetteur/inspiration.jpg",
    "insp_mini": "assets/familiers3d/automate-guetteur/inspiration-mini.jpg",
@@ -156,7 +156,7 @@ window.FAMILIERS3D = {
     "Les Hauts-de-Forme"
    ],
    "role": "Invoqué pour peu de temps. Le lourd : trapu, encaisse.",
-   "note": "Se lancent depuis le bouton de sorts Frapper, sur un ennemi. Pas de bouton Familier, pas d'ordres. Chaque appui en envoie un de plus, 16 au maximum. Ils ont de la vie, on peut les tuer. Ils disparaissent à la fin de leur durée (25 à 60 s selon le sort, voir roues-des-classes.json dans le zip du combat) ou quand leur cible meurt.",
+   "note": "Se lancent depuis le bouton de sorts Frapper, sur un ennemi. Pas de bouton Familier, pas d'ordres. Chaque appui en envoie un de plus, 16 au maximum. Ils ont de la vie, on peut les tuer. Ils disparaissent à la fin de leur durée (20 à 60 s selon le sort, voir roues-des-classes.json dans le zip du combat) ou quand leur cible meurt.",
    "drive": "1CVLsauUGPAwU4np8mUjwUQy6bU2mGnSO",
    "insp": "assets/familiers3d/automate-cogneur/inspiration.jpg",
    "insp_mini": "assets/familiers3d/automate-cogneur/inspiration-mini.jpg",

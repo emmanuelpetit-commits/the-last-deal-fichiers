@@ -18,7 +18,7 @@
     ["musiques", "Musiques"],
     ["suivi", "Où on en est"]
   ];
-  const GRANDS = { persos: "Les 178 persos du 28 déc.", familiers: "Les 11 familiers du 29 déc.", combat: "Essaie d'abord, puis donne le PDF et le zip à ton IA (29 déc.)" };
+  const GRANDS = { persos: "Les 178 persos du 28 déc.", familiers: "Les 11 familiers du 29 déc.", combat: "Essaie d'abord, puis donne le PDF et le zip à ton IA. Et l'Ingénieur, classe à part (29 déc.)" };
   const ANCIENS = { western: "persos", noms: "ecrans" };
 
   function envoyer(onglet, ligne) {
@@ -126,7 +126,7 @@
 
   // ---------- Le combat de A à Z ----------
   function combat() {
-    const C = "assets/combat-29dec/", ESSAI = "essai-combat/";
+    const C = "assets/combat-29dec/", ESSAI = "essai-combat/", I = "assets/ingenieur-29dec/";
     return `<h1>Le combat de A à Z</h1>
       <p>Version du 29 décembre 2026. Tout le combat dans un seul PDF et un seul zip : l'écran, les gestes, les boutons, les sorts des 33 classes, le groupe, le familier.</p>
       <div class="alerte"><p><b>Ce qui remplace :</b> tous les documents de combat que tu as déjà (PDF, icônes, roues, brief du 23 déc., PDF du 25 déc.). Les fichiers de roues du 25 déc. avaient des erreurs de chiffres : prends seulement ceux-ci.</p>
@@ -137,8 +137,18 @@
           <li>Ce qui porte « proposition » n'est pas encore tranché par Emmanuel. Une question ? Pose-la dans #système-de-combat.</li>
         </ol>
         <p><b>Mis à jour le 29 déc. au soir :</b> les automates de l'Ingénieur se lancent depuis le bouton de sorts Frapper, comme des sorts, et pas depuis un bouton Familier (chapitre 16). Reprends le PDF et le zip ci-dessous, ils remplacent ceux du matin.</p>
-        <div class="acts"><a class="btn pri" href="${ESSAI}" target="_blank" rel="noopener">▶️ Essayer le combat</a><a class="btn pri" href="${C}LE-COMBAT-DE-A-A-Z.pdf?v=29dec-soir" download data-pris="combat:pdf">⬇️ Le PDF (pour ton IA et pour toi)</a><a class="btn pri" href="${C}IMAGES-ET-CODE.zip?v=29dec-soir" download data-pris="combat:zip">⬇️ Le zip : images et code (pour ton IA)</a></div></div>
+        <p><b>Corrigé le 29 déc. dans la nuit :</b> l'Automate à vapeur dure 20 s à tous les rangs, pas 30 puis 60. C'est corrigé dans roues-des-classes.json du zip.</p>
+        <div class="acts"><a class="btn pri" href="${ESSAI}" target="_blank" rel="noopener">▶️ Essayer le combat</a><a class="btn pri" href="${C}LE-COMBAT-DE-A-A-Z.pdf?v=29dec-nuit" download data-pris="combat:pdf">⬇️ Le PDF (pour ton IA et pour toi)</a><a class="btn pri" href="${C}IMAGES-ET-CODE.zip?v=29dec-nuit" download data-pris="combat:zip">⬇️ Le zip : images et code (pour ton IA)</a></div></div>
       <div class="galerie"><figure><a href="${C}essai.jpg" target="_blank" rel="noopener"><img src="${C}essai-mini.jpg" loading="lazy" decoding="async" alt="L'essai du combat sur téléphone"></a><figcaption>L'essai, sur téléphone couché</figcaption></figure></div>
+      <h2 id="ingenieur">Classe à part : l'Ingénieur</h2>
+      <div class="alerte"><p><b>Ce qui remplace :</b> pour l'Ingénieur, ces fichiers précisent le PDF du combat. Ses automates restent des familiers, mais se lancent comme des sorts : depuis Frapper, sur un ennemi. Pas de bouton Familier, pas d'ordres, 16 en vie au maximum. L'Automate à vapeur dure 20 s.</p>
+        <ol>
+          <li><b>Pour vous :</b> le PDF, 6 pages, surtout des images.</li>
+          <li><b>Pour vos IA :</b> donnez-leur le zip. Elles commencent par INGENIEUR-REGLES.md (aussi téléchargeable seul).</li>
+          <li>Deux points à régler ensemble, dans #spécificité-classe : que font les automates quand la cible se cache, et quand l'Ingénieur meurt ?</li>
+        </ol>
+        <div class="acts"><a class="btn pri" href="${I}INGENIEUR.pdf?v=29dec" download data-pris="ingenieur:pdf">⬇️ Le PDF de l'Ingénieur</a><a class="btn pri" href="${I}INGENIEUR.zip?v=29dec" download data-pris="ingenieur:zip">⬇️ Le zip pour vos IA</a><a class="btn" href="${I}INGENIEUR-REGLES.md?v=29dec" download data-pris="ingenieur:md">⬇️ INGENIEUR-REGLES.md</a></div></div>
+      <div class="galerie">${[["I0-couverture", "Son écran de combat, six automates en vie"], ["I1-un-lancer", "Un lancer, pas à pas"], ["I2-les-trois", "Les trois automates"]].map(([f, t]) => `<figure><a href="${I}${f}.jpg" target="_blank" rel="noopener"><img src="${I}${f}-mini.jpg" loading="lazy" decoding="async" alt="${esc(t)}"></a><figcaption>${esc(t)}</figcaption></figure>`).join("")}</div>
       ${retour("combat:29dec", "le combat de A à Z", "retours-dessins", "💬 Faire un retour sur le combat")}`;
   }
 
