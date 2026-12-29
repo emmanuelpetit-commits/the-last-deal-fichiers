@@ -138,7 +138,6 @@
         </ol>
         <div class="acts"><a class="btn pri" href="${ESSAI}" target="_blank" rel="noopener">▶️ Essayer le combat</a><a class="btn pri" href="${C}LE-COMBAT-DE-A-A-Z.pdf?v=29dec" download data-pris="combat:pdf">⬇️ Le PDF (pour ton IA et pour toi)</a><a class="btn pri" href="${C}IMAGES-ET-CODE.zip?v=29dec" download data-pris="combat:zip">⬇️ Le zip : images et code (pour ton IA)</a></div></div>
       <div class="galerie"><figure><a href="${C}essai.jpg" target="_blank" rel="noopener"><img src="${C}essai-mini.jpg" loading="lazy" decoding="async" alt="L'essai du combat sur téléphone"></a><figcaption>L'essai, sur téléphone couché</figcaption></figure></div>
-      <div class="acts"><a class="btn" href="https://drive.google.com/drive/folders/1fVMT-aMPxbubchYhf8Zjyo8YdrpMvkXF" target="_blank" rel="noopener">📁 Les mêmes fichiers dans le Drive</a></div>
       ${retour("combat:29dec", "le combat de A à Z", "retours-dessins", "💬 Faire un retour sur le combat")}`;
   }
 
