@@ -11,6 +11,6 @@ window.MENUS28 = [{
     ["07-types-de-jeu", "Les types de jeu tout faits"],
     ["10-raccourcis-annotee", "Raccourcis"]
   ],
-  ia: [["specialites-et-raccourcis.zip", "Le paquet pour ton IA (zip : guide, captures, données des 33 classes, code)"]],
-  autres: [["SPECIALITES-ET-RACCOURCIS.pdf", "Le même guide en PDF, à lire"]]
+  ia: [["specialites-et-raccourcis.zip?v=29dec", "Le paquet pour ton IA (zip : guide, captures, données des 33 classes, code)"]],
+  autres: [["SPECIALITES-ET-RACCOURCIS.pdf?v=29dec", "Le même guide en PDF, à lire"]]
 }];
