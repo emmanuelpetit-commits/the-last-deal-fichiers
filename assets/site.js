@@ -136,7 +136,8 @@
           <li><b>Pour ton IA :</b> donne-lui le PDF et le zip ensemble, dans une conversation neuve. La page 1 du PDF lui dit par où commencer. Le code des gestes est déjà écrit et testé dans le zip.</li>
           <li>Ce qui porte « proposition » n'est pas encore tranché par Emmanuel. Une question ? Pose-la dans #système-de-combat.</li>
         </ol>
-        <div class="acts"><a class="btn pri" href="${ESSAI}" target="_blank" rel="noopener">▶️ Essayer le combat</a><a class="btn pri" href="${C}LE-COMBAT-DE-A-A-Z.pdf?v=29dec" download data-pris="combat:pdf">⬇️ Le PDF (pour ton IA et pour toi)</a><a class="btn pri" href="${C}IMAGES-ET-CODE.zip?v=29dec" download data-pris="combat:zip">⬇️ Le zip : images et code (pour ton IA)</a></div></div>
+        <p><b>Mis à jour le 29 déc. au soir :</b> les automates de l'Ingénieur se lancent depuis le bouton de sorts Frapper, comme des sorts, et pas depuis un bouton Familier (chapitre 16). Reprends le PDF et le zip ci-dessous, ils remplacent ceux du matin.</p>
+        <div class="acts"><a class="btn pri" href="${ESSAI}" target="_blank" rel="noopener">▶️ Essayer le combat</a><a class="btn pri" href="${C}LE-COMBAT-DE-A-A-Z.pdf?v=29dec-soir" download data-pris="combat:pdf">⬇️ Le PDF (pour ton IA et pour toi)</a><a class="btn pri" href="${C}IMAGES-ET-CODE.zip?v=29dec-soir" download data-pris="combat:zip">⬇️ Le zip : images et code (pour ton IA)</a></div></div>
       <div class="galerie"><figure><a href="${C}essai.jpg" target="_blank" rel="noopener"><img src="${C}essai-mini.jpg" loading="lazy" decoding="async" alt="L'essai du combat sur téléphone"></a><figcaption>L'essai, sur téléphone couché</figcaption></figure></div>
       ${retour("combat:29dec", "le combat de A à Z", "retours-dessins", "💬 Faire un retour sur le combat")}`;
   }

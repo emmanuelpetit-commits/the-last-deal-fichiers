@@ -9,9 +9,10 @@
 - Pour chaque familier : `images/…-inspiration.jpg` (l'idée de départ), `images/…-dessin-en-T.jpg` (le dessin pour la 3D), `images/…-apercu.jpg` (la 3D finale, face, trois-quarts, dos), `images/…-tourne.gif` (la 3D qui tourne). `familiers.json` donne tout cela par familier.
 - L'inspiration montre l'idée. Le dessin en T et la 3D font foi quand ils diffèrent (exemple : le Masque n'a pas de cornes).
 - Le Mannequin : la tête a changé (tête de couturier en toile). Suis la 3D, pas les dessins.
+- **Mis à jour le 29 déc. au soir** : les 3 automates de l'Ingénieur se lancent depuis le bouton de sorts Frapper, pas depuis un bouton Familier (voir « Les trois automates de l'Ingénieur »). Les vitesses en m/s sont l'allure où les pieds ne glissent pas, pas la vitesse en jeu (voir « Squelettes et animations »). Ce fichier remplace celui du matin.
 
 ## Décidé et proposé
-- DÉCIDÉ par Emmanuel : quel familier va avec quelle classe, leur allure, les trois automates de l'Ingénieur.
+- DÉCIDÉ par Emmanuel : quel familier va avec quelle classe, leur allure, les trois automates de l'Ingénieur, et que ces automates se lancent depuis Frapper comme des sorts.
 - PROPOSÉ par nous, à régler par toi : la taille en jeu, le rôle en une ligne, le lien avec le sort de ta feuille.
 
 ## Le tableau
@@ -49,11 +50,14 @@ L'Ingénieur a trois familles de sorts, chacune avec son sort d'automate. Un mod
 - `familier-ingenieur-automate-cogneur.glb` : sort « Automate de remblai » (famille Blindage). Trapu, lourd, frappe fort.
 - `familier-ingenieur-automate-guetteur.glb` : sort « Automate à glace » (famille Froid). Grand et fin, tire de loin.
 - `familier-ingenieur-automate-vapeur.glb` : sort « Automate à vapeur » (famille Vapeur). Petit et rapide.
+
+**Comment ils se lancent (décidé par Emmanuel le 29 déc.) :** ce sont des familiers, mais ils se lancent depuis le bouton de sorts Frapper, sur un ennemi. Pas de bouton Familier, pas d'ordres. Chaque appui en envoie un de plus, 16 au maximum. Ils ont de la vie, on peut les tuer. Ils disparaissent à la fin de leur durée (25 à 60 s selon le sort, voir roues-des-classes.json dans le zip du combat) ou quand leur cible meurt.
+
 La vapeur blanche au-dessus des cheminées flotte, c'est voulu.
 
 ## Squelettes et animations
 - Bipèdes (Spectre, Mannequin, Esprit des vapeurs, Esprit de saule, Masque flottant) : le squelette des persos (42 os, mêmes noms), sans animation dans le fichier. Ils jouent les animations des persos que tu as déjà.
-- Bêtes et objets (Piège vivant, Bison-mirage, Écho de cuivre, 3 automates) : un squelette à eux (12 à 20 os), avec trois animations dans le fichier : `Idle`, `Walk`, `Attack` (24 images par seconde ; l'Écho à 30). La marche est jouée sur place : c'est le jeu qui les fait avancer. Vitesses conseillées : Piège 0,33 m/s, Bison 0,35 m/s, automates 0,51 (vapeur), 0,60 (guetteur), 0,34 (cogneur) m/s.
+- Bêtes et objets (Piège vivant, Bison-mirage, Écho de cuivre, 3 automates) : un squelette à eux (12 à 20 os), avec trois animations dans le fichier : `Idle`, `Walk`, `Attack` (24 images par seconde ; l'Écho à 30). La marche est jouée sur place : c'est le jeu qui les fait avancer. Les chiffres suivants sont l'allure où les pieds ne glissent pas avec l'animation à vitesse normale, pas la vitesse en jeu : Piège 0,33 m/s, Bison 0,35 m/s, automates 0,51 (vapeur), 0,60 (guetteur), 0,34 (cogneur) m/s. En jeu, ils doivent courir pour atteindre leur cible : accélère l'animation Walk. La vitesse exacte est celle du moteur.
 - Contrôlé : aucune pièce qui flotte sans le vouloir, rien sous le sol, aucune face à l'envers.
 
 ## Ceux qui flottent
