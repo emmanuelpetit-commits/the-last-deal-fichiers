@@ -50,6 +50,11 @@
   // ---------- Persos 3D ----------
   function persos() {
     return `<h1>Les 178 persos en 3D</h1>
+      <div class="alerte nouveau"><p><b>🆕 Mis à jour le 30 déc. : gueule fermée sur 21 personnages</b></p>
+        <p>Seule la tête change : même squelette de 42 os, mêmes noms de fichiers, rien à refaire sur les animations. Les ours n'ont plus de crocs ; les crocodiles gardent leurs dents, gueule fermée. Les nouveaux .glb sont dans les mêmes dossiers du Drive privé, et les zips concernés sont refaits.</p>
+        <ul><li><b>11 ours de La Vieille Garde</b> (La Compagnie) : Chirurgien, Crieur, Duelliste, Fusilier et Porte-Étendard en femme et en homme, Cuirassier femme.</li>
+        <li><b>10 crocodiles des Dents-de-Scie</b> (Les Bannis) : Cogneur, Contrebandier, Enragé, Gueulard et Saboteur, en femme et en homme.</li></ul>
+        <p>Leurs 21 fiches ci-dessous ont déjà leur nouvel aperçu.</p></div>
       <div class="alerte"><p><b>À lire d'abord : ces 178 persos du 28 déc. remplacent tous les anciens.</b></p>
         <p>Donne ce LISEZ-MOI à ton IA avant d'importer. Il dit ce qui remplace ce que tu as déjà, les noms des peuples (nom affiché, nom d'avant, clé dans les fichiers), l'échange des classes entre Les Grands-Bois et Les Veilleurs, nos choix de style, une question sur les chapeaux, et la liste des 178 fichiers.</p>
         <div class="acts"><a class="btn pri" href="assets/western/persos3d/LISEZ-MOI-IA_persos-3d-28dec.md" download data-pris="persos3d-md:28dec">⬇️ Le LISEZ-MOI pour ton IA</a><a class="btn pri" href="assets/western/persos3d/CORRESPONDANCE-peuples-classes-28dec.md" download data-pris="persos3d-corresp:28dec">⬇️ Anciens et nouveaux noms des peuples et des classes (pour ton IA)</a></div>

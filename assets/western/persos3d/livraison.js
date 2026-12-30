@@ -1,5 +1,5 @@
 window.LIVRAISON3D = {
- "maj": "28/12/2026",
+ "maj": "30/12/2026",
  "prevus": {
   "La Compagnie": 68,
   "The River": 54,
@@ -11,15 +11,15 @@ window.LIVRAISON3D = {
  "zips": {
   "tout": null,
   "maison": {
-   "La Compagnie": "1KMAQohq19CfKYOfCfQfDld8tEyzu84Cq",
+   "La Compagnie": "14kDUSkq04BHN0R1IYoVaGimI6wbC7vLj",
    "The River": "1HQzrzdIvKzW-PKNdjSShV-egiLRNvn02",
-   "Les Bannis": "1Yi-2Zwq0BhlrfyFBS5WROud8p10OaxQQ"
+   "Les Bannis": "1WiLUvss0qZ2nUZqwc3FkEleZjIErXOjJ"
   },
   "peuple": {
    "La Compagnie|Humains": "1v_aGQUu3lkzmB-iNnNdS06FN3VQS7M2A",
    "La Compagnie|Les Sang-Froid": "1V23DRSwj6nCsF_3PmOd7p26beOqREpBO",
    "La Compagnie|Les Hauts-de-Forme": "1n7GQ2K2xfgGSHoXYH45g3T7WlY9n3hCt",
-   "La Compagnie|La Vieille Garde": "1UIPC_Doqa7IvpewiWhKJprfm-y3R4mw-",
+   "La Compagnie|La Vieille Garde": "1oyjHtKOcS_Sw0ajL_0TuQOknN0AYboiT",
    "The River|Humains": "1FGG_r2yDP16aLDVayUc94NJ6eshIrUOB",
    "The River|Les Galets": "1SnNV-cEvyllCaCYlBYcFsSPAqqzbWu3M",
    "The River|Les Veilleurs": "11vuHsNPL52ujZ8KDExIZmjzjyVlSEhpv",
@@ -27,21 +27,21 @@ window.LIVRAISON3D = {
    "Les Bannis|Humains": "1MdngRCLZ6HluGzOYF1uahrJ-RtOkorQC",
    "Les Bannis|Les Frères-de-Lune": "1FtqGu1NFBWrKbws-sgYqU4_DNd4UPZRO",
    "Les Bannis|Les Têtes-Brûlées": "12rx8J-RBW4s9iLGaykxcTRp08H-xaGzN",
-   "Les Bannis|Les Dents-de-Scie": "1g4AKwuenBNUCynU4BC-znIuzcTcRUYtZ"
+   "Les Bannis|Les Dents-de-Scie": "1EiiKGvKFxr660v1rJaCS9ADQCvdpGAJu"
   },
   "classe": {
    "Agent": "14YvjbUQAM5Pc_foQkY3PUHY7J-_OSfzD",
    "Alchimiste": "175mQ3v4Ui07IS7pY0ESQlotQ4rk0jcPX",
    "Artilleur": "1_vyAbElqMhOoU6qpCmKOIL9h0WeNpRlE",
    "Brancardier": "1yPocVS_aVpDjOMD52YTL2-qSoPSQFbaY",
-   "Chirurgien": "1X13pDnKyv9co8qL5NqRtXS7o5MgsF9F7",
-   "Crieur": "1vBCYt5WbCryPm61FqGezFc5JE3ZUvP2V",
-   "Cuirassier": "1oHaBVTMGjOorFgY462UDY9viMrxAKUup",
-   "Duelliste": "1UY-jcBaJOL_8zA-sjf1iijHW8nocxswm",
-   "Fusilier": "1pOGTsEEDW9G1aY_zKHi_6JEvavc2KXkB",
+   "Chirurgien": "1YM29MrfPSaNL9xoaSt4UOi-OJhVO-tr9",
+   "Crieur": "1apr6ARTLhNJkJXLQ5kMNxu0HBKHQyQOi",
+   "Cuirassier": "1naFnlbTOThSENETW5O8dx9xr22YBUdcy",
+   "Duelliste": "1iJEJMh4O8xTHWYQwj-Fda4XNe6S4lQyc",
+   "Fusilier": "1bfoSTd0Jzrg5ROcu-B2cYuqP2C5_OJep",
    "Ingénieur": "1wTCSuNLcT0gd_KW7dPKdKSQhnYPBSYbo",
    "Occultiste": "1LRf7SNtF0aWJgg7XGiFDmQui2mvbUgKr",
-   "Porte-Étendard": "1MbbTTkPX7OvD2FoDO8tFPu6tj2u73u2v",
+   "Porte-Étendard": "1XHCN4JLB15pm8W8FpXN8M3Ro-ggkUh8U",
    "Bûcheron": "1rIsNl3EiHW4j39PsPM301GcbISNhr8dd",
    "Cartomancien": "1dFbPkA8KTq7Fy2FBOghBg9drUbnZOoq3",
    "Conteur": "1ymLhGuD3zV9j48JRTdHMUfCn4iP14grp",
@@ -54,15 +54,15 @@ window.LIVRAISON3D = {
    "Protecteur": "1aGqoJdBSdTIk28nl2_TB8J5lHXRA2hsr",
    "Sourcier": "154ZOnTBocE2lZdWTkpRkib3d4ITOyEV5",
    "Chasseur de primes": "1DOzEnr7qciPRII-4dVopL1dMNUaeUp7h",
-   "Cogneur": "1ySiu9T8ub47N4jFcHMdfW8z23G1JZVEE",
-   "Contrebandier": "1N31muPUO6Z3wKQywREOsss48IjHBhQFu",
+   "Cogneur": "1z2ki6VJGIgT4TBJKzdoxNTqX7HVCkE4X",
+   "Contrebandier": "1m6l63l3NMfKqnWpegZEHUetlXNhhsyEp",
    "Coupe-Gorge": "1PYfgZ3uWi8r6qFuE0I1ZX6j2m225ZAgm",
    "Doc": "1Q8mYPDAYvcGk-FmsyfmuBpxbPziCSc2C",
-   "Enragé": "1cxw64CEgmJmO-chsrwFGX8XqHfuEPkEB",
+   "Enragé": "1bg9ggl2t4c0RDfwXE1o2_BphEV-vPrN9",
    "Fossoyeur": "1RMCJsjhZclublxu-WDxjMxr4xFkkz4jk",
-   "Gueulard": "1J89_bAPtWJjeBTC_eNqDhHKvxsEvSTI3",
+   "Gueulard": "1XIdBGsRHfQlOh6_Zuvk83Vi-qYy0yy40",
    "Mèche": "1xZsXLFLvJkk_GJLNsLarKsjYGQnBUNyg",
-   "Saboteur": "1dQBelC0Ypm2gDeYQjkSS9XKaRbXh5_dv"
+   "Saboteur": "1n47wtUAUFpcRgaAbSvUyx_5itMfj7FJ2"
   }
  },
  "rendu": {
@@ -368,14 +368,15 @@ window.LIVRAISON3D = {
    "classe": "Chirurgien",
    "genre": "femme",
    "etat": "pret",
-   "version": "28 déc. 2026",
+   "version": "30 déc. 2026",
    "rendus": "assets/western/persos3d/chirurgien-gros-bras-femme/",
    "enT": "assets/western/persos3d/chirurgien-gros-bras-femme/dessin-en-T.jpg",
    "enT_mini": "assets/western/persos3d/chirurgien-gros-bras-femme/dessin-en-T-mini.jpg",
-   "drive": "1BsUFzfrixFUq_24d5SG4A7IMGbqrZHxP",
+   "drive": "1hhFpVcV36Mq_vvWz-wcYHO10thCzru1l",
    "insp": "assets/western/persos3d/inspiration/chirurgien.jpg",
    "insp_mini": "assets/western/persos3d/inspiration/chirurgien-mini.jpg",
-   "face": "assets/western/persos3d/chirurgien-gros-bras-femme/face.jpg"
+   "face": "assets/western/persos3d/chirurgien-gros-bras-femme/face.jpg?30dec",
+   "cb": "30dec"
   },
   {
    "k": "chirurgien-gros-bras-homme",
@@ -384,14 +385,15 @@ window.LIVRAISON3D = {
    "classe": "Chirurgien",
    "genre": "homme",
    "etat": "pret",
-   "version": "28 déc. 2026",
+   "version": "30 déc. 2026",
    "rendus": "assets/western/persos3d/chirurgien-gros-bras-homme/",
    "enT": "assets/western/persos3d/chirurgien-gros-bras-homme/dessin-en-T.jpg",
    "enT_mini": "assets/western/persos3d/chirurgien-gros-bras-homme/dessin-en-T-mini.jpg",
-   "drive": "1yBVihVjo4KySrOvxT2pW9CS8DQMlvPYk",
+   "drive": "1sBLgO6wnDyfX8Xh7FRb2ro47WIp0hE10",
    "insp": "assets/western/persos3d/inspiration/chirurgien.jpg",
    "insp_mini": "assets/western/persos3d/inspiration/chirurgien-mini.jpg",
-   "face": "assets/western/persos3d/chirurgien-gros-bras-homme/face.jpg"
+   "face": "assets/western/persos3d/chirurgien-gros-bras-homme/face.jpg?30dec",
+   "cb": "30dec"
   },
   {
    "k": "chirurgien-notables-femme",
@@ -464,14 +466,15 @@ window.LIVRAISON3D = {
    "classe": "Crieur",
    "genre": "femme",
    "etat": "pret",
-   "version": "28 déc. 2026",
+   "version": "30 déc. 2026",
    "rendus": "assets/western/persos3d/crieur-gros-bras-femme/",
    "enT": "assets/western/persos3d/crieur-gros-bras-femme/dessin-en-T.jpg",
    "enT_mini": "assets/western/persos3d/crieur-gros-bras-femme/dessin-en-T-mini.jpg",
-   "drive": "1XVJh0PK3dOT3CVjiAfEVI5BNknPzctd9",
+   "drive": "1y7lvhbVmNw3uy8yYRB47sm3cJ7UWni3S",
    "insp": "assets/western/persos3d/inspiration/crieur.jpg",
    "insp_mini": "assets/western/persos3d/inspiration/crieur-mini.jpg",
-   "face": "assets/western/persos3d/crieur-gros-bras-femme/face.jpg"
+   "face": "assets/western/persos3d/crieur-gros-bras-femme/face.jpg?30dec",
+   "cb": "30dec"
   },
   {
    "k": "crieur-gros-bras-homme",
@@ -480,14 +483,15 @@ window.LIVRAISON3D = {
    "classe": "Crieur",
    "genre": "homme",
    "etat": "pret",
-   "version": "28 déc. 2026",
+   "version": "30 déc. 2026",
    "rendus": "assets/western/persos3d/crieur-gros-bras-homme/",
    "enT": "assets/western/persos3d/crieur-gros-bras-homme/dessin-en-T.jpg",
    "enT_mini": "assets/western/persos3d/crieur-gros-bras-homme/dessin-en-T-mini.jpg",
-   "drive": "1dtpW86gqJQgX2gjWfcCTuPt_zAWtXAEM",
+   "drive": "1Q4DHSYoacBsLzJfsJc8wDyd_OKRG2BR7",
    "insp": "assets/western/persos3d/inspiration/crieur.jpg",
    "insp_mini": "assets/western/persos3d/inspiration/crieur-mini.jpg",
-   "face": "assets/western/persos3d/crieur-gros-bras-homme/face.jpg"
+   "face": "assets/western/persos3d/crieur-gros-bras-homme/face.jpg?30dec",
+   "cb": "30dec"
   },
   {
    "k": "crieur-gris-femme",
@@ -560,14 +564,15 @@ window.LIVRAISON3D = {
    "classe": "Cuirassier",
    "genre": "femme",
    "etat": "pret",
-   "version": "28 déc. 2026",
+   "version": "30 déc. 2026",
    "rendus": "assets/western/persos3d/cuirassier-gros-bras-femme/",
    "enT": "assets/western/persos3d/cuirassier-gros-bras-femme/dessin-en-T.jpg",
    "enT_mini": "assets/western/persos3d/cuirassier-gros-bras-femme/dessin-en-T-mini.jpg",
-   "drive": "17_mvVjdXSHfa_8CpE48AsHRt46IoSAty",
+   "drive": "1AqAqmgCcaMcp4jDdPVpzM5L-F9IBSwbZ",
    "insp": "assets/western/persos3d/inspiration/cuirassier.jpg",
    "insp_mini": "assets/western/persos3d/inspiration/cuirassier-mini.jpg",
-   "face": "assets/western/persos3d/cuirassier-gros-bras-femme/face.jpg"
+   "face": "assets/western/persos3d/cuirassier-gros-bras-femme/face.jpg?30dec",
+   "cb": "30dec"
   },
   {
    "k": "cuirassier-gros-bras-homme",
@@ -688,14 +693,15 @@ window.LIVRAISON3D = {
    "classe": "Duelliste",
    "genre": "femme",
    "etat": "pret",
-   "version": "28 déc. 2026",
+   "version": "30 déc. 2026",
    "rendus": "assets/western/persos3d/duelliste-gros-bras-femme/",
    "enT": "assets/western/persos3d/duelliste-gros-bras-femme/dessin-en-T.jpg",
    "enT_mini": "assets/western/persos3d/duelliste-gros-bras-femme/dessin-en-T-mini.jpg",
-   "drive": "1RjSucQEjkIFRrK6Ukaz7-i_g2f7QiCp_",
+   "drive": "1orBkTlh7QT5aAgCiZFIa9WIBsq7GGGHE",
    "insp": "assets/western/persos3d/inspiration/duelliste.jpg",
    "insp_mini": "assets/western/persos3d/inspiration/duelliste-mini.jpg",
-   "face": "assets/western/persos3d/duelliste-gros-bras-femme/face.jpg"
+   "face": "assets/western/persos3d/duelliste-gros-bras-femme/face.jpg?30dec",
+   "cb": "30dec"
   },
   {
    "k": "duelliste-gros-bras-homme",
@@ -704,14 +710,15 @@ window.LIVRAISON3D = {
    "classe": "Duelliste",
    "genre": "homme",
    "etat": "pret",
-   "version": "28 déc. 2026",
+   "version": "30 déc. 2026",
    "rendus": "assets/western/persos3d/duelliste-gros-bras-homme/",
    "enT": "assets/western/persos3d/duelliste-gros-bras-homme/dessin-en-T.jpg",
    "enT_mini": "assets/western/persos3d/duelliste-gros-bras-homme/dessin-en-T-mini.jpg",
-   "drive": "1mBCQnET8q-XbpF_QwP_-_WsXHwzLUTee",
+   "drive": "14p0S1l-wS-73ROeCIKNQdJSsax-HFohJ",
    "insp": "assets/western/persos3d/inspiration/duelliste.jpg",
    "insp_mini": "assets/western/persos3d/inspiration/duelliste-mini.jpg",
-   "face": "assets/western/persos3d/duelliste-gros-bras-homme/face.jpg"
+   "face": "assets/western/persos3d/duelliste-gros-bras-homme/face.jpg?30dec",
+   "cb": "30dec"
   },
   {
    "k": "duelliste-notables-femme",
@@ -816,14 +823,15 @@ window.LIVRAISON3D = {
    "classe": "Fusilier",
    "genre": "femme",
    "etat": "pret",
-   "version": "28 déc. 2026",
+   "version": "30 déc. 2026",
    "rendus": "assets/western/persos3d/fusilier-gros-bras-femme/",
    "enT": "assets/western/persos3d/fusilier-gros-bras-femme/dessin-en-T.jpg",
    "enT_mini": "assets/western/persos3d/fusilier-gros-bras-femme/dessin-en-T-mini.jpg",
-   "drive": "1STan2CPRtpH1ZBu03JRRTyY-gHmIw61R",
+   "drive": "1o2rDjO5zicl3oycg-jCOQvewoMW4oHW1",
    "insp": "assets/western/persos3d/inspiration/fusilier.jpg",
    "insp_mini": "assets/western/persos3d/inspiration/fusilier-mini.jpg",
-   "face": "assets/western/persos3d/fusilier-gros-bras-femme/face.jpg"
+   "face": "assets/western/persos3d/fusilier-gros-bras-femme/face.jpg?30dec",
+   "cb": "30dec"
   },
   {
    "k": "fusilier-gros-bras-homme",
@@ -832,14 +840,15 @@ window.LIVRAISON3D = {
    "classe": "Fusilier",
    "genre": "homme",
    "etat": "pret",
-   "version": "28 déc. 2026",
+   "version": "30 déc. 2026",
    "rendus": "assets/western/persos3d/fusilier-gros-bras-homme/",
    "enT": "assets/western/persos3d/fusilier-gros-bras-homme/dessin-en-T.jpg",
    "enT_mini": "assets/western/persos3d/fusilier-gros-bras-homme/dessin-en-T-mini.jpg",
-   "drive": "1XRmWi3X01TC_KCMdDddtAQbAoo_foemk",
+   "drive": "1DN1LDnD5mer0AptruXeUNGPJ9Ap0xVqp",
    "insp": "assets/western/persos3d/inspiration/fusilier.jpg",
    "insp_mini": "assets/western/persos3d/inspiration/fusilier-mini.jpg",
-   "face": "assets/western/persos3d/fusilier-gros-bras-homme/face.jpg"
+   "face": "assets/western/persos3d/fusilier-gros-bras-homme/face.jpg?30dec",
+   "cb": "30dec"
   },
   {
    "k": "fusilier-gris-femme",
@@ -1072,14 +1081,15 @@ window.LIVRAISON3D = {
    "classe": "Porte-Étendard",
    "genre": "femme",
    "etat": "pret",
-   "version": "28 déc. 2026",
+   "version": "30 déc. 2026",
    "rendus": "assets/western/persos3d/porte-etendard-gros-bras-femme/",
    "enT": "assets/western/persos3d/porte-etendard-gros-bras-femme/dessin-en-T.jpg",
    "enT_mini": "assets/western/persos3d/porte-etendard-gros-bras-femme/dessin-en-T-mini.jpg",
-   "drive": "1vm6QGIgRI6rM9MzoJvEO7gxpkVH-_8sH",
+   "drive": "1Ssrss7sa7pz-7NslGzavmxYkjyipUg3v",
    "insp": "assets/western/persos3d/inspiration/porte-etendard.jpg",
    "insp_mini": "assets/western/persos3d/inspiration/porte-etendard-mini.jpg",
-   "face": "assets/western/persos3d/porte-etendard-gros-bras-femme/face.jpg"
+   "face": "assets/western/persos3d/porte-etendard-gros-bras-femme/face.jpg?30dec",
+   "cb": "30dec"
   },
   {
    "k": "porte-etendard-gros-bras-homme",
@@ -1088,14 +1098,15 @@ window.LIVRAISON3D = {
    "classe": "Porte-Étendard",
    "genre": "homme",
    "etat": "pret",
-   "version": "28 déc. 2026",
+   "version": "30 déc. 2026",
    "rendus": "assets/western/persos3d/porte-etendard-gros-bras-homme/",
    "enT": "assets/western/persos3d/porte-etendard-gros-bras-homme/dessin-en-T.jpg",
    "enT_mini": "assets/western/persos3d/porte-etendard-gros-bras-homme/dessin-en-T-mini.jpg",
-   "drive": "1gAXOiVyBBuK_X_lZS0LE1r135udJ8ziV",
+   "drive": "1ZO0xEZORyG2gTavZ83RaepkDTg1KtJAX",
    "insp": "assets/western/persos3d/inspiration/porte-etendard.jpg",
    "insp_mini": "assets/western/persos3d/inspiration/porte-etendard-mini.jpg",
-   "face": "assets/western/persos3d/porte-etendard-gros-bras-homme/face.jpg"
+   "face": "assets/western/persos3d/porte-etendard-gros-bras-homme/face.jpg?30dec",
+   "cb": "30dec"
   },
   {
    "k": "porte-etendard-notables-femme",
@@ -2160,14 +2171,15 @@ window.LIVRAISON3D = {
    "classe": "Cogneur",
    "genre": "femme",
    "etat": "pret",
-   "version": "28 déc. 2026",
+   "version": "30 déc. 2026",
    "rendus": "assets/western/persos3d/cogneur-fourneaux-femme/",
    "enT": "assets/western/persos3d/cogneur-fourneaux-femme/dessin-en-T.jpg",
    "enT_mini": "assets/western/persos3d/cogneur-fourneaux-femme/dessin-en-T-mini.jpg",
-   "drive": "1E9ZWe7MDwUXzf2b1m9pvZvf5kjfxDzmd",
+   "drive": "1rx6hsJGNYC4Z4JBSnqjkUOOpYaAjbgqU",
    "insp": "assets/western/persos3d/inspiration/cogneur.jpg",
    "insp_mini": "assets/western/persos3d/inspiration/cogneur-mini.jpg",
-   "face": "assets/western/persos3d/cogneur-fourneaux-femme/face.jpg"
+   "face": "assets/western/persos3d/cogneur-fourneaux-femme/face.jpg?30dec",
+   "cb": "30dec"
   },
   {
    "k": "cogneur-fourneaux-homme",
@@ -2176,14 +2188,15 @@ window.LIVRAISON3D = {
    "classe": "Cogneur",
    "genre": "homme",
    "etat": "pret",
-   "version": "28 déc. 2026",
+   "version": "30 déc. 2026",
    "rendus": "assets/western/persos3d/cogneur-fourneaux-homme/",
    "enT": "assets/western/persos3d/cogneur-fourneaux-homme/dessin-en-T.jpg",
    "enT_mini": "assets/western/persos3d/cogneur-fourneaux-homme/dessin-en-T-mini.jpg",
-   "drive": "1QQVXDq8p6_BM3MbKI7sjfU_sj0bxwCvz",
+   "drive": "1vTLtzFzmeXJFM3KTAzeF1uO4YYAb7UmR",
    "insp": "assets/western/persos3d/inspiration/cogneur.jpg",
    "insp_mini": "assets/western/persos3d/inspiration/cogneur-mini.jpg",
-   "face": "assets/western/persos3d/cogneur-fourneaux-homme/face.jpg"
+   "face": "assets/western/persos3d/cogneur-fourneaux-homme/face.jpg?30dec",
+   "cb": "30dec"
   },
   {
    "k": "cogneur-gueules-noires-femme",
@@ -2256,14 +2269,15 @@ window.LIVRAISON3D = {
    "classe": "Contrebandier",
    "genre": "femme",
    "etat": "pret",
-   "version": "28 déc. 2026",
+   "version": "30 déc. 2026",
    "rendus": "assets/western/persos3d/contrebandier-fourneaux-femme/",
    "enT": "assets/western/persos3d/contrebandier-fourneaux-femme/dessin-en-T.jpg",
    "enT_mini": "assets/western/persos3d/contrebandier-fourneaux-femme/dessin-en-T-mini.jpg",
-   "drive": "1oKpldftMUOnTir3GGgZAN1V-pENEGEjN",
+   "drive": "17Jw-uT24GOztVkDWkZZgUfe8Lu8Ft0rk",
    "insp": "assets/western/persos3d/inspiration/contrebandier.jpg",
    "insp_mini": "assets/western/persos3d/inspiration/contrebandier-mini.jpg",
-   "face": "assets/western/persos3d/contrebandier-fourneaux-femme/face.jpg"
+   "face": "assets/western/persos3d/contrebandier-fourneaux-femme/face.jpg?30dec",
+   "cb": "30dec"
   },
   {
    "k": "contrebandier-fourneaux-homme",
@@ -2272,14 +2286,15 @@ window.LIVRAISON3D = {
    "classe": "Contrebandier",
    "genre": "homme",
    "etat": "pret",
-   "version": "28 déc. 2026",
+   "version": "30 déc. 2026",
    "rendus": "assets/western/persos3d/contrebandier-fourneaux-homme/",
    "enT": "assets/western/persos3d/contrebandier-fourneaux-homme/dessin-en-T.jpg",
    "enT_mini": "assets/western/persos3d/contrebandier-fourneaux-homme/dessin-en-T-mini.jpg",
-   "drive": "1rjcU9C66pXIUr-eBkb0GAlobthc6ae6V",
+   "drive": "1I3Gzz2RwlQnRgS0N0r_26t3NEIoHO5Kq",
    "insp": "assets/western/persos3d/inspiration/contrebandier.jpg",
    "insp_mini": "assets/western/persos3d/inspiration/contrebandier-mini.jpg",
-   "face": "assets/western/persos3d/contrebandier-fourneaux-homme/face.jpg"
+   "face": "assets/western/persos3d/contrebandier-fourneaux-homme/face.jpg?30dec",
+   "cb": "30dec"
   },
   {
    "k": "contrebandier-etincelles-femme",
@@ -2480,14 +2495,15 @@ window.LIVRAISON3D = {
    "classe": "Enragé",
    "genre": "femme",
    "etat": "pret",
-   "version": "28 déc. 2026",
+   "version": "30 déc. 2026",
    "rendus": "assets/western/persos3d/enrage-fourneaux-femme/",
    "enT": "assets/western/persos3d/enrage-fourneaux-femme/dessin-en-T.jpg",
    "enT_mini": "assets/western/persos3d/enrage-fourneaux-femme/dessin-en-T-mini.jpg",
-   "drive": "1zJgSWcV03rY4mvNGOpRFGrlQwU6E5cLA",
+   "drive": "1bhd2KRWcNi1DsS3eI4H20MQvCgQshaQO",
    "insp": "assets/western/persos3d/inspiration/enrage.jpg",
    "insp_mini": "assets/western/persos3d/inspiration/enrage-mini.jpg",
-   "face": "assets/western/persos3d/enrage-fourneaux-femme/face.jpg"
+   "face": "assets/western/persos3d/enrage-fourneaux-femme/face.jpg?30dec",
+   "cb": "30dec"
   },
   {
    "k": "enrage-fourneaux-homme",
@@ -2496,14 +2512,15 @@ window.LIVRAISON3D = {
    "classe": "Enragé",
    "genre": "homme",
    "etat": "pret",
-   "version": "28 déc. 2026",
+   "version": "30 déc. 2026",
    "rendus": "assets/western/persos3d/enrage-fourneaux-homme/",
    "enT": "assets/western/persos3d/enrage-fourneaux-homme/dessin-en-T.jpg",
    "enT_mini": "assets/western/persos3d/enrage-fourneaux-homme/dessin-en-T-mini.jpg",
-   "drive": "19gFunRy8Td38ONd6-MYXc6ei0uzQvxR3",
+   "drive": "1Q717bOKM2ZsHatTghYwX5aj4XlQMzcOy",
    "insp": "assets/western/persos3d/inspiration/enrage.jpg",
    "insp_mini": "assets/western/persos3d/inspiration/enrage-mini.jpg",
-   "face": "assets/western/persos3d/enrage-fourneaux-homme/face.jpg"
+   "face": "assets/western/persos3d/enrage-fourneaux-homme/face.jpg?30dec",
+   "cb": "30dec"
   },
   {
    "k": "enrage-gueules-noires-femme",
@@ -2640,14 +2657,15 @@ window.LIVRAISON3D = {
    "classe": "Gueulard",
    "genre": "femme",
    "etat": "pret",
-   "version": "28 déc. 2026",
+   "version": "30 déc. 2026",
    "rendus": "assets/western/persos3d/gueulard-fourneaux-femme/",
    "enT": "assets/western/persos3d/gueulard-fourneaux-femme/dessin-en-T.jpg",
    "enT_mini": "assets/western/persos3d/gueulard-fourneaux-femme/dessin-en-T-mini.jpg",
-   "drive": "1WxXGwn1CUf4VhOPffff5g4UDjpiPhwXK",
+   "drive": "1bUTW7hrfJ9KjrUY5PNsWvff37iqxZJzE",
    "insp": "assets/western/persos3d/inspiration/gueulard.jpg",
    "insp_mini": "assets/western/persos3d/inspiration/gueulard-mini.jpg",
-   "face": "assets/western/persos3d/gueulard-fourneaux-femme/face.jpg"
+   "face": "assets/western/persos3d/gueulard-fourneaux-femme/face.jpg?30dec",
+   "cb": "30dec"
   },
   {
    "k": "gueulard-fourneaux-homme",
@@ -2656,14 +2674,15 @@ window.LIVRAISON3D = {
    "classe": "Gueulard",
    "genre": "homme",
    "etat": "pret",
-   "version": "28 déc. 2026",
+   "version": "30 déc. 2026",
    "rendus": "assets/western/persos3d/gueulard-fourneaux-homme/",
    "enT": "assets/western/persos3d/gueulard-fourneaux-homme/dessin-en-T.jpg",
    "enT_mini": "assets/western/persos3d/gueulard-fourneaux-homme/dessin-en-T-mini.jpg",
-   "drive": "16MROGFgRjwUdQF-MHoGyPf6-11kXPl7F",
+   "drive": "1HVcrZOf5fJz7m4o_wOLwlCshhIACP3dw",
    "insp": "assets/western/persos3d/inspiration/gueulard.jpg",
    "insp_mini": "assets/western/persos3d/inspiration/gueulard-mini.jpg",
-   "face": "assets/western/persos3d/gueulard-fourneaux-homme/face.jpg"
+   "face": "assets/western/persos3d/gueulard-fourneaux-homme/face.jpg?30dec",
+   "cb": "30dec"
   },
   {
    "k": "gueulard-gueules-noires-femme",
@@ -2864,14 +2883,15 @@ window.LIVRAISON3D = {
    "classe": "Saboteur",
    "genre": "femme",
    "etat": "pret",
-   "version": "28 déc. 2026",
+   "version": "30 déc. 2026",
    "rendus": "assets/western/persos3d/saboteur-fourneaux-femme/",
    "enT": "assets/western/persos3d/saboteur-fourneaux-femme/dessin-en-T.jpg",
    "enT_mini": "assets/western/persos3d/saboteur-fourneaux-femme/dessin-en-T-mini.jpg",
-   "drive": "1ML6SCePI4px559OacEhXlF45mNbzjb3G",
+   "drive": "1XI-tcU_e3u8al5MZo3Vk7B7izSWzdRYq",
    "insp": "assets/western/persos3d/inspiration/saboteur.jpg",
    "insp_mini": "assets/western/persos3d/inspiration/saboteur-mini.jpg",
-   "face": "assets/western/persos3d/saboteur-fourneaux-femme/face.jpg"
+   "face": "assets/western/persos3d/saboteur-fourneaux-femme/face.jpg?30dec",
+   "cb": "30dec"
   },
   {
    "k": "saboteur-fourneaux-homme",
@@ -2880,14 +2900,15 @@ window.LIVRAISON3D = {
    "classe": "Saboteur",
    "genre": "homme",
    "etat": "pret",
-   "version": "28 déc. 2026",
+   "version": "30 déc. 2026",
    "rendus": "assets/western/persos3d/saboteur-fourneaux-homme/",
    "enT": "assets/western/persos3d/saboteur-fourneaux-homme/dessin-en-T.jpg",
    "enT_mini": "assets/western/persos3d/saboteur-fourneaux-homme/dessin-en-T-mini.jpg",
-   "drive": "1DOMQzXt5u9mQ9P6bW3PqxGiZNdW0Pq3O",
+   "drive": "1Lhf4jyznGgJUtnNPlhwV1ZrywN9PfgrM",
    "insp": "assets/western/persos3d/inspiration/saboteur.jpg",
    "insp_mini": "assets/western/persos3d/inspiration/saboteur-mini.jpg",
-   "face": "assets/western/persos3d/saboteur-fourneaux-homme/face.jpg"
+   "face": "assets/western/persos3d/saboteur-fourneaux-homme/face.jpg?30dec",
+   "cb": "30dec"
   },
   {
    "k": "saboteur-gueules-noires-femme",

@@ -16,7 +16,7 @@
       <h4>${esc(p.classe)} · ${esc(p.peuple)} · ${esc(p.genre)}</h4>
       <p class="petit">${esc(p.maison)} · <code>${esc(p.k)}.glb</code></p>
       <div class="e3-dess">${des}</div>
-      <div class="e3-v" data-r="${esc(p.rendus)}" role="img" aria-label="Aperçu 3D qui tourne : ${esc(p.classe)}, ${esc(p.peuple)}, ${esc(p.genre)}">
+      <div class="e3-v" data-r="${esc(p.rendus)}" data-cb="${esc(p.cb || "")}" role="img" aria-label="Aperçu 3D qui tourne : ${esc(p.classe)}, ${esc(p.peuple)}, ${esc(p.genre)}">
         <img class="e3-poster" src="${esc(p.face)}" alt="" loading="lazy" decoding="async"></div>
       <p class="petit" style="text-align:center;margin:0">La 3D tourne seule ; glisse le doigt pour la tourner toi-même.</p>
       <div class="acts">${zip(p.drive, "Ce perso (.glb)", true)}<a class="btn" href="${esc(p.enT)}" download>Dessin en T</a>${p.insp ? `<a class="btn" href="${esc(p.insp)}" download>Dessin d'inspiration</a>` : ""}</div>
@@ -59,7 +59,7 @@
       : null;
     root.querySelectorAll(".e3-v").forEach(v => io ? io.observe(v) : init(v));
     function init(v) {
-      const src = v.dataset.r + (T.f || "tour.jpg");
+      const src = v.dataset.r + (T.f || "tour.jpg") + (v.dataset.cb ? "?" + v.dataset.cb : "");
       let ang = 0, drag = null, pret = false, auto = 0, vu = true;
       const montre = () => {
         if (!pret) return;
