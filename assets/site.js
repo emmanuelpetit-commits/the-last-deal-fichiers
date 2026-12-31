@@ -50,7 +50,8 @@
   // ---------- Persos 3D ----------
   function persos() {
     return `<h1>Les 178 persos en 3D</h1>
-      <div class="alerte nouveau"><p><b>🆕 Mis à jour le 30 déc. : gueule fermée sur 21 personnages</b></p>
+      <div class="alerte nouveau" id="maj-30dec"><p><b>🆕 21 personnages mis à jour le 30 déc. (gueule fermée)</b></p>
+        <div class="acts"><a class="btn pri" href="https://drive.google.com/file/d/1kBVT2eCWjjVoOD7MlHOasJ8s5BWNeHIL/view" target="_blank" rel="noopener" data-pris="persos3d-21:30dec">⬇️ Les 21 nouveaux fichiers d'un coup (zip, Drive privé)</a><a class="btn" href="https://drive.google.com/drive/folders/1k4ugIsUM6wu1t8ZMTmjQeLs_dsspuq_B" target="_blank" rel="noopener">Les 11 ours, un par un</a><a class="btn" href="https://drive.google.com/drive/folders/1lmwS0CcmBy66WKGc-D4YNXSkIw13WEqF" target="_blank" rel="noopener">Les 10 crocodiles, un par un</a></div>
         <p>Seule la tête change : même squelette de 42 os, mêmes noms de fichiers, rien à refaire sur les animations. Les ours n'ont plus de crocs ; les crocodiles gardent leurs dents, gueule fermée. Les nouveaux .glb sont dans les mêmes dossiers du Drive privé, et les zips concernés sont refaits.</p>
         <ul><li><b>11 ours de La Vieille Garde</b> (La Compagnie) : Chirurgien, Crieur, Duelliste, Fusilier et Porte-Étendard en femme et en homme, Cuirassier femme.</li>
         <li><b>10 crocodiles des Dents-de-Scie</b> (Les Bannis) : Cogneur, Contrebandier, Enragé, Gueulard et Saboteur, en femme et en homme.</li></ul>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Le gros bazar</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="scene">
+ <canvas id="vue"></canvas><canvas id="signes"></canvas>
+ <canvas id="grande" hidden></canvas>
+ <div id="haut"></div>
+ <div id="mesure"></div><div id="renom"><span>Points de renom</span><b>570</b></div>
+ <div id="cadre" hidden><b></b><span class="bar"><i></i></span><em></em><div class="inc" hidden><i></i><u></u><span></span></div></div>
+ <div id="journal"></div>
+ <canvas id="carte"></canvas><canvas id="boussole"></canvas><div id="effets"></div>
+ <div id="groupe"></div>
+ <div id="joy"><i id="pied"></i><i id="pouce"></i></div>
+ <div class="rond petit" id="verrou"><i class="fond"></i><img class="cad" src="cadenas.webp" alt=""><b>Course</b></div>
+ <div class="rond" id="sprint"><i class="fond"></i><img src="sprint.webp" alt="Sprint"></div>
+ <div class="rond" id="saut"><i class="fond"></i><img src="saut.webp" alt="Saut"></div>
+ <div id="barres" hidden><i class="v"></i><i class="m"></i><i class="e"></i></div>
+ <div id="incn"></div><div id="inca" hidden><span></span><i></i><u></u></div>
+ <div id="bande"></div><button id="cibler" aria-label="Cibler le plus proche"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><path d="M12 2.5v6M12 15.5v6M2.5 12h6M15.5 12h6"/></svg></button><div id="cases"></div>
+ <div id="util"><button class="ut" data-u="attaque" aria-label="Attaque auto"><img class="r" src="mode-attaque.webp" alt=""></button><button class="ut" data-u="arme" aria-label="Changer d'arme"><i class="ic"></i><svg viewBox="0 0 24 24"><path d="M5 9h14l-4-4M19 15H5l4 4"/></svg></button></div>
+ <div id="chants" hidden></div>
+ <div id="chat" hidden></div>
+ <p id="mot"></p><p id="aide"></p><p id="grand" hidden></p>
+ <section id="depart">
+  <h2>Le gros bazar</h2>
+  <p>Tu es le <b>Conteur</b> de ton groupe, au milieu de sept groupes. Tiens les tiens debout pendant 3 minutes.</p>
+  <ul><li><i class="pt bleu"></i><span><b>Bleu</b> : quelqu'un à aider. Touche sa ligne, puis la case.</span></li><li><i class="pt blanc"></i><span><b>Blanc</b> : une incantation à couper. Choisis l'ennemi, puis la case.</span></li><li><i class="pt jaune"></i><span><b>Jaune</b> : ton coup d'opportunité, quand tu te bats à l'arme.</span></li></ul>
+  <p>Un signe touché : ta cible. Touché encore : tu attaques. Encore : tu arrêtes.</p>
+  <div class="fin"><button id="voir">Mes 16 sorts</button><button id="jouer" class="plein">Jouer</button></div>
+ </section>
+ <section id="liste" hidden><h2>Tes 16 sorts, dans l'ordre des cases</h2><div class="l16"></div><div class="fin"><button data-ferme="liste" class="plein">Fermer</button></div></section>
+ <section id="panneau" hidden>
+  <h2>Régler l'essai</h2>
+  <div class="ligne"><span>Zoom (ou pince à deux doigts)</span><div class="choix" data-r="zoom"><button data-v="9">Près</button><button data-v="13">Moyen</button><button data-v="18">Loin</button></div></div>
+  <div class="ligne"><span>La foule</span><div class="choix" data-r="foule"><button data-v="petite">24</button><button data-v="grande">56</button><button data-v="enorme">80</button></div></div>
+  <div class="ligne"><span>Transparence de la carte</span><div class="choix" data-r="carte"><button data-v="0.3">70 %</button><button data-v="0.5">50 %</button><button data-v="0.7">30 %</button></div></div>
+  <div class="ligne"><span>Mes barres au-dessus des sorts</span><div class="choix" data-r="barres"><button data-v="1">Oui</button><button data-v="0">Non</button></div></div>
+  <div class="ligne"><span>Verrouiller la course</span><div class="choix" data-r="verrou"><button data-v="pousse">En tenant 3,5 s</button><button data-v="double">Double appui</button></div></div>
+  <div class="fin"><button id="refaire">Recommencer</button><button id="vbilan">Mon bilan</button><button data-ferme="panneau" class="plein">Jouer</button></div>
+ </section>
+ <section id="bilan" hidden><h2></h2><div class="chiffres"></div><p></p><div class="fin"><button id="encore">Recommencer</button><button id="suite" class="plein">Continuer</button></div></section>
+</div>
+<script type="module" src="jeu.js"></script>
+</body></html>
