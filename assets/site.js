@@ -72,6 +72,10 @@
   // ---------- Familiers 3D ----------
   function familiers() {
     return `<h1>Les 11 familiers en 3D</h1>
+      <div class="alerte nouveau" id="refonte-31dec"><p><b>🚧 En cours de refonte, plus far west : dessins à valider (31 déc.)</b></p>
+        <p>Les 9 familiers ont été redessinés pour coller au far west. Seul le Spectre à la lanterne ne change pas. Dis-nous si la direction te va : la 3D ne sera lancée qu'après ta réponse. Si c'est oui, ces dessins remplaceront 10 des 11 modèles ci-dessous (tous sauf le Spectre). En attendant, n'intègre pas ces anciens modèles, sauf le Spectre. Les règles de jeu des familiers ne changent pas.</p>
+        <div class="acts"><a class="btn pri" href="assets/familiers-far-west-31dec/familiers-far-west.pdf" target="_blank" rel="noopener" data-pris="familiers-fw:31dec">📄 Les 9 nouveaux familiers (PDF)</a></div>
+        <p><a href="assets/familiers-far-west-31dec/les-9-familiers.jpg" target="_blank" rel="noopener"><img src="assets/familiers-far-west-31dec/les-9-familiers.jpg" alt="Les 9 familiers far west" loading="lazy" style="max-width:100%;border-radius:8px"></a></p></div>
       <div id="familiers3d"></div>
       ${retour("familiers:29dec", "les familiers 3D du 29 déc.", "retours-persos-3d", "💬 Faire un retour sur les familiers")}`;
   }
